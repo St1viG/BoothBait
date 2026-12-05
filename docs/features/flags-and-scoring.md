@@ -13,7 +13,7 @@
 ## Capturing a flag
 
 - Killing the boss is the only way to earn points or capture a flag.
-- In each round, only the player who kills the boss fastest can win.
+- In a solo fight, the player wins by killing the boss. In a group fight, only the first player to kill it wins. See [boss fight](boss-fight.md).
 - If the flag already has a holder, the winner must also be faster than the holder's time. Otherwise nobody captures it and nobody earns points.
 - The new holder's time becomes the one to beat.
 
@@ -22,11 +22,13 @@
 - Capturing a flag awards a fixed number of points.
 - Each owned flag earns its holder passive points.
 - The passive rate falls over time until it reaches a floor.
-- A player who dies in a fight loses points.
+- A solo player who loses a fight, by dying or running out of time, gets negative points.
+- In a group fight, players who are still alive when someone else kills the boss get 0 points.
 
-## Resets and time of peace
+## Resets, pause and time of peace
 
-- All flags reset every 2 hours, leaving every flag uncaptured. Player points are kept. The reset runs on its own clock, regardless of anything else in the game. The interval is set in the admin panel.
+- All flags reset every 2 hours, leaving every flag uncaptured. The reset also clears every fight cooldown. Player points are kept. The reset runs on its own clock, and the interval is set in the admin panel.
+- Admins can pause the game. When the game resumes, everything is reset: all flags are removed and all cooldowns are cleared. Points earned until then are kept.
 - Admins (the "DungeonMaster") can configure a time of peace, such as overnight or after closing. No passive points are earned during it.
 
 ## Saving state
@@ -46,6 +48,7 @@
 - Can a score go below zero?
 - Can players start fights during a time of peace?
 - Does passive decay pause during a time of peace?
-- Does a flag reset also clear fight cooldowns?
+- What happens to rounds that are running when the game is paused?
+- After a pause, does the 2 hour reset clock start again from the resume?
 - What happens to a fight that is running when the reset hits?
 - In hot zones, do popular flags earn less or more?

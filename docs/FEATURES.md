@@ -17,26 +17,28 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 - [ ] Bosses with their own health
 - [ ] Fight rounds of 1 minute
-- [ ] Join window of 10 to 15 seconds after the first player scans
+- [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins
 - [ ] Stream of timed multiple-choice questions, a few seconds each
 - [ ] Large question pool per boss
 - [ ] Server-side answer checking
 - [ ] Correct answers damage the boss
 - [ ] Answer chains build stacks that cause critical hits
 - [ ] Wrong and missed answers damage the player
-- [ ] Death, and point loss on death
+- [ ] Death, which takes the player out of the round
+- [ ] Negative points for losing a solo fight
+- [ ] Group fight ends at the first kill; players still alive get 0 points
 - [ ] 15 minute cooldown per POI after a fight, while other POIs stay open
-- [ ] Rounds of up to 5 players, each racing to kill the boss on their own
+- [ ] Rounds of up to 5 players, each fighting the boss 1 on 1 and racing to kill it first
 - [ ] Players who scan during a running round see that a fight is in progress (no queue)
 
 ## Flags and scoring ([details](features/flags-and-scoring.md))
 
-- [ ] The fastest player to kill the boss in a round captures the flag, if also faster than the current holder
+- [ ] The player who kills the boss (first, in a group fight) captures the flag, if also faster than the current holder
 - [ ] No points and no capture if nobody kills the boss
 - [ ] Capturing a flag awards fixed points
 - [ ] Owned flags earn passive points that decay to a floor
 - [ ] Flag holder cannot fight for their own flag
-- [ ] All flags reset every 2 hours, keeping player points
+- [ ] All flags and cooldowns reset every 2 hours, keeping player points
 - [ ] Hot zones that adjust rewards by flag popularity (experimental)
 
 ## Venue display and admin ([details](features/display-and-admin.md))
@@ -44,7 +46,8 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Leaderboard, map, live stats and event messages on JetBrains screens
 - [ ] Live view of an active fight
 - [ ] DungeonMaster admin panel that configures the whole game
-- [ ] One-click start and reset
+- [ ] One-click start, pause and reset
+- [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points
 - [ ] Configurable time of peace
 
 ## Bosses

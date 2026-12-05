@@ -10,3 +10,9 @@ For each entry, write:
 - **Review:** what the team checked, changed or rejected, and why.
 
 ## Entries
+
+### 2026-12-05, Claude (Opus 5.5) in Air
+
+- **Task:** review the rules in `docs/features/` for gaps, then write down the decisions on group fights, solo losses, pause and reset.
+- **Result:** listed uncovered scenarios and contradictions; updated `docs/features/`, `docs/FEATURES.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` on branch `docs/group-fight-rules`.
+- **Review:** the team chose the group fight, solo loss and pause rules; the remaining open questions are listed in the feature files.

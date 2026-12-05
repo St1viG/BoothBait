@@ -15,3 +15,9 @@
 
 - Squad fights are gone: a round has up to 5 players racing on their own, and only the fastest kill wins. Flags reset every 2 hours. Details in `docs/features/` and `docs/FINDINGS.md`.
 - Still open: whether boss questions also cover IDE features, and whether all players in a round get the same questions.
+
+## 2026-12-05 (group fights, pause and reset)
+
+- Rules for solo and group fights, the 15 second join window, pause and reset are in `docs/features/boss-fight.md` and `docs/features/flags-and-scoring.md`, with reasons in `docs/FINDINGS.md`. The squad questions in the first entry above are settled.
+- Still open: whether players who die in a group fight before the win lose points, what a group fight without a kill gives, what happens to running rounds on pause, and whether boss questions also cover IDE features.
+- Next: answer those, then fill in `ROADMAP.md`.
