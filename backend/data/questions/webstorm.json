@@ -310,6 +310,78 @@
       ]
     },
     {
+      "id": "webstorm-025",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In WebStorm (default Windows/Linux keymap), which key pressed twice opens Search Everywhere?",
+      "answer": "Shift",
+      "wrong": [
+        "Ctrl",
+        "Alt",
+        "Tab"
+      ]
+    },
+    {
+      "id": "webstorm-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm action renames a function and updates every reference to it?",
+      "answer": "Rename refactoring",
+      "wrong": [
+        "Reformat Code",
+        "Optimize Imports",
+        "Find in Files"
+      ]
+    },
+    {
+      "id": "webstorm-027",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm tool window lists the scripts from package.json so you can run them?",
+      "answer": "npm",
+      "wrong": [
+        "Bookmarks",
+        "TODO",
+        "Problems"
+      ]
+    },
+    {
+      "id": "webstorm-028",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "What does Alt+Enter show in WebStorm (default Windows/Linux keymap)?",
+      "answer": "Quick-fixes and intention actions",
+      "wrong": [
+        "Recent files",
+        "Run configurations",
+        "Git branches"
+      ]
+    },
+    {
+      "id": "webstorm-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm feature keeps a history of your file edits even without Git?",
+      "answer": "Local History",
+      "wrong": [
+        "Shelf",
+        "Bookmarks",
+        "Clipboard History"
+      ]
+    },
+    {
+      "id": "webstorm-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In WebStorm, what are Live Templates?",
+      "answer": "Snippets expanded from an abbreviation",
+      "wrong": [
+        "Project starter wizards",
+        "Pages that reload on save",
+        "Themes for the editor"
+      ]
+    },
+    {
       "id": "webstorm-031",
       "difficulty": 2,
       "topic": "language",
@@ -618,6 +690,78 @@
         "\"a\"",
         "\"a\" | \"b\" | \"c\"",
         "never"
+      ]
+    },
+    {
+      "id": "webstorm-055",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which WebStorm refactoring turns a selected expression into a new const?",
+      "answer": "Introduce Variable",
+      "wrong": [
+        "Inline",
+        "Change Signature",
+        "Safe Delete"
+      ]
+    },
+    {
+      "id": "webstorm-056",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does WebStorm check when you use Safe Delete on a function?",
+      "answer": "Whether it is still used anywhere",
+      "wrong": [
+        "Whether it is committed to Git",
+        "Whether all tests pass",
+        "Whether it has JSDoc comments"
+      ]
+    },
+    {
+      "id": "webstorm-057",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In the WebStorm JavaScript debugger, what does a breakpoint condition do?",
+      "answer": "Pauses only when the expression is true",
+      "wrong": [
+        "Pauses only on exceptions",
+        "Pauses on the first line only",
+        "Pauses after a time delay"
+      ]
+    },
+    {
+      "id": "webstorm-058",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does the run icon in the gutter next to a Jest test(...) call do in WebStorm?",
+      "answer": "Runs or debugs just that test",
+      "wrong": [
+        "Marks the test as skipped",
+        "Updates all snapshots",
+        "Deletes the test"
+      ]
+    },
+    {
+      "id": "webstorm-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which WebStorm action lists every place where a function is called?",
+      "answer": "Find Usages",
+      "wrong": [
+        "Go to Declaration",
+        "File Structure",
+        "Recent Files"
+      ]
+    },
+    {
+      "id": "webstorm-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In WebStorm, what does Optimize Imports remove from a TypeScript file?",
+      "answer": "Unused imports",
+      "wrong": [
+        "Unused functions",
+        "Unused npm packages",
+        "Console.log calls"
       ]
     },
     {
@@ -930,6 +1074,78 @@
         "number",
         "2",
         "1 | 2 | 3"
+      ]
+    },
+    {
+      "id": "webstorm-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which WebStorm refactoring changes a function's parameters and updates all its call sites?",
+      "answer": "Change Signature",
+      "wrong": [
+        "Rename",
+        "Inline Function",
+        "Extract Method"
+      ]
+    },
+    {
+      "id": "webstorm-086",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In WebStorm, what happens to imports when you use the Move refactoring on a TS file?",
+      "answer": "Import paths are updated to match",
+      "wrong": [
+        "They stay and break",
+        "They turn into require()",
+        "They are all deleted"
+      ]
+    },
+    {
+      "id": "webstorm-087",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which WebStorm feature searches and replaces code by syntax pattern, not plain text?",
+      "answer": "Structural Search and Replace",
+      "wrong": [
+        "Find in Files with regex",
+        "Local History",
+        "Live Templates"
+      ]
+    },
+    {
+      "id": "webstorm-088",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "What does Mark Directory as Excluded do in WebStorm?",
+      "answer": "Stops indexing and searching its files",
+      "wrong": [
+        "Deletes it from disk",
+        "Adds it to .gitignore",
+        "Makes its files read-only"
+      ]
+    },
+    {
+      "id": "webstorm-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the WebStorm debugger, what does Evaluate Expression do?",
+      "answer": "Runs code in the paused scope",
+      "wrong": [
+        "Lints the current file",
+        "Restarts the debug session",
+        "Steps into the next call"
+      ]
+    },
+    {
+      "id": "webstorm-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the WebStorm debugger, what does a breakpoint with Suspend turned off do?",
+      "answer": "Runs on without pausing, e.g. to log",
+      "wrong": [
+        "Pauses all threads",
+        "Is ignored and deleted",
+        "Pauses only on the first hit"
       ]
     }
   ]
