@@ -47,6 +47,7 @@ Why this split:
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
+| BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 
 ## Points
 
@@ -177,3 +178,12 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] Question pools: list, view and replace a pool
 - [ ] Route `/admin`
 - [ ] Tests
+
+### BE5
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Starting health of players and bosses
+- [x] Correct answers: damage, stacks and critical hits
+- [x] Wrong and missed answers: damage and stack reset
+- [x] Damage growing with round time

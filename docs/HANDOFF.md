@@ -114,3 +114,9 @@
 - Still open: restoring a fight after a reload can only be tried against the real backend (the mock keeps rounds in memory); `env(safe-area-inset-*)` only works if `frontend/index.html` has `viewport-fit=cover` (add it with the art style work, it is not an FE file); the fourth answer needs a scroll on a 320x568 phone; nothing has been tried on a real phone (I1).
 - Next for dejooo23: I1 and I4 once St1viG's BE1 to BE6 land: switch off the mock (it is on only with `?mock=1` or `VITE_MOCK=1`), play real rounds on phones, then restart the server and drop a phone mid-fight.
 
+## 2026-12-05 (BE5, combat math)
+
+- BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.
+- For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
+- `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
+- The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.

@@ -53,6 +53,8 @@ For each entry, write:
 - **Result:** a packer that turns single frame PNGs into sprite sheets, placeholder sheets, tests and a sprite workflow on branch `feat/da5-sprites` (worktree `.claude/worktrees/da5-sprites`). A planning subagent reviewed the design first and found that the open C1 pull request already adds CI.
 - **Review:** St1viG asked for placeholders while generating the real art in parallel, chose single frame PNGs as input, the boss style, five player colors and CI, and approved the plan. The code is not reviewed yet.
 
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
 - **Task:** implement C0 (API contract and shared types) in a new git worktree, asking the questions needed, with tests, and open a pull request.
 - **Result:** `docs/API.md`, the `backend/internal/model/` package (settings, question file format, wire types, saved state), TypeScript types generated from it and checked by tests, and a sample question file, on branch `feat/c0-api-contract` in worktree `.claude/worktrees/c0-contract`. One planning sub-agent reviewed the design.
 - **Review:** the team decided on a cutoff before a time of peace or the game end, cancelling running fights, two resets, a shared admin password, stacks resetting on wrong or missed answers, one fight at a time and own-pace questions, and approved the plan. The pull request is not reviewed yet.
@@ -69,3 +71,8 @@ For each entry, write:
 - **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
 - **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
 
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE5 (combat math) in a new git worktree, with tests, and open a pull request.
+- **Result:** the `backend/internal/boss/` package with table and fuzz tests, on branch `feat/be5-combat-math` in worktree `.claude/worktrees/be5-combat`. Also restored the lost heading of the C0 entry above.
+- **Review:** St1viG chose BE5 as the next task. The rules came from the C0 contract; the agent chose to round grown damage down and to report the health actually taken. The pull request is not reviewed yet.
