@@ -14,7 +14,16 @@ describe('checkEmail', () => {
     expect(checkEmail('ana', true)).toMatchObject({ ok: false })
     expect(checkEmail('ana@x', true)).toMatchObject({ ok: false })
     expect(checkEmail('ana @example.com', true)).toMatchObject({ ok: false })
-    expect(checkEmail('ana@example.com', false)).toEqual({ ok: false, message: 'Tick the box to let us store your email.' })
+    expect(checkEmail('ana@example.com', false)).toEqual({
+      ok: false,
+      message: 'Tick the box to let us store your email.',
+      field: 'consent',
+    })
+  })
+
+  it('says which field a refusal is about, so the form can mark and focus it', () => {
+    expect(checkEmail('ana', true)).toMatchObject({ field: 'email' })
+    expect(checkEmail('ana', false)).toMatchObject({ field: 'email' })
   })
 })
 
