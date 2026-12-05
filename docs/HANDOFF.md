@@ -81,3 +81,10 @@
 - For DA4: the format is in `backend/data/questions/README.md`. Check a file with `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`.
 - To check in the review: C0 chose the limit of 20 characters for usernames, how stacks turn into crits (`critTiers`), and all combat and points defaults, which are placeholders for I5.
 - Still open: see the end of `ROADMAP.md` and "Not decided yet" in `docs/API.md`.
+
+## 2026-12-05 (BE5, combat math)
+
+- BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.
+- For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
+- `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
+- The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
