@@ -1,10 +1,11 @@
-import { type GameState, selectActiveRound } from '../store/index.ts'
+import { type GameState, selectActiveRound, selectAwaitingResult } from '../store/index.ts'
 import type { Route } from './router.ts'
 
 /** What the player is looking at. Each name is one screen of the app. */
 export type Screen =
   | { name: 'loading' }
   | { name: 'offline' }
+  | { name: 'finishing' }
   | { name: 'result' }
   | { name: 'scan-entry'; code: string | null }
   | { name: 'join' }
@@ -25,7 +26,7 @@ export interface ScreenOptions {
  * scanned link is still to be handled. The first that applies wins:
  *
  * 1. waiting for the server, or unable to reach it
- * 2. a fight result the player has not seen
+ * 2. a fight result the player has not seen, or one that is on its way
  * 3. a scanned link that has not been sent to the server yet
  * 4. a round the player is in: the join countdown, or the fight
  * 5. the answer to a scan: the booth's registration, or a refusal
@@ -37,6 +38,8 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
   if (state.boot === 'loading') return { name: 'loading' }
   if (state.boot === 'offline') return { name: 'offline' }
   if (state.result) return { name: 'result' }
+  // Out of the round, and the result is a moment away: do not flash the profile in between.
+  if (selectAwaitingResult(state)) return { name: 'finishing' }
   if (route.name === 'scan') return { name: 'scan-entry', code: route.code }
 
   const round = selectActiveRound(state)

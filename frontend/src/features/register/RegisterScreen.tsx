@@ -61,15 +61,16 @@ export function RegisterScreen() {
               spellCheck={false}
               maxLength={MAX_USERNAME_LENGTH * 2}
               aria-invalid={error !== null}
-              aria-describedby="username-hint"
-              disabled={busy}
+              aria-describedby={error ? 'username-error username-hint' : 'username-hint'}
+              // Read-only rather than disabled: a disabled field drops focus and closes the phone's keyboard.
+              readOnly={busy}
             />
             <p className="app-field__hint" id="username-hint">
               Everyone sees it on the leaderboard. Up to {MAX_USERNAME_LENGTH} characters, and no two players share a name.
             </p>
           </div>
           {error && (
-            <p className="app__error" role="alert">
+            <p className="app__error" id="username-error" role="alert">
               {error}
             </p>
           )}

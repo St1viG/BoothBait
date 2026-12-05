@@ -4,6 +4,7 @@ import { RegisterScreen } from '../features/register/index.ts'
 import { ResultScreen } from '../features/result/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
 import { LoadingScreen } from './LoadingScreen.tsx'
+import { FinishingScreen } from './FinishingScreen.tsx'
 import { OfflineScreen } from './OfflineScreen.tsx'
 import { ScanEntry } from './ScanEntry.tsx'
 import type { Screen } from './screens.ts'
@@ -14,6 +15,8 @@ export function AppScreen({ screen, onSkipEmail }: { screen: Screen; onSkipEmail
   switch (screen.name) {
     case 'loading':
       return <LoadingScreen />
+    case 'finishing':
+      return <FinishingScreen />
     case 'offline':
       return <OfflineScreen />
     case 'scan-entry':

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 const repoRoot = new URL('../../', import.meta.url)
 
 export function readRepoFile(path: string): string {
-  return readFileSync(fileURLToPath(new URL(path, repoRoot)), 'utf8')
+  return readFileSync(fileURLToPath(new URL(path, repoRoot)), 'utf8').replaceAll('\r\n', '\n')
 }
 
 interface Field {
