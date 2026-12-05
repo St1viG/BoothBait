@@ -10,3 +10,8 @@
 - Game rules updated in `docs/FEATURES.md` and `docs/features/`: capture rules, 1 minute rounds, per-POI cooldown, 3 hour flag reset, QR refresh, saving state and admin settings. Reasons are in `docs/FINDINGS.md`.
 - Next: answer the remaining open questions, especially the squad capture rule and what happens when a round times out, then fill in `ROADMAP.md`.
 - Log agent work in `docs/AIR_LOG.md` as you go; the demo must show how Air was used.
+
+## 2026-12-05 (round rules)
+
+- Squad fights are gone: a round has up to 5 players racing on their own, and only the fastest kill wins. Flags reset every 2 hours. Details in `docs/features/` and `docs/FINDINGS.md`.
+- Still open: whether boss questions also cover IDE features, and whether all players in a round get the same questions.

@@ -22,3 +22,13 @@
 - **Players lose points only when they die.**
 - **The admin panel configures everything.** Booth staff have no technical background.
 - **Development uses several JetBrains Air agents, with Claude as the runner.** Using Air is required by the challenge and must be shown in the demo.
+
+## Decisions (2026-12-05, round rules)
+
+These replace the squad capture rule and the 3 hour reset above.
+
+- **A round has at most 5 players, and each fights the boss on their own.** Only the fastest kill wins the round. There is no shared damage or shared reward, which keeps the rule the same for every player and closes the gap where friends could join each other's fights to skip the time rule.
+- **Killing the boss is the only way to earn points.** If nobody kills it within the minute, nobody earns points and the flag stays as it is.
+- **To take a held flag, the winner must also beat the holder's time.**
+- **Flags reset every 2 hours, on their own clock.** The reset also limits how long one very fast run can lock a flag, so the holder's time does not ease.
+- **A player who scans during a running round sees that a fight is in progress, with no queue.** A queue adds complexity for little gain in 1 minute rounds.

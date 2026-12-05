@@ -12,8 +12,10 @@
 
 ## Capturing a flag
 
-- Solo fight: the player must kill the boss. If the flag already has a holder, the kill must also be faster than the holder's time. The new holder's time becomes the one to beat.
-- Squad fight: if the squad kills the boss, the player who dealt the most damage captures the flag.
+- Killing the boss is the only way to earn points or capture a flag.
+- In each round, only the player who kills the boss fastest can win.
+- If the flag already has a holder, the winner must also be faster than the holder's time. Otherwise nobody captures it and nobody earns points.
+- The new holder's time becomes the one to beat.
 
 ## Points
 
@@ -24,7 +26,7 @@
 
 ## Resets and time of peace
 
-- All flags reset every 3 hours, leaving every flag uncaptured. Player points are kept. The interval is set in the admin panel.
+- All flags reset every 2 hours, leaving every flag uncaptured. Player points are kept. The reset runs on its own clock, regardless of anything else in the game. The interval is set in the admin panel.
 - Admins (the "DungeonMaster") can configure a time of peace, such as overnight or after closing. No passive points are earned during it.
 
 ## Saving state
@@ -39,14 +41,11 @@
 
 ## Open questions
 
-- Must a squad also beat the holder's time, or is killing the boss enough? If killing is enough, friends can join each other's fights to skip the solo time rule.
-- Which time is stored after a squad capture? A boss with scaled health makes squad and solo times hard to compare.
-- Should the holder's time ease over time, so one perfect run does not lock a flag until the next reset?
 - Is the email verified, for example with a code or link?
 - What happens to the points and flags of a player who never gives an email?
 - Can a score go below zero?
 - Can players start fights during a time of peace?
-- Do passive decay and the reset timer pause during a time of peace?
+- Does passive decay pause during a time of peace?
 - Does a flag reset also clear fight cooldowns?
 - What happens to a fight that is running when the reset hits?
 - In hot zones, do popular flags earn less or more?

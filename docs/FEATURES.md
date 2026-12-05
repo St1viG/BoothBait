@@ -26,17 +26,17 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Wrong and missed answers damage the player
 - [ ] Death, and point loss on death
 - [ ] 15 minute cooldown per POI after a fight, while other POIs stay open
-- [ ] Squad fights that others can join
-- [ ] Boss health that scales with squad size
+- [ ] Rounds of up to 5 players, each racing to kill the boss on their own
+- [ ] Players who scan during a running round see that a fight is in progress (no queue)
 
 ## Flags and scoring ([details](features/flags-and-scoring.md))
 
-- [ ] Solo capture: kill the boss faster than the current holder did
-- [ ] Squad capture: the player who dealt the most damage takes the flag
+- [ ] The fastest player to kill the boss in a round captures the flag, if also faster than the current holder
+- [ ] No points and no capture if nobody kills the boss
 - [ ] Capturing a flag awards fixed points
 - [ ] Owned flags earn passive points that decay to a floor
 - [ ] Flag holder cannot fight for their own flag
-- [ ] All flags reset every 3 hours, keeping player points
+- [ ] All flags reset every 2 hours, keeping player points
 - [ ] Hot zones that adjust rewards by flag popularity (experimental)
 
 ## Venue display and admin ([details](features/display-and-admin.md))
