@@ -53,7 +53,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
-| BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage | C0 | `internal/boss/` |
+| BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused | BE7 | `internal/game/clock*.go` |
@@ -70,11 +70,11 @@ BE2 to BE5, BE7 and BE9 have no dependencies on each other: six agents can start
 |---|---|---|---|
 | FE1 | API and WebSocket client, mock server with fake rounds, token and running fight kept in local storage for reconnects (done) | C0 | `src/api/`, `src/store/` |
 | FE2 | App shell and routing, opening the app from a scanned QR link (done) | C0 | `src/App.tsx`, `src/pages/` |
-| FE3 | Booth registration: username, then straight into the first fight (in progress, dejooo23) | FE1 | `src/features/register/` |
-| FE4 | Scan results: join and countdown, "round in progress, wait", "go to our booth", cooldown countdown, "this flag is yours", "game paused" (in progress, dejooo23) | FE1 | `src/features/scan/` |
-| FE5 | Battle screen: question, answer buttons, question timer, both health bars, stacks and crits, leave button with a warning that it costs points (in progress, dejooo23) | FE1 | `src/features/battle/` |
-| FE6 | Round result: won and captured, won but slower than the holder, died, left, someone else won (0 points) (in progress, dejooo23) | FE1 | `src/features/result/` |
-| FE7 | Email and consent after the first fight; player profile with score and held flags (in progress, dejooo23) | FE1 | `src/features/profile/` |
+| FE3 | Booth registration: username, then straight into the first fight (done) | FE1 | `src/features/register/` |
+| FE4 | Scan results: join and countdown, "round in progress, wait", "go to our booth", cooldown countdown, "this flag is yours", "game paused" (done) | FE1 | `src/features/scan/` |
+| FE5 | Battle screen: question, answer buttons, question timer, both health bars, stacks and crits, leave button with a warning that it costs points (done) | FE1 | `src/features/battle/` |
+| FE6 | Round result: won and captured, won but slower than the holder, died, left, someone else won (0 points) (done) | FE1 | `src/features/result/` |
+| FE7 | Email and consent after the first fight; player profile with score and held flags (done) | FE1 | `src/features/profile/` |
 
 FE3 to FE7 only need FE1's mock, so they run at the same time.
 
@@ -82,10 +82,10 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 
 | ID | Task | Needs | Touches |
 |---|---|---|---|
-| DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress | C0 | `src/features/tablet/` |
-| DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
-| DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools | C0 | `src/features/admin/` |
-| DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions | C0 question format | `backend/data/questions/<boss>.json` |
+| DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress (in progress, Mihailo Mitrovic) | C0 | `src/features/tablet/` |
+| DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight (in progress, Mihailo Mitrovic) | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
+| DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools (in progress, Mihailo Mitrovic) | C0 | `src/features/admin/` |
+| DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions (in progress, Mihailo Mitrovic) | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
 | DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
 
@@ -123,4 +123,3 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 | Does our booth have a capturable flag, and is its code fixed or refreshing? | BE7, BE9, E2 |
 | Can players register before the game starts? | BE3, BE6 |
 | Which fight is streamed when several are active | BE12, DA2 |
-| Are questions also about IDE features? | DA4 |

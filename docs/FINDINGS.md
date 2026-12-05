@@ -103,6 +103,7 @@ These replace the 1 minute round above.
 - **Players are one hero in five colors.** A round has at most 5 players, so the live view can tell them apart. Each color needs its own art, because recoloring arbitrary pictures also recolors skin and props.
 - **Committed sheets are compared by pixels, not bytes.** Another zlib version can compress the same picture differently.
 - **The sprite tests have their own workflow, `.github/workflows/art.yml`.** `ci.yml` belongs to C1, and separate files let both land without a conflict.
+- **Boss sprites are named by the contract's boss ids, and a test compares them with the list in `backend/data/questions/README.md`.** Sprites and contract were written in parallel, and IntelliJ IDEA ended up as `intellij` on one side and `intellij-idea` on the other.
 
 ## Decisions (2026-12-05, cutoff, cancelled fights, resets, admin and pacing)
 
@@ -143,6 +144,27 @@ These replace the 1 minute round above.
 
 - **The booth code may expire while a new player types a username.** The server accepts the current and previous code, so with `qrRefreshMs` 10 s the form has about 10 to 20 s. The app shows "scan again" on `code_expired`. If it happens in practice, the booth code should be fixed (open question in `docs/API.md`) or registration should accept older codes; ask St1viG (C0).
 - **Tests of anything with the mock need `vi.advanceTimersByTimeAsync(1)`, not `0`.** A message scheduled with zero delay by a handler that ran at zero delay needs one more tick.
+
+## Decisions (2026-12-05, question pools)
+
+- **About 80% of boss questions are about the language and 20% about IDE features (`topic: ide`).** The booth is JetBrains', so some questions should show off the IDE, but most players know the language better than the shortcuts.
+
+## Decisions (2026-12-05, FE-QA: review of the player app)
+
+- **The reducer ignores a snapshot or a scan answer older than the newest fight event it has applied (`eventAt`).** The HTTP snapshot and the WebSocket messages race, and an old snapshot could bring back an ended round or a question already answered. The first snapshot is always accepted so that boot finishes.
+- **A tap answers the question it was made on.** `answer(choice, seq)` refuses a `seq` that is no longer open, so a tap that lands as the next question arrives is not sent for it.
+- **Any request answered `unauthorized` signs the player out.** After a wipe the token is dead, and it must not leave the player stuck on a screen whose requests all fail.
+- **A `finishing` screen covers the gap between the player being out of the round and `fight.result` arriving.** Without it the profile or the email prompt flashed for a moment. If the result has not come after 1.5 s the app asks the server for it again.
+
+## Gotchas (2026-12-05, FE-QA)
+
+- **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is.
+
+## Decisions (2026-12-05, BE5, combat math)
+
+- **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.
+- **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
+- **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.
 
 ## Decisions (2026-12-05, quiz engine)
 
