@@ -50,7 +50,7 @@ Why this split:
 | BE1. Router, WebSocket hub, token auth, config | St1viG | done | `backend/internal/api/`, `backend/cmd/server/`, `backend/go.mod`, `backend/go.sum`, `.github/workflows/ci.yml` |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 | E1. Hosting and backups (files only, no backend code) | dejooo23 | done | `deploy/`, `docs/DEPLOY.md` |
-| FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
+| FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | done | `frontend/e2e/`, `frontend/package.json` with its lockfile, `frontend/tsconfig.json` (reference to `e2e/`), `frontend/.gitignore`, `.github/workflows/ci.yml`, `frontend/src/api/index.ts` and `frontend/src/api/mockOptions.test.ts` (mock options from the link) |
 | E3. Demo material | dejooo23 | done | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | done | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
@@ -236,12 +236,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### FE-E2E
 
-- [ ] Playwright (chromium) added to `frontend/`, config with the mock dev server on port 5198, `npm run e2e`, Vitest left off `e2e/`
-- [ ] Mock options for tests: short join window and no bots, from the query string
-- [ ] Tests: go to booth, registration, join countdown, won and captured, lost, leaving, every `x-*` refusal
-- [ ] Tests: dropped connection, pause during a fight, email form, profile
-- [ ] CI job, under 5 minutes
-- [ ] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] Playwright (chromium) added to `frontend/`, config with the mock dev server on port 5198, `npm run e2e`, Vitest left off `e2e/`
+- [x] Mock options for tests: short join window and no bots, from the query string
+- [x] Tests: go to booth, registration, join countdown, won and captured, lost, leaving, every `x-*` refusal
+- [x] Tests: dropped connection, pause during a fight, email form, profile
+- [x] CI job, under 5 minutes
+- [x] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### I4-FE
 

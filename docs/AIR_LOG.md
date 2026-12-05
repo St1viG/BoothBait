@@ -138,3 +138,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the DungeonMaster admin panel: login, game controls, POIs and tablet pairing, every setting, schedule, prizes, live stats and question pools.
 - **Result:** `frontend/src/features/admin/`, served at `/admin`, on branch `feat/da3-admin` (stacked on DA2). Includes an in-memory admin server for `?mock=1`, a client-side question pool check, and tests.
 - **Review:** not reviewed by the team yet. The panels were checked through tests and type checks, not yet by clicking through them in a browser.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** FE-E2E: turn the manual browser check of the player app into Playwright tests that run in CI against the mock.
+- **Result:** `frontend/e2e/` with 31 tests (scan, fight, profile) and its README, `npm run e2e`, a separate `e2e` CI job, and `?mockJoinMs=` / `?mockBots=0` for the mock. All pass locally in about 20 s, and 124 of 124 in a repeated run with 2 workers.
+- **Review:** not reviewed yet. The job has not run on GitHub yet.

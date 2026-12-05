@@ -1,0 +1,39 @@
+# End-to-end tests of the player app
+
+[Playwright](https://playwright.dev) drives the player app in headless Chromium on a phone-sized screen (390x800), against the mock server of `src/api/mock/` (see its `README.md`). The mock runs inside the page, so no backend is needed and every test has a mock of its own: the tests run side by side and cannot disturb one another.
+
+## Running
+
+```sh
+cd frontend
+npm ci
+npx playwright install chromium     # once; add --with-deps on a bare Linux machine
+npm run e2e                         # all tests
+npx playwright test --config e2e/playwright.config.ts scan   # one file, by name
+npx playwright test --config e2e/playwright.config.ts --ui    # watch it work
+```
+
+`npm run e2e` starts `vite --port 5198 --strictPort` with `VITE_MOCK=1` by itself, and reuses one that is already running on that port outside CI. A failed test leaves a trace in `test-results/`; open it with `npx playwright show-trace <trace.zip>`. CI uploads `test-results/` and `playwright-report/` when the job fails.
+
+`npm test` (Vitest) does not run these: the files are named `*.e2e.ts`, which Vitest does not pick up.
+
+## What is covered
+
+| File | Covers |
+|---|---|
+| `scan.e2e.ts` | A scan from an unregistered player (far spot: go to the booth, expired and unknown codes, no code); every `x-*` refusal of the mock |
+| `fight.e2e.ts` | Registration at `/scan?code=booth`, the real 15 s join countdown, leaving the join window, a won fight (flag captured), a lost one, leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
+| `profile.e2e.ts` | The email form (bad address, missing consent, saved), "Later", the profile |
+
+## How the tests steer the mock
+
+- **Link options** (`mockOptionsFromSearch` in `src/api/index.ts`): `?mockJoinMs=3000` shortens the join window and `?mockBots=0` keeps the bots away, so a fight has only the player and ends the way the test plays it. `scanLink()` in `support.ts` adds both; `scanLink(code, { joinMs: null })` keeps the real 15 s. Only one test waits out the real window.
+- **`window.bbMock`**: `correctChoice()` plays right or wrong answers (`winFight`, `loseFight`), `dropConnection(ms)` and `setPaused(bool)` cause the trouble.
+- **The `x-*` codes** only apply to a registered player, so `scan.e2e.ts` registers first and then opens the scan link on a fresh page load: the mock forgets its rounds on a reload but the player stays signed in.
+
+## Writing a test
+
+- Find things the way a player does: by role and name (`getByRole('heading', ...)`), not by class. The words come from `describeScan.ts`, `describeResult.ts` and the screens, so a change of wording in the app changes a test too.
+- Never wait with a fixed sleep: use `expect(...)` and `expect.poll`, which retry.
+- Ranks and the other players of the leaderboard come from the mock's fake data: do not assert exact ranks.
+- Keep the whole run under 5 minutes, the limit of the CI job.

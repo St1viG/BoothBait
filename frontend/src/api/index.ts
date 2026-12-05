@@ -1,5 +1,5 @@
 import { createApiClient } from './client.ts'
-import { createMockBackend, type MockControl } from './mock/server.ts'
+import { createMockBackend, type MockControl, type MockOptions } from './mock/server.ts'
 import { createLiveTransport } from './socket.ts'
 import type { Backend } from './types.ts'
 
@@ -49,6 +49,20 @@ export function shouldUseMock({ search, storage, env }: MockSwitch): boolean {
   return asked === null && env === '1'
 }
 
+/**
+ * Mock settings a link can carry, for a browser test that cannot wait out the real
+ * timings: `mockJoinMs=2000` shortens the join window and `mockBots=0` keeps the
+ * bots away, so that a fight has the one player it is told about.
+ */
+export function mockOptionsFromSearch(search: string): Pick<MockOptions, 'joinWindowMs' | 'bots'> {
+  const params = new URLSearchParams(search)
+  const options: Pick<MockOptions, 'joinWindowMs' | 'bots'> = {}
+  const joinMs = Number(params.get('mockJoinMs'))
+  if (params.get('mockJoinMs') !== null && Number.isFinite(joinMs) && joinMs >= 1_000) options.joinWindowMs = joinMs
+  if (params.get('mockBots') === '0') options.bots = false
+  return options
+}
+
 declare global {
   interface Window {
     /** Switches for trying the app against the mock by hand. Only set while the mock is used. */
@@ -60,7 +74,7 @@ declare global {
 export function createBackend(options: { getToken: () => string | null }): Backend {
   const storage = safeStorage()
   if (shouldUseMock({ search: location.search, storage, env: import.meta.env.VITE_MOCK })) {
-    const mock = createMockBackend({ getToken: options.getToken, storage })
+    const mock = createMockBackend({ getToken: options.getToken, storage, ...mockOptionsFromSearch(location.search) })
     window.bbMock = mock.control
     return mock
   }

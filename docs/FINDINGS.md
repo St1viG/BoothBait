@@ -289,3 +289,13 @@ What to write down for each: what the phone showed, how long until it settled, a
 - **The boss id of IntelliJ IDEA is `intellij-idea`, but the mock and `frontend/src/lib/bosses.ts` still say `intellij`.** The sprite fix (`38021a0`) renamed only the sprite folder, and its test compares only sprites with the contract. The QA agents did not catch it either: a test comparing the mock's boss ids with `backend/data/questions/README.md` would.
 - **Two sessions that append to the end of the same shared note file leave stash conflict markers behind** (`<<<<<<< Updated upstream`). Check `git grep -n '^<<<<<<<'` after a `git stash pop`, before committing.
 
+
+## Decisions and gotchas (2026-12-05, FE-E2E)
+
+- **The browser tests are named `*.e2e.ts`, not `*.spec.ts` or `*.test.ts`.** Vitest picks up the last two by default, and this way `vite.config.ts` needed no `test.exclude`. `playwright.config.ts` has `testMatch: '*.e2e.ts'`.
+- **The mock lives in the page, so each test has its own mock and the tests can run in parallel.** There is no shared server state to reset. The cost: a page reload forgets the rounds (the player stays signed in through local storage), which the `x-*` tests use.
+- **The mock's join window and bots are set from the link (`?mockJoinMs`, `?mockBots=0`) and not from an environment variable,** so one test can still run the real 15 s window while the others use 3 s. The window has a floor of 1 s.
+- **Gotcha: the `x-*` scan codes are refusals only for a registered player.** An unregistered one is told `go_to_booth` first (`scanOutcome` in the mock), although `src/api/mock/README.md` says "whatever the state". The tests register first.
+- **Gotcha: `x-fighting` shows nothing special.** `pickScreen` never shows `already_fighting` as a scan screen (a player in a round sees the round), so for a player in no round the scan lands on the home page. That state cannot happen against the real server.
+- **Gotcha: "Add my email" on the profile is not reachable in the mock.** The profile shows the form itself while `needsEmail` is true (first fight done, no email), and `needsEmail` only goes false once an email is saved, which replaces the form with "Saved". Harmless, but the button is dead until the server can clear `needsEmail` another way.
+- **Gotcha: four tests failed once in 93 runs on 2 workers (the long, time-bound ones: the 15 s window, a won fight, the dropped connection, the pause),** and never again in about 250 more runs, so the cause was not found; machine load is the guess. The expect timeout is 15 s, and CI retries a failed test once.
