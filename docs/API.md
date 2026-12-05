@@ -289,7 +289,7 @@ The contract fits either answer to each of these. Do not pick one in code withou
 | Question | Where it would show |
 |---|---|
 | Does the booth have a flag? | `capturable`; without one a win is `no_flag` |
-| Which fight is streamed? | `DisplaySnapshot.featuredRoundId` may be null |
+| Which fight is streamed? | `DisplaySnapshot.featuredRoundId`; the server sets it to the running round with the most fighters still in, then the oldest (see `docs/FINDINGS.md`, BE12), and the display follows it |
 | Are questions also about IDE features? | `PoolQuestion.topic` |
 | Who gets a prize on a tie, or for two places? | `PrizePlace.winnerIds` |
 | Hot zones | `POI.capturePoints` and `FlagHolder.passivePointsPerMinute` |

@@ -4,8 +4,8 @@ Planned work, split so the three team members, and several Air agents for each o
 
 ## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1 to BE11 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
-- **In progress:** C0 (waits for review) and DA5 (St1viG); BE12 (dejooo23).
+- **Done:** C1; BE1 to BE12 and BE11a (BE12 is not wired into the server yet); FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG).
 - **Unclaimed:** no backend task. The two jobs listed under the BE tasks are not tasks yet.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
@@ -68,7 +68,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners (done) | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats (done) | BE1 | `internal/api/admin*.go` |
-| BE12 | Display API: feed events, live fight stream, map state (in progress, dejooo23) | BE1 | `internal/api/display*.go` |
+| BE12 | Display API: feed events, live fight stream, map state (done) | BE1 | `internal/api/display*.go` |
 
 Every backend task is done or claimed. C0 still waits for its review, so tasks use the contract as written.
 
@@ -145,4 +145,4 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
 | What happens to the points and flags of a player who never gives an email? | BE10 (the prizes ignore it; see `docs/FINDINGS.md`) |
 | Does our booth have a capturable flag? | E2 |
-| Which fight is streamed when several are active? (until the server sets `featuredRoundId`, the display picks one) | BE12 |
+| Which fight is streamed when several are active? BE12 proposes the running round with the most fighters still in, then the oldest (`docs/FINDINGS.md`, BE12) | review |

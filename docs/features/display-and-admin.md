@@ -23,4 +23,4 @@ The admin panel configures the whole game, so booth staff never need code or a t
 
 ## Open questions
 
-- When several fights are active, which one is streamed? Until the server decides with `featuredRoundId`, the display picks the running fight with the most players still in, then the oldest (see `docs/FINDINGS.md`).
+- When several fights are active, which one is streamed? The server sets `featuredRoundId` to the running fight with the most players still in, then the oldest, with a forming round only when none is running (BE12, `docs/FINDINGS.md`); the display uses the same rule if it is null. Not reviewed by the team yet.

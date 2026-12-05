@@ -65,7 +65,7 @@ Why this split:
 | BE11a. Venue and settings state | dejooo23 | done | `backend/internal/venue/` |
 | BE2. Persistence: save and load all game state | dejooo23 | done | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
-| BE12. Display API | dejooo23 | in progress | `backend/internal/api/display*.go`, `backend/internal/game/feed*.go` |
+| BE12. Display API | dejooo23 | done | `backend/internal/api/display*.go`, `backend/internal/game/feed*.go` |
 | BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
 
 ## Points
@@ -390,8 +390,8 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### BE12
 
 - [x] `game.Feed`: bounded ring of feed events, a publisher wrapper that writes the events from what the game announces
-- [ ] Display snapshot (`displayAPI.snapshot`) and `GET` display endpoint
-- [ ] Live fight stream and the rule for which fight is featured
-- [ ] Live pushes to display sockets
-- [ ] Tests
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
+- [x] Display snapshot (`displayAPI.snapshot`) and `GET /api/display`
+- [x] Live fight stream and the rule for which fight is featured
+- [x] Live pushes to display sockets
+- [x] Tests
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`

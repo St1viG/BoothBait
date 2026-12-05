@@ -216,3 +216,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the admin API and its auth in `backend/internal/api/admin*.go`: every route of `docs/API.md`'s admin section, with the parts it needs behind small interfaces, tested with fakes, pushed straight to `main`.
 - **Result:** login with a rate limit and expiring tokens, config, the five game actions, POIs, pairing codes, question pools, stats and prizes, with tests for auth, every error code, the order of calls and secrets in the log. A test with the real settings, venue, pool library and tablets, and compile-time checks that the real parts fit. Not wired into `cmd/server` yet.
 - **Review:** the choices in `docs/FINDINGS.md` (BE11) are the agent's own; the team has not reviewed them.
+
+### 2026-12-05, BE12, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the display API: the feed of events, the display snapshot, `GET /api/display`, the live pushes and the choice of the fight to stream, with tests, in an isolated worktree, pushed straight to `main`.
+- **Result:** `game.Feed` (`backend/internal/game/feed.go`: a bounded ring, a wrapper around the hub that writes events from what the game already announces) and the display API (`backend/internal/api/display.go`, `display_featured.go`), with tests on the real `Clock` and `Rounds` in a fake-time bubble and on a real hub with display, player and tablet sockets. Neither is wired into `cmd/server` yet.
+- **Review:** the rule for the streamed fight and the wording of the feed are the agent's proposals, in `docs/FINDINGS.md` (BE12); the team has not reviewed them.

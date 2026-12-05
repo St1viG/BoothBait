@@ -317,3 +317,13 @@
 - Startup: build the library from the saved pools when the database has any, and from `quiz.LoadPools` (the files) only for a fresh database. If the files win every time, a replaced pool is undone by a restart. The API does not write `backend/data/questions/`.
 - A restart logs the admin out (tokens are in memory, 12 hours); the panel shows its login again on `unauthorized`.
 - Open for the lead: wiring the real `Hub` events for `Venue.Subscribe` and `Settings.Subscribe` (`RefreshTablets`, `RefreshDisplays`) is still not done by the API; the admin routes only change the state.
+
+## 2026-12-05 (BE12, display API)
+
+- BE12 is done: `backend/internal/game/feed.go`, `backend/internal/api/display.go` and `display_featured.go`, tested, pushed to `main`, not wired into `cmd/server` yet.
+- To wire it, in this order: `feed := game.NewFeed(game.FeedDeps{Venue: venue, Names: registry, Status: state.Game.Status}, state.Feed)`, then `clock := game.NewClock(roundDeps, feed.Wrap(hub), state)` (the feed wraps the hub, so the clock and its rounds publish through it), then `api.Deps{Hub: hub, Display: api.DisplayDeps{Game: clock, Rounds: clock.Rounds(), Venue: venue, Board: board, Feed: feed}}`. `board` is the `*game.Leaderboard`, `venue` the `*venue.Venue`, `registry` the `*player.Registry`. `Game`, `Rounds`, `Venue` and `Board` are required; without one, `GET /api/display` and the display's WebSocket snapshot answer "not available yet".
+- Registration: call `feed.PlayerRegistered(username)` after a player registers; the game does not announce it. For saving: `Feed: feed.Records()` in the state, `feed.SetChanged(saver.Changed)`, and `Clear` is done by the feed itself on a wipe.
+- The feed is only wired if it wraps the same hub the API uses; `Clock` and `Rounds` must be built with the wrapped publisher, not the hub. The clock needs `Reset` and `RefreshTablets`, which the wrapper passes on.
+- Not covered by BE12, to wire: `board.Observe(now, scores)` on a timer and when scores change, so places are timed, and `hub.RefreshDisplays()` after it if the leaderboard changed (the rounds and the clock already refresh the displays after a fight, a capture or paid points). A display is also refreshed by the clock's `announce`.
+- The frontend display fits the contract with no changes: it applies `round.updated`, `question`, `answer.result`, `flag.captured`, `feed.event` and `game.updated` to the snapshot, and a `feed.event` it has seen (same id) is dropped. It reads `featuredRoundId` first, which the server now sets, and falls back to the same rule.
+- The admin Game tab reads `GET /api/display` for the game state; it works once the display is wired.
