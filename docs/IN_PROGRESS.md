@@ -60,6 +60,7 @@ Why this split:
 | I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | done | `frontend/src/features/admin/`, `frontend/e2e/admin.e2e.ts` and the admin line of `frontend/e2e/README.md` (FE-E2E is done) |
 | BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
 | BE3. Players | St1viG | done | `backend/internal/player/` |
+| BE9. QR codes and tablet pairing | St1viG | in progress | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
 
 ## Points
 
@@ -316,3 +317,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Player registry: unique usernames, tokens kept only as hashes, lookup, saving and restoring
 - [x] Registration with the booth's code, followed by the first fight there
 - [x] Email with consent, and the player's profile
+
+### BE9
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [ ] A signed code per POI that rotates, accepting the current and the previous one
+- [ ] The booth's code, which also registers
+- [ ] Tablet pairing and tablet tokens
