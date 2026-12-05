@@ -28,3 +28,9 @@ For each entry, write:
 - **Task:** track which files are being worked on, claim C0, C1, DA5 and DA6, and make updating that state a rule.
 - **Result:** added `docs/IN_PROGRESS.md`, added the rule to `CLAUDE.md` and marked the four tasks in `ROADMAP.md` on `main`.
 - **Review:** not reviewed yet.
+
+### 2026-12-05, Claude (Opus 5.5) in Air
+
+- **Task:** split the roadmap tracks between the three team members, given the tasks St1viG had already claimed.
+- **Result:** added track owners and the reasons for the split to `docs/IN_PROGRESS.md`, named the owners in `ROADMAP.md` and added a handoff note, on `main`.
+- **Review:** not reviewed yet.

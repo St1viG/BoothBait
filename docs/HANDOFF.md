@@ -46,3 +46,8 @@
 
 - `ROADMAP.md` is filled in: a short Phase 0 contract (C0, C1), then three tracks (backend, player app, display/admin/content) whose tasks own separate folders, so people and agents can work at once on `main`.
 - Next: whoever owns the backend does C0 first; the art tasks (DA5, DA6) can start right away. Open questions that block tasks are listed at the end of the roadmap.
+
+## 2026-12-05 (track owners)
+
+- Tracks assigned in `docs/IN_PROGRESS.md` and `ROADMAP.md`: St1viG has the backend (with C0, C1, DA5, DA6), dejooo23 the player app (FE1 to FE7), Mihailo Mitrovic the tablets, display, admin and question pools (DA1 to DA4).
+- Next: St1viG finishes C0. Until then the other two can only read the rules; once it lands, dejooo23 starts FE1 and FE2, and Mihailo Mitrovic starts DA1 to DA4.

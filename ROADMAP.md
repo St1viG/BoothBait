@@ -15,9 +15,11 @@ Planned work, split so the three team members, and several Air agents for each o
 
 | Track | Owner | Covers |
 |---|---|---|
-| **BE** Backend | Team member 1 | Go server: game rules, rounds, scoring, persistence, API |
-| **FE** Player app | Team member 2 | What players see on their phones: scan, register, fight, results |
-| **DA** Display, admin and content | Team member 3 | POI tablets, venue display, admin panel, questions, art |
+| **BE** Backend | St1viG | Go server: game rules, rounds, scoring, persistence, API; also C0 and C1 |
+| **FE** Player app | dejooo23 | What players see on their phones: scan, register, fight, results |
+| **DA** Display, admin and content | Mihailo Mitrovic | POI tablets, venue display, admin panel, questions (DA1 to DA4) |
+
+St1viG started the art tasks DA5 and DA6 before the tracks were assigned and keeps them, so the DA track owner leaves `art/` and `public/assets/` alone. Who owns what, and why, is in `docs/IN_PROGRESS.md`.
 
 Each owner runs one agent per task that is ready, usually two or three at once.
 
