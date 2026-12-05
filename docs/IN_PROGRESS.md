@@ -42,7 +42,7 @@ Why this split:
 | FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
 | FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
-| DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
+| DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
 | DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 
 ## Points
