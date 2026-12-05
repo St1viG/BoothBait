@@ -48,6 +48,11 @@ Why this split:
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
+| E1. Hosting and backups (files only, no backend code) | dejooo23 | in progress | `deploy/`, `docs/DEPLOY.md` |
+| FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
+| E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
+| I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 
 ## Points
 
@@ -179,6 +184,16 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] Route `/admin`
 - [ ] Tests
 
+### E1
+
+Files only: Caddy, Docker, backup and smoke scripts, and the guide. The Go server is not touched; `docs/DEPLOY.md` lists what it must honour once BE1 and BE2 land.
+
+- [ ] Caddyfile: automatic HTTPS, frontend with SPA fallback, `/api/` (WebSocket included) and `/health` to the backend
+- [ ] `docker-compose.yml` and Dockerfiles: caddy, backend (no CGO), one-shot frontend build, data volume
+- [ ] `backup.sh` (SQLite copy every N minutes, keep K) and `smoke.sh`
+- [ ] `docs/DEPLOY.md`: VPS, tunnel for phone tests, booth QR code, event day checklist, list for St1viG
+- [ ] Validated as far as possible without a server
+
 ### BE5
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
@@ -187,3 +202,38 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Correct answers: damage, stacks and critical hits
 - [x] Wrong and missed answers: damage and stack reset
 - [x] Damage growing with round time
+
+### E3
+
+- [ ] 5 minute demo script: the game, and how it was built with Air
+- [ ] Slide outline with speaker notes
+- [ ] Table of measured facts
+- [ ] Q&A and known gaps
+- [ ] `docs/AIR_LOG.md` formatting tidied
+
+### FE-E2E
+
+- [ ] Playwright (chromium) added to `frontend/`, config with the mock dev server on port 5198, `npm run e2e`, Vitest left off `e2e/`
+- [ ] Mock options for tests: short join window and no bots, from the query string
+- [ ] Tests: go to booth, registration, join countdown, won and captured, lost, leaving, every `x-*` refusal
+- [ ] Tests: dropped connection, pause during a fight, email form, profile
+- [ ] CI job, under 5 minutes
+- [ ] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### I4-FE
+
+- [ ] `bbMock.restart({ cancelFights })` in the mock (`MockControl`, README): connections drop, running and forming rounds are forgotten, players and scores survive
+- [ ] Store and UI recover in both cases: snapshot wins over local state, no stuck battle screen, open question gone, countdowns on the new clock, token stays valid
+- [ ] Tests with fake timers: restart with and without cancelled fights, 5 s offline mid-question, 60 s offline, `visibilitychange` wake, 401 after a wipe
+- [ ] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### FE-PERF
+
+- [ ] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
+- [ ] Code split: battle screen, particles and sprite sheets lazy; boss sheet preloaded when the join countdown starts
+- [ ] Layout shift and font loading fixed
+- [ ] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
+- [ ] Keyboard reach and accessible names for every control
+- [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
