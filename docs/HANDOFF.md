@@ -82,10 +82,17 @@
 - To check in the review: C0 chose the limit of 20 characters for usernames, how stacks turn into crits (`critTiers`), and all combat and points defaults, which are placeholders for I5.
 - Still open: see the end of `ROADMAP.md` and "Not decided yet" in `docs/API.md`.
 
+## 2026-12-05 (FE1, API client, mock and store)
+
+- FE1 is done: `src/api/` (REST client for every endpoint, WebSocket client, mock server) and `src/store/` (reducer, store, React hooks). Work happens in a detached git worktree (`.claude/worktrees/fe-player`) and goes to `main` with `git push origin HEAD:main`, so no branch is created.
+- For FE3 to FE7 and the DA screens: wrap the app in `GameProvider`, read with `useGame(selector)`, act with `useGameActions()`, count down with `useServerNow()`. Create a backend with `createBackend({ getToken })`; DA screens can use `createApiClient({ getToken })` with their own token. Mock usage is in `frontend/src/api/mock/README.md`; test fixtures are in `src/store/fixtures.ts`.
+- The mock does not serve tablet and admin endpoints; Mihailo Mitrovic can extend `src/api/mock/server.ts` for them through dejooo23 (the folder belongs to FE1 until FE tasks are done).
+- Next: FE2 (app shell) and then FE3 to FE7.
+
 ## 2026-12-05 (BE4, quiz engine)
 
 - BE4 is done on branch `feat/be4-quiz-engine`, which goes into `main` through a pull request. `backend/internal/quiz/` loads the question files, makes each round's sequence of questions and checks answers; `doc.go` shows how to use it.
 - For BE6: give every fighter their own `Cursor` from the round's one `Sequence`. Call `Expire` until it returns false at every `Deadline` and before passing on an answer, and stop once the fighter is out. `Result.At` is the time to use for damage growth (BE5).
 - For the server startup: nothing in `cmd/server` loads questions yet. Use `quiz.LoadPools(os.DirFS(...))` and `quiz.NewLibrary`. For BE11 and BE2: admin changes go through `Library.Put`, and `Library.Pools` is what to save.
-- For FE1 and FE5: `AnswerResult.correctChoice` is always null, so the app only shows right or wrong.
+- For dejooo23 (FE1, FE5): the correct answer is now never shown, and `AnswerResult.correctChoice` is always null. The mock in `src/api/mock/server.ts` still sends the index of the right answer and a test there expects it, so the mock needs that change, and no screen may rely on the field.
 - Still open: C0 waits for its review, and there are no question files besides `_sample.json` (DA4).

@@ -68,7 +68,7 @@ BE2 to BE5, BE7 and BE9 have no dependencies on each other: six agents can start
 
 | ID | Task | Needs | Touches |
 |---|---|---|---|
-| FE1 | API and WebSocket client, mock server with fake rounds, token and running fight kept in local storage for reconnects (in progress, dejooo23) | C0 | `src/api/`, `src/store/` |
+| FE1 | API and WebSocket client, mock server with fake rounds, token and running fight kept in local storage for reconnects (done) | C0 | `src/api/`, `src/store/` |
 | FE2 | App shell and routing, opening the app from a scanned QR link (in progress, dejooo23) | C0 | `src/App.tsx`, `src/pages/` |
 | FE3 | Booth registration: username, then straight into the first fight | FE1 | `src/features/register/` |
 | FE4 | Scan results: join and countdown, "round in progress, wait", "go to our booth", cooldown countdown, "this flag is yours", "game paused" | FE1 | `src/features/scan/` |

@@ -1,0 +1,81 @@
+import type { FightHint, GameState, Persisted } from './state.ts'
+
+/** The few `localStorage` calls the store needs. */
+export interface KeyValueStorage {
+  getItem(key: string): string | null
+  setItem(key: string, value: string): void
+  removeItem(key: string): void
+}
+
+const TOKEN_KEY = 'bb.token'
+const ACKED_KEY = 'bb.acked'
+const FIGHT_KEY = 'bb.fight'
+
+/** A storage that forgets everything when the page closes, for tests and for browsers that refuse `localStorage`. */
+export function createMemoryStorage(): KeyValueStorage {
+  const values = new Map<string, string>()
+  return {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => void values.set(key, value),
+    removeItem: (key) => void values.delete(key),
+  }
+}
+
+/** `localStorage`, or a memory storage where the browser will not give it out. */
+export function browserStorage(): KeyValueStorage {
+  try {
+    const probe = '__bb_probe'
+    window.localStorage.setItem(probe, '1')
+    window.localStorage.removeItem(probe)
+    return window.localStorage
+  } catch {
+    return createMemoryStorage()
+  }
+}
+
+function parseHint(raw: string | null): FightHint | null {
+  if (!raw) return null
+  try {
+    const value: unknown = JSON.parse(raw)
+    if (typeof value !== 'object' || value === null) return null
+    const { roundId, poiId, bossId } = value as Record<string, unknown>
+    if (typeof roundId === 'string' && typeof poiId === 'string' && typeof bossId === 'string') {
+      return { roundId, poiId, bossId }
+    }
+  } catch {
+    // Someone edited it, or it is damaged; the server decides anyway.
+  }
+  return null
+}
+
+/**
+ * Reads what the phone kept. None of it is trusted: the token is checked by the
+ * server, and the hint only decides what is drawn until the first snapshot.
+ */
+export function loadPersisted(storage: KeyValueStorage): Persisted {
+  try {
+    return {
+      token: storage.getItem(TOKEN_KEY) || null,
+      ackedRoundId: storage.getItem(ACKED_KEY) || null,
+      hint: parseHint(storage.getItem(FIGHT_KEY)),
+    }
+  } catch {
+    return { token: null, ackedRoundId: null, hint: null }
+  }
+}
+
+function write(storage: KeyValueStorage, key: string, value: string | null) {
+  if (value === null) storage.removeItem(key)
+  else storage.setItem(key, value)
+}
+
+/** Writes what changed between two states. */
+export function savePersisted(storage: KeyValueStorage, before: GameState, after: GameState) {
+  try {
+    if (before.token !== after.token) write(storage, TOKEN_KEY, after.token)
+    if (before.ackedRoundId !== after.ackedRoundId) write(storage, ACKED_KEY, after.ackedRoundId)
+    if (before.hint !== after.hint) write(storage, FIGHT_KEY, after.hint ? JSON.stringify(after.hint) : null)
+  } catch {
+    // A full or blocked storage only costs the reconnect help.
+  }
+}
