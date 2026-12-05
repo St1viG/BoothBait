@@ -33,7 +33,7 @@ Why this split:
 |---|---|---|---|
 | C0. API contract and shared types | St1viG | in progress | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`, `backend/data/questions/README.md` and the sample question file |
 | C1. Dev setup | St1viG | in progress | `backend/cmd/server/`, `frontend/vite.config.ts` |
-| DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
+| DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/`, `.github/workflows/art.yml` |
 | DA6. Particles, UI, fonts, sound | St1viG | in progress | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/` |
 
 ## Points
@@ -56,9 +56,12 @@ Why this split:
 
 ### DA5
 
-- [ ] Boss sprites with frame data
-- [ ] Player sprites with frame data
-- [ ] Flag sprites with frame data
+- [ ] Frame data format and a packer for single frame PNGs
+- [ ] Placeholder boss, player and flag sheets with frame data
+- [ ] Workflow that runs the sprite tests
+- [ ] Real boss art packed
+- [ ] Real player art packed
+- [ ] Real flag art packed
 
 ### DA6
 
