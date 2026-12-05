@@ -5,7 +5,7 @@ export const MOCK_BOSSES: Boss[] = [
   { id: 'clion', name: 'CLion' },
   { id: 'rustrover', name: 'RustRover' },
   { id: 'pycharm', name: 'PyCharm' },
-  { id: 'intellij', name: 'IntelliJ IDEA' },
+  { id: 'intellij-idea', name: 'IntelliJ IDEA' },
   { id: 'webstorm', name: 'WebStorm' },
 ]
 
@@ -24,7 +24,7 @@ export const MOCK_POIS: MockPoiSeed[] = [
   { id: 'pycharm-hall', name: 'Main hall', kind: 'spot', bossId: 'pycharm', mapX: 0.2, mapY: 0.3 },
   { id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', mapX: 0.75, mapY: 0.25 },
   { id: 'web-cafe', name: 'Cafe', kind: 'spot', bossId: 'webstorm', mapX: 0.8, mapY: 0.6 },
-  { id: 'idea-lab', name: 'Lab', kind: 'spot', bossId: 'intellij', mapX: 0.15, mapY: 0.7 },
+  { id: 'idea-lab', name: 'Lab', kind: 'spot', bossId: 'intellij-idea', mapX: 0.15, mapY: 0.7 },
 ]
 
 /** Other players on the leaderboard, so that the player's rank means something. */
@@ -76,7 +76,8 @@ export interface MockQuestion {
   prompt: string
   code: string | null
   answer: string
-  wrong: [string, string, string]
+  /** One to three, as in the question files. */
+  wrong: string[]
 }
 
 export const MOCK_QUESTIONS: MockQuestion[] = [

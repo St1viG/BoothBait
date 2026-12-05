@@ -246,3 +246,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** four small player-facing fixes from the I1-E2E notes: the feed names the spot of a capture, the expired-code text, "Later" on the email prompt kept across a reload, and a quicker sign that the network is gone. No new tests (the user said they come later).
 - **Result:** all four done in four commits; two existing assertions changed to the new feed text and one listener count. Checks pass (Go vet and short tests, type check, lint, build, 549 frontend tests). The app was only served once with `?mock=1`; no browser was used, so none of it was seen on a screen.
 - **Review:** the wording and the choice to keep the socket on an `offline` event are the agent's; the team has not reviewed them.
+
+### 2026-12-05, TEST-MODE, Claude (Sonnet 5.5) in Air
+
+- **Task:** a test mode for playing without logging in or typing a name, as often as wanted, in its own git worktree, with tests and a pull request.
+- **Result:** `?test=1` on the dev server (`frontend/src/features/test/`): a ready player, a menu of spots, the real question pools, no cooldown, holder block or email prompt; three new options of the mock. Unit tests and a browser test. The production build leaves it out. On the way, the mock's IntelliJ IDEA id was fixed to `intellij-idea`.
+- **Review:** St1viG chose browser only over a server switch; the rest of the choices in `docs/FINDINGS.md` (TEST-MODE) are the agent's own. The code is not reviewed yet.

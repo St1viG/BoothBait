@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import './pages/app.css'
 import './assets/ui/theme.css'
 import { useScreenFocus } from './hooks/useScreenFocus.ts'
@@ -6,8 +6,11 @@ import { AppScreen, focusKey, pickScreen, useRoute } from './pages/index.ts'
 import { StatusBanner } from './pages/StatusBanner.tsx'
 import { useGameActions, useGameState } from './store/index.ts'
 
-/** The player's phone app. Which screen shows follows from the game state; see `pages/screens.ts`. */
-function App() {
+/**
+ * The player's phone app. Which screen shows follows from the game state; see `pages/screens.ts`.
+ * `home` takes the place of the profile screen, which is how test mode gets its menu.
+ */
+function App({ home }: { home?: ReactNode }) {
   const state = useGameState()
   const route = useRoute()
   const actions = useGameActions()
@@ -22,7 +25,7 @@ function App() {
   return (
     <main className="bb-root app" ref={root}>
       <StatusBanner />
-      <AppScreen screen={screen} onSkipEmail={actions.skipEmail} onPending={setPending} />
+      <AppScreen screen={screen} home={home} onSkipEmail={actions.skipEmail} onPending={setPending} />
     </main>
   )
 }

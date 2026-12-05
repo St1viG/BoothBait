@@ -9,6 +9,16 @@ Stands in for the Go server while the backend is not ready: the same endpoints a
 
 The mock keeps its players (not rounds) in local storage under `bb.mock.players`, so a reload keeps the account. Clear site data to start over.
 
+## Test mode
+
+`?test=1` on the dev server plays on this mock without signing up or waiting (`src/features/test/`). It uses three options of `createMockBackend`:
+
+| Option | Does |
+|---|---|
+| `player: { username, token }` | The player exists from the start, so the app opens signed in |
+| `unlimited: true` | No cooldowns, a player's own flag can be fought for again, no email prompt |
+| `questions: { [bossId]: MockQuestion[] }` | Each boss asks its own questions; test mode passes the files of `backend/data/questions/` |
+
 ## Scan codes
 
 A scan code is a POI id. Real rules apply to them:
@@ -28,7 +38,7 @@ For a link: `/scan?code=x-cooldown&mock=1`.
 ## Playing
 
 - The join window is 15 s. Bots join a forming round about half the time and race the player, so a group fight and a `beaten` result can happen.
-- Questions come from `content.ts`, in the same order for everyone in a round, rising from difficulty 1 to 3.
+- Questions come from `content.ts` (or the `questions` option), in the same order for everyone in a round, rising from difficulty 1 to 3.
 - Health, damage, crits and escalation use the defaults of `docs/API.md`.
 
 ## Switches in the browser console

@@ -363,3 +363,9 @@
 - Done and on `main`: the feed names the spot of a capture, the expired-code text per situation, "Later" on the email prompt kept per player (`bb.emailSkipped`), and the offline banner at once with a new connection on `online`. Reasons in `docs/FINDINGS.md` (POLISH-1).
 - Not seen in a browser. To try: in a fight on a phone, switch on airplane mode (the banner should appear at once) and off (the fight should resume without a wait); press "Later" on the email prompt, reload, and open the profile (it asks again); scan an old tablet code.
 - Left: no tests for any of this (the user said they come later). Good first ones: `describeScanError`, `skipEmail` saved and cleared on sign-out in `persist`, `networkLost` and `networkBack` in `gameStore.restart.test.ts`. The mock servers (`api/mock/server.ts`, `features/display/mockDisplay.ts`) still write the old feed text "X captured the CLion flag"; change them if they should look the same.
+
+## 2026-12-05 (TEST-MODE)
+
+- To try the fights alone: `cd frontend && npm run dev`, then open `http://localhost:5173/?test=1`. No backend needed. "Leave test mode" or `?test=0` goes back. `window.bbMock.correctChoice()` in the console tells the right answer.
+- It is in `frontend/src/features/test/`; the mock options behind it (`player`, `unlimited`, `questions`) are described in `src/api/mock/README.md`.
+- It does not exist in a production build. Playing against the real Go server without limits would need a server switch; nobody has that task.

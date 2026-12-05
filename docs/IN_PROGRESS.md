@@ -73,6 +73,7 @@ Why this split:
 | FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
 | BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | stopped (not fixed) | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
 | POLISH-1. Four small player-facing fixes | dejooo23 | done | `backend/internal/game/feed*.go`, `frontend/src/features/scan/`, `frontend/src/features/profile/`, `frontend/src/store/persist.ts`, `frontend/src/store/state.ts`, `frontend/src/store/gameStore.ts` (the email prompt and the network events), `frontend/src/store/wake.ts`, `frontend/src/App.tsx`, `frontend/src/pages/ScanEntry.tsx` |
+| TEST-MODE. Browser-only test mode: no sign-up, no limits, dev server only | St1viG | done | `frontend/src/features/test/`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AppScreen.tsx`, `frontend/src/api/mock/`, `frontend/src/api/lazyBackend.test.ts`, `frontend/src/features/result/`, `frontend/e2e/testmode.e2e.ts`, `frontend/e2e/README.md`, `docs/` notes |
 
 ## Points
 
@@ -455,3 +456,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Email prompt: "Later" is kept per player across a reload
 - [x] Offline and online events show the banner and reconnect at once (without `socket.ts`)
 - [x] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`)
+
+### TEST-MODE
+
+- [x] Mock: a ready-made player, no cooldown, holder block or email prompt, and the real question pools
+- [x] `?test=1` on the dev server: a menu of spots in place of registration and QR codes, left out of the production build
+- [x] Mock calls IntelliJ IDEA `intellij-idea`, as the contract and the sprites do
+- [x] Unit and browser tests
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`

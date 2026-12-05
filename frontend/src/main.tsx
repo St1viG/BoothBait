@@ -1,4 +1,4 @@
-import { StrictMode, type ReactNode } from 'react'
+import { lazy, StrictMode, Suspense, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { createBackend } from './api/index.ts'
@@ -6,6 +6,7 @@ import App from './App.tsx'
 import { AdminPage } from './features/admin/index.ts'
 import { DisplayPage } from './features/display/index.ts'
 import { TabletPage } from './features/tablet/index.ts'
+import { asksForTestMode } from './features/test/testMode.ts'
 import { browserStorage, createGameStore, GameProvider } from './store/index.ts'
 
 /** The player's phone app, with its store. */
@@ -21,11 +22,22 @@ function playerApp(): ReactNode {
   )
 }
 
+// Test mode is a tool for developing. The production build leaves it out, along with the
+// question files it reads, which hold the answers.
+const TestApp = import.meta.env.DEV ? lazy(() => import('./features/test/TestApp.tsx')) : null
+
 /** Pages that run apart from the player app: they have their own token, or none, and never need the player's store. */
 function pageFor(path: string): ReactNode {
   if (path === '/tablet') return <TabletPage />
   if (path === '/display') return <DisplayPage />
   if (path === '/admin') return <AdminPage />
+  if (TestApp && asksForTestMode(location.search, () => window.sessionStorage)) {
+    return (
+      <Suspense>
+        <TestApp />
+      </Suspense>
+    )
+  }
   return playerApp()
 }
 

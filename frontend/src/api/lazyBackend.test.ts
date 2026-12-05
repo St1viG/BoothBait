@@ -128,18 +128,34 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
+const src = join(import.meta.dirname, '..')
+const pathIn = (file: string) => relative(src, file).split(sep).join('/')
+
+/**
+ * The files of `src` that statically import from a path matching `from`:
+ * `import { x } from '…'` or `export { x } from '…'`, but not `import type` or `export type`.
+ */
+function staticImporters(from: RegExp): string[] {
+  return sourceFiles(src)
+    .filter((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/^(?:import|export)\s+(?!type\b)[^'"]*from\s+['"]([^'"]+)['"]/gm)].some((found) =>
+        from.test(found[1]),
+      ),
+    )
+    .map(pathIn)
+}
+
+/** Test mode but for its switch: it plays on the mock, and is only reached through `import()`. */
+const inTestMode = (path: string) => path.startsWith('features/test/') && path !== 'features/test/testMode.ts'
+
 /** The mock server is 7 kB of gzipped code that a real player never runs. One static import brings it back into the first download. */
 describe('the mock server in the first download', () => {
   it('is imported by no app file except as a type or through a dynamic import()', () => {
-    const src = join(import.meta.dirname, '..')
-    const offenders = sourceFiles(src)
-      .filter((file) => !relative(src, file).split(sep).join('/').startsWith('api/mock/'))
-      .filter((file) => {
-        const text = readFileSync(file, 'utf8')
-        // `import { x } from '…/mock/…'`, `export { x } from '…/mock/…'`, but not `import type` / `export type`.
-        return [...text.matchAll(/^(?:import|export)\s+(?!type\b)[^'"]*from\s+['"]([^'"]*\/mock\/[^'"]*)['"]/gm)].length > 0
-      })
-      .map((file) => relative(src, file))
-    expect(offenders).toEqual([])
+    expect(staticImporters(/\/mock\//).filter((path) => !path.startsWith('api/mock/') && !inTestMode(path))).toEqual([])
+  })
+
+  it('does not come in through test mode: only its switch is imported statically from outside', () => {
+    expect(staticImporters(/\/test\/(?!testMode\.ts$)/).filter((path) => !inTestMode(path))).toEqual([])
+    expect(readFileSync(join(src, 'features/test/testMode.ts'), 'utf8')).not.toMatch(/^import /m)
   })
 })

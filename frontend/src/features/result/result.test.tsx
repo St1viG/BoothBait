@@ -42,6 +42,11 @@ describe('describeResult', () => {
     })
   })
 
+  it('speaks of a wait after a death only when a cooldown started', () => {
+    expect(text({ outcome: 'died', capture: null, timeMs: null, cooldownEndsAt: 1_000 })).toContain('for a while')
+    expect(text({ outcome: 'died', capture: null, timeMs: null, cooldownEndsAt: null })).not.toContain('for a while')
+  })
+
   it('tells a leaver what leaving cost', () => {
     expect(text({ outcome: 'left', capture: null, timeMs: null, pointsDelta: -50 })).toContain('same points as losing')
     expect(text({ outcome: 'left', capture: null, timeMs: null, pointsDelta: 0 })).toContain('cost nothing')
