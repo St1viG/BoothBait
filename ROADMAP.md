@@ -4,8 +4,8 @@ Planned work, split so the three team members, and several Air agents for each o
 
 ## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1 to BE10 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
-- **In progress:** C0 (waits for review) and DA5 (St1viG); BE11 and BE12 (dejooo23).
+- **Done:** C1; BE1 to BE11 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG); BE12 (dejooo23).
 - **Unclaimed:** no backend task. The two jobs listed under the BE tasks are not tasks yet.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
