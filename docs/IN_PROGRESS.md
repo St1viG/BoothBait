@@ -399,10 +399,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### BE-WIRE
 
-- [ ] Config: `DB_PATH` and questions folder, with tests and `deploy/.env.example`
-- [ ] Startup: store, saved game or new game, quiz library, services built in order, `api.Deps`
-- [ ] Goroutines (code rotation, leaderboard timer, hub refresh) and shutdown order
-- [ ] Saving: `store.Saver` with its snapshot, `Changed()` hooks
-- [ ] Wiring test over HTTP and WebSocket, with a restart
+- [x] Config: `DB_PATH` and questions folder, with tests and `deploy/.env.example`
+- [x] Startup: store, saved game or new game, quiz library, services built in order, `api.Deps`
+- [x] Goroutines (code rotation, leaderboard timer, hub refresh) and shutdown order
+- [x] Saving: `store.Saver` with its snapshot, `Changed()` hooks
+- [x] Wiring test over HTTP and WebSocket, with a restart
 - [ ] Real run of the server and the Vite proxy
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)

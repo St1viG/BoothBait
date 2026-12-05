@@ -3,6 +3,8 @@ package main
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log"
 	"net"
 	"net/http"
@@ -12,6 +14,7 @@ import (
 	"time"
 
 	"BoothBait/internal/api"
+	"BoothBait/internal/store"
 )
 
 const (
@@ -30,19 +33,39 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	if err := serve(ctx, config); err != nil {
+		log.Print(err)
+		stop() // os.Exit does not run the deferred stop
+		os.Exit(1)
+	}
+}
+
+// serve opens the saved game, serves it until ctx is done, and shuts down in the
+// order that loses nothing: the HTTP server and the WebSockets, then the services,
+// then the last save, then the database.
+func serve(ctx context.Context, config api.Config) (err error) {
+	st, err := store.Open(config.DBPath)
+	if err != nil {
+		return fmt.Errorf("opening the database %q: %w", config.DBPath, err)
+	}
+	defer func() { err = errors.Join(err, st.Close()) }()
+
+	server, err := newApp(ctx, config, st, options{})
+	if err != nil {
+		return err
+	}
+	defer func() {
+		closing, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+		defer cancel()
+		err = errors.Join(err, server.Close(closing))
+	}()
+
 	listener, err := net.Listen("tcp", config.Addr)
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
-	log.Printf("listening on %s", listener.Addr())
-
-	// The services of the game join Deps as their tasks are built.
-	hub := api.NewHub()
-	server := api.New(config, api.Deps{Hub: hub})
-
-	if err := run(ctx, listener, server.Handler(), hub); err != nil {
-		log.Fatal(err)
-	}
+	log.Printf("listening on %s, saving to %s", listener.Addr(), config.DBPath)
+	return run(ctx, listener, server.Handler(), server.hub)
 }
 
 // run serves handler on listener until ctx is cancelled, then shuts down, giving

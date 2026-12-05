@@ -16,6 +16,10 @@ const (
 	// minQRSecretLength keeps the secret out of reach of someone who tries every
 	// short one against a printed code.
 	minQRSecretLength = 16
+	// defaultDBPath and defaultQuestionsDir are relative to the working directory,
+	// which is backend/ for `go run ./cmd/server`. The container sets both.
+	defaultDBPath       = "data/boothbait.db"
+	defaultQuestionsDir = "data/questions"
 )
 
 // Config is how the server runs, read from its environment. The settings of the
@@ -30,9 +34,16 @@ type Config struct {
 	AdminPassword string
 	// QRSecret signs the QR codes. Without it they only last until a restart.
 	QRSecret string
+	// DBPath is the SQLite file the game is saved in. The server creates it, and
+	// its folder.
+	DBPath string
+	// QuestionsDir holds the question pools, one JSON file per boss. They seed a
+	// new database; once the game is saved, its pools are the saved ones.
+	QuestionsDir string
 }
 
-// LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD and QR_SECRET through getenv.
+// LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD, QR_SECRET, DB_PATH and
+// QUESTIONS_DIR through getenv.
 func LoadConfig(getenv func(string) string) (Config, error) {
 	rawURL := getenv("PUBLIC_URL")
 	if rawURL == "" {
@@ -55,6 +66,8 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 		PublicURL:     publicURL,
 		AdminPassword: getenv("ADMIN_PASSWORD"),
 		QRSecret:      qrSecret,
+		DBPath:        cmp.Or(getenv("DB_PATH"), defaultDBPath),
+		QuestionsDir:  cmp.Or(getenv("QUESTIONS_DIR"), defaultQuestionsDir),
 	}, nil
 }
 

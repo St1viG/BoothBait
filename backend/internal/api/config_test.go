@@ -26,6 +26,9 @@ func TestLoadConfigDefaults(t *testing.T) {
 	if config.QRSecret != "" {
 		t.Errorf("QRSecret = %q, want none", config.QRSecret)
 	}
+	if config.DBPath != "data/boothbait.db" || config.QuestionsDir != "data/questions" {
+		t.Errorf("DBPath, QuestionsDir = %q, %q, want the defaults next to the shipped pools", config.DBPath, config.QuestionsDir)
+	}
 }
 
 func TestLoadConfigQRSecret(t *testing.T) {
@@ -46,6 +49,8 @@ func TestLoadConfigFromEnvironment(t *testing.T) {
 		"ADDR":           "127.0.0.1:9000",
 		"PUBLIC_URL":     "https://game.example/play/",
 		"ADMIN_PASSWORD": "secret",
+		"DB_PATH":        "/data/boothbait.db",
+		"QUESTIONS_DIR":  "/data/questions",
 	}))
 	if err != nil {
 		t.Fatal(err)
@@ -58,6 +63,9 @@ func TestLoadConfigFromEnvironment(t *testing.T) {
 	}
 	if config.AdminPassword != "secret" {
 		t.Errorf("AdminPassword = %q", config.AdminPassword)
+	}
+	if config.DBPath != "/data/boothbait.db" || config.QuestionsDir != "/data/questions" {
+		t.Errorf("DBPath, QuestionsDir = %q, %q", config.DBPath, config.QuestionsDir)
 	}
 }
 

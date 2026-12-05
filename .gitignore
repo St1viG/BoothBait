@@ -3,6 +3,9 @@
 # Go build output
 /backend/bin/
 /backend/server
+# The game saved by a local server (DB_PATH default)
+/backend/data/*.db
+/backend/data/*.db-*
 
 # Local config and secrets
 .env
