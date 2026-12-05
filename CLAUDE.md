@@ -7,6 +7,15 @@
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, for example `feat(frontend): add boss health bar`.
 - Never add `Co-Authored-By: Claude`, "Generated with Claude Code", or any other AI attribution to commits or pull requests.
 
+## Session notes
+
+Read these before starting work, and update them when you learn something a later session needs.
+
+- `ROADMAP.md`: planned work and progress.
+- `docs/HANDOFF.md`: comments for the next session, such as where work stopped and what comes next.
+- `docs/FINDINGS.md`: discoveries, gotchas and decisions, with the reason for each.
+- `docs/NOTES.md`: anything else worth keeping.
+
 ## Layout
 
 - `backend/`: Go server. Entry point is `backend/cmd/server`, packages live in `backend/internal`.
