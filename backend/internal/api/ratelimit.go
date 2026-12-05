@@ -21,6 +21,9 @@ type rateLimiter struct {
 	window time.Duration
 	now    func() time.Time
 
+	// gate lets one attempt run at a time.
+	gate sync.Mutex
+
 	mu     sync.Mutex
 	counts map[string]int
 	// resets is when the current window ends.
@@ -33,17 +36,25 @@ func newRateLimiter(limit int, window time.Duration) *rateLimiter {
 
 // attempt runs try if the client of the request has attempts left. One that
 // succeeds does not count.
+//
+// Attempts run one at a time. Counting a guess before trying it, to keep guesses
+// made at once within the limit, would also count correct requests made at once,
+// such as many tablets paired together behind the venue's one address: the ones
+// beyond the limit would be refused although none of them is a guess. One at a
+// time, a failure is counted before the next attempt starts, so the limit is exact
+// and a request that succeeds never takes an attempt from anyone.
 func (l *rateLimiter) attempt(r *http.Request, try func() error) error {
 	client := clientAddress(r)
-	// Counting before trying keeps concurrent guesses within the limit.
-	if !l.take(client) {
+	l.gate.Lock()
+	defer l.gate.Unlock()
+	if !l.allowed(client) {
 		return errTooManyRequests
 	}
-	if err := try(); err != nil {
-		return err
+	err := try()
+	if err != nil {
+		l.fail(client)
 	}
-	l.refund(client)
-	return nil
+	return err
 }
 
 // clientAddress is the address a request comes from. A proxy in front of the
@@ -76,24 +87,20 @@ func mayBeProxy(peer netip.Addr) bool {
 	return peer.IsLoopback() || peer.IsPrivate()
 }
 
-func (l *rateLimiter) take(client string) bool {
+// allowed says whether the client has attempts left in this window.
+func (l *rateLimiter) allowed(client string) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if now := l.now(); !now.Before(l.resets) {
 		clear(l.counts)
 		l.resets = now.Add(l.window)
 	}
-	if l.counts[client] >= l.limit {
-		return false
-	}
-	l.counts[client]++
-	return true
+	return l.counts[client] < l.limit
 }
 
-func (l *rateLimiter) refund(client string) {
+// fail counts a failed attempt.
+func (l *rateLimiter) fail(client string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	if l.counts[client] > 0 {
-		l.counts[client]--
-	}
+	l.counts[client]++
 }
