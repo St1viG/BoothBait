@@ -150,6 +150,153 @@
       ]
     },
     {
+      "id": "rustrover-013",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let t = (1, \"a\", 2.5);\nprintln!(\"{}\", t.0);",
+      "answer": "1",
+      "wrong": [
+        "a",
+        "2.5",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-014",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword declares a function in Rust?",
+      "answer": "fn",
+      "wrong": [
+        "func",
+        "def",
+        "function"
+      ]
+    },
+    {
+      "id": "rustrover-015",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What must the arms of a match expression do together?",
+      "answer": "Cover every possible value",
+      "wrong": [
+        "End with a break",
+        "Be sorted by value",
+        "Each bind a variable"
+      ]
+    },
+    {
+      "id": "rustrover-016",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let a = [1, 2, 3];\nprintln!(\"{}\", a.len());",
+      "answer": "3",
+      "wrong": [
+        "2",
+        "4",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-017",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which symbol takes a shared (immutable) reference to a value?",
+      "answer": "&",
+      "wrong": [
+        "*",
+        "@",
+        "$"
+      ]
+    },
+    {
+      "id": "rustrover-018",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which trait lets a type be printed with {:?}?",
+      "answer": "Debug",
+      "wrong": [
+        "Display",
+        "Print",
+        "Format"
+      ]
+    },
+    {
+      "id": "rustrover-019",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which trait lets a type be printed with {}?",
+      "answer": "Display",
+      "wrong": [
+        "Debug",
+        "Format",
+        "Show"
+      ]
+    },
+    {
+      "id": "rustrover-020",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "println!(\"{}\", 7 / 2);",
+      "answer": "3",
+      "wrong": [
+        "3.5",
+        "4",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-021",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword starts an infinite loop?",
+      "answer": "loop",
+      "wrong": [
+        "while",
+        "repeat",
+        "forever"
+      ]
+    },
+    {
+      "id": "rustrover-022",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What happens when you call unwrap() on None?",
+      "answer": "The program panics",
+      "wrong": [
+        "It returns 0",
+        "It returns None",
+        "It returns a default"
+      ]
+    },
+    {
+      "id": "rustrover-023",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which line gives a struct an automatic Debug implementation?",
+      "answer": "#[derive(Debug)]",
+      "wrong": [
+        "#[impl(Debug)]",
+        "@derive(Debug)",
+        "#[debug]"
+      ]
+    },
+    {
+      "id": "rustrover-024",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which type is an owned, growable string?",
+      "answer": "String",
+      "wrong": [
+        "&str",
+        "&'static str",
+        "char"
+      ]
+    },
+    {
       "id": "rustrover-031",
       "difficulty": 2,
       "topic": "language",
@@ -297,6 +444,156 @@
         "self",
         "This",
         "super"
+      ]
+    },
+    {
+      "id": "rustrover-043",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Does this compile?",
+      "code": "fn f() -> &str {\n    \"hi\"\n}",
+      "answer": "No: missing lifetime",
+      "wrong": [
+        "Yes",
+        "Yes, with a warning",
+        "No: \"hi\" is a String"
+      ]
+    },
+    {
+      "id": "rustrover-044",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let v = vec![3, 1, 2];\nlet m = v.iter().max();\nprintln!(\"{:?}\", m);",
+      "answer": "Some(3)",
+      "wrong": [
+        "3",
+        "Some(2)",
+        "None"
+      ]
+    },
+    {
+      "id": "rustrover-045",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which keyword marks a trait object type, as in Box<_ Shape>?",
+      "answer": "dyn",
+      "wrong": [
+        "impl",
+        "ref",
+        "where"
+      ]
+    },
+    {
+      "id": "rustrover-046",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which keyword introduces trait bounds after a function's signature?",
+      "answer": "where",
+      "wrong": [
+        "with",
+        "when",
+        "bound"
+      ]
+    },
+    {
+      "id": "rustrover-047",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let mut v = vec![1, 2, 3];\nv.retain(|&x| x != 2);\nprintln!(\"{:?}\", v);",
+      "answer": "[1, 3]",
+      "wrong": [
+        "[2]",
+        "[1, 2, 3]",
+        "[3]"
+      ]
+    },
+    {
+      "id": "rustrover-048",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which trait does the ? operator use to convert one error type into another?",
+      "answer": "From",
+      "wrong": [
+        "AsRef",
+        "TryFrom",
+        "Display"
+      ]
+    },
+    {
+      "id": "rustrover-049",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let s = String::from(\"abc\");\nlet t = s.clone() + \"d\";\nprintln!(\"{s}{t}\");",
+      "answer": "abcabcd",
+      "wrong": [
+        "abcd",
+        "abc",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-050",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which trait runs custom code when a value goes out of scope?",
+      "answer": "Drop",
+      "wrong": [
+        "Free",
+        "Close",
+        "Finalize"
+      ]
+    },
+    {
+      "id": "rustrover-051",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does `cargo check` do?",
+      "answer": "Checks code, builds no binary",
+      "wrong": [
+        "Runs the tests",
+        "Checks for newer crates",
+        "Runs the binary once"
+      ]
+    },
+    {
+      "id": "rustrover-052",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let n = 'a: loop {\n    loop { break 'a 7; }\n};\nprintln!(\"{n}\");",
+      "answer": "7",
+      "wrong": [
+        "0",
+        "()",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-053",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which attribute marks a function as a unit test?",
+      "answer": "#[test]",
+      "wrong": [
+        "#[cfg(test)]",
+        "#[unit]",
+        "#[check]"
+      ]
+    },
+    {
+      "id": "rustrover-054",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let v: Vec<i32> = (1..4).collect();\nprintln!(\"{:?}\", v);",
+      "answer": "[1, 2, 3]",
+      "wrong": [
+        "[1, 2, 3, 4]",
+        "[0, 1, 2, 3]",
+        "[4]"
       ]
     },
     {
@@ -451,6 +748,158 @@
         "Some(4)",
         "None",
         "Some(1)"
+      ]
+    },
+    {
+      "id": "rustrover-073",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let s = match 7 {\n    x @ 1..=5 => x * 10,\n    x => x + 1,\n};\nprintln!(\"{s}\");",
+      "answer": "8",
+      "wrong": [
+        "70",
+        "7",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-074",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "match (0, 5) {\n    (0, y) if y > 9 => print!(\"a\"),\n    (_, 5) => print!(\"b\"),\n    _ => print!(\"c\"),\n}",
+      "answer": "b",
+      "wrong": [
+        "a",
+        "c",
+        "ab"
+      ]
+    },
+    {
+      "id": "rustrover-075",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Given fn f<'a>(x: &'a str, y: &str) -> &'a str, which may f return?",
+      "answer": "x or a slice of x",
+      "wrong": [
+        "y or a slice of y",
+        "Either x or y",
+        "A reference to a local String"
+      ]
+    },
+    {
+      "id": "rustrover-076",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let v: Vec<u8> =\n    Vec::with_capacity(10);\nprintln!(\"{}\", v.len());",
+      "answer": "0",
+      "wrong": [
+        "10",
+        "1",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-077",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "println!(\"{} {}\", -7 / 2, -7 % 2);",
+      "answer": "-3 -1",
+      "wrong": [
+        "-4 1",
+        "-3 1",
+        "-4 -1"
+      ]
+    },
+    {
+      "id": "rustrover-078",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "let x: i32 = -7;\nprintln!(\"{}\", x.rem_euclid(3));",
+      "answer": "2",
+      "wrong": [
+        "-1",
+        "1",
+        "-2"
+      ]
+    },
+    {
+      "id": "rustrover-079",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "struct P { a: String, b: String }\nlet p = P { a: \"x\".into(),\n            b: \"y\".into() };\nlet a = p.a;\nprintln!(\"{}\", p.b);",
+      "answer": "y",
+      "wrong": [
+        "x",
+        "xy",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "rustrover-080",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What happens with this code?",
+      "code": "let mut v = vec![1, 2];\nlet a = &mut v[0];\nlet b = &mut v[1];\n*a += *b;",
+      "answer": "It does not compile",
+      "wrong": [
+        "v becomes [3, 2]",
+        "v becomes [1, 3]",
+        "It panics at runtime"
+      ]
+    },
+    {
+      "id": "rustrover-081",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What is the ::<> syntax in \"5\".parse::<i32>() nicknamed?",
+      "answer": "Turbofish",
+      "wrong": [
+        "Diamond",
+        "Spaceship",
+        "Chevron cast"
+      ]
+    },
+    {
+      "id": "rustrover-082",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "A closure moves a captured value out of itself when called. Which is the only Fn trait it implements?",
+      "answer": "FnOnce",
+      "wrong": [
+        "Fn",
+        "FnMut",
+        "FnBox"
+      ]
+    },
+    {
+      "id": "rustrover-083",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which trait bound is implied on every generic type parameter unless you opt out?",
+      "answer": "Sized",
+      "wrong": [
+        "Copy",
+        "Send",
+        "Clone"
+      ]
+    },
+    {
+      "id": "rustrover-084",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What happens with this code?",
+      "code": "let mut v = vec![0];\nv.push(v.len());\nprintln!(\"{:?}\", v);",
+      "answer": "Prints [0, 1]",
+      "wrong": [
+        "No compile: v borrowed twice",
+        "Prints [0, 0]",
+        "It panics at runtime"
       ]
     }
   ]
