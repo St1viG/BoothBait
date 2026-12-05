@@ -17,12 +17,26 @@ const built = new Map(
   buildSprites({ framesDir: FRAMES_DIR, config, placeholder: drawPlaceholder }).map((sheet) => [sheet.sprite.name, sheet]),
 )
 
-test('every boss, player color and the flag has a sprite', () => {
-  const names = (kind) => config.sprites.filter((sprite) => sprite.kind === kind).map((sprite) => sprite.name)
+/** The boss ids of the API contract, from the table in the question files' README. */
+function bossIds() {
+  const readme = readFileSync(new URL('../../backend/data/questions/README.md', import.meta.url), 'utf8')
+  return Array.from(readme.matchAll(/^\| [^|`]+ \| `([a-z0-9-]+)` \|$/gm), (row) => row[1])
+}
 
-  assert.deepEqual(names('boss'), ['clion', 'rustrover', 'pycharm', 'intellij', 'webstorm'])
-  assert.equal(names('player').length, 5)
-  assert.deepEqual(names('flag'), ['flags'])
+test('every boss, player color and the flag has a sprite', () => {
+  const sprites = (kind) => config.sprites.filter((sprite) => sprite.kind === kind)
+
+  assert.equal(bossIds().length, 5, 'could not read the boss ids from backend/data/questions/README.md')
+  // The app looks a boss sprite up by the boss id, so the names must match.
+  assert.deepEqual(
+    sprites('boss').map((sprite) => [sprite.name, sprite.output]),
+    bossIds().map((id) => [id, `bosses/${id}`]),
+  )
+  assert.equal(sprites('player').length, 5)
+  assert.deepEqual(
+    sprites('flag').map((sprite) => sprite.name),
+    ['flags'],
+  )
 })
 
 test('every sprite has a folder to drop its frames in', () => {

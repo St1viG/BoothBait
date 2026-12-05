@@ -34,10 +34,12 @@ describe('pickScreen', () => {
     expect(name(ready())).toBe('profile')
   })
 
-  it('handles a scanned link before anything but a result', () => {
+  it('handles a scanned link before everything but the connection', () => {
     const route = { name: 'scan', code: 'abc' } as const
     expect(pickScreen(ready(), route, options)).toEqual({ name: 'scan-entry', code: 'abc' })
-    expect(name(ready({ result: fightResult() }), route)).toBe('result')
+    // A result still on the screen must not swallow a code the player has just scanned.
+    expect(name(ready({ result: fightResult() }), route)).toBe('scan-entry')
+    expect(name(ready({ result: fightResult() }))).toBe('result')
     expect(name(initialState({ token: 'tok', ackedRoundId: null, hint: null }), route)).toBe('loading')
   })
 
@@ -51,8 +53,15 @@ describe('pickScreen', () => {
     expect(name(ready({ round: round(), result: fightResult() }))).toBe('result')
   })
 
-  it('does not show a round the player is out of', () => {
-    expect(name(ready({ round: round({ fighters: [fighter({ status: 'died' })] }) }))).toBe('profile')
+  it('waits for the result instead of showing the profile once the player is out of the round', () => {
+    expect(name(ready({ round: round({ fighters: [fighter({ status: 'died' })] }) }))).toBe('finishing')
+    expect(name(ready({ round: round({ status: 'ended', fighters: [fighter({ status: 'beaten' })] }) }))).toBe('finishing')
+    const out = ready({ round: round({ fighters: [fighter({ status: 'died' })] }) })
+    expect(name({ ...out, result: fightResult({ outcome: 'died' }) })).toBe('result')
+  })
+
+  it('does not wait for a result of a round the player was never in', () => {
+    expect(name(ready({ round: round({ fighters: [] }) }))).toBe('profile')
   })
 
   it('registers a new player at the booth, and explains a refusal', () => {

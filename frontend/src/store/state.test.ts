@@ -252,3 +252,70 @@ describe('the rest of the world', () => {
     expect(state).toMatchObject({ token: null, profile: null, round: null, boot: 'ready' })
   })
 })
+
+describe('answers that arrive out of order', () => {
+  it('ignores a snapshot taken before the question that is already open', () => {
+    const before = snapshot({ serverTime: 10_000, round: round(), question: question(1) })
+    const state = send(
+      fighting(),
+      message('answer.result', answerResult({ seq: 1 }), 11_000),
+      message('question', { roundId: 'r1', playerId: 'p1', question: question(2) }, 11_001),
+    )
+    const late = reduce(state, { type: 'snapshot', snapshot: before, receivedAt: 11_500 })
+    expect(late.question?.seq).toBe(2)
+    expect(late.round?.fighters[0].bossHealth).toBe(state.round?.fighters[0].bossHealth)
+  })
+
+  it('does not bring a fight back from a snapshot taken before it ended', () => {
+    const ended = send(fighting(), message('fight.result', fightResult({ outcome: 'died' }), 12_000))
+    const late = reduce(ended, {
+      type: 'snapshot',
+      snapshot: snapshot({ serverTime: 11_000, round: round(), question: question(3) }),
+      receivedAt: 12_500,
+    })
+    expect(late.result?.outcome).toBe('died')
+    expect(late.round).toBe(ended.round)
+    expect(late.question).toBeNull()
+  })
+
+  it('does not bring a fight back after the player has seen its result', () => {
+    const seen = reduce(send(fighting(), message('fight.result', fightResult(), 12_000)), { type: 'acknowledge' })
+    const late = reduce(seen, {
+      type: 'snapshot',
+      snapshot: snapshot({ serverTime: 11_000, round: round(), question: question(3) }),
+      receivedAt: 12_500,
+    })
+    expect(late.round).toBeNull()
+    expect(late.result).toBeNull()
+  })
+
+  it('still marks the app ready when the first snapshot is old', () => {
+    const state = reduce(fresh(), { type: 'snapshot', snapshot: snapshot({ serverTime: 1 }), receivedAt: 10_000 })
+    expect(state).toMatchObject({ boot: 'ready', profile })
+  })
+
+  it('does not replace a newer round with the one a scan answered with earlier', () => {
+    const newer = round({
+      status: 'forming',
+      fighters: [fighter({ status: 'waiting' }), fighter({ playerId: 'p2', status: 'waiting' })],
+    })
+    const state = send(
+      reduce(fresh(), { type: 'snapshot', snapshot: snapshot(), receivedAt: 10_000 }),
+      message('round.updated', newer, 11_000),
+    )
+    const late = reduce(state, { type: 'scanned', code: 'x', result: scanResult({ serverTime: 10_500 }), receivedAt: 11_100 })
+    expect(late.round?.fighters).toHaveLength(2)
+    expect(late.scan?.result.outcome).toBe('joined')
+  })
+
+  it('keeps the open question when the player scans the code of their own fight again', () => {
+    const state = reduce(fighting(), {
+      type: 'scanned',
+      code: 'x',
+      result: scanResult({ serverTime: 20_000, round: round() }),
+      receivedAt: 20_000,
+    })
+    expect(state.question?.seq).toBe(1)
+    expect(state.round?.status).toBe('running')
+  })
+})

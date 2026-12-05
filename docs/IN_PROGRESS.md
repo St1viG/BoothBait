@@ -36,12 +36,24 @@ Why this split:
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 | FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
-| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
-| FE3. Booth registration | dejooo23 | in progress | `frontend/src/features/register/` |
-| FE4. Scan results | dejooo23 | in progress | `frontend/src/features/scan/` |
-| FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
-| FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
-| FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
+| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/index.html`, `frontend/src/pages/` |
+| FE3. Booth registration | dejooo23 | done | `frontend/src/features/register/` |
+| FE4. Scan results | dejooo23 | done | `frontend/src/features/scan/`, `frontend/src/lib/`, `frontend/src/hooks/` (shared helpers used by FE4 to FE7) |
+| FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
+| FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
+| FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
+| DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
+| DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
+| FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
+| BE5. Combat math | St1viG | done | `backend/internal/boss/` |
+| E1. Hosting and backups (files only, no backend code) | dejooo23 | in progress | `deploy/`, `docs/DEPLOY.md` |
+| FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
+| E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
+| I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 
 ## Points
@@ -98,30 +110,144 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### FE3
 
-- [ ] Username form that registers with the booth code of the scan
-- [ ] Errors for a taken name, a bad name and an expired code
-- [ ] Straight into the first fight
+- [x] Username form that registers with the booth code of the scan
+- [x] Errors for a taken name, a bad name and an expired code
+- [x] Straight into the first fight
 
 ### FE4
 
-- [ ] Join countdown for a forming round, with the players in it, and a leave button
-- [ ] Refusals: round in progress, round full, go to our booth, cooldown countdown, flag is yours, paused, closing soon, not started, ended, unavailable
+- [x] Join countdown for a forming round, with the players in it, and a leave button
+- [x] Refusals: round in progress, round full, go to our booth, cooldown countdown, flag is yours, paused, closing soon, not started, ended, unavailable
 
 ### FE5
 
-- [ ] Question with code, answer buttons and a timer
-- [ ] Boss and player health bars, stacks and crits, with particles and sprites
-- [ ] Leave button with a warning that it costs points
-- [ ] Questions that run out of time, and rounds that others are still fighting
+- [x] Question with code, answer buttons and a timer
+- [x] Boss and player health bars, stacks and crits, with particles and sprites
+- [x] Leave button with a warning that it costs points
+- [x] Questions that run out of time, and rounds that others are still fighting
 
 ### FE6
 
-- [ ] Won and captured, won but slower than the holder, died, left, beaten, cancelled
+- [x] Won and captured, won but slower than the holder, died, left, beaten, cancelled
 
 ### FE7
 
-- [ ] Email and consent form after the first fight
-- [ ] Profile with score, rank, held flags and cooldowns
+- [x] Email and consent form after the first fight
+- [x] Profile with score, rank, held flags and cooldowns
+
+### DA1
+
+- [ ] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
+- [ ] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
+- [ ] Round forming: countdown and player count
+- [ ] Round in progress, paused and not started states
+- [ ] Route `/tablet`
+- [ ] Tests
+
+### DA4
+
+About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
+
+- [ ] CLion (`clion`)
+- [ ] RustRover (`rustrover`)
+- [ ] PyCharm (`pycharm`)
+- [ ] IntelliJ IDEA (`intellij-idea`)
+- [ ] WebStorm (`webstorm`)
+- [ ] Every pool reviewed
+- [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+
+### DA2
+
+- [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
+- [ ] Leaderboard
+- [ ] Venue map with POIs, bosses, flag holders and running rounds
+- [ ] Message feed
+- [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
+- [ ] Game status: paused, time of peace, next flag reset, live stats
+- [ ] Route `/display`
+- [ ] Tests
+
+### FE-QA
+
+- [x] Browser smoke test of a whole fight on a phone-sized screen, and mobile polish
+- [x] Review of the client, store and screens for races and bugs, with regression tests
+- [x] Tests that the mock and the client follow `docs/API.md` and the Go model
+
+### DA3
+
+- [ ] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
+- [ ] Game controls: start, pause, resume, reset map, wipe with confirmation
+- [ ] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
+- [ ] Settings: every value of `Config`
+- [ ] Schedule: times of peace and the game end
+- [ ] Prizes: configure places, show winners
+- [ ] Live stats per POI
+- [ ] Question pools: list, view and replace a pool
+- [ ] Route `/admin`
+- [ ] Tests
+
+### E1
+
+Files only: Caddy, Docker, backup and smoke scripts, and the guide. The Go server is not touched; `docs/DEPLOY.md` lists what it must honour once BE1 and BE2 land.
+
+- [ ] Caddyfile: automatic HTTPS, frontend with SPA fallback, `/api/` (WebSocket included) and `/health` to the backend
+- [ ] `docker-compose.yml` and Dockerfiles: caddy, backend (no CGO), one-shot frontend build, data volume
+- [ ] `backup.sh` (SQLite copy every N minutes, keep K) and `smoke.sh`
+- [ ] `docs/DEPLOY.md`: VPS, tunnel for phone tests, booth QR code, event day checklist, list for St1viG
+- [ ] Validated as far as possible without a server
+
+### BE5
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Starting health of players and bosses
+- [x] Correct answers: damage, stacks and critical hits
+- [x] Wrong and missed answers: damage and stack reset
+- [x] Damage growing with round time
+
+### E3
+
+- [ ] 5 minute demo script: the game, and how it was built with Air
+- [ ] Slide outline with speaker notes
+- [ ] Table of measured facts
+- [ ] Q&A and known gaps
+- [ ] `docs/AIR_LOG.md` formatting tidied
+
+### FE-E2E
+
+- [ ] Playwright (chromium) added to `frontend/`, config with the mock dev server on port 5198, `npm run e2e`, Vitest left off `e2e/`
+- [ ] Mock options for tests: short join window and no bots, from the query string
+- [ ] Tests: go to booth, registration, join countdown, won and captured, lost, leaving, every `x-*` refusal
+- [ ] Tests: dropped connection, pause during a fight, email form, profile
+- [ ] CI job, under 5 minutes
+- [ ] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### I4-FE
+
+- [ ] `bbMock.restart({ cancelFights })` in the mock (`MockControl`, README): connections drop, running and forming rounds are forgotten, players and scores survive
+- [ ] Store and UI recover in both cases: snapshot wins over local state, no stuck battle screen, open question gone, countdowns on the new clock, token stays valid
+- [ ] Tests with fake timers: restart with and without cancelled fights, 5 s offline mid-question, 60 s offline, `visibilitychange` wake, 401 after a wipe
+- [ ] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### FE-PERF
+
+- [ ] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
+- [ ] Code split: battle screen, particles and sprite sheets lazy; boss sheet preloaded when the join countdown starts
+- [ ] Layout shift and font loading fixed
+- [ ] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
+- [ ] Keyboard reach and accessible names for every control
+- [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### BE4
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Question pools loaded from files and replaceable while the server runs
+- [x] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
+- [x] Each fighter at their own pace, with a timeout per question
+- [x] Answers checked on the server
 
 ### BE7
 

@@ -12,7 +12,7 @@ An animation without frames keeps its placeholder, so the art can arrive piece b
 
 | Folders in `frames/` | Packed size of a frame | Animations (`*` loops) |
 |---|---|---|
-| `clion`, `rustrover`, `pycharm`, `intellij`, `webstorm` | 256 x 256 | `idle*`, `attack`, `hurt`, `death` |
+| `clion`, `rustrover`, `pycharm`, `intellij-idea`, `webstorm` | 256 x 256 | `idle*`, `attack`, `hurt`, `death` |
 | `red`, `blue`, `green`, `yellow`, `purple` | 192 x 192 | `idle*`, `attack`, `hurt`, `death`, `victory*` |
 | `flags` | 128 x 128 | `neutral*`, `capture`, `held*`, `own*` |
 
@@ -41,7 +41,7 @@ Each sprite has a folder in `frontend/public/assets/sprites/` with `sheet.png` a
 
 | Sprite | Path under `/assets/sprites/` |
 |---|---|
-| Boss | `bosses/<clion, rustrover, pycharm, intellij or webstorm>/` |
+| Boss | `bosses/<bossId>/`, with the ids listed in `backend/data/questions/README.md` |
 | Player | `player/<red, blue, green, yellow or purple>/` |
 | Flag | `flags/` |
 
