@@ -127,7 +127,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### DA1
 
 - [ ] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
-- [ ] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
+- [x] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
 - [ ] Round forming: countdown and player count
 - [ ] Round in progress, paused and not started states
 - [ ] Route `/tablet`
