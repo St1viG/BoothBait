@@ -4,8 +4,7 @@ package model
 // token hashes and emails, so they are never sent to a client and have no
 // TypeScript counterpart.
 //
-// Running rounds are not among them, because what happens to one when the server
-// restarts is still open.
+// Rounds that are forming or running are not among them: a restart forgets them.
 
 // State is the whole game as saved.
 type State struct {

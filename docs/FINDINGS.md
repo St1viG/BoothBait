@@ -418,3 +418,12 @@ The registration form time was measured on the build before the mock moved out o
 - **For St1viG (BE11, BE12): the admin Game tab reads the game state from `GET /api/display`**, because the admin API has no game endpoint. Until BE12 serves it, the Game tab shows "this is not available yet" even when BE11 is done.
 - **BE1's admin routes on `main` match the frontend client** (all 17 paths and methods, Bearer token); they answer `internal` "this is not available yet" until BE11.
 - **Run `npx playwright install chromium` once** before `npm run e2e`; without it every test fails with "Executable doesn't exist".
+
+## Decisions (2026-12-05, BE6, round lifecycle)
+
+- **Of two kills with the same fight time, the one the server handles first wins** (decided by St1viG). It ends the round at once, so nobody waits to see whether a second kill comes.
+- **A server restart forgets forming and running rounds** (decided by St1viG): no points change, no cooldown starts and there is no result. Nothing about open rounds has to be saved, and the contract needs no new `CancelReason`.
+- **A player who leaves during the join window is taken out of the round.** Their place is free and they may scan again. A round everyone left ends as `no_survivors` with no fighters. Leaving or being cancelled then is not in the fight history, as nobody fought.
+- **Every call applies what has fallen due before anything else.** A late timer cannot let a kill beat a question that had already run out.
+- **Answering during the join window is `question_closed`,** as in the player app's mock, which answers one of its questions to St1viG.
+- **A cancelled running fight is in the history with outcome `cancelled`.** Whether it counts as the first fight for `needsEmail` stays open.

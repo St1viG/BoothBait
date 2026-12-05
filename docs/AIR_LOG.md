@@ -174,3 +174,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** the admin side of I2 before BE8 and BE11: click through every admin tab in a real browser, check the panel against BE1's admin routes, and write the test plan for the real backend.
 - **Result:** branch `feat/i2-admin`: 10 Playwright tests in `frontend/e2e/admin.e2e.ts`, two fixes they found (select labels, prize standings after a save), and the plan in `docs/NOTES.md`.
 - **Review:** not reviewed yet.
+
+### 2026-12-05, BE6, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the round lifecycle: join window, refused scans, fights, deaths, leaving, the first kill and cancellation, in its own git worktree, with tests and a pull request.
+- **Result:** `game.Rounds` in `backend/internal/game/round*.go`, built on BE4, BE5 and BE7 and fitting BE1's `api.Rounds` and WebSocket hub, with timer tests on a fake clock (`testing/synctest`), on branch `feat/be6-round-lifecycle`. Not wired into the server, which waits for BE3, BE8, BE9 and the settings and POIs.
+- **Review:** St1viG chose this task after BE7, asked for first, turned out to be merged already, and decided the two open rules: the first handled of two equal kills wins, and a restart forgets open rounds. The code is not reviewed yet.
