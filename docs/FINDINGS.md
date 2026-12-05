@@ -70,3 +70,12 @@ These replace the 1 minute round above.
 - **A player can leave a fight at any time, but leaving costs the same points as dying.** With leaving free, a player could leave whenever their health got low and never lose points, which would make the death penalty and negative scores pointless.
 - **A player's time is the time it took to kill the boss, measured by the server from round start to the killing answer.** The same time decides who is first in a group fight and whether the winner beats the flag holder. The server measures it because the phone cannot be trusted.
 - **All players in a round get the same questions in the same order.** Different questions would make the race unfair.
+
+## Decisions (2026-12-05, dev setup)
+
+- **Every backend endpoint, the WebSocket included, goes under `/api/`; `/health` is the one exception.** The Vite dev server forwards only those paths to the backend and serves everything else itself.
+- **The Vite proxy keeps the browser's `Host` header (`changeOrigin` is off).** The backend can then refuse cross-origin WebSocket connections by comparing `Origin` with `Host`.
+- **The backend listens on `:8080` and the proxy targets `http://localhost:8080`.** Change them with the `ADDR` and `BACKEND_URL` environment variables, for example when two worktrees run at once.
+- **The dev server listens on localhost only.** To test from a phone, run `npm run dev -- --host`.
+- **Frontend tests use Vitest (`npm test`).** It reuses the Vite config, and later frontend tasks can use it for their own tests.
+- **GitHub Actions builds and tests both sides on pull requests and pushes to `main`.** Several people and agents commit in parallel, so a broken build should show up within minutes. It is one small workflow on purpose.

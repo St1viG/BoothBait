@@ -14,7 +14,7 @@ Which tasks from `ROADMAP.md` are being worked on, and which files they hold. Ch
 | Task | Owner | State | Files and folders |
 |---|---|---|---|
 | C0. API contract and shared types | St1viG | in progress | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`, `backend/data/questions/README.md` and the sample question file |
-| C1. Dev setup | St1viG | in progress | `backend/cmd/server/`, `frontend/vite.config.ts`, `frontend/vite.config.test.ts`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.node.json`, `.github/workflows/ci.yml` |
+| C1. Dev setup | St1viG | done | `backend/cmd/server/`, `frontend/vite.config.ts`, `frontend/vite.config.test.ts`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.node.json`, `.github/workflows/ci.yml` |
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | in progress | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/` |
 
