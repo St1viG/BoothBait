@@ -4,9 +4,9 @@ Planned work, split so the three team members, and several Air agents for each o
 
 ## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1 and BE3 to BE10; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
-- **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Ready to start, unclaimed:** BE11. BE12 is in progress (dejooo23). The tasks they need are done.
+- **Done:** C1; BE1 to BE10 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG); BE11 and BE12 (dejooo23).
+- **Unclaimed:** no backend task. The two jobs listed under the BE tasks are not tasks yet.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
@@ -70,13 +70,17 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state (in progress, dejooo23) | BE1 | `internal/api/display*.go` |
 
-BE11 and BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
+Every backend task is done or claimed. C0 still waits for its review, so tasks use the contract as written.
 
-No task owns these yet:
+No task owns these yet. St1viG is leaving them to the rest of the team: claim one in `docs/IN_PROGRESS.md` before starting. Keeping the settings and the POIs, which was on this list, is done in BE11a (dejooo23).
 
-- Building the player snapshot (`PlayerViews`). BE6 leaves it out; BE9 builds the tablet one.
-- Keeping the settings and the POIs, which the rounds of BE6 read. BE2 or BE11 would fit.
-- Plugging the services into `backend/cmd/server`, including loading the question pools at startup. BE6 leaves it to whoever finishes the last part the rounds need.
+- **The player snapshot (`api.PlayerViews`) and `player.Game`.** BE9 builds the tablet snapshot; nothing builds the player's.
+  - The snapshot is `Clock.Game()` (BE8), `player.Service.Profile`, the player's running cooldowns (`Ledger.Cooldowns`, with POI names from the venue), and the round, question and last result of `Rounds.Player`.
+  - `player.Game.Standing` gives every player's score and the player's flags from the ledger, and whether `Rounds.History()` has a fight of theirs.
+  - Reach the ledger through `Rounds.WithLedger`, and call neither the rounds nor the clock inside it, which deadlocks. Collect there, and look up the rest afterwards.
+- **Plugging the services into `backend/cmd/server`.** BE11a's entry in `docs/IN_PROGRESS.md` says its lead wires it, so ask dejooo23 first.
+  - Load the question pools (`quiz.LoadPools`, `quiz.NewLibrary`; `deploy/` passes their folder as `QUESTIONS_DIR`) and the saved game (`store.Open`, `Load`). Then build the players, settings, venue, QR codes, tablets, leaderboard and clock (`game.NewClock`, taking the rounds from `Clock.Rounds()` instead of calling `NewRounds`), put them with the hub into `api.Deps`, and save through a `store.Saver`. The BE2, BE3, BE8, BE9, BE10 and BE11a notes in `docs/HANDOFF.md` give the calls, and the `wired_test.go` files in `backend/internal/qr/` and `backend/internal/venue/` show much of it.
+  - It needs the player snapshot. A fresh game has a booth with a boss, but starting it and adding other POIs take the admin API (BE11, in progress).
 - The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
 
 ### FE: player app
