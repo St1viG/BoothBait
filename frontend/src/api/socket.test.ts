@@ -159,6 +159,15 @@ describe('live connection', () => {
     expect(FakeSocket.all).toHaveLength(2)
   })
 
+  it('replaces a socket that never opens', () => {
+    setup()
+    const first = latest()
+    vi.advanceTimersByTime(25_000)
+    expect(first.closed).toBe(true)
+    vi.advanceTimersByTime(500)
+    expect(FakeSocket.all).toHaveLength(2)
+  })
+
   it('gives up and tells the app when the token is refused', () => {
     const { rejected, statuses } = setup()
     latest().open()
@@ -207,12 +216,27 @@ describe('live connection', () => {
       expect(FakeSocket.all[0].closed).toBe(true)
     })
 
+    it('does not let the old timer of the replaced connection kill the new one', () => {
+      const { connection } = setup()
+      latest().open()
+      latest().receive(ping)
+      vi.advanceTimersByTime(13_000)
+      connection.wake()
+      const second = latest()
+
+      // The old connection's silence timer would fire 12 s from now.
+      vi.advanceTimersByTime(12_500)
+      expect(second.closed).toBe(false)
+      expect(FakeSocket.all).toHaveLength(2)
+    })
+
     it('connects at once while waiting to retry', () => {
       const { connection } = setup()
       latest().drop()
       connection.wake()
       expect(FakeSocket.all).toHaveLength(2)
-      vi.advanceTimersByTime(60_000)
+      // The retry that was waiting is gone: no third socket until the second one is given up on.
+      vi.advanceTimersByTime(20_000)
       expect(FakeSocket.all).toHaveLength(2)
     })
   })

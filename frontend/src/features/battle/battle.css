@@ -69,6 +69,28 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .battle__feedback {
+    animation: none;
+  }
+}
+
+/* A short phone: the answers have to fit under the arena without scrolling. */
+@media (max-height: 700px) {
+  .battle,
+  .battle-question {
+    gap: var(--bb-space-2);
+  }
+
+  .battle__arena {
+    min-height: 104px;
+  }
+
+  .battle__meta {
+    min-height: 24px;
+  }
+}
+
 .battle__rivals {
   display: flex;
   flex-direction: column;
@@ -121,8 +143,14 @@
   border: 1px solid var(--bb-color-border);
   border-radius: var(--bb-radius);
   background: var(--bb-color-track);
+  font-family: var(--bb-font-body);
   font-size: 0.9375rem;
+  line-height: 1.4;
+  tab-size: 2;
+  /* A long line scrolls inside the block instead of widening the page. */
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .battle-question__choices {

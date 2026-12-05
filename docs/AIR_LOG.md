@@ -68,3 +68,10 @@ For each entry, write:
 - **Task:** write one question pool per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), 30 questions per difficulty, about 80% on the language and 20% on IDE features.
 - **Result:** five files in `backend/data/questions/`, 90 questions each, on branch `feat/da4-questions`. The agents ran the snippets they could (Python, JavaScript with Node, TypeScript with `tsc --strict`, C and C++ with clang, Java on JDK 25); Rust and Kotlin snippets were checked by hand.
 - **Review:** the lead agent read every question. It replaced `intellij-idea-073`, whose answer depended on a JDK optimisation that the spec allows but does not require. Still to do: run the Go pool check, and have a teammate play a few rounds of each.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air, with three sub-agents
+
+- **Task:** build the rest of the player app (FE2 to FE7: shell, registration, scan results, battle, result, email and profile), then check it in parallel with three agents, each in its own worktree: one drives it in a headless browser and polishes it for phones, one reviews the client and store for races and bugs, one tests that the mock and the client follow the API contract.
+- **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
+- **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
+

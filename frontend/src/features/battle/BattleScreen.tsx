@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { describeError } from '../../api/index.ts'
 import { Button, HealthBar, Icon, Panel } from '../../components/ui/index.ts'
 import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
+import { SHORT_SCREEN, useMediaQuery } from '../../hooks/useMediaQuery.ts'
 import '../../lib/app-ui.css'
 import { bossName, playerColor } from '../../lib/bosses.ts'
 import {
@@ -28,6 +29,7 @@ export function BattleScreen() {
   const question = useGame((state) => state.question)
   const lastAnswer = useGame((state) => state.lastAnswer)
   const now = useServerNow(100)
+  const short = useMediaQuery(SHORT_SCREEN)
   const particles = useRef<ParticleCanvasHandle>(null)
   const played = useRef<string | null>(null)
 
@@ -67,7 +69,7 @@ export function BattleScreen() {
     setChosen({ seq: question.seq, index })
     setError(null)
     try {
-      await actions.answer(index)
+      await actions.answer(index, question.seq)
     } catch (failure) {
       // The tap did not reach the server: let the player try again while there is time.
       setChosen(null)
@@ -96,8 +98,8 @@ export function BattleScreen() {
       </div>
 
       <div className="battle__arena">
-        <Sprite sheetUrl={playerSheetUrl(color)} animation={playerAnimation} playKey={answerKey ?? undefined} size={112} label="You" />
-        <Sprite sheetUrl={bossSheetUrl(round.bossId)} animation={bossAnimation} playKey={answerKey ?? undefined} size={144} flip label={boss} />
+        <Sprite sheetUrl={playerSheetUrl(color)} animation={playerAnimation} playKey={answerKey ?? undefined} size={short ? 72 : 112} label="You" />
+        <Sprite sheetUrl={bossSheetUrl(round.bossId)} animation={bossAnimation} playKey={answerKey ?? undefined} size={short ? 96 : 144} flip label={boss} />
         <ParticleCanvas ref={particles} />
       </div>
 

@@ -7,6 +7,8 @@ import type {
   DisplaySnapshot,
   EmailRequest,
   EmailStatus,
+  FeedEvent,
+  FeedKind,
   Fighter,
   FightOutcome,
   FightResult,
@@ -101,7 +103,7 @@ export const MOCK_SCAN_SCENARIOS: Record<string, ScanOutcome> = {
 
 const STORAGE_KEY = 'bb.mock.players'
 const MAX_FIGHTERS = 5
-const GAME_RESET_MS = 7_200_000
+const FEED_LENGTH = 20
 
 interface MockPlayer {
   id: string
@@ -187,7 +189,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       nextPeaceAt: null,
       endsAt: null,
       fightsBlockedAt: null,
-      nextFlagResetAt: now() + GAME_RESET_MS,
+      nextFlagResetAt: now() + rounds.flagResetIntervalMs,
     }
   }
 
@@ -272,6 +274,26 @@ export function createMockBackend(options: MockOptions): MockBackend {
 
   function emitAll<T extends keyof ServerPayloads>(type: T, data: ServerPayloads[T]) {
     for (const connection of connections) send(connection, type, structuredClone(data))
+  }
+
+  function emitToDisplays<T extends keyof ServerPayloads>(type: T, data: ServerPayloads[T]) {
+    for (const connection of connections) {
+      if (connection.hello.role === 'display') send(connection, type, structuredClone(data))
+    }
+  }
+
+  /** Newest first, as the display's `feed` has it. */
+  const feed: FeedEvent[] = []
+  function pushFeed(kind: FeedKind, message: string, poiId: string | null = null, username: string | null = null) {
+    const event: FeedEvent = { id: `event-${nextId++}`, at: now(), kind, message, poiId, username }
+    feed.unshift(event)
+    feed.length = Math.min(feed.length, FEED_LENGTH)
+    emitToDisplays('feed.event', event)
+  }
+
+  /** The display redraws the map, the leaderboard and the stats from a new snapshot. */
+  function refreshDisplays() {
+    emitToDisplays('display.snapshot', displaySnapshot())
   }
 
   // ---- views ------------------------------------------------------------------
@@ -364,7 +386,8 @@ export function createMockBackend(options: MockOptions): MockBackend {
       ...MOCK_RIVALS.map((rival) => ({ playerId: rival.id, username: rival.username, score: rival.score, flagsHeld: 0 })),
     ]
     entries.sort((a, b) => b.score - a.score)
-    return entries.map((entry, index) => ({ rank: index + 1, ...entry }))
+    // Equal scores share a rank, like `Profile.rank`.
+    return entries.map((entry) => ({ rank: entries.findIndex((other) => other.score === entry.score) + 1, ...entry }))
   }
 
   function displaySnapshot(): DisplaySnapshot {
@@ -373,7 +396,13 @@ export function createMockBackend(options: MockOptions): MockBackend {
       game: { ...game },
       pois: MOCK_POIS.map((poi) => poiView(poi.id)),
       rounds: [...runs.values()].filter((run) => run.round.status !== 'ended').map((run) => structuredClone(run.round)),
-      questions: [],
+      questions: [...runs.values()].flatMap((run) =>
+        run.round.status === 'running'
+          ? [...run.humans.values()].flatMap((human) =>
+              human.open ? [{ roundId: run.round.id, playerId: human.playerId, question: structuredClone(human.open.question) }] : [],
+            )
+          : [],
+      ),
       featuredRoundId: null,
       leaderboard: leaderboard(),
       stats: {
@@ -381,7 +410,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
         activeRounds: [...runs.values()].filter((run) => run.round.status !== 'ended').length,
         pois: MOCK_POIS.map((poi) => ({ poiId: poi.id, players: 0, fights: 0, captures: 0 })),
       },
-      feed: [],
+      feed: structuredClone(feed),
     }
   }
 
@@ -429,6 +458,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
 
   function broadcastRound(run: Run) {
     for (const playerId of run.humans.keys()) emitTo(playerId, 'round.updated', run.round)
+    emitToDisplays('round.updated', run.round)
   }
 
   function startRun(player: MockPlayer, poiId: string): Run {
@@ -478,6 +508,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     run.round.status = 'running'
     run.startedAt = now()
     for (const fighter of run.round.fighters) fighter.status = 'fighting'
+    pushFeed('round_started', `A fight against ${run.bossName} began`, run.round.poiId)
     broadcastRound(run)
     for (const human of run.humans.values()) ask(run, human, 1)
     for (const fighter of run.round.fighters) {
@@ -527,6 +558,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     )
     human.open = { question, answerIndex, timer }
     emitTo(human.playerId, 'question', { roundId: run.round.id, playerId: human.playerId, question })
+    emitToDisplays('question', { roundId: run.round.id, playerId: human.playerId, question })
   }
 
   /** Damage grows by a share of its base for every full step since the round began. */
@@ -582,6 +614,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       fighter: structuredClone(fighter),
     }
     emitTo(human.playerId, 'answer.result', result)
+    emitToDisplays('answer.result', result)
 
     if (fighter.bossHealth <= 0) win(run, human, fighter)
     else if (fighter.health <= 0) finish(run, human, fighter, 'died')
@@ -708,6 +741,11 @@ export function createMockBackend(options: MockOptions): MockBackend {
     }
     player.lastResult = result
     save()
+    const where = MOCK_POIS.find((candidate) => candidate.id === poiId)?.name ?? poiId
+    if (outcome === 'won' && extras.capture === 'captured') pushFeed('flag_captured', `${player.username} captured the ${run.bossName} flag`, poiId, player.username)
+    if (outcome === 'died') pushFeed('player_died', `${player.username} fell to ${run.bossName} at ${where}`, poiId, player.username)
+    if (outcome === 'left') pushFeed('player_left', `${player.username} left the fight at ${where}`, poiId, player.username)
+    refreshDisplays()
     emitTo(player.id, 'fight.result', result)
     if (outcome !== 'won' && outcome !== 'beaten' && outcome !== 'cancelled') broadcastRound(run)
     if (outcome === 'died' || outcome === 'left') {
@@ -750,7 +788,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
 
     if (scenario === 'not_started' || game.status === 'not_started') return reply('not_started')
     if (scenario === 'ended' || game.status === 'ended') return reply('ended')
-    if (scenario === 'paused' || game.status === 'paused') return reply('paused', null, game.resumesAt ?? now() + 1_800_000)
+    // A pause by hand has no end to tell; the scenario code shows the scheduled kind.
+    if (scenario === 'paused') return reply('paused', null, now() + 1_800_000)
+    if (game.status === 'paused') return reply('paused', null, game.resumesAt)
     if (scenario === 'closing_soon') return reply('closing_soon', null, now() + 600_000)
     if (game.fightsBlockedAt !== null && game.fightsBlockedAt <= now()) return reply('closing_soon', null, game.resumesAt)
     if (scenario === 'unavailable') return reply('unavailable')
@@ -798,7 +838,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
 
   function register(request: RegisterRequest): RegisterResponse {
     const username = request.username.trim()
-    if (username.length < 1 || username.length > 20) {
+    // Characters are counted as people see them, not as UTF-16 units.
+    const length = [...username].length
+    if (length < 1 || length > 20) {
       throw new ApiError('invalid_username', 'Not 1 to 20 characters after trimming spaces', 400)
     }
     if (players.some((player) => player.username.toLowerCase() === username.toLowerCase())) {
@@ -823,6 +865,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     }
     players.push(player)
     save()
+    pushFeed('player_registered', `${username} joined the game`, null, username)
     return { token: player.token, profile: profileOf(player), scan: scanOutcome(player, request.code) }
   }
 
@@ -832,7 +875,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
     if (!run) throw new ApiError('round_not_found', 'No such round', 404)
     const human = run.humans.get(player.id)
     const fighter = run.round.fighters.find((candidate) => candidate.playerId === player.id)
-    if (!human || !fighter || fighter.status !== 'fighting') throw new ApiError('not_in_round', 'Not in the round', 409)
+    if (!human || !fighter || (fighter.status !== 'fighting' && fighter.status !== 'waiting')) {
+      throw new ApiError('not_in_round', 'Not in the round', 409)
+    }
     const open = human.open
     if (!open || open.question.seq !== request.seq || now() > open.question.deadlineAt) {
       throw new ApiError('question_closed', 'The question is not the open one, or its time is up', 409)
@@ -959,7 +1004,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
     setPaused(paused) {
       game = paused ? freshGame('paused') : freshGame('running')
       if (paused) for (const run of [...runs.values()]) endRun(run, 'cancelled', undefined, 'pause')
+      pushFeed(paused ? 'game_paused' : 'game_resumed', paused ? 'The game is paused' : 'The game is on again')
       emitAll('game.updated', game)
+      refreshDisplays()
     },
     resetMap() {
       for (const run of [...runs.values()]) endRun(run, 'cancelled', undefined, 'map_reset')
@@ -969,8 +1016,10 @@ export function createMockBackend(options: MockOptions): MockBackend {
         player.cooldowns = {}
       }
       save()
-      game = { ...game, nextFlagResetAt: now() + GAME_RESET_MS }
+      game = { ...game, nextFlagResetAt: now() + rounds.flagResetIntervalMs }
+      pushFeed('flags_reset', 'All flags were reset')
       emitAll('game.reset', { kind: 'reset_map' })
+      refreshDisplays()
       for (const player of players) emitSnapshot(player.id)
     },
     wipe() {
@@ -978,7 +1027,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
       players = []
       holders.clear()
       save()
+      feed.length = 0
       emitAll('game.reset', { kind: 'wipe' })
+      refreshDisplays()
     },
     correctChoice() {
       for (const run of runs.values()) {

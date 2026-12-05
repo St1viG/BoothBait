@@ -84,9 +84,11 @@ export function createLiveTransport(options: LiveOptions = {}): LiveTransport {
         handlers.onStatus(next)
       }
 
+      // Watches the current socket, from the moment it is made: one that never opens is as dead as one that falls silent.
       const armSilence = () => {
         clearTimeout(silenceTimer)
-        silenceTimer = setTimeout(() => dropAndRetry(socket), silenceMs)
+        const watched = socket
+        silenceTimer = setTimeout(() => dropAndRetry(watched), silenceMs)
       }
 
       const detach = (target: SocketLike | null) => {
@@ -121,6 +123,7 @@ export function createLiveTransport(options: LiveOptions = {}): LiveTransport {
         setStatus(attempt === 0 ? 'connecting' : 'reconnecting')
         const next = createSocket(url)
         socket = next
+        armSilence()
         next.onopen = () => {
           next.send(JSON.stringify(hello))
           armSilence()

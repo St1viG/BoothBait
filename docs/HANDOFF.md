@@ -69,7 +69,7 @@
 
 - Branch `feat/da5-sprites` adds a sprite packer in `art/`, placeholder sheets for five bosses, five player colors and the flag, tests and a `Sprites` workflow. `art/README.md` explains how to add art and how to read `sheet.json`.
 - Next for DA5: St1viG puts the generated frames in `art/frames/<name>/`, runs `npm run build` and `npm test` in `art/`, and checks off the real art points in `docs/IN_PROGRESS.md`. DA5 stays unchecked in `ROADMAP.md` until then.
-- For C0: sprite paths use the boss ids `clion`, `rustrover`, `pycharm`, `intellij` and `webstorm`, and the player colors `red`, `blue`, `green`, `yellow` and `purple`.
+- Boss sprites are at `bosses/<bossId>/`, with the contract's boss ids (IntelliJ IDEA is `intellij-idea`; it was first shipped as `intellij`, so frames saved in `art/frames/intellij/` move to `art/frames/intellij-idea/`). Player colors are `red`, `blue`, `green`, `yellow` and `purple`.
 - For FE5, DA1 and DA2: load `/assets/sprites/<sprite>/sheet.json` and read rows and frame counts from it, because they change when real art arrives.
 
 ## 2026-12-05 (C0, API contract)
@@ -101,4 +101,16 @@
 - The screen is chosen in `src/pages/screens.ts` from the game state; its tests list the rules.
 - Not checked yet: the screens on a real phone and against the real backend (I1), and the art: the sprites are St1viG's placeholders and the UI is the DA6 kit.
 - Open questions this app had to answer for now (see `docs/API.md` "Not decided yet"): leaving during the join window shows "cost nothing"; the answer is not revealed in the UI even if `correctChoice` arrives; the booth code expiring while a name is typed shows "scan again".
+
+## 2026-12-05 (FE-QA: contract conformance)
+
+- The client and the mock are now tested against the contract: `frontend/src/api/contract.test.ts` (every response and message against the types generated from the Go model, the error table and the scan table of `docs/API.md`), `client.http.test.ts` (the REST client against a local HTTP server, every route once) and `mock/content.test.ts` (mock settings against `DefaultConfig()`). The client needed no change; the mock had seven deviations, fixed (display snapshot and feed, `question_closed` during the join window, `retryAt` of a manual pause, shared ranks, name length in code points).
+- For St1viG (C0), not decided in `docs/API.md`: does "1 to 20 characters" count code points, UTF-16 units or graphemes (the app counts code points)? Which error wins when a question is closed and the choice is bad (the mock says `question_closed`)? Is answering during the join window `question_closed` (mock) or `not_in_round`? Do equal scores share a rank on the leaderboard as they do in `Profile.rank` (mock: yes)? A manual pause gives `retryAt` null (mock: yes)? The Go server must always send an `APIError` body: a 403, 409 or 410 without one reads as `internal` in the client.
+- Limits of the mock: it never raises `bad_request`, `internal`, `too_many_requests` or `invalid_state`, sends no `tablet.snapshot`, and reaches `not_started`, `ended`, `unavailable` and `closing_soon` only through the `x-*` scan codes.
+
+## 2026-12-05 (FE-QA: review of the client and store)
+
+- Fixed and tested: stale snapshots overwriting newer fight data, a rescan wiping the open question, a dead token left in place after a wipe, a tap answering the next question, two timer bugs in the WebSocket client, a screen flash before the result, and form accessibility. Commits `d0c2be4`, `3491cbd`, `a7dbad2`, `cc5f72f`, `8b8c1f5`.
+- Known and left alone: the clock offset after a device clock jump, a failed-answer error staying until the next tap, and `ScanEntry` not retrying by itself after a network failure.
+- For St1viG (BE1, BE6, C0), please settle: (1) `fight.result` follows `round.updated` (ended) and the last `answer.result` within moments, and is also sent for a cancelled fight: the `finishing` screen relies on it. (2) `Envelope.at`, `PlayerSnapshot.serverTime` and `ScanResult.serverTime` come from one clock that never goes back, even after a server restart: the stale snapshot guard relies on it. (3) Wipe should close the socket with 4401 (now the app copes through the 401 on its refresh). (4) Does a cancelled fight count as the first fight for `needsEmail`? The app sets it after any fight result and the next snapshot corrects it.
 

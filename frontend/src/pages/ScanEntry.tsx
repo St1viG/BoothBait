@@ -17,6 +17,9 @@ export function ScanEntry({ code }: { code: string | null }) {
     // The effect runs twice in development, and a code must be sent once.
     if (!code || handled.current === code) return
     handled.current = code
+    // A new scan means the player has moved on from the last fight's result. This has to
+    // come first: acknowledging also clears the scan that led to that fight.
+    actions.acknowledgeResult()
     actions.scan(code).then(
       () => navigate('/', { replace: true }),
       (failure: unknown) => setError(describeError(failure)),
