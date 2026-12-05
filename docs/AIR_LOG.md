@@ -82,3 +82,15 @@ For each entry, write:
 - **Task:** implement BE5 (combat math) in a new git worktree, with tests, and open a pull request.
 - **Result:** the `backend/internal/boss/` package with table and fuzz tests, on branch `feat/be5-combat-math` in worktree `.claude/worktrees/be5-combat`. Also restored the lost heading of the C0 entry above.
 - **Review:** St1viG chose BE5 as the next task. The rules came from the C0 contract; the agent chose to round grown damage down and to report the health actually taken. The pull request is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE4 (quiz engine) in a new git worktree, with tests, and open a pull request.
+- **Result:** `backend/internal/quiz/` on branch `feat/be4-quiz-engine` (worktree `.claude/worktrees/be4-quiz`). On the way it found that the IntelliJ IDEA sprite used another boss id than the contract, and fixed that on branch `fix/sprite-boss-id` (pull request #5).
+- **Review:** St1viG chose to start BE4 before the contract review is done, decided that the correct answer is never shown, and asked for the sprite fix as its own pull request. The code is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE7 (flags and scoring) in a new git worktree, with tests, and open a pull request.
+- **Result:** `game.Ledger` in `backend/internal/game/` (flags, passive points, fight settlement, cooldowns) with tests, on branch `feat/be7-flags-scoring` in worktree `.claude/worktrees/be7-scoring`.
+- **Review:** St1viG chose BE7 and decided that leaving during the join window costs nothing. The pull request is not reviewed yet.

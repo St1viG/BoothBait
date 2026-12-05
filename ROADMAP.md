@@ -52,10 +52,10 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE1 | HTTP router, WebSocket hub, player token middleware, config loading | C0, C1 | `internal/api/` |
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token | C0 | `internal/player/` |
-| BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check | C0 | `internal/quiz/` |
+| BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
-| BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
+| BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out (done) | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused | BE7 | `internal/game/clock*.go` |
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners | BE7 | `internal/game/leaderboard*.go` |
@@ -85,7 +85,7 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 | DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress (in progress, Mihailo Mitrovic) | C0 | `src/features/tablet/` |
 | DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight (in progress, Mihailo Mitrovic) | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
 | DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools (in progress, Mihailo Mitrovic) | C0 | `src/features/admin/` |
-| DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions (in progress, Mihailo Mitrovic) | C0 question format | `backend/data/questions/<boss>.json` |
+| DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions (done) | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
 | DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
 
@@ -115,10 +115,9 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 | Question | Blocks |
 |---|---|
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
-| Ties in fight time | BE6, BE7 |
-| Does leaving during the join window cost points and a cooldown? | BE6, BE7 |
+| Who wins when two players in a round have equal fight times? | BE6 |
 | What happens to a running fight when the server restarts? | BE2, BE6 |
-| Is the correct answer shown after answering? | BE4, FE5 |
+| Do flags earn passive points for the time the server was down? | BE2, BE8 |
 | Does the reset clock restart after a pause or "reset map"? | BE8 |
 | Can an admin end the game by hand; ties and repeated winners for prizes | BE10 |
 | Does our booth have a capturable flag, and is its code fixed or refreshing? | BE7, BE9, E2 |

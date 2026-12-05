@@ -125,3 +125,23 @@
 - For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
 - `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
 - The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
+
+## 2026-12-05 (BE4, quiz engine)
+
+- BE4 is done on branch `feat/be4-quiz-engine`, which goes into `main` through a pull request. `backend/internal/quiz/` loads the question files, makes each round's sequence of questions and checks answers; `doc.go` shows how to use it.
+- For BE6: give every fighter their own `Cursor` from the round's one `Sequence`. Call `Expire` until it returns false at every `Deadline` and before passing on an answer, and stop once the fighter is out. `Result.At` is the time to use for damage growth (BE5).
+- For the server startup: nothing in `cmd/server` loads questions yet. Use `quiz.LoadPools(os.DirFS(...))` and `quiz.NewLibrary`. For BE11 and BE2: admin changes go through `Library.Put`, and `Library.Pools` is what to save.
+- For dejooo23 (FE1, FE5): the correct answer is now never shown, and `AnswerResult.correctChoice` is always null. The mock in `src/api/mock/server.ts` still sends the index of the right answer and a test there expects it, so the mock needs that change, and no screen may rely on the field.
+- Still open: C0 waits for its review, and there are no question files besides `_sample.json` (DA4).
+
+## 2026-12-05 (BE7, flags and scoring)
+
+- BE7 is done on branch `feat/be7-flags-scoring`, which goes into `main` through a pull request. The code is `game.Ledger` in `backend/internal/game/`, which holds flags, scores and cooldowns. It has no lock and reads no clock.
+- For BE6: ask `Refusal` on a scan (holder and cooldown only), and call `Finish` once for every player the moment they are out, with the settings the round started with and the current scoring settings. Set `BeforeStart` for a leave during the join window. `Settlement.PreviousFlag` gives the holder time and holder for `FightResult`.
+- For BE8: call `PayPassive` regularly while the game runs, and before changing the passive settings. At a pause or the game end, pay up to the instant it began and then stop. On resume only `Clear`; on a flag reset or "reset map" in a running game, `PayPassive` then `Clear`.
+- For BE2: restore with `NewLedger`; save `Flags()`, `Cooldowns(now)` and each player's `Score`. `PayPassive` after a restart pays for the downtime too, which is not decided.
+- For BE3, BE10 and BE12: scores live in the ledger. `PassiveRate` gives `FlagHolder.passivePointsPerMinute`.
+
+## 2026-12-05 (DA4, Go check)
+
+- The Go check of the five question pools passed while merging #10, so DA4 is done. Playing a few rounds of each pool to find ambiguous questions is still open.
