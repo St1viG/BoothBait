@@ -300,3 +300,85 @@ What to write down for each: what the phone showed, how long until it settled, a
 - **Gotcha: `x-fighting` shows nothing special.** `pickScreen` never shows `already_fighting` as a scan screen (a player in a round sees the round), so for a player in no round the scan lands on the home page. That state cannot happen against the real server.
 - **Gotcha: "Add my email" on the profile is not reachable in the mock.** The profile shows the form itself while `needsEmail` is true (first fight done, no email), and `needsEmail` only goes false once an email is saved, which replaces the form with "Saved". Harmless, but the button is dead until the server can clear `needsEmail` another way.
 - **Gotcha: four tests failed once in 93 runs on 2 workers (the long, time-bound ones: the 15 s window, a won fight, the dropped connection, the pause),** and never again in about 250 more runs, so the cause was not found; machine load is the guess. The expect timeout is 15 s, and CI retries a failed test once.
+
+## Performance and accessibility of the player app (2026-12-05, FE-PERF)
+
+How it was measured: headless Chrome, a 360x740 touch phone, Slow 4G (150 ms round trip, 1.6 Mbit/s down, 750 kbit/s up) and a 4x CPU slowdown, a cold cache, the mock server (`?mock=1`), and the median of 3 runs of each build, run alternately. Lighthouse 12 (mobile, its simulated Slow 4G and 4x CPU) covers the welcome screen; it cannot reach the fight by itself, because a reload loses the mock's round, so the fight is measured by playing a first visit in the throttled page and taking a Lighthouse snapshot of the fight screen. The scripts are in `docs/perf/` (`README.md` explains how to run them). Before is `d7fe23b` (the start of this task); after is the commits `bcfc0ff` to `ce30543`.
+
+### Size of the first download (gzip, `vite build`)
+
+| | Start of the audit (`d7fe23b`) | `main` before this task (`7637a10`) | `main` now | If `main.tsx` loads the DA pages lazily (not applied) |
+|---|---|---|---|---|
+| Script every phone downloads | 91.9 kB | 114.9 kB | 105.9 kB | **82.6 kB** |
+| Stylesheet every phone downloads | 2.7 kB | 4.5 kB | 4.0 kB | |
+| Left out of it, fetched when needed | | | fight 2.6 kB + 0.8 kB CSS, result 1.5, profile 1.7, particles 1.4, mock server 7.8 | tablet 3.9, QR code 4.0, display 6.6, admin 10.6 |
+
+The jump between the first two columns is not from this task: the tablet, display and admin pages (DA1 to DA3, with their own mock data and a QR library) were merged and `src/main.tsx` imports all three statically, so every player's phone downloads the admin panel. `main.tsx` is held by those tasks, so it was left alone. The patch, tried and measured here with a throwaway edit, is: in `main.tsx` replace the three static imports with `lazy(() => import('./features/admin/index.ts').then((m) => ({ default: m.AdminPage })))` (same for `display` and `tablet`) and wrap each page in `<Suspense>`. That takes 23 kB gzipped (22 %) out of the first download.
+
+### In the browser (Slow 4G, 4x CPU, cold cache, median of 3)
+
+| | Before | After |
+|---|---|---|
+| First paint (FCP), real | 992 ms (988 to 1004) | **436 ms** (416 to 440) |
+| Registration form usable | 1268 ms | 1299 ms (no change; ranges 1254 to 1288 and 1183 to 1332) |
+| Sprites of both fighters drawn after the fight screen shows | 147 ms | **8 ms** |
+| First question visible after the fight screen shows | 4 ms | 6 ms (it comes with the screen; the wait is the 15 s join window, now spent fetching) |
+| Layout shift (CLS) over a first visit | 0.099 (0.042 to 0.112) | **0.009** (0.002 to 0.013) |
+| Requests, first visit up to the first question | 16 | 25 (the fight's files are fetched early) |
+| Bytes, first visit up to the first question | 176 kB | 184 kB |
+| Main thread busy while a question is open | 4.1 % (4.0 to 4.5) | 3.6 % (3.5 to 8.8; one run was disturbed): no measurable change |
+| JS heap | 3.9 MB | 4.1 MB |
+| Lighthouse, welcome screen: performance / accessibility / best practices | 98 / 100 / 100 | 98 / 100 / 100 |
+| Lighthouse, welcome screen: SEO | 82 | 91 (meta description added; the rest is `robots.txt`, see below) |
+| Lighthouse, welcome screen: FCP / LCP / TBT / CLS (simulated) | 1.80 s / 1.80 s / 0 / 0 | 1.80 s / 1.80 s / 0 / 0 |
+| Lighthouse, welcome screen: requests / transfer | 7 / 146.6 kB | 7 / 143.2 kB (53 kB of it fonts) |
+| Lighthouse, fight screen: accessibility / best practices | 100 / 100 | 100 / 100 |
+
+What the first screen loads: one script, one stylesheet, and only the Latin subsets of the two fonts (12.3 kB and 40.7 kB; the Latin Extended and Cyrillic files are not requested, `unicode-range` works). A fight needs two sheets' frame data (about 1 kB each) and pictures (the player's 10 kB, the boss' 12 to 15 kB), `effects.json` (0.8 kB) and four particle SVGs (1.6 kB in all).
+
+The registration form time was measured on the build before the mock moved out of the script (see below); that only affects `?mock=1`, which now fetches 7.8 kB more before its first answer.
+
+### Decisions
+
+- **The fight, result, email and profile are lazy chunks; welcome, registration, scan results and the join countdown stay in the first download.** Those are the screens a QR scan reaches first. `src/lib/screenChunks.ts` holds the one loader per chunk, and a test (`src/pages/lazyScreens.test.ts`) fails if any file outside a lazy feature imports it statically, because Vite then only warns and quietly puts the screen back into the first download.
+- **The fight's files are fetched while the player types a name or waits in the join countdown** (`features/battle/preload.ts`): the screen's code, the boss and player sheets with their pictures, the particle textures. Registration leads straight into a fight, so it warms the booth's boss; the join screen warms the round's boss and the player's own colour. The result and profile chunks are fetched once the fight is on. Everything is started once, and a failed download is tried again on the next ask. Not warmed: a player who reloads in the middle of a fight fetches the screen and its sheets then (about 25 kB, roughly 0.3 to 0.5 s on this profile; an estimate, not measured).
+- **A screen that fails to load, or crashes, shows a reload button, not a blank page** (`ScreenBoundary`). The venue's wifi drops, and a deploy during the event leaves old chunk names behind. Reloading restores the player from the token, so it is the one recovery offered.
+- **While a chunk downloads, focus waits for it** (`focusKey`): the placeholder counts as a screen of its own, so focus moves to the real heading when it arrives, not to a placeholder that disappears.
+- **The page paints a loading line from the HTML before the script runs, and it uses a system font on purpose.** With the app's font the line made the browser fetch 53 kB of fonts at once, alongside the script, and the registration form came 190 ms later (measured, 3 runs each). With a system font the first paint is 436 ms, the form is as fast as before, and the fonts are asked for when the app draws.
+- **No font preload.** For the same reason: it would share the first seconds' bandwidth with the script. Revisit it if the script gets smaller than the fonts.
+- **The question and the "Next question" filler share a slot of a typical question's height** (304 px, 272 px on a short phone). The question is gone between answers, and the filler was a fifth of its height, so the rivals and the leave button jumped about 250 px at every question and a tap on "Leave fight" could land on something else.
+- **The slot is a polite live region.** Nothing announced a new question to a screen reader before, only the answer feedback. The filler is hidden from it, so only the question is read.
+- **The mock server loads only when `?mock=1` or `VITE_MOCK` asks for it** (`api/lazyBackend.ts`): 7.8 kB gzipped less for every real player. `api/index.ts` no longer re-exports `createMockBackend` (a static re-export would pull it back); tests import it from `api/mock/server.ts`, and a test fails if an app file imports the mock statically. `window.bbMock` is set once the mock has loaded, a moment after the first screen.
+- **A text input's border is the theme's border lightened by 20 % of the text colour** (`color-mix` in `lib/app-ui.css`), because the theme's own border is 2.5:1 against a panel and WCAG 1.4.11 asks 3:1 for the edge of an input. It follows the theme when the theme changes. The theme itself was not touched (see the list for St1viG).
+- **`src/lib/contrast.test.ts` reads `theme.css` and fails when a restyle drops a pair the app relies on under WCAG AA:** every text colour on the three grounds (4.5:1, the lowest today is danger on a panel at 6.2:1), the dark text on each fill, the 80 % answer letters, the fills against the grounds (3:1) and the border on the dark track (3:1).
+
+### Checked and fine
+
+- Every control of every screen has an accessible name and is reachable by keyboard in a sensible order, with a visible focus indicator and no keyboard trap: welcome, registration (with its error), join, fight, the leave confirmation, result, email (with its error) and profile were walked with Tab in a real browser (`docs/perf/kbd.mjs`). Focus goes to the heading of each new screen and back to the field with the error. The only small control is the 24 px checkbox, inside a label that is 44 px tall.
+- Lighthouse accessibility is 100 on the welcome and fight screens. Colours: every text pair is at least 6.2:1 (details in the contrast test).
+- Fonts use `font-display: swap`; each swap moves layout by about 0.0004, which is nothing.
+
+### Found and fixed
+
+- **The answer feedback ("Correct! Boss -10") faded to 60 % opacity and stayed there:** green was 4.2:1 and red 3.3:1. It now stays opaque.
+- **The answer the player tapped was dimmed to half while waiting (text at 2:1).** It stays at full strength; the other answers dim.
+- **`intellij-idea`, the contract's id, had no display name** and showed and read as "Intellij-idea". It is "IntelliJ IDEA" now (`intellij` is kept, as the old id).
+- **The fight screen redrew its bars, sprites and rivals ten times a second** because the timer's clock lived in the screen. It lives in the question card now. No measurable change on this device in the mock, but the work is gone.
+
+### For St1viG (theme, art, deployment)
+
+- `--bb-color-border` (`#5a6075`) is 2.5:1 on a panel and 2.9:1 on the page background, under the 3:1 for the edge of a control. `#696f82` is 3.1:1 on a panel and 3.6:1 on the background, and keeps the look. Panel edges and the secondary button's edge are decoration or carry a text label, so only inputs needed it (worked around in the app).
+- `HealthBar`: the meter's accessible name is its visible label, the boss name or the username, so a screen reader says "CLion, 130" and not "health". A separate `meterLabel` prop (visible "CLion", spoken "CLion health") would fix that; it is in `src/components/ui/`, which is not ours to change.
+- The heaviest thing on the first screen is `jetbrains-mono-latin.woff2` (40.7 kB, a variable font for weights 100 to 800). A subset to the weights and characters the game uses would be smaller; how much was not measured.
+- `deploy/Caddyfile` already compresses (`encode zstd gzip`) and sends `Cache-Control: public, max-age=3600` for everything under `/assets/`, with `index.html` never cached. That is safe, and one thing could be better: the files Vite builds have a hash in their names (`/assets/index-<hash>.js`, `battle-<hash>.js`, and so on) and never change, so they could be `max-age=31536000, immutable` (a `path_regexp` on the hash), and a repeat visit would not even ask for them. The sprites, fonts and particles keep fixed names, so the hour is right for them. The split also means a phone that opened the app before a deploy may ask for a chunk that is gone; the reload button on `ScreenBoundary` is the recovery.
+- Lighthouse's SEO failure left over is `robots.txt` being "invalid": the preview's fallback to `index.html` answers `/robots.txt` with HTML. It does not matter for a game opened from a QR code; a real `robots.txt` removes it.
+
+### For Mihailo Mitrovic (`src/main.tsx`)
+
+- The three pages are imported statically, so they are in every phone's first download: see the first table, and the patch under it. It is yours to apply, or tell dejooo23 to once DA1 to DA3 are done.
+
+### Not done, and why
+
+- One `h1` per screen: scan, join, result and the fight start with an `h2` (the panel's heading). Focus goes to that heading, which says more than a generic title would; adding a hidden `h1` first would change what a screen reader hears at every screen change. Worth a try with a real screen reader.
+- Moving focus to the question card when a new question arrives: the tapped button is disabled, so focus falls to the page and the next Tab goes to the first answer, which works. The live region reads the question. Only a real screen reader can say whether more is wanted.
+- Real phones, and the real backend: nothing here was measured on either (I1).

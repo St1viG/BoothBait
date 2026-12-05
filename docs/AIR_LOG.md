@@ -150,3 +150,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** make BE1 meet the backend checklist of `docs/DEPLOY.md`: unknown `/api/` paths, the rate limit behind a proxy, and where logs go.
 - **Result:** the three fixes with tests, on branch `fix/be1-deploy-checklist` in worktree `.claude/worktrees/be1-api`.
 - **Review:** St1viG asked for the fixes. The pull request is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** audit the player app for performance and accessibility on a mid-range phone profile (Slow 4G, 4x CPU) with Lighthouse and a throttled browser run, and fix what was found, in its own git worktree.
+- **Result:** four commits on `main` (`bcfc0ff`, `28f6d52`, `1186d83`, `ce30543`): lazy screens with the fight warmed up during the join countdown, the mock server loaded on demand, first paint 992 ms to 436 ms, layout shift 0.099 to 0.009, sprites drawn 8 ms after the fight screen instead of 147 ms, contrast and screen reader fixes, seven new test files, among them a theme contrast guard (540 tests, 31 browser tests still passing). Measurement scripts in `docs/perf/`; the table is in `docs/FINDINGS.md`. It also found that `main.tsx` ships the admin, display and tablet pages to every phone (23 kB gzipped); that file is held by DA1 to DA3, so it was reported with a patch, not changed.
+- **Review:** not reviewed yet. Two of the agent's own mistakes were caught on the way: a first attempt to stop a headless browser with `taskkill /IM chrome.exe` was refused because it would have closed the user's browsers, and a splash screen that made the page 190 ms slower was found by measuring and fixed.
