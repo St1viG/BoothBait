@@ -67,6 +67,7 @@ Why this split:
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
 | BE12. Display API | dejooo23 | done | `backend/internal/api/display*.go`, `backend/internal/game/feed*.go` |
 | BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
+| BE-WIRE. Wire the services into the server | dejooo23 | in progress | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 
 ## Points
 
@@ -395,3 +396,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Live pushes to display sockets
 - [x] Tests
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
+
+### BE-WIRE
+
+- [ ] Config: `DB_PATH` and questions folder, with tests and `deploy/.env.example`
+- [ ] Startup: store, saved game or new game, quiz library, services built in order, `api.Deps`
+- [ ] Goroutines (code rotation, leaderboard timer, hub refresh) and shutdown order
+- [ ] Saving: `store.Saver` with its snapshot, `Changed()` hooks
+- [ ] Wiring test over HTTP and WebSocket, with a restart
+- [ ] Real run of the server and the Vite proxy
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
