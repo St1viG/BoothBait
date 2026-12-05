@@ -427,3 +427,12 @@ The registration form time was measured on the build before the mock moved out o
 - **Every call applies what has fallen due before anything else.** A late timer cannot let a kill beat a question that had already run out.
 - **Answering during the join window is `question_closed`,** as in the player app's mock, which answers one of its questions to St1viG.
 - **A cancelled running fight is in the history with outcome `cancelled`.** Whether it counts as the first fight for `needsEmail` stays open.
+
+## Decisions (2026-12-05, BE9: QR codes and tablets)
+
+- **The booth's code is fixed and printed** (decided by St1viG). A new player is never rushed while typing a username. A photo of the print also works from anywhere, so someone could register and fight the booth's boss remotely, as often as the cooldown allows.
+- **Codes are signed with the `QR_SECRET` environment variable** (decided by St1viG), so that the printed code survives restarts, redeploys and a new database. The deployment refuses to start without it, and the server refuses one shorter than 16 characters, since a printed code would let someone try short secrets at leisure.
+- **A code is `<poi>.<slot>.<signature>`, with a 128 bit HMAC.** The slot counts periods of `rounds.qrRefreshMs`; changing the period expires the codes on show at once. The booth's code has the word `booth` for its slot.
+- **Pairing codes are 6 characters without look-alikes, work once and last 10 minutes,** as the admin panel's mock already showed them. Case, spaces and dashes are ignored when typing one.
+- **BE9 also builds the tablet snapshot** (decided by St1viG), which no task owned.
+- **A tablet gets no code where a scan could lead nowhere,** except at the booth, where new players register at any time.

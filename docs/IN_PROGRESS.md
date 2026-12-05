@@ -60,7 +60,7 @@ Why this split:
 | I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | done | `frontend/src/features/admin/`, `frontend/e2e/admin.e2e.ts` and the admin line of `frontend/e2e/README.md` (FE-E2E is done) |
 | BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
 | BE3. Players | St1viG | done | `backend/internal/player/` |
-| BE9. QR codes and tablet pairing | St1viG | in progress | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
+| BE9. QR codes and tablet pairing | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
 
 ## Points
 

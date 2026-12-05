@@ -29,13 +29,19 @@ Tokens are sent as `Authorization: Bearer <token>`, and on the WebSocket in the 
 | Role | How it gets a token |
 |---|---|
 | Player | `POST /api/players` at the booth. The phone keeps it in local storage. It does not expire; wiping the game revokes it |
-| Tablet | `POST /api/tablet/pair` with a pairing code from the admin panel. Pairing a POI again revokes its previous tablet |
+| Tablet | `POST /api/tablet/pair` with a pairing code from the admin panel: 6 characters that work once, for 10 minutes. Pairing a POI again revokes its previous tablet |
 | Admin | `POST /api/admin/login` with the password in the server's `ADMIN_PASSWORD` environment variable. The token expires. Without the variable, the admin API is off |
 | Display | None. It is public and never receives emails |
 
 ## QR codes
 
 A tablet shows the link `<PUBLIC_URL>/scan?code=<code>`, where `PUBLIC_URL` is an environment variable of the server. The app opened by the link sends `code` to the server. Only the server reads the code; the client treats it as opaque. A code changes every `rounds.qrRefreshMs`, and the server accepts the current and the previous one.
+
+The booth's code is the exception: it is fixed, so that it can be printed, and it never gives `code_expired`. A tablet at the booth shows the same code.
+
+Codes are signed with the server's `QR_SECRET` environment variable, of at least 16 characters. Without it the key is random, and every code, the printed one included, stops working at a restart.
+
+`TabletSnapshot.qr` is null where a scan could lead nowhere: outside a running game, in the cutoff before a time of peace or the game end, and at a POI without a boss. At the booth it is always there, since new players register at any time.
 
 ## Errors
 
@@ -278,7 +284,6 @@ The contract fits either answer to each of these. Do not pick one in code withou
 
 | Question | Where it would show |
 |---|---|
-| Is the booth's code fixed or refreshing? | The code is opaque; a fixed one never gives `code_expired` |
 | Does the booth have a flag? | `capturable`; without one a win is `no_flag` |
 | Does the reset clock restart after a pause or "reset map"? | `Game.nextFlagResetAt` |
 | Can an admin end the game by hand? | It would add an admin endpoint |

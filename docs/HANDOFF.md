@@ -255,3 +255,12 @@
 - For BE12: `Open` and `POI` give a display its rounds, questions and flags. `Rounds` sends no feed events, so BE12 needs to add a hook for them in `round*.go`.
 - Nobody owns building the player and tablet snapshots (`PlayerViews`, `TabletViews`) yet.
 - For dejooo23 (I4): a restart forgets open rounds, so the first snapshot after it has no round and `lastResult` is null.
+
+## 2026-12-05 (BE9, QR codes and tablets)
+
+- BE9 is done on branch `feat/be9-qr-tokens`, which goes into `main` through a pull request. The code is `backend/internal/qr/`; `wired_test.go` shows it plugged into BE1, BE3 and BE6.
+- It is not in `cmd/server` yet. To wire it: `codes := qr.NewCodes(qr.Key(config.QRSecret), config.PublicURL, venue, settings)` is both `game.RoundDeps.Codes` and `player.Parts.Codes`. `tablets := qr.NewTablets(savedPOIs, venue, rounds)` is `api.Deps.Tablets`, and `qr.NewViews(codes, rounds, clock)` is `TabletViews`, where `clock.Game()` is BE8's. Run `go codes.Rotate(ctx, hub.RefreshTablets)`.
+- For BE8: call `hub.RefreshTablets` after the game state changes. Rotation would send it anyway, but only at the next period.
+- For BE11: the pairing code endpoint is `Tablets.NewPairingCode`, `AdminPOI.tabletPaired` is `Tablets.Paired`, `boothUrl` is `Codes.BoothURL`, and deleting a POI needs `Tablets.Unpair` and `Hub.RevokeTablet`. Wipe leaves pairings alone.
+- For BE2: save `Tablets.TokenHash(poi)` as each `POIRecord.TabletTokenHash`. The signing secret is not saved.
+- For dejooo23 (E1): `QR_SECRET` is now in `deploy/.env.example`, the compose file and `docs/DEPLOY.md`. Anyone with an existing `deploy/.env` has to add it.
