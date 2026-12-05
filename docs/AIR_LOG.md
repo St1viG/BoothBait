@@ -150,3 +150,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** make BE1 meet the backend checklist of `docs/DEPLOY.md`: unknown `/api/` paths, the rate limit behind a proxy, and where logs go.
 - **Result:** the three fixes with tests, on branch `fix/be1-deploy-checklist` in worktree `.claude/worktrees/be1-api`.
 - **Review:** St1viG asked for the fixes. The pull request is not reviewed yet.
+
+### 2026-12-05, I2-DA, Claude (Opus 5.5) in Air
+
+- **Task:** the admin side of I2 before BE8 and BE11: click through every admin tab in a real browser, check the panel against BE1's admin routes, and write the test plan for the real backend.
+- **Result:** branch `feat/i2-admin`: 10 Playwright tests in `frontend/e2e/admin.e2e.ts`, two fixes they found (select labels, prize standings after a save), and the plan in `docs/NOTES.md`.
+- **Review:** not reviewed yet.

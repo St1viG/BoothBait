@@ -98,7 +98,7 @@ The art style is not made yet; St1viG makes it later. DA6 shipped placeholders t
 Starts when a track's tasks are done, and switches the frontend from the mock to the real backend.
 
 - [ ] **I1. Full round end to end** (all): booth registration, scan at a POI, solo and group fights, capture, cooldown, on real phones.
-- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (in progress, Mihailo Mitrovic: I2-DA, the admin side before BE8 and BE11)
+- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (I2-DA, the admin side, is done; the rest waits for BE8, BE11 and BE12)
 - [ ] **I3. Display end to end** (DA): feed, leaderboard and live fight on a big screen during real fights. (in progress, Mihailo Mitrovic: the part without the backend)
 - [ ] **I4. Restart and reconnect** (BE, FE): restart the server mid-game, drop a phone's connection mid-fight.
 - [ ] **I5. Balance** (all): health, damage, escalation and points, so a round takes about a minute and a fast player can still beat a holder.

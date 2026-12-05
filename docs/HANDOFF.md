@@ -198,7 +198,6 @@
 - Found, not fixed (the task was docs only): the mock (`frontend/src/api/mock/content.ts`) and `frontend/src/lib/bosses.ts` use the boss id `intellij`, while the contract, the questions and the sprite folder use `intellij-idea`. With the real server the app would show "Intellij-idea", and the mock's `idea-lab` boss points at a sprite folder that no longer exists. Owner: the player app (dejooo23).
 - `docs/AIR_LOG.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` had stash conflict markers committed on `main` (from two sessions that both appended at the end); both sides were kept. `docs/AIR_LOG.md` has no entries for DA2, DA3 or for tasks after E1, so the demo's agent counts are a floor.
 
-
 ## 2026-12-05 (FE-E2E, browser tests of the player app)
 
 - The browser check of FE-QA is now repeatable: `cd frontend && npx playwright install chromium && npm run e2e` (31 tests, about 20 s). How it works and how to add a test: `frontend/e2e/README.md`. CI has its own `e2e` job (limit 5 minutes; it uploads the traces when it fails).
@@ -212,3 +211,8 @@
 - The BE1 pull request was merged before these fixes, so they follow on branch `fix/be1-deploy-checklist`: unknown `/api/` paths answer an `APIError`, the pairing limit reads `X-Forwarded-For` behind a proxy, and logs go to stdout. The items are ticked in `docs/DEPLOY.md`.
 - For dejooo23: the rate limit item stays open there. Behind a tunnel, Caddy passes on the tunnel's address unless it is told to trust the tunnel (`trusted_proxies`).
 - For BE11: `newRateLimiter` and `attempt` fit the login too. On the venue's Wi-Fi anyone could use up its attempts, and an admin who cannot log in cannot pause the game.
+
+## 2026-12-05 (I2-DA, admin panel before BE8 and BE11)
+
+- Branch `feat/i2-admin`: `npm run e2e` now also clicks through the admin panel (`e2e/admin.e2e.ts`). Two bugs it found are fixed.
+- The rest of I2 waits for BE8 and BE11, and for BE12's `GET /api/display` (the Game tab reads the game state there). The steps are in `docs/NOTES.md` ("I2: admin and clock test plan").

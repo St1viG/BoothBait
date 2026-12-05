@@ -57,7 +57,7 @@ Why this split:
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/` |
-| I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, `frontend/e2e/admin.e2e.ts` and the admin line of `frontend/e2e/README.md` (FE-E2E is done) |
+| I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | done | `frontend/src/features/admin/`, `frontend/e2e/admin.e2e.ts` and the admin line of `frontend/e2e/README.md` (FE-E2E is done) |
 
 ## Points
 
@@ -295,5 +295,5 @@ The part of I3 that does not need the backend; the rest waits for BE1, BE6 and B
 The part of I2 that does not need the backend; the rest waits for BE8 and BE11.
 
 - [x] Click through every admin tab in a browser against the mock, and fix what breaks
-- [ ] Check the admin panel against BE1's admin auth and routes
-- [ ] Test plan for I2: pause, resume, flag reset, time of peace and every setting with the real backend
+- [x] Check the admin panel against BE1's admin auth and routes
+- [x] Test plan for I2: pause, resume, flag reset, time of peace and every setting with the real backend

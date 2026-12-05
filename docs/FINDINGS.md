@@ -300,3 +300,15 @@ What to write down for each: what the phone showed, how long until it settled, a
 - **Gotcha: `x-fighting` shows nothing special.** `pickScreen` never shows `already_fighting` as a scan screen (a player in a round sees the round), so for a player in no round the scan lands on the home page. That state cannot happen against the real server.
 - **Gotcha: "Add my email" on the profile is not reachable in the mock.** The profile shows the form itself while `needsEmail` is true (first fight done, no email), and `needsEmail` only goes false once an email is saved, which replaces the form with "Saved". Harmless, but the button is dead until the server can clear `needsEmail` another way.
 - **Gotcha: four tests failed once in 93 runs on 2 workers (the long, time-bound ones: the 15 s window, a won fight, the dropped connection, the pause),** and never again in about 250 more runs, so the cause was not found; machine load is the guess. The expect timeout is 15 s, and CI retries a failed test once.
+
+## Decisions (2026-12-05, I2-DA: admin panel before BE8 and BE11)
+
+- **The admin panel has a browser test, `frontend/e2e/admin.e2e.ts`, next to the player app's.** Unit tests render the panels only before their data loads; clicking through found two bugs they could not.
+- **Form labels are tied to their control by id when the control is a select.** A label wrapping a select takes the options into its name, so a screen reader heard "Kind Spot with a boss Our booth".
+- **Saving prizes reloads the standings at once.** They otherwise waited for their 30 second refresh, so a saved prize seemed to have no winner.
+
+## Gotchas (2026-12-05, I2-DA)
+
+- **For St1viG (BE11, BE12): the admin Game tab reads the game state from `GET /api/display`**, because the admin API has no game endpoint. Until BE12 serves it, the Game tab shows "this is not available yet" even when BE11 is done.
+- **BE1's admin routes on `main` match the frontend client** (all 17 paths and methods, Bearer token); they answer `internal` "this is not available yet" until BE11.
+- **Run `npx playwright install chromium` once** before `npm run e2e`; without it every test fails with "Executable doesn't exist".
