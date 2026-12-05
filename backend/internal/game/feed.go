@@ -1,5 +1,5 @@
 // The files feed*.go keep the venue feed: the short messages the display shows,
-// such as "Ana captured the PyCharm flag". docs/features/display-and-admin.md
+// such as "Ana captured the PyCharm flag at Library". docs/features/display-and-admin.md
 // describes the display.
 
 package game
@@ -239,14 +239,16 @@ func (f *Feed) captured(poi model.POI) {
 	if poi.Holder == nil {
 		return
 	}
-	name := poi.Name
-	if poi.Boss != nil {
-		name = poi.Boss.Name
+	// The message names the boss and the spot, so two spots with the same boss
+	// do not read the same.
+	message := fmt.Sprintf("%s captured the %s flag", poi.Holder.Username, poi.Name)
+	if poi.Boss != nil && poi.Boss.Name != poi.Name {
+		message = fmt.Sprintf("%s captured the %s flag at %s", poi.Holder.Username, poi.Boss.Name, poi.Name)
 	}
 	poiID, username := poi.ID, poi.Holder.Username
 	f.Add(model.FeedEvent{
 		Kind:     model.FeedFlagCaptured,
-		Message:  fmt.Sprintf("%s captured the %s flag", username, name),
+		Message:  message,
 		POIID:    &poiID,
 		Username: &username,
 	})

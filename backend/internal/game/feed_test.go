@@ -201,7 +201,7 @@ func TestFeedWritesTheGame(t *testing.T) {
 		wantTexts(t, w.feed.messages(),
 			"The game has started",
 			"Ana started a fight against CLion at Library",
-			"Ana captured the CLion flag",
+			"Ana captured the CLion flag at Library",
 			"Bo started a fight against PyCharm at Hall",
 			"Bo was beaten by PyCharm at Hall",
 			"Cy and Dee started a fight against CLion at Library",
