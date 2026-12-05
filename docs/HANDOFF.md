@@ -35,3 +35,9 @@
 - Still open: how "first" is measured, same questions for everyone, the escalation numbers, what the admin reset button resets, running rounds on pause or reset, when the game ends, and whether boss questions also cover IDE features.
 - All work goes on `main`; the `docs/group-fight-rules` branch was merged and deleted.
 - Next: answer those, then fill in `ROADMAP.md`.
+
+## 2026-12-05 (leaving, fight time and questions)
+
+- Settled: leaving a fight is always allowed but costs the same points as dying; fight time is measured by the server from round start to the killing answer and decides both "first" and "faster than the holder"; all players in a round get the same questions in the same order.
+- Still open: ties in fight time, the escalation numbers, what the admin reset button resets, running rounds on pause or reset, when the game ends, and whether boss questions also cover IDE features.
+- Next: answer those, then fill in `ROADMAP.md`.

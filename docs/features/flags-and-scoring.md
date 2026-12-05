@@ -15,7 +15,7 @@
 
 - Killing the boss is the only way to capture a flag, and the only way to earn points in a fight. Holding a flag also earns passive points (see below).
 - In a solo fight, the player wins by killing the boss. In a group fight, only the first player to kill it wins. See [boss fight](boss-fight.md).
-- If the flag already has a holder, the winner must also be faster than the holder's time. Otherwise nobody captures it and nobody earns points.
+- If the flag already has a holder, the winner must also be faster than the holder's time: the time it took to kill the boss, as measured by the server (see [boss fight](boss-fight.md)). Otherwise nobody captures it and nobody earns points.
 - The new holder's time becomes the one to beat.
 
 ## Points
@@ -23,10 +23,11 @@
 - Capturing a flag awards a fixed number of points.
 - Each owned flag earns its holder passive points.
 - The passive rate falls over time until it reaches a floor.
-- A player the boss kills loses points, in a solo or a group fight. This is the only way to lose points; losing health on wrong or missed answers costs no points.
+- A player the boss kills loses points, in a solo or a group fight.
+- A player who leaves a fight loses the same points as one who dies.
+- Dying and leaving are the only ways to lose points; losing health on wrong or missed answers costs no points.
 - A score can go below zero.
 - In a group fight, players who are still in the round when someone else kills their boss get 0 points.
-- A player who leaves a fight gets 0 points.
 
 ## Resets, pause and time of peace
 

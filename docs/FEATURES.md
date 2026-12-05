@@ -27,8 +27,10 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Answer chains build stacks that cause critical hits
 - [ ] Wrong and missed answers cost the player health, not points
 - [ ] Death, which takes the player out of the round and costs points (the score can go below zero)
+- [ ] Same questions in the same order for every player in a round
+- [ ] Fight time measured by the server from round start to the killing answer
 - [ ] Group fight ends at the first kill; players still in it get 0 points
-- [ ] Leaving a fight, for 0 points and a cooldown
+- [ ] Leaving a fight at any time, for the same point loss as death and a cooldown
 - [ ] 15 minute cooldown per POI, starting when the player is out of the round, while other POIs stay open
 - [ ] Rounds of up to 5 players, each fighting the boss 1 on 1; in a group fight they race to kill it first
 - [ ] Players who scan during a running round, or when a forming round is full, are told to wait (no queue)
