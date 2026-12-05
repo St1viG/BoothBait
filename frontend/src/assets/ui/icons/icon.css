@@ -1,0 +1,10 @@
+/* The SVG is used as a mask, so an icon takes the colour of the text around it. */
+.bb-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}

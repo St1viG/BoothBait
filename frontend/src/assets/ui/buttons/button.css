@@ -1,0 +1,57 @@
+.bb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-space-2);
+  /* Large enough to hit in a hurry on a phone. */
+  min-height: 48px;
+  padding: var(--bb-space-2) var(--bb-space-4);
+  border: 2px solid transparent;
+  border-radius: var(--bb-radius);
+  background: var(--bb-button-fill);
+  color: var(--bb-button-text);
+  font-family: var(--bb-font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bb-button--primary {
+  --bb-button-fill: var(--bb-color-primary);
+  --bb-button-text: var(--bb-color-on-fill);
+}
+
+.bb-button--secondary {
+  --bb-button-fill: var(--bb-color-surface);
+  --bb-button-text: var(--bb-color-text);
+  border-color: var(--bb-color-border);
+}
+
+.bb-button--danger {
+  --bb-button-fill: var(--bb-color-danger);
+  --bb-button-text: var(--bb-color-on-fill);
+}
+
+.bb-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.bb-button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.bb-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.bb-button:focus-visible {
+  outline: 2px solid var(--bb-color-text);
+  outline-offset: 2px;
+}
+
+.bb-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

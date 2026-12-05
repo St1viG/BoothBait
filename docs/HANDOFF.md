@@ -52,6 +52,13 @@
 - Tracks assigned in `docs/IN_PROGRESS.md` and `ROADMAP.md`: St1viG has the backend (with C0, C1, DA5, DA6), dejooo23 the player app (FE1 to FE7), Mihailo Mitrovic the tablets, display, admin and question pools (DA1 to DA4).
 - Next: St1viG finishes C0. Until then the other two can only read the rules; once it lands, dejooo23 starts FE1 and FE2, and Mihailo Mitrovic starts DA1 to DA4.
 
+## 2026-12-05 (DA6, UI kit, particles and fonts)
+
+- DA6 is done on branch `feat/da6-assets`, which goes into `main` through a pull request. Run `npm run dev` and open `/kit.html` to see it.
+- Still to do: the art style (St1viG, later). Restyling is described in `frontend/src/assets/ui/README.md`. Sound was skipped.
+- For FE3 to FE7 and DA1 to DA3: import from `src/components/ui/index.ts` and `src/components/particles/index.ts`, and wrap screens in the `bb-root` class. Put `<ParticleCanvas ref={...} />` inside a positioned element and call `burst('hit')` on the ref.
+- `package.json` and its lockfile were copied from C1's pull request (#1) to share its Vitest setup. C1 and DA6 both append to the session notes, so whichever merges second has to keep both sets of entries.
+
 ## 2026-12-05 (DA5, sprites)
 
 - Branch `feat/da5-sprites` adds a sprite packer in `art/`, placeholder sheets for five bosses, five player colors and the flag, tests and a `Sprites` workflow. `art/README.md` explains how to add art and how to read `sheet.json`.

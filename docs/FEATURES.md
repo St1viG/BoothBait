@@ -75,9 +75,10 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 
 ## Look and feel
 
-- [ ] Sprites and animations for bosses, players and flags (in progress)
-- [ ] Particle effects
-- [ ] Game UI
+- [ ] Art style (to be made later; placeholders until then)
+- [ ] Sprites and animations for bosses, players and flags (in progress): placeholder sheets and packer ready, real art to come
+- [ ] Particle effects (in progress): player and effects ready, not yet used by a game screen
+- [ ] Game UI (in progress): fonts, theme, icons, button, panel and health bar ready, no game screens yet
 
 ## Ideas (not decided)
 

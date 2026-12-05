@@ -37,6 +37,12 @@ For each entry, write:
 
 ### 2026-12-05, Claude (Sonnet 5.5) in Air
 
+- **Task:** implement DA6 (particles, UI elements, fonts, optional sound) in a new git worktree, with tests, and open a pull request.
+- **Result:** fonts, a placeholder theme and icons, four UI components, particle effects with a canvas player, a preview page and Vitest tests, on branch `feat/da6-assets` in worktree `.claude/worktrees/da6-assets`. Checking the preview in a headless browser showed broken font ligatures, which the agent fixed.
+- **Review:** the team chose the fonts, asked for a small kit besides the assets, skipped sound and kept the art style for later. The pull request is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
 - **Task:** implement DA5 (boss, player and flag sprites with frame data) in a new worktree, with tests, a passing build and a pull request.
 - **Result:** a packer that turns single frame PNGs into sprite sheets, placeholder sheets, tests and a sprite workflow on branch `feat/da5-sprites` (worktree `.claude/worktrees/da5-sprites`). A planning subagent reviewed the design first and found that the open C1 pull request already adds CI.
 - **Review:** St1viG asked for placeholders while generating the real art in parallel, chose single frame PNGs as input, the boss style, five player colors and CI, and approved the plan. The code is not reviewed yet.
