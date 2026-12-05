@@ -124,4 +124,3 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 | Does our booth have a capturable flag, and is its code fixed or refreshing? | BE7, BE9, E2 |
 | Can players register before the game starts? | BE3, BE6 |
 | Which fight is streamed when several are active | BE12, DA2 |
-| Are questions also about IDE features? | DA4 |

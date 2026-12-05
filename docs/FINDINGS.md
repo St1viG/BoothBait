@@ -144,3 +144,6 @@ These replace the 1 minute round above.
 - **The booth code may expire while a new player types a username.** The server accepts the current and previous code, so with `qrRefreshMs` 10 s the form has about 10 to 20 s. The app shows "scan again" on `code_expired`. If it happens in practice, the booth code should be fixed (open question in `docs/API.md`) or registration should accept older codes; ask St1viG (C0).
 - **Tests of anything with the mock need `vi.advanceTimersByTimeAsync(1)`, not `0`.** A message scheduled with zero delay by a handler that ran at zero delay needs one more tick.
 
+## Decisions (2026-12-05, question pools)
+
+- **About 80% of boss questions are about the language and 20% about IDE features (`topic: ide`).** The booth is JetBrains', so some questions should show off the IDE, but most players know the language better than the shortcuts.
