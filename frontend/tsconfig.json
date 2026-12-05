@@ -4,6 +4,7 @@
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" },
     { "path": "./tsconfig.test.json" },
-    { "path": "./e2e/tsconfig.json" }
+    { "path": "./e2e/tsconfig.json" },
+    { "path": "./e2e-real/tsconfig.json" }
   ]
 }

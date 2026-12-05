@@ -69,7 +69,7 @@ Why this split:
 | BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
-| I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | in progress | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
+| I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | in progress | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
 
 ## Points
 
@@ -419,12 +419,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### I1-E2E
 
-- [ ] Harness: real Go server + Vite proxy, `npm run e2e:real`
-- [ ] Admin: login, short settings, start game
-- [ ] Player: register, fight via the tablet link, win, capture, email, profile
-- [ ] Second player loses, death result
-- [ ] Display: leaderboard, feed, live fight
-- [ ] Tablet: QR and round state
+- [x] Harness: real Go server + Vite proxy, `npm run e2e:real`
+- [x] Admin: login, short settings, start game
+- [x] Player: register, fight via the tablet link, win, capture, email, profile
+- [x] Second player loses, death result
+- [x] Display: leaderboard, feed, live fight
+- [x] Tablet: QR and round state
 - [ ] Restart on the same DB, dropped server mid-fight, offline banner and recovery
 - [ ] Bugs found, fixed with tests
 - [ ] CI job (only if headless without extra setup)
