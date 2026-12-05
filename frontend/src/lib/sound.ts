@@ -1,0 +1,232 @@
+/**
+ * Short sound effects made with the Web Audio API: there are no audio files to download.
+ *
+ * Phones refuse to make sound before the player has touched the page, so the audio context is
+ * made inside the first tap or key press and not before. Anything asked for earlier is dropped,
+ * and so is everything where the browser has no `AudioContext`. The setting is saved as `bb.sound`.
+ * Sound never carries information that is not also on the screen.
+ */
+
+export type SoundName = 'correct' | 'wrong' | 'crit' | 'bossHit' | 'death' | 'victory' | 'tick'
+
+/** A pitched beep: `from` Hz, sliding to `to` Hz if given. Times are seconds after the start. */
+interface Tone {
+  at: number
+  duration: number
+  from: number
+  to?: number
+  type: OscillatorType
+  volume: number
+}
+
+/** A burst of noise, for impacts. */
+interface Noise {
+  at: number
+  duration: number
+  volume: number
+}
+
+interface Voice {
+  tones: Tone[]
+  noises?: Noise[]
+}
+
+const NOTE = { c5: 523.25, e5: 659.25, g5: 783.99, a5: 880, c6: 1046.5, e6: 1318.5 }
+
+const VOICES: Record<SoundName, Voice> = {
+  correct: {
+    tones: [
+      { at: 0, duration: 0.09, from: NOTE.e5, type: 'square', volume: 0.5 },
+      { at: 0.08, duration: 0.14, from: NOTE.a5, type: 'square', volume: 0.5 },
+    ],
+  },
+  wrong: {
+    tones: [
+      { at: 0, duration: 0.28, from: 220, to: 110, type: 'sawtooth', volume: 0.6 },
+      { at: 0.04, duration: 0.24, from: 207, to: 98, type: 'square', volume: 0.3 },
+    ],
+  },
+  crit: {
+    tones: [
+      { at: 0, duration: 0.07, from: NOTE.c5, type: 'square', volume: 0.5 },
+      { at: 0.06, duration: 0.07, from: NOTE.e5, type: 'square', volume: 0.5 },
+      { at: 0.12, duration: 0.07, from: NOTE.g5, type: 'square', volume: 0.5 },
+      { at: 0.18, duration: 0.22, from: NOTE.e6, type: 'triangle', volume: 0.7 },
+    ],
+    noises: [{ at: 0.18, duration: 0.08, volume: 0.4 }],
+  },
+  bossHit: {
+    tones: [{ at: 0, duration: 0.16, from: 170, to: 55, type: 'sine', volume: 0.9 }],
+    noises: [{ at: 0, duration: 0.07, volume: 0.5 }],
+  },
+  death: {
+    tones: [
+      { at: 0, duration: 0.8, from: 392, to: 70, type: 'sawtooth', volume: 0.5 },
+      { at: 0.05, duration: 0.7, from: 311, to: 55, type: 'square', volume: 0.3 },
+    ],
+  },
+  victory: {
+    tones: [
+      { at: 0, duration: 0.12, from: NOTE.c5, type: 'square', volume: 0.5 },
+      { at: 0.12, duration: 0.12, from: NOTE.e5, type: 'square', volume: 0.5 },
+      { at: 0.24, duration: 0.12, from: NOTE.g5, type: 'square', volume: 0.5 },
+      { at: 0.36, duration: 0.45, from: NOTE.c6, type: 'triangle', volume: 0.8 },
+    ],
+  },
+  tick: {
+    tones: [{ at: 0, duration: 0.05, from: NOTE.a5, type: 'sine', volume: 0.6 }],
+  },
+}
+
+/** The loudness of everything, low: this is a phone held in a crowded hall. */
+const MASTER_VOLUME = 0.18
+
+/** The same sound is not started twice within this time, so a burst of events is not a screech. */
+const MIN_GAP_SECONDS = 0.05
+
+export const SOUND_KEY = 'bb.sound'
+
+type AudioContextConstructor = typeof AudioContext
+
+function audioConstructor(): AudioContextConstructor | null {
+  if (typeof window === 'undefined') return null
+  const withPrefix = window as typeof window & { webkitAudioContext?: AudioContextConstructor }
+  return window.AudioContext ?? withPrefix.webkitAudioContext ?? null
+}
+
+function readMuted(): boolean {
+  try {
+    return window.localStorage.getItem(SOUND_KEY) === 'off'
+  } catch {
+    return false
+  }
+}
+
+let muted = typeof window === 'undefined' ? false : readMuted()
+let touched = false
+let context: AudioContext | null = null
+let master: GainNode | null = null
+let noise: AudioBuffer | null = null
+const lastStarted = new Map<SoundName, number>()
+const listeners = new Set<() => void>()
+
+/** Makes the audio context. Only called from a gesture, or after one. */
+function ensureContext(): AudioContext | null {
+  if (context) return context
+  const Context = audioConstructor()
+  if (!Context) return null
+  try {
+    context = new Context()
+    master = context.createGain()
+    master.gain.value = MASTER_VOLUME
+    master.connect(context.destination)
+  } catch {
+    context = null
+    master = null
+  }
+  return context
+}
+
+function wake(): AudioContext | null {
+  const ready = ensureContext()
+  // A phone suspends the context when the page is hidden or a call comes in.
+  if (ready && ready.state !== 'running') ready.resume().catch(() => {})
+  return ready
+}
+
+/** Every gesture counts, not only the first: a phone may suspend the context again, and only a gesture can wake it. */
+function onGesture(): void {
+  touched = true
+  if (!muted) wake()
+}
+
+const GESTURES = ['pointerdown', 'touchend', 'keydown', 'click'] as const
+
+if (typeof document !== 'undefined') {
+  for (const type of GESTURES) document.addEventListener(type, onGesture, { capture: true, passive: true })
+}
+
+function noiseBuffer(ready: AudioContext): AudioBuffer {
+  if (noise) return noise
+  const length = Math.floor(ready.sampleRate * 0.2)
+  noise = ready.createBuffer(1, length, ready.sampleRate)
+  const data = noise.getChannelData(0)
+  for (let index = 0; index < length; index++) data[index] = Math.random() * 2 - 1
+  return noise
+}
+
+/** Fades a source in and out so it does not click, and plays it. */
+function envelope(ready: AudioContext, output: GainNode, source: AudioScheduledSourceNode, start: number, duration: number, volume: number): void {
+  const gain = ready.createGain()
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.linearRampToValueAtTime(volume, start + 0.008)
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+  source.connect(gain)
+  gain.connect(output)
+  source.start(start)
+  source.stop(start + duration + 0.02)
+}
+
+/** Plays a sound now, if the player has touched the page and has not muted. Never throws. */
+export function playSound(name: SoundName): void {
+  if (muted || !touched) return
+  if (typeof document !== 'undefined' && document.hidden) return
+  try {
+    const ready = wake()
+    if (!ready || !master) return
+    const now = ready.currentTime
+    const previous = lastStarted.get(name)
+    if (previous !== undefined && now - previous < MIN_GAP_SECONDS) return
+    lastStarted.set(name, now)
+
+    const voice = VOICES[name]
+    for (const tone of voice.tones) {
+      const oscillator = ready.createOscillator()
+      oscillator.type = tone.type
+      const start = now + tone.at
+      oscillator.frequency.setValueAtTime(tone.from, start)
+      if (tone.to !== undefined) oscillator.frequency.exponentialRampToValueAtTime(tone.to, start + tone.duration)
+      envelope(ready, master, oscillator, start, tone.duration, tone.volume)
+    }
+    for (const burst of voice.noises ?? []) {
+      const source = ready.createBufferSource()
+      source.buffer = noiseBuffer(ready)
+      envelope(ready, master, source, now + burst.at, burst.duration, burst.volume)
+    }
+  } catch {
+    // Sound is a bonus: a browser that fails here just stays quiet.
+  }
+}
+
+export function isMuted(): boolean {
+  return muted
+}
+
+/** Whether this browser can make sound at all. A toggle is pointless where it cannot. */
+export function soundSupported(): boolean {
+  return audioConstructor() !== null
+}
+
+export function subscribeSound(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+/** Turns sound off or on, and remembers it. Turning it on is a tap, so it also wakes the audio. */
+export function setMuted(next: boolean): void {
+  if (next === muted) return
+  muted = next
+  try {
+    window.localStorage.setItem(SOUND_KEY, next ? 'off' : 'on')
+  } catch {
+    // Not saved: the choice holds until the page closes.
+  }
+  if (!next) {
+    touched = true
+    wake()
+    playSound('tick')
+  }
+  for (const listener of listeners) listener()
+}

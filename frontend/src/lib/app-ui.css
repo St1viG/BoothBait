@@ -96,3 +96,15 @@
 .app-points--loss {
   color: var(--bb-color-danger);
 }
+
+/* The sound button: a square icon button. */
+.app-sound {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.app-sound-row {
+  display: flex;
+  justify-content: flex-end;
+}
