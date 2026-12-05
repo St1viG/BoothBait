@@ -64,6 +64,7 @@ Why this split:
 | BE10. Leaderboard and prizes | dejooo23 | in progress | `backend/internal/game/leaderboard*.go` |
 | BE11a. Venue and settings state | dejooo23 | in progress | `backend/internal/venue/` |
 | BE2. Persistence: save and load all game state | dejooo23 | in progress | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
+| BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
 
 ## Points
 
@@ -350,6 +351,7 @@ The state BE11 edits and the other services read: the settings and the POIs. No 
 - [ ] Compile-time checks against the interfaces of `game`, `qr` and `player`
 - [ ] Tests
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
 ### BE2
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
@@ -361,3 +363,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Decisions: rounds at a restart and passive points for the time the server was down, in `docs/FINDINGS.md`
 - [ ] Tests: round trips, empty database, concurrency, rollback, migration, saver with a fake clock, restart, backup
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
+
+### BE8
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Start, pause and resume; resuming clears flags and cooldowns and keeps points
+- [x] Flag reset on its interval
+- [x] Scheduled times of peace and game end, with the cutoff before them
+- [x] Passive points paid while the game runs, and not while it is paused or over

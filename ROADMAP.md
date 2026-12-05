@@ -2,12 +2,12 @@
 
 Planned work, split so the three team members, and several Air agents for each of them, can work at the same time. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
-## Where things stand (2026-12-05, `main` at `436dfe1`)
+## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1, BE3 to BE7 and BE9; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **Done:** C1; BE1 and BE3 to BE9; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
 - **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Ready to start, unclaimed:** BE2, BE8 and BE10 to BE12. The tasks they need are done.
-- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for BE8, the unowned work listed under the BE tasks and an HTTPS address for the phones.
+- **Ready to start, unclaimed:** BE2 and BE10 to BE12. The tasks they need are done.
+- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
 
@@ -64,13 +64,13 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start (done) | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out (done) | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
-| BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused | BE7 | `internal/game/clock*.go` |
+| BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused (done) | BE7 | `internal/game/clock*.go` |
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
 
-BE2, BE8 and BE10 to BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
+BE2 and BE10 to BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
 
 No task owns these yet:
 
@@ -113,7 +113,7 @@ The art style is not made yet; St1viG makes it later. DA6 shipped placeholders t
 Starts when a track's tasks are done, and switches the frontend from the mock to the real backend.
 
 - [ ] **I1. Full round end to end** (all): booth registration, scan at a POI, solo and group fights, capture, cooldown, on real phones.
-- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (I2-DA, the admin side, is done; the rest waits for BE8, BE11 and BE12)
+- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (I2-DA, the admin side, is done; the rest waits for BE11, BE12 and the clock plugged into the server)
 - [ ] **I3. Display end to end** (DA): feed, leaderboard and live fight on a big screen during real fights. (I3-DA, the part without the backend, is done; the rest waits for BE1, BE6 and BE12)
 - [ ] **I4. Restart and reconnect** (BE, FE): restart the server mid-game, drop a phone's connection mid-fight. (The player-app side is done against the mock, dejooo23; the real server and real phones are still to try.)
 - [ ] **I5. Balance** (all): health, damage, escalation and points, so a round takes about a minute and a fast player can still beat a holder.
@@ -139,10 +139,6 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 | Question | Blocks |
 |---|---|
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
-| Do flags earn passive points for the time the server was down? | BE2, BE8 |
-| Does the reset clock restart after a pause or "reset map"? | BE8 |
-| What does resuming by hand do during a scheduled time of peace? | BE8 |
-| Can an admin end the game by hand? | BE8, BE10, BE11 |
 | Prizes: ties, one player winning two places, and whether leaderboard time counts during a pause | BE10 |
 | What happens to the points and flags of a player who never gives an email? | BE10 |
 | Does our booth have a capturable flag? | E2 |

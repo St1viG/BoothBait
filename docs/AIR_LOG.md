@@ -186,3 +186,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** implement BE9 (QR codes and tablet pairing) in a new git worktree, asking the questions needed, with tests, and open a pull request.
 - **Result:** `backend/internal/qr/` with signed rotating codes, the fixed booth code, tablet pairing and the tablet snapshot, `QR_SECRET` in the server config and the deployment files, on branch `feat/be9-qr-tokens` in worktree `.claude/worktrees/be9-qr`.
 - **Review:** St1viG decided on a fixed booth code and a secret from the environment, and added the tablet snapshot to the task. The pull request is not reviewed yet.
+
+### 2026-12-05, BE8, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the game clock: flag reset, pause and resume, times of peace, the game end and passive points, in its own git worktree, with tests and a pull request.
+- **Result:** `game.Clock` in `backend/internal/game/clock*.go`, the gate of BE6's rounds and publishing through BE1's hub, with schedule tests on a fake clock and a race test of admin against players, on branch `feat/be8-game-clock`. One field added to `model.GameRecord`. Not wired into the server.
+- **Review:** St1viG decided the four open rules: the reset clock restarts, downtime earns nothing, resuming ends a time of peace early, and the game ends by schedule only and can be reopened. A test caught a skipped fight cutoff, and re-reading the early resume showed it would have ignored a time of peace scheduled right after; both were fixed. The code is not reviewed yet.

@@ -32,7 +32,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Each player moves through the questions at their own pace (in progress): round logic ready, not yet served by the running server
 - [ ] A wrong or missed answer resets the stacks (in progress): round logic ready, not yet served by the running server
 - [ ] One fight at a time per player (in progress): round logic ready, not yet served by the running server
-- [ ] No new fights in the last minutes before a scheduled time of peace or game end
+- [ ] No new fights in the last minutes before a scheduled time of peace or game end (in progress): game clock ready, not yet served by the running server
 - [ ] Fights running at a pause, flag reset or game end are cancelled, with no points or cooldown (in progress): round logic ready, not yet served by the running server
 - [ ] Fight time measured by the server from round start to the killing answer (in progress): round logic ready, not yet served by the running server
 - [ ] Group fight ends at the first kill; players still in it get 0 points (in progress): round logic ready, not yet served by the running server
@@ -50,7 +50,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Capturing a flag awards fixed points (in progress): round logic ready, not yet served by the running server
 - [ ] Owned flags earn passive points that decay to a floor (in progress)
 - [ ] Flag holder cannot fight for their own flag (in progress): round logic ready, not yet served by the running server
-- [ ] All flags and cooldowns reset every 2 hours, keeping player points
+- [ ] All flags and cooldowns reset every 2 hours, keeping player points (in progress): game clock ready, not yet served by the running server
 - [ ] Hot zones that adjust rewards by flag popularity (experimental)
 
 ## Venue display and admin ([details](features/display-and-admin.md))
@@ -61,9 +61,9 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] One-click start, pause and reset (in progress): buttons in the admin panel
 - [ ] Admin panel protected by a shared password (in progress): login form, session kept per browser tab
 - [ ] Two resets: reset map (keeps points) and wipe game (in progress): wipe needs the word WIPE typed
-- [ ] No fights and no passive points during a pause
-- [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points
-- [ ] Time of peace, scheduled in advance, which works the same as a pause
+- [ ] No fights and no passive points during a pause (in progress): game clock ready, not yet served by the running server
+- [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points (in progress): game clock ready, not yet served by the running server
+- [ ] Time of peace, scheduled in advance, which works the same as a pause (in progress): game clock ready, not yet served by the running server
 - [ ] Live stats in the admin panel: players, fights and captures per POI (in progress): refreshed every 5 s
 - [ ] Prizes for the players who held each leaderboard place the longest
 

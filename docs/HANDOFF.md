@@ -264,3 +264,14 @@
 - For BE11: the pairing code endpoint is `Tablets.NewPairingCode`, `AdminPOI.tabletPaired` is `Tablets.Paired`, `boothUrl` is `Codes.BoothURL`, and deleting a POI needs `Tablets.Unpair` and `Hub.RevokeTablet`. Wipe leaves pairings alone.
 - For BE2: save `Tablets.TokenHash(poi)` as each `POIRecord.TabletTokenHash`. The signing secret is not saved.
 - For dejooo23 (E1): `QR_SECRET` is now in `deploy/.env.example`, the compose file and `docs/DEPLOY.md`. Anyone with an existing `deploy/.env` has to add it.
+
+## 2026-12-05 (BE8, game clock)
+
+- BE8 is done on branch `feat/be8-game-clock`, which goes into `main` through a pull request. `game.Clock` in `backend/internal/game/clock*.go` runs the game: start, pause, resume, end, times of peace, the cutoff, the flag reset and passive points.
+- For whoever wires the server: build `game.NewClock(deps, hub, savedState)` instead of `NewRounds`, and take the rounds from `Clock.Rounds()`. The clock is their `Gate`, so only `Codes`, `Venue`, `Names` (BE3's registry), `Settings` and the questions are left. This replaces BE6's note on `Gate` and `NewLedger`.
+- For BE11: use `Start`, `Pause`, `Resume`, `ResetMap` and `Wipe` of the clock, not those of the rounds; errors are `invalid_state`. Call `SettingsChanged` after every change of the settings, or the schedule does not apply. A wipe is also `player.Registry.Wipe` and then `Hub.RevokePlayers`.
+- For BE2: save `Clock.Record()`, with the scores, flags, cooldowns and fight history from the rounds, and pass the `State` back to `NewClock`.
+- For BE9 and the tablet snapshot: `Clock.Refusal(time.Now())` says whether anyone may scan, so whether to show a code. Tablets are refreshed when that changes.
+- For BE12: `Clock.Game()` is the game of the display snapshot. The clock sends no feed events.
+- For BE10: whether leaderboard time counts during a pause is still open.
+- For Mihailo Mitrovic (DA3, I2): "reset map" restarts the flag reset clock, and Resume during a time of peace skips it.
