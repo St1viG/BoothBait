@@ -130,7 +130,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
 - [x] Round forming: countdown and player count
 - [x] Round in progress, paused and not started states
-- [ ] Route `/tablet`
+- [x] Route `/tablet`
 - [ ] Tests
 
 ### DA4
