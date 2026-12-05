@@ -180,3 +180,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the round lifecycle: join window, refused scans, fights, deaths, leaving, the first kill and cancellation, in its own git worktree, with tests and a pull request.
 - **Result:** `game.Rounds` in `backend/internal/game/round*.go`, built on BE4, BE5 and BE7 and fitting BE1's `api.Rounds` and WebSocket hub, with timer tests on a fake clock (`testing/synctest`), on branch `feat/be6-round-lifecycle`. Not wired into the server, which waits for BE3, BE8, BE9 and the settings and POIs.
 - **Review:** St1viG chose this task after BE7, asked for first, turned out to be merged already, and decided the two open rules: the first handled of two equal kills wins, and a restart forgets open rounds. The code is not reviewed yet.
+
+### 2026-12-05, BE8, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the game clock: flag reset, pause and resume, times of peace, the game end and passive points, in its own git worktree, with tests and a pull request.
+- **Result:** `game.Clock` in `backend/internal/game/clock*.go`, the gate of BE6's rounds and publishing through BE1's hub, with schedule tests on a fake clock and a race test of admin against players, on branch `feat/be8-game-clock`. One field added to `model.GameRecord`. Not wired into the server.
+- **Review:** St1viG decided the four open rules: the reset clock restarts, downtime earns nothing, resuming ends a time of peace early, and the game ends by schedule only and can be reopened. A test caught a skipped fight cutoff, and re-reading the early resume showed it would have ignored a time of peace scheduled right after; both were fixed. The code is not reviewed yet.

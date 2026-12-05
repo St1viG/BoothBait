@@ -427,3 +427,17 @@ The registration form time was measured on the build before the mock moved out o
 - **Every call applies what has fallen due before anything else.** A late timer cannot let a kill beat a question that had already run out.
 - **Answering during the join window is `question_closed`,** as in the player app's mock, which answers one of its questions to St1viG.
 - **A cancelled running fight is in the history with outcome `cancelled`.** Whether it counts as the first fight for `needsEmail` stays open.
+
+## Decisions (2026-12-05, BE8, game clock)
+
+- **The flag reset counts a full interval again after a resume or "reset map"** (decided by St1viG), so a freshly cleared map is not cleared again minutes later. Starting the game, reopening it and changing the interval count anew too.
+- **Flags earn nothing for the time the server was down** (decided by St1viG). A crash or a night switched off pays nobody.
+- **Resuming during a time of peace ends it early** (decided by St1viG). Nothing scheduled applies before the skipped one was to end; what is scheduled beyond that, added or lengthened later, still does. The end skipped to is saved (`GameRecord.PeaceSkippedUntil`).
+- **The game ends at its scheduled end only, and can be reopened** (decided by St1viG). To end it by hand, an admin sets the end to now. Moving the end later or removing it runs the game again with scores and flags kept, so a mistyped end loses nothing.
+- **A pause by hand lasts until an admin resumes,** even past a time of peace. Windows that touch are one time of peace.
+- **Passive points are paid every 10 seconds** while the game runs, and up to the instant it stops.
+- **After a restart, a flag reset that fell due happens once.** A time of peace that began and ended entirely while the server was down has no effect, as nothing says when the server stopped; after a long stop the flag reset is due anyway.
+
+## Gotchas (2026-12-05, BE8)
+
+- **Something that is due only while its instant is still ahead must be handled before anything else at that instant.** The start of the fight cutoff was skipped when it fell on the same instant as a passive payment.

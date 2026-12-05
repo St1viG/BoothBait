@@ -180,11 +180,15 @@ All but the login need an admin token.
 
 | Action | Effect |
 |---|---|
-| `start` | From not started to running |
+| `start` | From not started to running, or to paused during a time of peace. `invalid_state` if `schedule.gameEndAt` has passed |
 | `pause` | From running to paused. Running fights are cancelled |
-| `resume` | From paused to running. All flags are removed and all cooldowns cleared; points stay |
+| `resume` | From paused to running. All flags are removed and all cooldowns cleared; points stay. A time of peace that is on is skipped, up to when it was to end |
 | `reset-map` | Removes all flags and clears all cooldowns; points stay. Running fights are cancelled |
 | `wipe` | `{"confirm": "WIPE"}`. Cancels fights and deletes players, points and history. Settings, POIs, pools and tablet pairings stay, and the game is not started |
+
+- The flag reset counts a full `rounds.flagResetIntervalMs` from the start, a resume, "reset map", a reopened game or a change of the interval.
+- The game ends at `schedule.gameEndAt` only, so an admin ends it by hand by setting that to now. If the end is moved later or removed, the game runs again, with scores and flags kept.
+- Flags earn passive points only while the game is running and the server is up.
 
 ## WebSocket
 
@@ -280,9 +284,6 @@ The contract fits either answer to each of these. Do not pick one in code withou
 |---|---|
 | Is the booth's code fixed or refreshing? | The code is opaque; a fixed one never gives `code_expired` |
 | Does the booth have a flag? | `capturable`; without one a win is `no_flag` |
-| Does the reset clock restart after a pause or "reset map"? | `Game.nextFlagResetAt` |
-| Can an admin end the game by hand? | It would add an admin endpoint |
-| What does resuming by hand do during a scheduled time of peace? | `POST /api/admin/game/resume` |
 | Which fight is streamed? | `DisplaySnapshot.featuredRoundId` may be null |
 | Are questions also about IDE features? | `PoolQuestion.topic` |
 | Who gets a prize on a tie, or for two places? | `PrizePlace.winnerIds` |

@@ -255,3 +255,14 @@
 - For BE12: `Open` and `POI` give a display its rounds, questions and flags. `Rounds` sends no feed events, so BE12 needs to add a hook for them in `round*.go`.
 - Nobody owns building the player and tablet snapshots (`PlayerViews`, `TabletViews`) yet.
 - For dejooo23 (I4): a restart forgets open rounds, so the first snapshot after it has no round and `lastResult` is null.
+
+## 2026-12-05 (BE8, game clock)
+
+- BE8 is done on branch `feat/be8-game-clock`, which goes into `main` through a pull request. `game.Clock` in `backend/internal/game/clock*.go` runs the game: start, pause, resume, end, times of peace, the cutoff, the flag reset and passive points.
+- For whoever wires the server: build `game.NewClock(deps, hub, savedState)` instead of `NewRounds`, and take the rounds from `Clock.Rounds()`. The clock is their `Gate`, so only `Codes`, `Venue`, `Names` (BE3's registry), `Settings` and the questions are left. This replaces BE6's note on `Gate` and `NewLedger`.
+- For BE11: use `Start`, `Pause`, `Resume`, `ResetMap` and `Wipe` of the clock, not those of the rounds; errors are `invalid_state`. Call `SettingsChanged` after every change of the settings, or the schedule does not apply. A wipe is also `player.Registry.Wipe` and then `Hub.RevokePlayers`.
+- For BE2: save `Clock.Record()`, with the scores, flags, cooldowns and fight history from the rounds, and pass the `State` back to `NewClock`.
+- For BE9 and the tablet snapshot: `Clock.Refusal(time.Now())` says whether anyone may scan, so whether to show a code. Tablets are refreshed when that changes.
+- For BE12: `Clock.Game()` is the game of the display snapshot. The clock sends no feed events.
+- For BE10: whether leaderboard time counts during a pause is still open.
+- For Mihailo Mitrovic (DA3, I2): "reset map" restarts the flag reset clock, and Resume during a time of peace skips it.

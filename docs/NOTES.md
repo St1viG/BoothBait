@@ -23,7 +23,7 @@ Run once BE8 (clock), BE11 (admin API) and BE12 (`GET /api/display`, which the G
 2. **Start.** Not started → Start: the Game tab shows Running and the next flag reset; a phone can now fight.
 3. **Pause.** During a fight → Pause: the fight ends as cancelled on the phone (no points, no cooldown), the display shows the pause, scans answer "paused", and no passive points are earned while paused.
 4. **Resume.** All flags are gone and all cooldowns cleared on phones and the map; points are unchanged.
-5. **Reset map.** While running: flags and cooldowns cleared, points kept, running fights cancelled. Check whether the flag reset clock restarts (open question for BE8).
+5. **Reset map.** While running: flags and cooldowns cleared, points kept, running fights cancelled. The next flag reset moves to a full interval from now.
 6. **Flag reset.** Set "Flag reset every" to 0.25 h, save, and wait: flags and cooldowns clear by themselves at the time the Game tab showed.
 7. **Time of peace.** Schedule one 10 minutes ahead: fights stop being offered `Fight cutoff` minutes before it, it pauses on time, the display counts down, and it resumes on its own like a manual resume.
 8. **Game end.** Schedule it a few minutes ahead: the cutoff applies, then the game is Ended everywhere.
