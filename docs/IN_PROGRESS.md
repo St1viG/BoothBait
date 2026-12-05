@@ -33,8 +33,8 @@ Which tasks from `ROADMAP.md` are being worked on, and which files they hold. Ch
 ### C1
 
 - [x] HTTP server serving `/health` in place of the sample `main.go`
-- [ ] Vite proxy from the frontend to the backend
-- [ ] One command per side, matching `CLAUDE.md`
+- [x] Vite proxy from the frontend to the backend
+- [x] One command per side, matching `CLAUDE.md`
 
 ### DA5
 
