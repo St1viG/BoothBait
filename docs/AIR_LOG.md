@@ -168,3 +168,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** implement BE3 (players) in a new git worktree, asking the questions needed, with tests, and open a pull request.
 - **Result:** `backend/internal/player/`, a registry and the service behind BE1's `Players` interface, on branch `feat/be3-players` in worktree `.claude/worktrees/be3-players`.
 - **Review:** St1viG chose the scope and decided on registration at any time, unverified emails and cancelled fights counting. The pull request is not reviewed yet.
+
+### 2026-12-05, I2-DA, Claude (Opus 5.5) in Air
+
+- **Task:** the admin side of I2 before BE8 and BE11: click through every admin tab in a real browser, check the panel against BE1's admin routes, and write the test plan for the real backend.
+- **Result:** branch `feat/i2-admin`: 10 Playwright tests in `frontend/e2e/admin.e2e.ts`, two fixes they found (select labels, prize standings after a save), and the plan in `docs/NOTES.md`.
+- **Review:** not reviewed yet.
