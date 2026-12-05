@@ -96,3 +96,9 @@
 - Not checked yet: the screens on a real phone and against the real backend (I1), and the art: the sprites are St1viG's placeholders and the UI is the DA6 kit.
 - Open questions this app had to answer for now (see `docs/API.md` "Not decided yet"): leaving during the join window shows "cost nothing"; the answer is not revealed in the UI even if `correctChoice` arrives; the booth code expiring while a name is typed shows "scan again".
 
+## 2026-12-05 (FE-QA: contract conformance)
+
+- The client and the mock are now tested against the contract: `frontend/src/api/contract.test.ts` (every response and message against the types generated from the Go model, the error table and the scan table of `docs/API.md`), `client.http.test.ts` (the REST client against a local HTTP server, every route once) and `mock/content.test.ts` (mock settings against `DefaultConfig()`). The client needed no change; the mock had seven deviations, fixed (display snapshot and feed, `question_closed` during the join window, `retryAt` of a manual pause, shared ranks, name length in code points).
+- For St1viG (C0), not decided in `docs/API.md`: does "1 to 20 characters" count code points, UTF-16 units or graphemes (the app counts code points)? Which error wins when a question is closed and the choice is bad (the mock says `question_closed`)? Is answering during the join window `question_closed` (mock) or `not_in_round`? Do equal scores share a rank on the leaderboard as they do in `Profile.rank` (mock: yes)? A manual pause gives `retryAt` null (mock: yes)? The Go server must always send an `APIError` body: a 403, 409 or 410 without one reads as `internal` in the client.
+- Limits of the mock: it never raises `bad_request`, `internal`, `too_many_requests` or `invalid_state`, sends no `tablet.snapshot`, and reaches `not_started`, `ended`, `unavailable` and `closing_soon` only through the `x-*` scan codes.
+
