@@ -44,6 +44,7 @@ Why this split:
 | FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
 | DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
 | DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 
 ## Points
 
@@ -144,3 +145,14 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] WebStorm (`webstorm`)
 - [ ] Every pool reviewed
 - [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+
+### DA2
+
+- [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
+- [ ] Leaderboard
+- [ ] Venue map with POIs, bosses, flag holders and running rounds
+- [ ] Message feed
+- [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
+- [ ] Game status: paused, time of peace, next flag reset, live stats
+- [ ] Route `/display`
+- [ ] Tests
