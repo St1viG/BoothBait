@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { describeError } from '../api/index.ts'
 import { Button, Panel } from '../components/ui/index.ts'
+import { describeScanError } from '../features/scan/index.ts'
 import { useGameActions } from '../store/index.ts'
 import { navigate } from './router.ts'
 
@@ -22,7 +22,7 @@ export function ScanEntry({ code }: { code: string | null }) {
     actions.acknowledgeResult()
     actions.scan(code).then(
       () => navigate('/', { replace: true }),
-      (failure: unknown) => setError(describeError(failure)),
+      (failure: unknown) => setError(describeScanError(failure)),
     )
   }, [code, actions])
 

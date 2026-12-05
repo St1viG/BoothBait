@@ -1,3 +1,4 @@
+import { describeError, isApiError } from '../../api/index.ts'
 import type { IconName } from '../../components/ui/index.ts'
 import { bossName } from '../../lib/bosses.ts'
 import type { ScanResult } from '../../types/index.ts'
@@ -89,4 +90,17 @@ export function describeScan(result: ScanResult): ScanMessage {
     case 'register':
       return message('Scanned', `Code of ${spot} accepted.`, 'check')
   }
+}
+
+/**
+ * What to tell a player whose scan failed before a fight could start. An expired code
+ * is told as it happens at a spot: the tablet's code refreshes every few seconds, so
+ * the player scanned one that had already been replaced. (The register screen has its
+ * own words, for a player who was typing a name.)
+ */
+export function describeScanError(error: unknown): string {
+  if (isApiError(error, 'code_expired')) {
+    return 'The QR code changed before the game could read it. The code on the tablet refreshes every few seconds: scan it again.'
+  }
+  return describeError(error)
 }

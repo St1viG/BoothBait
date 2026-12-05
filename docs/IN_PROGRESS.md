@@ -451,7 +451,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### POLISH-1
 
 - [x] Feed: a capture names the spot as well as the boss
-- [ ] Expired-code screen: wording that fits a normal scan and registration
+- [x] Expired-code screen: wording that fits a normal scan and registration
 - [ ] Email prompt: "Later" is kept per player across a reload
 - [ ] Offline and online events show the banner and reconnect at once (without `socket.ts`)
 - [ ] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`)
