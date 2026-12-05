@@ -20,7 +20,8 @@
 .app-input {
   min-height: 48px;
   padding: var(--bb-space-2) var(--bb-space-3);
-  border: var(--bb-border);
+  /* The theme's border is 2.5:1 against a panel; an input's edge has to reach 3:1 (WCAG 1.4.11), so it is lightened. */
+  border: 2px solid color-mix(in srgb, var(--bb-color-border), var(--bb-color-text) 20%);
   border-radius: var(--bb-radius);
   background: var(--bb-color-track);
   color: var(--bb-color-text);

@@ -257,8 +257,8 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
 - [x] Code split: battle screen, particles and sprite sheets lazy; boss sheet preloaded when the join countdown starts
 - [x] Layout shift and font loading fixed
-- [ ] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
-- [ ] Keyboard reach and accessible names for every control
+- [x] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
+- [x] Keyboard reach and accessible names for every control
 - [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
