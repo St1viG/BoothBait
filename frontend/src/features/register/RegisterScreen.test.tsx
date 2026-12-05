@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { createMockBackend } from '../../api/index.ts'
+import { createMockBackend } from '../../api/mock/server.ts'
 import { createGameStore, createMemoryStorage, GameProvider } from '../../store/index.ts'
 import { RegisterScreen } from './RegisterScreen.tsx'
 import { checkUsername } from './username.ts'

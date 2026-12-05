@@ -1,11 +1,14 @@
 import { createApiClient } from './client.ts'
-import { createMockBackend, type MockControl, type MockOptions } from './mock/server.ts'
+import { lazyBackend } from './lazyBackend.ts'
+import type { MockControl, MockOptions } from './mock/server.ts'
 import { createLiveTransport } from './socket.ts'
 import type { Backend } from './types.ts'
 
 export { createApiClient } from './client.ts'
 export { ApiError, describeError, isApiError, type ClientErrorCode } from './errors.ts'
-export { createMockBackend, MOCK_SCAN_SCENARIOS, type MockControl } from './mock/server.ts'
+// The mock itself is not exported from here: a static import would put it into every download.
+// Tests import it from './mock/server.ts'; the app loads it with `createBackend` when asked to.
+export type { MockControl } from './mock/server.ts'
 export { createLiveTransport } from './socket.ts'
 export type {
   AdminApi,
@@ -74,9 +77,13 @@ declare global {
 export function createBackend(options: { getToken: () => string | null }): Backend {
   const storage = safeStorage()
   if (shouldUseMock({ search: location.search, storage, env: import.meta.env.VITE_MOCK })) {
-    const mock = createMockBackend({ getToken: options.getToken, storage, ...mockOptionsFromSearch(location.search) })
-    window.bbMock = mock.control
-    return mock
+    const mockOptions = mockOptionsFromSearch(location.search)
+    return lazyBackend(
+      () => import('./mock/server.ts').then(({ createMockBackend }) => createMockBackend({ getToken: options.getToken, storage, ...mockOptions })),
+      (mock) => {
+        window.bbMock = mock.control
+      },
+    )
   }
   return {
     api: createApiClient({ getToken: options.getToken }),
