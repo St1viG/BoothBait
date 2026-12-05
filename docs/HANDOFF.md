@@ -41,3 +41,8 @@
 - Settled: leaving a fight is always allowed but costs the same points as dying; fight time is measured by the server from round start to the killing answer and decides both "first" and "faster than the holder"; all players in a round get the same questions in the same order.
 - Still open: ties in fight time, the escalation numbers, what the admin reset button resets, running rounds on pause or reset, when the game ends, and whether boss questions also cover IDE features.
 - Next: answer those, then fill in `ROADMAP.md`.
+
+## 2026-12-05 (roadmap)
+
+- `ROADMAP.md` is filled in: a short Phase 0 contract (C0, C1), then three tracks (backend, player app, display/admin/content) whose tasks own separate folders, so people and agents can work at once on `main`.
+- Next: whoever owns the backend does C0 first; the art tasks (DA5, DA6) can start right away. Open questions that block tasks are listed at the end of the roadmap.
