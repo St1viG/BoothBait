@@ -34,10 +34,12 @@ describe('pickScreen', () => {
     expect(name(ready())).toBe('profile')
   })
 
-  it('handles a scanned link before anything but a result', () => {
+  it('handles a scanned link before everything but the connection', () => {
     const route = { name: 'scan', code: 'abc' } as const
     expect(pickScreen(ready(), route, options)).toEqual({ name: 'scan-entry', code: 'abc' })
-    expect(name(ready({ result: fightResult() }), route)).toBe('result')
+    // A result still on the screen must not swallow a code the player has just scanned.
+    expect(name(ready({ result: fightResult() }), route)).toBe('scan-entry')
+    expect(name(ready({ result: fightResult() }))).toBe('result')
     expect(name(initialState({ token: 'tok', ackedRoundId: null, hint: null }), route)).toBe('loading')
   })
 

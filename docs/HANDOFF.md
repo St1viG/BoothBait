@@ -102,6 +102,12 @@
 - For St1viG (C0), not decided in `docs/API.md`: does "1 to 20 characters" count code points, UTF-16 units or graphemes (the app counts code points)? Which error wins when a question is closed and the choice is bad (the mock says `question_closed`)? Is answering during the join window `question_closed` (mock) or `not_in_round`? Do equal scores share a rank on the leaderboard as they do in `Profile.rank` (mock: yes)? A manual pause gives `retryAt` null (mock: yes)? The Go server must always send an `APIError` body: a 403, 409 or 410 without one reads as `internal` in the client.
 - Limits of the mock: it never raises `bad_request`, `internal`, `too_many_requests` or `invalid_state`, sends no `tablet.snapshot`, and reaches `not_started`, `ended`, `unavailable` and `closing_soon` only through the `x-*` scan codes.
 
+## 2026-12-05 (FE-QA: review of the client and store)
+
+- Fixed and tested: stale snapshots overwriting newer fight data, a rescan wiping the open question, a dead token left in place after a wipe, a tap answering the next question, two timer bugs in the WebSocket client, a screen flash before the result, and form accessibility. Commits `d0c2be4`, `3491cbd`, `a7dbad2`, `cc5f72f`, `8b8c1f5`.
+- Known and left alone: the clock offset after a device clock jump, a failed-answer error staying until the next tap, and `ScanEntry` not retrying by itself after a network failure.
+- For St1viG (BE1, BE6, C0), please settle: (1) `fight.result` follows `round.updated` (ended) and the last `answer.result` within moments, and is also sent for a cancelled fight: the `finishing` screen relies on it. (2) `Envelope.at`, `PlayerSnapshot.serverTime` and `ScanResult.serverTime` come from one clock that never goes back, even after a server restart: the stale snapshot guard relies on it. (3) Wipe should close the socket with 4401 (now the app copes through the 401 on its refresh). (4) Does a cancelled fight count as the first fight for `needsEmail`? The app sets it after any fight result and the next snapshot corrects it.
+
 ## 2026-12-05 (BE5, combat math)
 
 - BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.

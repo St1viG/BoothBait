@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { REDUCED_MOTION, useMediaQuery } from '../../hooks/useMediaQuery.ts'
 import { frameStyle, loadSheet, type SpriteSheet } from './sprites.ts'
 
 export interface SpriteProps {
@@ -26,6 +27,7 @@ interface Playback {
 /** Plays a sprite sheet. While the sheet loads, or if it cannot, only empty space is drawn: the fight does not depend on it. */
 export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label }: SpriteProps) {
   const [sheet, setSheet] = useState<SpriteSheet | null>(null)
+  const still = useMediaQuery(REDUCED_MOTION)
   const [playback, setPlayback] = useState<Playback>({ animation, playKey, current: animation, frame: 0 })
 
   // A new animation, or the same one asked for again, starts from its first frame.
@@ -44,13 +46,15 @@ export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label
     }
   }, [sheetUrl])
 
-  const clip = sheet?.animations[playback.current]
+  // With reduced motion the sprite holds the first frame of its idle pose, whatever happens in the fight.
+  const shown = still ? 'idle' : playback.current
+  const clip = sheet?.animations[shown]
   const clipFrames = clip?.frames ?? 0
   const clipFps = clip?.fps ?? 1
   const clipLoops = clip?.loop ?? true
 
   useEffect(() => {
-    if (clipFrames < 2) return
+    if (clipFrames < 2 || still) return
     const timer = setInterval(() => {
       setPlayback((previous) => {
         const last = previous.frame + 1 >= clipFrames
@@ -61,7 +65,7 @@ export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label
       })
     }, 1000 / clipFps)
     return () => clearInterval(timer)
-  }, [clipFrames, clipFps, clipLoops, playback.current])
+  }, [clipFrames, clipFps, clipLoops, playback.current, still])
 
   if (!sheet) return <div style={{ width: size, height: size }} aria-hidden="true" />
   return (
@@ -69,7 +73,7 @@ export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label
       role="img"
       aria-label={label}
       style={{
-        ...frameStyle(sheet, sheetUrl, playback.current, playback.frame, size),
+        ...frameStyle(sheet, sheetUrl, shown, still ? 0 : playback.frame, size),
         transform: flip ? 'scaleX(-1)' : undefined,
       }}
     />

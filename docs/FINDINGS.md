@@ -149,6 +149,17 @@ These replace the 1 minute round above.
 
 - **About 80% of boss questions are about the language and 20% about IDE features (`topic: ide`).** The booth is JetBrains', so some questions should show off the IDE, but most players know the language better than the shortcuts.
 
+## Decisions (2026-12-05, FE-QA: review of the player app)
+
+- **The reducer ignores a snapshot or a scan answer older than the newest fight event it has applied (`eventAt`).** The HTTP snapshot and the WebSocket messages race, and an old snapshot could bring back an ended round or a question already answered. The first snapshot is always accepted so that boot finishes.
+- **A tap answers the question it was made on.** `answer(choice, seq)` refuses a `seq` that is no longer open, so a tap that lands as the next question arrives is not sent for it.
+- **Any request answered `unauthorized` signs the player out.** After a wipe the token is dead, and it must not leave the player stuck on a screen whose requests all fail.
+- **A `finishing` screen covers the gap between the player being out of the round and `fight.result` arriving.** Without it the profile or the email prompt flashed for a moment. If the result has not come after 1.5 s the app asks the server for it again.
+
+## Gotchas (2026-12-05, FE-QA)
+
+- **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is.
+
 ## Decisions (2026-12-05, BE5, combat math)
 
 - **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.

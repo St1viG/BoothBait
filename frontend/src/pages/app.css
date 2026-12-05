@@ -7,7 +7,15 @@
   max-width: 30rem;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: var(--bb-space-3);
+  /* On a notched phone (or one turned sideways) the content stays clear of the cut-outs. */
+  padding: max(var(--bb-space-3), env(safe-area-inset-top)) max(var(--bb-space-3), env(safe-area-inset-right))
+    max(var(--bb-space-3), env(safe-area-inset-bottom)) max(var(--bb-space-3), env(safe-area-inset-left));
+}
+
+/* Focus is moved here and to headings when the screen changes; that is not a place to show a ring. */
+.app:focus,
+.app [tabindex='-1']:focus {
+  outline: none;
 }
 
 .app__title {
@@ -34,10 +42,25 @@
 }
 
 .app__banner {
-  margin: calc(var(--bb-space-3) * -1) calc(var(--bb-space-3) * -1) 0;
-  padding: var(--bb-space-2) var(--bb-space-3);
+  /* Reaches the screen's side edges and top, undoing the padding of .app. */
+  margin: calc(max(var(--bb-space-3), env(safe-area-inset-top)) * -1) calc(max(var(--bb-space-3), env(safe-area-inset-right)) * -1) 0
+    calc(max(var(--bb-space-3), env(safe-area-inset-left)) * -1);
+  padding: calc(var(--bb-space-2) + max(0px, env(safe-area-inset-top) - var(--bb-space-3))) var(--bb-space-3) var(--bb-space-2);
   background: var(--bb-color-warning);
   color: var(--bb-color-on-fill);
   font-size: 0.875rem;
   text-align: center;
+}
+
+/* A lost connection comes and goes during a fight: it floats, so the answers do not jump under a thumb. */
+.app__banner[data-floating='true'] {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: calc(var(--bb-space-2) + env(safe-area-inset-top)) max(var(--bb-space-3), env(safe-area-inset-right))
+    var(--bb-space-2) max(var(--bb-space-3), env(safe-area-inset-left));
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
 }
