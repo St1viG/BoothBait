@@ -369,3 +369,12 @@
 - To try the fights alone: `cd frontend && npm run dev`, then open `http://localhost:5173/?test=1`. No backend needed. "Leave test mode" or `?test=0` goes back. `window.bbMock.correctChoice()` in the console tells the right answer.
 - It is in `frontend/src/features/test/`; the mock options behind it (`player`, `unlimited`, `questions`) are described in `src/api/mock/README.md`.
 - It does not exist in a production build. Playing against the real Go server without limits would need a server switch; nobody has that task.
+
+## 2026-12-05 (TITLE-MENU)
+
+- Done on branch `feat/title-menu`: the title menu is the home screen of the player app, with a placeholder map behind START (`frontend/src/features/menu/`). Next for the map: replace `MapScreen.tsx`.
+- **It collides with the QR scanner (pull request #25).** Both edit `pages/router.ts`, `screens.ts`, `AppScreen.tsx` and their tests, and the scanner adds its button to `WelcomeScreen.tsx`, which this branch deletes. Whoever merges second moves `ScanButton` to the menu or the map screen and adds `scanner` to the routes (in `pickScreen` it stays before the scan refusals). The scanner's browser tests may expect the welcome page.
+- **It shares Silkscreen with UI-FIGHT** (the boss fight screen). `fonts.css`, the font files and the font tests were made the same on both; expect a one-line conflict in `public/assets/fonts/README.md`.
+- Two sessions running `npm run e2e` at once share port 5198, and the second one silently tests the first one's code (`reuseExistingServer`). Run yours on another port when someone else is testing.
+- A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.
+- Not tried on a real phone: safe areas on a notched screen, the GIF on mobile data, the browser bars changing the height.

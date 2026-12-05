@@ -1,5 +1,6 @@
 import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import '../../lib/app-ui.css'
+import { navigate } from '../../pages/router.ts'
 import { useGame } from '../../store/index.ts'
 import { EmailForm } from './EmailForm.tsx'
 
@@ -17,7 +18,8 @@ export function EmailScreen({ onSkip }: { onSkip: () => void }) {
       >
         <div className="app__stack">
           <p className="app__lead">Leave your email so we can reach you if you win a prize at the end of the event.</p>
-          <EmailForm />
+          {/* The profile says that the address was saved. */}
+          <EmailForm onSaved={() => navigate('/profile', { replace: true })} />
         </div>
       </Panel>
       <Button variant="secondary" block onClick={onSkip}>

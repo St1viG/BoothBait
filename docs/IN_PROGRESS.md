@@ -74,6 +74,7 @@ Why this split:
 | BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | stopped (not fixed) | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
 | POLISH-1. Four small player-facing fixes | dejooo23 | done | `backend/internal/game/feed*.go`, `frontend/src/features/scan/`, `frontend/src/features/profile/`, `frontend/src/store/persist.ts`, `frontend/src/store/state.ts`, `frontend/src/store/gameStore.ts` (the email prompt and the network events), `frontend/src/store/wake.ts`, `frontend/src/App.tsx`, `frontend/src/pages/ScanEntry.tsx` |
 | TEST-MODE. Browser-only test mode: no sign-up, no limits, dev server only | St1viG | done | `frontend/src/features/test/`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AppScreen.tsx`, `frontend/src/api/mock/`, `frontend/src/api/lazyBackend.test.ts`, `frontend/src/features/result/`, `frontend/e2e/testmode.e2e.ts`, `frontend/e2e/README.md`, `docs/` notes |
+| TITLE-MENU. Title menu as the home screen of the phone app | St1viG | done | `frontend/src/features/menu/`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/features/profile/EmailScreen.tsx`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a leaderboard request), `frontend/src/assets/ui/fonts.css`, `frontend/public/assets/backgrounds/`, `frontend/public/assets/fonts/`, `frontend/e2e/`, `frontend/e2e-real/`, `frontend/tests/`, `frontend/src/store/gameStore.restart.test.ts`, `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -464,3 +465,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Mock calls IntelliJ IDEA `intellij-idea`, as the contract and the sprites do
 - [x] Unit and browser tests
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`
+
+### TITLE-MENU
+
+- [x] Title menu from the design mockup, fitted to phone screens
+- [x] START (placeholder map), How to play and Leaderboard screens, and a way to the profile
+- [x] Unit and browser tests
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)

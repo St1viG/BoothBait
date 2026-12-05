@@ -8,7 +8,7 @@ import { useGameActions, useGameState } from './store/index.ts'
 
 /**
  * The player's phone app. Which screen shows follows from the game state; see `pages/screens.ts`.
- * `home` takes the place of the profile screen, which is how test mode gets its menu.
+ * `home` takes the place of the title menu, which is how test mode gets its own menu.
  */
 function App({ home }: { home?: ReactNode }) {
   const state = useGameState()
@@ -20,10 +20,12 @@ function App({ home }: { home?: ReactNode }) {
   // While a screen's code downloads, the placeholder is the screen; focus moves again once the real one is there.
   const [pending, setPending] = useState(false)
   const root = useRef<HTMLElement>(null)
+  // The title menu is a picture that reaches the edges of the screen; every other screen is a padded column.
+  const fullBleed = screen.name === 'menu' && !home
   useScreenFocus(root, focusKey(screen, pending), screen.name !== 'battle')
 
   return (
-    <main className="bb-root app" ref={root}>
+    <main className={fullBleed ? 'bb-root app app--menu' : 'bb-root app'} ref={root}>
       <StatusBanner />
       <AppScreen screen={screen} home={home} onSkipEmail={actions.skipEmail} onPending={setPending} />
     </main>

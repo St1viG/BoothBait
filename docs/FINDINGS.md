@@ -565,3 +565,13 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **It exists on the dev server only,** because it reads `backend/data/questions/`, which holds the answers. `main.tsx` imports it only under `import.meta.env.DEV`, and `src/api/lazyBackend.test.ts` fails if anything else imports it statically, which would bring the mock and the pools into a player's download.
 - **What it removes** is waiting and signing up: a ready player, a menu in place of QR codes, a 3 s join window, no bots, no cooldown, no holder block, no email prompt. Death and leaving still cost points. Nothing is saved: a reload starts over. The choice is kept per tab, in session storage, and the normal app's token is never touched.
 - **The mock called IntelliJ IDEA `intellij`,** so its boss had no sprite sheet. It is `intellij-idea` now, as in the contract, the sprites and the pools.
+
+## Decisions (2026-12-05, TITLE-MENU)
+
+- **The title menu is the home screen (`/`) for everyone** (St1viG). It replaced the welcome page, and a registered player no longer lands on the profile after a fight: the profile is at `/profile`, behind a button that the menu shows to registered players only (not in the mockup). Saving an email on the prompt after the first fight goes to the profile, which confirms it; "Later" goes to the menu.
+- **START opens a placeholder map** (`features/menu/MapScreen.tsx`); St1viG makes the real page later. How to play and Leaderboard are simple screens. The leaderboard asks `GET /api/display` every 10 s through a new store action, `leaderboard()`, and keeps nothing in the state.
+- **The sign reads "DUNGEON MASTER"** as in the mockup, not "BoothBait" (St1viG).
+- **The picture and the sign's text share one 9:16 box** that covers the menu, so the text stays on the sign at any size. What does not fit is cut mostly from the bottom. Below 30rem of height (a phone held sideways) the page scrolls.
+- **Container height units need a box with a definite size.** A `container-type: size` box that only got its height by flex stretching counted as 0 for `cqh`, which pushed the sign off the screen. `.title-menu__frame` is pinned with `inset: 0` for that reason, and `e2e/menu.e2e.ts` checks that the sign is on screen and the picture covers the menu.
+- **With "reduce motion" on, a still first frame** (`title-still.png`) replaces the animated GIF (270x480, 272 kB). Its cost on a slow network was not measured.
+- **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts.

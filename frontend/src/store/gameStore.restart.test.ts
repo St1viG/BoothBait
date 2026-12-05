@@ -88,7 +88,7 @@ describe('the server restarts, and the fight is forgotten', () => {
     expect(store.getState().boot).toBe('ready')
   })
 
-  it('takes the player to the profile when the fight is gone, with the question gone too', async () => {
+  it('takes the player to the menu when the fight is gone, with the question gone too', async () => {
     const { store, storage, mock } = await inFight()
     const token = store.getState().token
     mock.control.restart({ downMs: 3_000 })
@@ -97,7 +97,7 @@ describe('the server restarts, and the fight is forgotten', () => {
     const state = store.getState()
     expect(state.connection).toBe('open')
     expect(state).toMatchObject({ round: null, question: null, result: null, hint: null, token })
-    expect(screen(store)).toBe('profile')
+    expect(screen(store)).toBe('menu')
     expect(storage.getItem('bb.fight')).toBeNull()
     expect(storage.getItem('bb.token')).toBe(token)
     // The same token still works for requests.
@@ -116,7 +116,7 @@ describe('the server restarts, and the fight is forgotten', () => {
     await run(store.actions.answer(0))
     await tick()
     expect(store.getState()).toMatchObject({ round: null, question: null })
-    expect(screen(store)).toBe('profile')
+    expect(screen(store)).toBe('menu')
   })
 
   it('forgets a round that was still forming', async () => {
@@ -128,7 +128,7 @@ describe('the server restarts, and the fight is forgotten', () => {
 
     mocks[0].control.restart({ downMs: 1_000 })
     await tick(2_000)
-    expect(screen(store)).toBe('profile')
+    expect(screen(store)).toBe('menu')
     // The old round's countdown must not start a fight that does not exist.
     await tick(JOIN_MS)
     expect(store.getState()).toMatchObject({ round: null, question: null })
@@ -154,7 +154,7 @@ describe('the server restarts, and the fight is forgotten', () => {
     mock.control.restart({ downMs: 2_000 })
     await tick(3_500)
     expect(store.getState().connection).toBe('open')
-    expect(screen(store)).toBe('profile')
+    expect(screen(store)).toBe('menu')
   })
 })
 
@@ -223,7 +223,7 @@ describe('the clock after a restart', () => {
     expect(Math.abs(store.serverNow() - (Date.now() - 20_000))).toBeLessThan(50)
     // The snapshot is dated before fight events the app has seen, but it is the newer truth.
     expect(store.getState().round).toBeNull()
-    expect(screen(store)).toBe('profile')
+    expect(screen(store)).toBe('menu')
   })
 
   it('counts a cooldown down by the new clock', async () => {
@@ -403,7 +403,7 @@ describe('the server has forgotten the player', () => {
     await tick(50)
 
     expect(store.getState()).toMatchObject({ token: null, profile: null, round: null, question: null, result: null, hint: null })
-    expect(screen(store)).toBe('welcome')
+    expect(screen(store)).toBe('menu')
     expect(storage.getItem('bb.token')).toBeNull()
     expect(storage.getItem('bb.fight')).toBeNull()
   })
@@ -416,7 +416,7 @@ describe('the server has forgotten the player', () => {
     await tick(5_000)
 
     expect(store.getState()).toMatchObject({ token: null, profile: null, round: null })
-    expect(screen(store)).toBe('welcome')
+    expect(screen(store)).toBe('menu')
     expect(store.getState().connection).toBe('closed')
   })
 
@@ -429,7 +429,7 @@ describe('the server has forgotten the player', () => {
 
     await expect(run(store.actions.answer(0))).rejects.toMatchObject({ code: 'unauthorized' })
     expect(store.getState()).toMatchObject({ token: null, profile: null, round: null })
-    expect(screen(store)).toBe('welcome')
+    expect(screen(store)).toBe('menu')
   })
 
   it('signs out when the server restarts and has lost its players too', async () => {
@@ -439,7 +439,7 @@ describe('the server has forgotten the player', () => {
     store.start()
     await tick(10)
     expect(store.getState()).toMatchObject({ token: null, boot: 'ready' })
-    expect(screen(store)).toBe('welcome')
+    expect(screen(store)).toBe('menu')
   })
 
   it('registers again afterwards, with the name that was freed', async () => {

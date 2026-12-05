@@ -123,6 +123,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **I4-FE.** The player-app side of I4, against the mock. The rest of I4 needs BE2 and the rounds plugged into the server, then the phone test plan in `docs/FINDINGS.md`. (dejooo23)
 - [x] **FE-PERF.** Performance and accessibility audit of the player app; the numbers are in `docs/FINDINGS.md`. (dejooo23)
 - [x] **TEST-MODE.** Play on the dev server without signing up, scanning or waiting: `?test=1`. (St1viG)
+- [x] **TITLE-MENU.** The title menu as the home screen of the phone app. The map behind START is a placeholder. (St1viG)
 
 ## Phase 3: event and demo
 

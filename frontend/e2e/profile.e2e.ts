@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { continueButton, loseFight, startFight, winFight } from './support.ts'
+import { continueButton, loseFight, openProfile, startFight, winFight } from './support.ts'
 
 test.describe('email and profile after the first fight', () => {
   test('the form refuses a bad address and a missing consent, then saves a good one', async ({ page }) => {
@@ -31,6 +31,7 @@ test.describe('email and profile after the first fight', () => {
     await continueButton(page).click()
 
     await page.getByRole('button', { name: 'Later' }).click()
+    await openProfile(page)
     await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
     // The player has not given an address yet, so the profile carries the form.
     await expect(page.getByRole('heading', { name: 'Your email' })).toBeVisible()
@@ -42,6 +43,7 @@ test.describe('email and profile after the first fight', () => {
     await winFight(page)
     await continueButton(page).click()
     await page.getByRole('button', { name: 'Later' }).click()
+    await openProfile(page)
 
     await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
     const stats = page.locator('.profile__stats')

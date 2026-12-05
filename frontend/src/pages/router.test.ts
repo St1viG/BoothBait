@@ -15,8 +15,8 @@ describe('parseRoute', () => {
     expect(parseRoute('/scan?code=a%2Bb%3D%3D')).toEqual({ name: 'scan', code: 'a+b==' })
   })
 
-  it('knows the profile and treats anything else as home', () => {
-    expect(parseRoute('/profile')).toEqual({ name: 'profile' })
+  it('knows the pages of the menu and treats anything else as home', () => {
+    for (const name of ['profile', 'map', 'how-to-play', 'leaderboard']) expect(parseRoute(`/${name}`)).toEqual({ name })
     expect(parseRoute('/')).toEqual({ name: 'home' })
     expect(parseRoute('/nonsense?code=abc')).toEqual({ name: 'home' })
   })

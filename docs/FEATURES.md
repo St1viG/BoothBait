@@ -88,6 +88,8 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 
 ## Look and feel
 
+- [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [ ] Venue map on the phone, behind START (a placeholder for now)
 - [ ] Art style (to be made later; placeholders until then)
 - [ ] Sprites and animations for bosses, players and flags (in progress): placeholder sheets and packer ready, real art to come
 - [x] Particle effects in the player app: hit and crit on the boss, stack and damage on the player, death and capture on the result; none with reduced motion

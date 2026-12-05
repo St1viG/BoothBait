@@ -252,3 +252,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** a test mode for playing without logging in or typing a name, as often as wanted, in its own git worktree, with tests and a pull request.
 - **Result:** `?test=1` on the dev server (`frontend/src/features/test/`): a ready player, a menu of spots, the real question pools, no cooldown, holder block or email prompt; three new options of the mock. Unit tests and a browser test. The production build leaves it out. On the way, the mock's IntelliJ IDEA id was fixed to `intellij-idea`.
 - **Review:** St1viG chose browser only over a server switch; the rest of the choices in `docs/FINDINGS.md` (TEST-MODE) are the agent's own. The code is not reviewed yet.
+
+### 2026-12-05, TITLE-MENU, Claude (Sonnet 5.5) in Air
+
+- **Task:** put the exported title menu mockup into the player app for mobile phones, in its own git worktree.
+- **Result:** the menu as the home screen, a placeholder map, How to play and Leaderboard screens, a profile button, unit and browser tests, on branch `feat/title-menu`. Frontend build, lint, 568 unit tests, 47 browser tests on the mock and 12 against the real server passed. Screenshots showed the sign pushed off the screen although the first tests passed; the layout and the test were fixed.
+- **Review:** St1viG chose who sees the menu, a placeholder map behind START, both extra screens and the title. The profile button, the texts and the fit to other screen sizes are the agent's own; not yet reviewed.

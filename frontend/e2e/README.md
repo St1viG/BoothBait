@@ -24,6 +24,7 @@ npx playwright test --config e2e/playwright.config.ts --ui    # watch it work
 | `scan.e2e.ts` | A scan from an unregistered player (far spot: go to the booth, expired and unknown codes, no code); every `x-*` refusal of the mock |
 | `fight.e2e.ts` | Registration at `/scan?code=booth`, the real 15 s join countdown, leaving the join window, a won fight (flag captured), a lost one, leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
 | `profile.e2e.ts` | The email form (bad address, missing consent, saved), "Later", the profile |
+| `menu.e2e.ts` | The title menu: START, How to play, Leaderboard and the way back, the layout on small, large and sideways phones, the way to the profile |
 | `admin.e2e.ts` | The admin panel at `/admin?mock=1` on a laptop screen (1366x900), against its own mock (`src/features/admin/mockAdmin.ts`, password `admin`): login, game controls, POIs and pairing, settings, schedule, prizes, live stats, question pools, a reload |
 | `testmode.e2e.ts` | Test mode at `/?test=1`: a fight from the menu with no sign-up, the same flag fought for again at once, a reload, leaving test mode |
 

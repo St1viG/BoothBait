@@ -28,6 +28,15 @@ export function scanLink(code: string, options: { joinMs?: number | null; bots?:
   return `/scan?${params}`
 }
 
+/** The title menu, which the app opens on. */
+export const titleMenu = (page: Page): Locator => page.getByRole('heading', { name: 'DUNGEON MASTER' })
+
+/** From the title menu to the player's own page. */
+export async function openProfile(page: Page): Promise<void> {
+  await expect(titleMenu(page)).toBeVisible()
+  await page.getByRole('link', { name: 'My profile' }).click()
+}
+
 /** The question on screen, `seq` being its number in the round. */
 export const question = (page: Page, seq: number): Locator => page.getByRole('region', { name: `Question ${seq}`, exact: true })
 

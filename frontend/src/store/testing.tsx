@@ -29,6 +29,7 @@ const noActions: GameActions = {
   networkLost: () => {},
   networkBack: () => {},
   signOut: () => {},
+  leaderboard: () => Promise.resolve([]),
 }
 
 /** A store that holds one fixed state and ignores every action. */

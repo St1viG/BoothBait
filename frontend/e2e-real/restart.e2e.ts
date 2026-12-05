@@ -1,7 +1,7 @@
 import { type Browser, type BrowserContext, expect, type Page, test } from '@playwright/test'
 import { readdirSync, statSync } from 'node:fs'
 import { Admin } from './api.ts'
-import { continueButton, loseFight, question, winFight } from './fight.ts'
+import { continueButton, loseFight, openProfile, question, winFight } from './fight.ts'
 import { Stack } from './stack.ts'
 
 // The server is stopped and started again on the same database while players are signed in and
@@ -62,6 +62,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
   await expect(ada.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
   await continueButton(ada).click()
   await ada.getByRole('button', { name: 'Later' }).click()
+  await openProfile(ada)
   await expect(profileStat(ada, 'Score')).toHaveText('100')
   await expect(profileStat(ada, 'Flags')).toHaveText('1')
   await savedSince(before)
@@ -78,9 +79,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
 
   // A fresh load of the page: still signed in, with the score, the rank and the flag.
   await ada.reload()
-  // Signed in: the app knows her, and (not having given an email) asks for it again; skipping lasts as long as the page.
-  await expect(ada.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
-  await ada.getByRole('button', { name: 'Later' }).click()
+  // Signed in, and "Later" is remembered. A reload keeps the path, so this is still the profile.
   await expect(ada.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(profileStat(ada, 'Score')).toHaveText(/^1\d\d$/)
   await expect(profileStat(ada, 'Rank')).toHaveText('#1')
@@ -111,10 +110,11 @@ test('a fight that is running when the server drops: the banner, an error on a t
   await expect(question(cleo, 1).getByRole('button').first()).toBeEnabled()
 
   // The server forgets the round when it restarts, and nobody gains or loses points for it: the
-  // phone ends up on the profile, without a banner and without the fight.
+  // phone ends up on the title menu, without a banner and without the fight.
   await stack.startServer()
   await expect(offlineBanner(cleo)).toHaveCount(0)
   await expect(cleo.getByRole('region', { name: /^Question \d+$/ })).toHaveCount(0)
+  await openProfile(cleo)
   await expect(cleo.getByRole('heading', { name: 'Cleo' })).toBeVisible()
   await expect(profileStat(cleo, 'Score')).toHaveText('0')
   await expect(cleo.getByText('Fight here again in')).toHaveCount(0)

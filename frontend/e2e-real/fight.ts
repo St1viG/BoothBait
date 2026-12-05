@@ -6,6 +6,11 @@ export const question = (page: Page, seq: number): Locator => page.getByRole('re
 
 export const continueButton = (page: Page): Locator => page.getByRole('button', { name: 'Continue' })
 
+/** From the title menu to the player's own page. */
+export async function openProfile(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'My profile' }).click()
+}
+
 /** The question that is open on the phone, by the number in its name. */
 const anyQuestion = (page: Page): Locator => page.getByRole('region', { name: /^Question \d+$/ })
 
