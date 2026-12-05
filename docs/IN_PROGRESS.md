@@ -71,6 +71,7 @@ Why this split:
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
 | FE8. Game feel of the player app: particles and sound | dejooo23 | in progress | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `docs/` |
+| BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | in progress | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
 
 ## Points
 
@@ -438,3 +439,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Mute toggle (Icon kit) saved as `bb.sound`, on the battle and result screens
 - [ ] Haptics on a wrong answer and on death
 - [ ] Shared HealthBar checked, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
+
+### BUG-START
+
+- [ ] Reproduced (group-fight test of `e2e-real/journey.e2e.ts`, repeated)
+- [ ] Root cause found
+- [ ] Fixed in the owning code
+- [ ] Stable over repeated runs, notes in `FINDINGS` and `HANDOFF`
