@@ -44,6 +44,11 @@ export interface GameState {
   /** Server time minus device time. Add it to `Date.now()` to get the server's clock. */
   clockOffsetMs: number
   clockSamples: number[]
+  /**
+   * The server time of the newest fight event or snapshot applied. A snapshot or scan
+   * answer taken before it describes the past and must not overwrite it.
+   */
+  eventAt: number
   game: Game | null
   profile: Profile | null
   cooldowns: Cooldown[]
@@ -75,6 +80,7 @@ export function initialState(persisted: Persisted): GameState {
     connection: 'idle',
     clockOffsetMs: 0,
     clockSamples: [],
+    eventAt: 0,
     game: null,
     profile: null,
     cooldowns: [],
@@ -139,7 +145,11 @@ function upsertCooldown(cooldowns: Cooldown[], cooldown: Cooldown): Cooldown[] {
 }
 
 function applySnapshot(state: GameState, snapshot: PlayerSnapshot, receivedAt: number): GameState {
-  const next = withClock(state, snapshot.serverTime, receivedAt)
+  const clocked = withClock(state, snapshot.serverTime, receivedAt)
+  // An answer to a request can reach the app after messages that are newer than it. The first
+  // snapshot is always taken, because there is nothing to protect yet.
+  if (state.profile && snapshot.serverTime < state.eventAt) return { ...clocked, boot: 'ready' }
+  const next = { ...clocked, eventAt: Math.max(clocked.eventAt, snapshot.serverTime) }
   const inFight = isInRound(snapshot.round, snapshot.profile.id)
   const unseen =
     snapshot.lastResult && snapshot.lastResult.roundId !== state.ackedRoundId ? snapshot.lastResult : null
@@ -162,14 +172,19 @@ function applyScan(state: GameState, code: string, result: ScanResult, receivedA
   let next = withClock(state, result.serverTime, receivedAt)
   next = { ...next, scan: { code, result } }
   if ((result.outcome === 'joined' || result.outcome === 'already_fighting') && result.round) {
+    const same = next.round?.id === result.round.id
+    // A scan of the fight the player is already in must not lose its question, and its answer
+    // may be older than a round update that came in first.
+    const older = same && result.serverTime < next.eventAt
     // Starting a new fight means the last result has been seen.
     next = {
       ...next,
-      round: result.round,
-      question: null,
+      round: older ? next.round : result.round,
+      question: same ? next.question : null,
       result: null,
       ackedRoundId: next.result ? next.result.roundId : next.ackedRoundId,
       hint: hintFor(result.round),
+      eventAt: Math.max(next.eventAt, result.serverTime),
     }
   }
   if (result.outcome === 'cooldown' && result.retryAt !== null) {
@@ -234,8 +249,11 @@ function applyRound(state: GameState, round: Round): GameState {
   return { ...state, round, hint: isInRound(round, me) ? hintFor(round) : state.hint }
 }
 
+const FIGHT_MESSAGES: ReadonlySet<ServerMessage['type']> = new Set(['round.updated', 'question', 'answer.result', 'fight.result'])
+
 function applyMessage(state: GameState, message: ServerMessage, receivedAt: number): GameState {
-  const next = withClock(state, message.at, receivedAt)
+  let next = withClock(state, message.at, receivedAt)
+  if (FIGHT_MESSAGES.has(message.type)) next = { ...next, eventAt: Math.max(next.eventAt, message.at) }
   switch (message.type) {
     case 'player.snapshot':
       return applySnapshot(next, message.data, receivedAt)
