@@ -389,7 +389,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### BE12
 
-- [ ] `game.Feed`: bounded ring of feed events
+- [x] `game.Feed`: bounded ring of feed events, a publisher wrapper that writes the events from what the game announces
 - [ ] Display snapshot (`displayAPI.snapshot`) and `GET` display endpoint
 - [ ] Live fight stream and the rule for which fight is featured
 - [ ] Live pushes to display sockets
