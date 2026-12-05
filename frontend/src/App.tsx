@@ -13,7 +13,7 @@ function App() {
   const [emailSkipped, setEmailSkipped] = useState(false)
   const screen = pickScreen(state, route, { emailSkipped })
   const root = useRef<HTMLElement>(null)
-  useScreenFocus(root, screen.name)
+  useScreenFocus(root, screen.name, screen.name !== 'battle')
 
   return (
     <main className="bb-root app" ref={root}>
