@@ -23,6 +23,22 @@ func TestLoadConfigDefaults(t *testing.T) {
 	if config.AdminPassword != "" {
 		t.Errorf("AdminPassword = %q, want none", config.AdminPassword)
 	}
+	if config.QRSecret != "" {
+		t.Errorf("QRSecret = %q, want none", config.QRSecret)
+	}
+}
+
+func TestLoadConfigQRSecret(t *testing.T) {
+	secret := "sixteen or more!"
+	config, err := LoadConfig(env(map[string]string{"QR_SECRET": secret}))
+	if err != nil || config.QRSecret != secret {
+		t.Errorf("QRSecret = %q, %v, want %q", config.QRSecret, err, secret)
+	}
+
+	_, err = LoadConfig(env(map[string]string{"QR_SECRET": "hunter2"}))
+	if err == nil || !strings.HasPrefix(err.Error(), "QR_SECRET: ") || strings.Contains(err.Error(), "hunter2") {
+		t.Errorf("a short secret: error = %v, want one that names QR_SECRET and not the secret", err)
+	}
 }
 
 func TestLoadConfigFromEnvironment(t *testing.T) {
