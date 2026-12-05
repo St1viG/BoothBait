@@ -192,3 +192,10 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the game clock: flag reset, pause and resume, times of peace, the game end and passive points, in its own git worktree, with tests and a pull request.
 - **Result:** `game.Clock` in `backend/internal/game/clock*.go`, the gate of BE6's rounds and publishing through BE1's hub, with schedule tests on a fake clock and a race test of admin against players, on branch `feat/be8-game-clock`. One field added to `model.GameRecord`. Not wired into the server.
 - **Review:** St1viG decided the four open rules: the reset clock restarts, downtime earns nothing, resuming ends a time of peace early, and the game ends by schedule only and can be reopened. A test caught a skipped fight cutoff, and re-reading the early resume showed it would have ignored a time of peace scheduled right after; both were fixed. The code is not reviewed yet.
+
+### 2026-12-05, BE10, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the leaderboard and prizes: ranking with shared places, time spent at each place, prize winners with ties and double winners decided, and the stats, with tests, in an isolated worktree.
+- **Result:** `game.Leaderboard` in `backend/internal/game/leaderboard.go`, pushed straight to `main`, with tests for ties, pauses, double winners, restore and wipe. It fits `*player.Registry`, `*game.Clock` and `*game.Rounds` as they are and is not wired into the server yet.
+- **Review:** the tie and double winner rules are the agent's proposals, written in `docs/FINDINGS.md`; the team has not reviewed them.
+

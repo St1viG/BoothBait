@@ -273,5 +273,17 @@
 - For BE2: save `Clock.Record()`, with the scores, flags, cooldowns and fight history from the rounds, and pass the `State` back to `NewClock`.
 - For BE9 and the tablet snapshot: `Clock.Refusal(time.Now())` says whether anyone may scan, so whether to show a code. Tablets are refreshed when that changes.
 - For BE12: `Clock.Game()` is the game of the display snapshot. The clock sends no feed events.
-- For BE10: whether leaderboard time counts during a pause is still open.
+- For BE10: leaderboard time does not count during a pause (decided in `docs/FINDINGS.md`, BE10).
 - For Mihailo Mitrovic (DA3, I2): "reset map" restarts the flag reset clock, and Resume during a time of peace skips it.
+
+## 2026-12-05 (BE10, leaderboard and prizes)
+
+- BE10 is done: `backend/internal/game/leaderboard.go`, tested with fakes. It is not wired into `cmd/server` yet.
+- To wire it: `board := game.NewLeaderboard(game.LeaderboardDeps{Roster: registry, Game: clock, Fights: clock.Rounds()}, saved.PlaceTimes)`. `*player.Registry`, `*game.Clock` and `*game.Rounds` fit its interfaces as they are.
+- Call `board.Observe(model.ToUnixMs(time.Now()), scores)` from a timer goroutine every few seconds, and after every change of scores or of the game state (capture, death, leave, pause, resume, end). `scores` comes from `rounds.WithLedger(func(l *game.Ledger) { scores = l.Scores() })`. Do not call it from inside a `ClockPublisher` method, which must not call back into the clock. Time counts only from one call to the next, and only if the game was running at the first call, so a call when a pause starts keeps the last seconds before it.
+- Leaderboard for `DisplaySnapshot.Leaderboard`: `board.Entries(scores, ledgerFlags, limit)`, with `l.Flags()` taken in the same `WithLedger`. A limit of 0 lists everyone.
+- `GET /api/admin/prizes`: `board.Prizes(config.Prizes)`. `GET /api/admin/stats` and `DisplaySnapshot.Stats`: `board.Stats(poiIDs)`, where `poiIDs` are the ids of the venue's POIs.
+- For BE2: save `board.Records()` as `State.PlaceTimes` and pass them back to `NewLeaderboard`. The order of the records carries who reached a place first, so keep it. Time during the downtime is not counted.
+- Wipe: call `board.Wipe()` with `Clock.Wipe()` and `Registry.Wipe()`. "Reset map" and a flag reset leave the leaderboard alone, as points are kept.
+- For Mihailo Mitrovic (DA3): `winnerIds` holds at most one player, and an empty list means nobody has held the place yet. A player shown first in the standings of a lower place may not be its winner, as they won a higher one.
+

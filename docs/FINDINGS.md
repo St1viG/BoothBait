@@ -450,3 +450,19 @@ The registration form time was measured on the build before the mock moved out o
 ## Gotchas (2026-12-05, BE8)
 
 - **Something that is due only while its instant is still ahead must be handled before anything else at that instant.** The start of the fight cutoff was skipped when it fell on the same instant as a passive payment.
+
+## Decisions (2026-12-05, BE10, leaderboard and prizes)
+
+These settle "Not decided yet" in `docs/API.md` for the code in `game/leaderboard.go`. They are proposals of the agent that built it and are not reviewed yet; the contract fits any of them.
+
+- **Ties in the standings of a place:** equal held time goes to the player who reached the place first, then to the lower username. Reached first means the first observation at which the player held the place, not the latest.
+- **A player wins one prize only.** Places are settled from the highest, and the winner is the first of the standings who has not won yet. So someone who is the longest at places 1 and 2 gets the first prize, and the second goes to the next player in the standings of place 2. The standings still show them first, so the admin sees why `winnerIds` differs from the top of the list. `winnerIds` has at most one id; it is a list so that a rule with shared prizes would not change the contract.
+- **Leaderboard time does not count during a pause, a time of peace, before the start or after the end.** The reason is fairness: nobody can gain or lose a place while fights are impossible, and passive points are not paid then either.
+- **Equal scores share a place,** as `Profile.Rank` does: one more than the number of players with more points. Two players on place 1 both hold it, and nobody holds place 2.
+- **A player on 0 points holds no place.** Everyone starts on 0, so without this every registered player would share first place until the first capture, and whoever registered earliest would collect time at the top for doing nothing. A player who comes back to exactly 0 stops collecting time too, which is rare.
+- **Time is counted from observation to observation,** with the places and the running state seen at the first of the two. A restart does not add the downtime, and a place time is only as exact as how often `Observe` is called.
+- **Players are removed from the standings when they are removed from the registry,** though their time is kept in the records.
+- **Prizes ignore emails.** A winner without an email still wins; `Standing.email` is null and the admin has to find them at the booth. The question of what happens to the points of a player who never gives an email stays open.
+- **The records save no "reached at" time,** because `model.PlaceTime` has none. `Records()` writes them by place and then by who reached it first, and `Restore` reads that order back, so the tie-break survives a restart.
+- **`activeRounds` counts running rounds only,** not those still forming, as the display's "fights now" does. `Stats` counts finished fights from the history, so a running fight shows up when it ends.
+
