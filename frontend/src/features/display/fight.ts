@@ -26,3 +26,11 @@ export function resultText(round: Round): string {
   if (round.endReason === 'cancelled') return 'The fight was called off.'
   return 'The boss won this time.'
 }
+
+/**
+ * How big the boss sprite is drawn on a screen of this width: its own size
+ * (256 pixels) on 1080p, smaller on 720p, twice as big on 4K.
+ */
+export function spriteScale(viewportWidth: number): number {
+  return Math.min(2, Math.max(0.5, Math.round((viewportWidth / 1920) * 4) / 4))
+}
