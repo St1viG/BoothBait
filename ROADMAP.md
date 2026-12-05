@@ -108,7 +108,7 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 
 - [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state.
 - [ ] **E2. Venue setup**: tablets paired to POIs, booth code printed, display cast.
-- [ ] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`.
+- [ ] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. (in progress, dejooo23)
 
 ## Open questions that block tasks
 

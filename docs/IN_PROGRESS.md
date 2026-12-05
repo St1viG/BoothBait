@@ -48,6 +48,7 @@ Why this split:
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
+| E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 
 ## Points
 
@@ -187,3 +188,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Correct answers: damage, stacks and critical hits
 - [x] Wrong and missed answers: damage and stack reset
 - [x] Damage growing with round time
+
+### E3
+
+- [ ] 5 minute demo script: the game, and how it was built with Air
+- [ ] Slide outline with speaker notes
+- [ ] Table of measured facts
+- [ ] Q&A and known gaps
+- [ ] `docs/AIR_LOG.md` formatting tidied
