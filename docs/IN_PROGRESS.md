@@ -131,7 +131,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Round forming: countdown and player count
 - [x] Round in progress, paused and not started states
 - [x] Route `/tablet`
-- [ ] Tests
+- [x] Tests
 
 ### DA4
 
