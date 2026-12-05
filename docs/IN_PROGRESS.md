@@ -62,7 +62,7 @@ Why this split:
 
 ### DA6
 
-- [ ] Particles: effect definitions, textures and a canvas player
+- [x] Particles: effect definitions, textures and a canvas player
 - [x] UI elements: theme, icons, button, panel and health bar
 - [x] Fonts: Pixelify Sans and JetBrains Mono
 - [ ] Preview page for the kit

@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "square": "textures/square.svg",
+    "circle": "textures/circle.svg",
+    "spark": "textures/spark.svg",
+    "shard": "textures/shard.svg"
+  },
+  "effects": {
+    "hit": {
+      "count": 14,
+      "textures": ["square"],
+      "colors": ["#ffffff", "#8ab4ff"],
+      "lifetimeMs": [250, 450],
+      "speed": [90, 220],
+      "angleDeg": [0, 360],
+      "size": [5, 10],
+      "spinDeg": [-180, 180],
+      "gravity": 200
+    },
+    "crit": {
+      "count": 36,
+      "textures": ["spark", "shard"],
+      "colors": ["#ffcb5c", "#ff9f43", "#ffffff"],
+      "lifetimeMs": [400, 800],
+      "speed": [150, 380],
+      "angleDeg": [0, 360],
+      "size": [8, 20],
+      "spinDeg": [-540, 540],
+      "gravity": 250
+    },
+    "stack": {
+      "count": 10,
+      "textures": ["spark"],
+      "colors": ["#ffcb5c", "#ff9f43"],
+      "lifetimeMs": [500, 900],
+      "speed": [40, 110],
+      "angleDeg": [240, 300],
+      "size": [7, 13],
+      "spinDeg": [-90, 90],
+      "gravity": -60
+    },
+    "damage": {
+      "count": 16,
+      "textures": ["shard"],
+      "colors": ["#ff7a7a", "#c94f4f"],
+      "lifetimeMs": [300, 600],
+      "speed": [80, 200],
+      "angleDeg": [30, 150],
+      "size": [6, 12],
+      "spinDeg": [-360, 360],
+      "gravity": 400
+    },
+    "death": {
+      "count": 50,
+      "textures": ["square", "shard"],
+      "colors": ["#aab0c0", "#5a6075", "#ff7a7a"],
+      "lifetimeMs": [700, 1400],
+      "speed": [40, 240],
+      "angleDeg": [0, 360],
+      "size": [6, 14],
+      "spinDeg": [-270, 270],
+      "gravity": 320
+    },
+    "capture": {
+      "count": 70,
+      "textures": ["square", "circle", "spark"],
+      "colors": ["#8ab4ff", "#5fd394", "#ffcb5c", "#ff7a7a", "#ffffff"],
+      "lifetimeMs": [900, 1700],
+      "speed": [180, 460],
+      "angleDeg": [230, 310],
+      "size": [6, 13],
+      "spinDeg": [-360, 360],
+      "gravity": 420
+    }
+  }
+}
