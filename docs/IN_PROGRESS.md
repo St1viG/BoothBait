@@ -9,6 +9,24 @@ Which tasks from `ROADMAP.md` are being worked on, and which files they hold. Ch
 - **Changing files:** if a task needs files that are not listed, add them to its row first, and only if no other task holds them.
 - **Finishing a task:** once every point is checked, set its state to `done` and check it in `ROADMAP.md`. Its files are then free.
 
+## Track owners
+
+Each person owns one track from `ROADMAP.md` and starts its tasks, with their own agents, as they become ready. Owning a track does not claim its files: a task claims files only when it starts, in the table below.
+
+| Owner | Track | Tasks | Can start |
+|---|---|---|---|
+| St1viG | **BE** backend, plus the contract and the art already started | C0, C1, BE1 to BE12, DA5, DA6 | C0, C1, DA5, DA6 now; BE2 to BE5, BE7 and BE9 once C0 is done |
+| dejooo23 | **FE** player app | FE1 to FE7 | FE1 and FE2 once C0 is done; FE3 to FE7 once FE1's mock is up |
+| Mihailo Mitrovic | **DA** POI tablets, venue display, admin panel, question pools | DA1 to DA4 | All four once C0 is done (DA4 needs only the question format) |
+
+Why this split:
+
+- St1viG already holds C0 and C1, which belong to the backend track, so the backend stays with them.
+- The phone app and the display/admin screens are both React, but in separate folders (`src/features/<name>/`), so dejooo23 and Mihailo Mitrovic never edit the same files.
+- DA5 and DA6 stay with St1viG, who started them. Mihailo Mitrovic's DA tasks only read from `frontend/public/assets/`.
+- Shared frontend files (`src/types/`, `src/App.tsx`, `src/pages/`, `src/api/`, `src/store/`) belong to C0, FE1 and FE2. The DA screens use the API client from FE1; changes to it go through dejooo23, changes to types through St1viG (C0).
+- Phase 2 tasks are shared as the roadmap lists them: I1 by all, I2 by St1viG and Mihailo Mitrovic, I3 by Mihailo Mitrovic, I4 by St1viG and dejooo23, I5 by all, I6 by St1viG.
+
 ## Claimed files
 
 | Task | Owner | State | Files and folders |
@@ -16,7 +34,7 @@ Which tasks from `ROADMAP.md` are being worked on, and which files they hold. Ch
 | C0. API contract and shared types | St1viG | in progress | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`, `backend/data/questions/README.md` and the sample question file |
 | C1. Dev setup | St1viG | done | `backend/cmd/server/`, `frontend/vite.config.ts`, `frontend/vite.config.test.ts`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.node.json`, `.github/workflows/ci.yml` |
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
-| DA6. Particles, UI, fonts, sound | St1viG | in progress | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/` |
+| DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 
 ## Points
 
@@ -44,7 +62,9 @@ Which tasks from `ROADMAP.md` are being worked on, and which files they hold. Ch
 
 ### DA6
 
-- [ ] Particles
-- [ ] UI elements
-- [ ] Fonts
-- [ ] Sound (optional)
+- [x] Particles: effect definitions, textures and a canvas player
+- [x] UI elements: theme, icons, button, panel and health bar
+- [x] Fonts: Pixelify Sans and JetBrains Mono
+- [x] Preview page for the kit
+
+Sound is optional and was skipped; see `docs/FINDINGS.md`.

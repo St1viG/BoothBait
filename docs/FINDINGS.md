@@ -79,3 +79,17 @@ These replace the 1 minute round above.
 - **The dev server listens on localhost only.** To test from a phone, run `npm run dev -- --host`.
 - **Frontend tests use Vitest (`npm test`).** It reuses the Vite config, and later frontend tasks can use it for their own tests.
 - **GitHub Actions builds and tests both sides on pull requests and pushes to `main`.** Several people and agents commit in parallel, so a broken build should show up within minutes. It is one small workflow on purpose.
+
+## Decisions (2026-12-05, DA6: UI kit, particles and fonts)
+
+- **The art style is made later, by St1viG.** DA6 ships plain placeholders, and everything that gives them their look (theme values, icon shapes, particle textures) can be replaced without code changes. See `frontend/src/assets/ui/README.md`.
+- **Fonts are Pixelify Sans for titles and buttons and JetBrains Mono for questions and code.** Both are under the SIL Open Font License and are served from our own files, so the venue game does not depend on a font service.
+- **Sound was skipped.** It was optional, and is still an undecided idea.
+- **DA6 includes a small kit of code, not only asset files.** `Button`, `Panel`, `HealthBar` and `Icon` are in `frontend/src/components/ui/`, the particle player in `frontend/src/components/particles/`, so the FE and DA screens can drop them in.
+- **Particles are drawn on a canvas by our own small player.** The game needs six short bursts, so a particle library would add weight to phones for little gain.
+- **Font ligatures are off.** Pixelify Sans draws "fi" and "fl" as unreadable shapes ("fight" looked like "Aght"), and JetBrains Mono merges `!=` and `=>`, which would mislead players reading quiz code.
+
+## Gotchas (2026-12-05, DA6)
+
+- **`npm run build` does not bundle the kit until a game screen imports it.** `frontend/tests/kit-build.test.ts` builds the preview page, `kit.html`, so a broken kit still fails `npm test`.
+- **Tests that need Node, such as the asset checks, go in `frontend/tests/`.** `tsconfig.test.json` gives them Node types; `tsconfig.app.json` leaves test files out, so Node globals do not leak into app code.

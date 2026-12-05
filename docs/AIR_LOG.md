@@ -34,3 +34,15 @@ For each entry, write:
 - **Task:** implement C1 (dev setup) in a new git worktree, with tests, and open a pull request.
 - **Result:** a Go server with `/health` and its tests, a Vite proxy with Vitest tests, and a CI workflow, on branch `feat/c1-dev-setup` in worktree `.claude/worktrees/c1-dev-setup`.
 - **Review:** the team chose the proxy paths and Vitest and left CI to the agent. The pull request is not reviewed yet.
+
+### 2026-12-05, Claude (Opus 5.5) in Air
+
+- **Task:** split the roadmap tracks between the three team members, given the tasks St1viG had already claimed.
+- **Result:** added track owners and the reasons for the split to `docs/IN_PROGRESS.md`, named the owners in `ROADMAP.md` and added a handoff note, on `main`.
+- **Review:** not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement DA6 (particles, UI elements, fonts, optional sound) in a new git worktree, with tests, and open a pull request.
+- **Result:** fonts, a placeholder theme and icons, four UI components, particle effects with a canvas player, a preview page and Vitest tests, on branch `feat/da6-assets` in worktree `.claude/worktrees/da6-assets`. Checking the preview in a headless browser showed broken font ligatures, which the agent fixed.
+- **Review:** the team chose the fonts, asked for a small kit besides the assets, skipped sound and kept the art style for later. The pull request is not reviewed yet.

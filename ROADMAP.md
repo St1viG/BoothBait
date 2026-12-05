@@ -15,9 +15,11 @@ Planned work, split so the three team members, and several Air agents for each o
 
 | Track | Owner | Covers |
 |---|---|---|
-| **BE** Backend | Team member 1 | Go server: game rules, rounds, scoring, persistence, API |
-| **FE** Player app | Team member 2 | What players see on their phones: scan, register, fight, results |
-| **DA** Display, admin and content | Team member 3 | POI tablets, venue display, admin panel, questions, art |
+| **BE** Backend | St1viG | Go server: game rules, rounds, scoring, persistence, API; also C0 and C1 |
+| **FE** Player app | dejooo23 | What players see on their phones: scan, register, fight, results |
+| **DA** Display, admin and content | Mihailo Mitrovic | POI tablets, venue display, admin panel, questions (DA1 to DA4) |
+
+St1viG started the art tasks DA5 and DA6 before the tracks were assigned and keeps them, so the DA track owner leaves `art/` and `public/assets/` alone. Who owns what, and why, is in `docs/IN_PROGRESS.md`.
 
 Each owner runs one agent per task that is ready, usually two or three at once.
 
@@ -85,9 +87,11 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 | DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools | C0 | `src/features/admin/` |
 | DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
-| DA6 | Particles, UI elements, fonts, optional sound (in progress, St1viG) | none | `public/assets/`, `src/assets/` |
+| DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
 
 DA4 splits into one agent per boss, so five question pools can be written at once. DA5 and DA6 need nothing and can start before C0 is done.
+
+The art style is not made yet; St1viG makes it later. DA6 shipped placeholders that can be restyled without code changes (see `frontend/src/assets/ui/README.md`), and skipped sound.
 
 ## Phase 2: integrate
 

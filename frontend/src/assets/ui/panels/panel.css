@@ -1,0 +1,14 @@
+.bb-panel {
+  padding: var(--bb-space-3);
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-text);
+  font-family: var(--bb-font-body);
+}
+
+.bb-panel__heading {
+  margin: 0 0 var(--bb-space-3);
+  font-family: var(--bb-font-display);
+  font-size: 1.25rem;
+}
