@@ -51,6 +51,7 @@ Why this split:
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 
 ## Points
@@ -215,6 +216,16 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Store and UI recover in both cases: snapshot wins over local state, no stuck battle screen, open question gone, countdowns on the new clock, token stays valid
 - [ ] Tests with fake timers: restart with and without cancelled fights, 5 s offline mid-question, 60 s offline, `visibilitychange` wake, 401 after a wipe
 - [ ] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### FE-PERF
+
+- [ ] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
+- [ ] Code split: battle screen, particles and sprite sheets lazy; boss sheet preloaded when the join countdown starts
+- [ ] Layout shift and font loading fixed
+- [ ] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
+- [ ] Keyboard reach and accessible names for every control
+- [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### BE4
