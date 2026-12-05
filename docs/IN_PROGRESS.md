@@ -425,7 +425,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Second player loses, death result
 - [x] Display: leaderboard, feed, live fight
 - [x] Tablet: QR and round state
-- [ ] Restart on the same DB, dropped server mid-fight, offline banner and recovery
+- [x] Restart on the same DB, dropped server mid-fight, offline banner and recovery
 - [ ] Bugs found, fixed with tests
 - [ ] CI job (only if headless without extra setup)
 - [ ] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`, `FEATURES`)

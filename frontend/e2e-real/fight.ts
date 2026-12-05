@@ -9,43 +9,59 @@ export const continueButton = (page: Page): Locator => page.getByRole('button', 
 /** The question that is open on the phone, by the number in its name. */
 const anyQuestion = (page: Page): Locator => page.getByRole('region', { name: /^Question \d+$/ })
 
+interface Screen {
+  kind: 'result' | 'question' | 'waiting'
+  name: string
+  prompt: string
+  code: string | null
+  choices: string[]
+}
+
+/** What the phone shows, read in one go: the screen changes under a test that asks for one thing after another. */
+function readScreen(page: Page): Promise<Screen> {
+  return page.evaluate((): Screen => {
+    const none = { name: '', prompt: '', code: null, choices: [] }
+    const done = [...document.querySelectorAll('button')].some((button) => button.textContent?.trim() === 'Continue')
+    if (done) return { kind: 'result', ...none }
+    const region = document.querySelector('section.battle-question')
+    if (!region) return { kind: 'waiting', ...none }
+    return {
+      kind: 'question',
+      name: region.getAttribute('aria-label') ?? '',
+      prompt: region.querySelector('.battle-question__prompt')?.textContent ?? '',
+      code: region.querySelector('.battle-question__code')?.textContent ?? null,
+      choices: [...region.querySelectorAll('.battle-question__choice')].map((choice) => choice.textContent ?? ''),
+    }
+  })
+}
+
 /**
  * Answers the open questions until the fight is over and its result shows.
  * The server never says which choice is right, so the test knows it from the pools:
- * `pick` gets the choices and the right one's index and returns the index to tap.
+ * `pick` gets the index of the right choice and the number of choices, and returns the index to tap.
+ * Gives the number of questions answered.
  */
 async function answerUntilResult(page: Page, answers: Map<string, string>, pick: (right: number, count: number) => number): Promise<number> {
-  let answered = 0
-  const answeredSeq = new Set<string>()
+  const answered = new Set<string>()
   for (let step = 0; step < 60; step++) {
     // Either a question we have not answered opens or the result takes the screen.
-    let open: { name: string; prompt: string; code: string | null; choices: string[] } | null = null
+    let screen: Screen = { kind: 'waiting', name: '', prompt: '', code: null, choices: [] }
     await expect
       .poll(
         async () => {
-          if ((await continueButton(page).count()) > 0) return 'result'
-          const region = anyQuestion(page)
-          if ((await region.count()) === 0) return 'waiting'
-          const name = (await region.getAttribute('aria-label')) ?? ''
-          if (answeredSeq.has(name)) return 'waiting'
-          const prompt = (await region.locator('.battle-question__prompt').textContent()) ?? ''
-          const code = (await region.locator('.battle-question__code').count()) > 0 ? ((await region.locator('.battle-question__code').textContent()) ?? '') : null
-          const choices = await region.locator('.battle-question__choice').allTextContents()
-          open = { name, prompt, code, choices }
-          return 'question'
+          screen = await readScreen(page)
+          return screen.kind === 'question' && answered.has(screen.name) ? 'waiting' : screen.kind
         },
         { message: 'a question or the result' },
       )
       .not.toBe('waiting')
-    if (open === null) return answered
-    const { name, prompt, code, choices } = open as { name: string; prompt: string; code: string | null; choices: string[] }
-    const right = answers.get(questionKey(prompt, code))
-    expect(right, `the pools know the question "${prompt}"`).toBeDefined()
-    const rightIndex = choices.indexOf(right!)
-    expect(rightIndex, `"${right}" is among the choices ${JSON.stringify(choices)}`).toBeGreaterThanOrEqual(0)
-    answeredSeq.add(name)
-    await anyQuestion(page).getByRole('button').nth(pick(rightIndex, choices.length)).click()
-    answered++
+    if (screen.kind === 'result') return answered.size
+    const right = answers.get(questionKey(screen.prompt, screen.code))
+    expect(right, `the pools know the question "${screen.prompt}"`).toBeDefined()
+    const rightIndex = screen.choices.indexOf(right!)
+    expect(rightIndex, `"${right}" is among the choices ${JSON.stringify(screen.choices)}`).toBeGreaterThanOrEqual(0)
+    answered.add(screen.name)
+    await anyQuestion(page).getByRole('button').nth(pick(rightIndex, screen.choices.length)).click()
   }
   throw new Error('the fight did not end in 60 questions')
 }
