@@ -104,7 +104,7 @@ These replace the 1 minute round above.
 - **The TypeScript types are generated from the Go types in `backend/internal/model/`.** Types mirrored by hand drift without anyone noticing; a test fails when the generated file is out of date.
 - **Every endpoint is under `/api/`.** The frontend dev server forwards only `/api/*` and `/health` (task C1).
 
-## Gotchas
+## Gotchas (2026-12-05, API contract)
 
 - **Run the backend tests with `go test -count=1 ./...`.** Some model tests read `docs/API.md` and the generated TypeScript file, which are outside the Go module, so Go's test cache keeps reporting a pass after they change.
 - **Encode the model types with `encoding/json/v2`.** Version 1 sends a nil slice as `null`, which the TypeScript types do not allow.
