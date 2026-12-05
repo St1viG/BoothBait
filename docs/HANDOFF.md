@@ -101,6 +101,12 @@
 - For the backend: the tablet needs `POST /api/tablet/pair` and the `tablet` role on the WebSocket; it never calls `GET /api/tablet`.
 - Next for the DA track: DA2 (venue display), then DA3 (admin panel).
 
+## 2026-12-05 (DA2, venue display)
+
+- Branch `feat/da2-display` has the display at `/display`; it is stacked on `feat/da1-tablet`, so merge DA1 first. Without the backend, run `npm run dev` and open `/display?mock=1`.
+- For the backend (BE12): the display needs the `display` role on the WebSocket with `display.snapshot`, `round.updated`, `question`, `answer.result`, `flag.captured`, `feed.event` and `game.updated`. `featuredRoundId` may stay null.
+- Still to do: look at it on a real big screen, and swap the grid for a floor plan once `public/assets/maps/` has one.
+- Next for the DA track: DA3 (admin panel).
 
 ## 2026-12-05 (FE2 to FE7, player app screens)
 

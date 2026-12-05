@@ -55,8 +55,8 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 ## Venue display and admin ([details](features/display-and-admin.md))
 
-- [ ] Leaderboard, map, live stats and event messages on JetBrains screens
-- [ ] Live view of an active fight
+- [ ] Leaderboard, map, live stats and event messages on JetBrains screens (in progress): page at `/display`, built against a simulation, waiting for the backend
+- [ ] Live view of an active fight (in progress): on the same page
 - [ ] DungeonMaster admin panel that configures the whole game
 - [ ] One-click start, pause and reset
 - [ ] Admin panel protected by a shared password
