@@ -356,12 +356,12 @@ The state BE11 edits and the other services read: the settings and the POIs. No 
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] SQLite store (`modernc.org/sqlite`, no CGO): `Open`, `OpenMemory`, schema versioning with a migration hook
-- [ ] Atomic `Save(ctx, model.State)` and `Load(ctx)`; an empty database loads as the zero `State`
-- [ ] Debounced `Saver`: many `Changed()` calls become one save, one more save on `Close`
-- [ ] `Backup(ctx, destPath)` with `VACUUM INTO`
+- [x] SQLite store (`modernc.org/sqlite`, no CGO): `Open`, `OpenMemory`, schema versioning with a migration hook
+- [x] Atomic `Save(ctx, model.State)` and `Load(ctx)`; an empty database loads as the zero `State`
+- [x] Debounced `Saver`: many `Changed()` calls become one save, one more save on `Close`
+- [x] `Backup(ctx, destPath)` with `VACUUM INTO`
 - [ ] Decisions: rounds at a restart and passive points for the time the server was down, in `docs/FINDINGS.md`
-- [ ] Tests: round trips, empty database, concurrency, rollback, migration, saver with a fake clock, restart, backup
+- [x] Tests: round trips, empty database, concurrency, rollback, migration, saver with a fake clock, restart, backup
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
 
 ### BE8
