@@ -176,3 +176,20 @@ These replace the 1 minute round above.
 - **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.
 - **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
 - **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.
+
+## Decisions (2026-12-05, quiz engine)
+
+- **The server never says which choice was right; `AnswerResult.correctChoice` is always null.** In a group fight everyone gets the same questions at their own pace, so a faster player could pass answers to a slower one standing next to them.
+- **A round's questions follow from a random seed, the pool and the settings, and any question can be worked out on its own.** Fighters at different paces need no shared list, and a round with no time limit needs no end to the sequence.
+- **All questions of a difficulty are asked before one comes back, then in a new order, never the same one twice in a row.** The hardest level lasts to the end of a round, so it has to repeat at some point.
+- **A running round keeps the questions and settings it started with**, even if an admin replaces the pool.
+- **An answer that arrives at or after the deadline is refused and the question counts as missed.** The contract gives no allowance for network delay. If real phones lose answers sent in the last moment (I1), an allowance has to be decided.
+- **The quiz engine keeps no timers.** The caller passes in the time, so tests need no waiting and the round logic (BE6) decides when to look.
+
+## Decisions (2026-12-05, BE7, flags and scoring)
+
+- **Leaving during the join window costs nothing and starts no cooldown.** No fight has started yet.
+- **A time equal to the holder's does not take the flag.** The winner has to be faster.
+- **A flag's passive rate is counted from its capture, so a new holder starts at the full rate again.**
+- **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
+- **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.

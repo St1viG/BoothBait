@@ -65,11 +65,18 @@ For each entry, write:
 - **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
 - **Review:** not reviewed yet.
 
+### 2026-12-05, Claude (Opus 5.5) in Air, five subagents for DA4
+
+- **Task:** write one question pool per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), 30 questions per difficulty, about 80% on the language and 20% on IDE features.
+- **Result:** five files in `backend/data/questions/`, 90 questions each, on branch `feat/da4-questions`. The agents ran the snippets they could (Python, JavaScript with Node, TypeScript with `tsc --strict`, C and C++ with clang, Java on JDK 25); Rust and Kotlin snippets were checked by hand.
+- **Review:** the lead agent read every question. It replaced `intellij-idea-073`, whose answer depended on a JDK optimisation that the spec allows but does not require. Still to do: run the Go pool check, and have a teammate play a few rounds of each.
+
 ### 2026-12-05, Claude (Opus 5.5) in Air, DA1
 
 - **Task:** build the POI tablet page: pairing, rotating QR code, round forming with countdown and player count, fight in progress, paused and closed states.
 - **Result:** `frontend/src/features/tablet/` and the `/tablet` route on branch `feat/da1-tablet`, using FE1's API client and WebSocket transport, with fake data (`?mock=1`) and 26 tests. Adds the `uqr` dependency for drawing QR codes.
 - **Review:** not reviewed by the team yet.
+
 
 ### 2026-12-05, Claude (Sonnet 5.5) in Air, with three sub-agents
 
@@ -82,3 +89,15 @@ For each entry, write:
 - **Task:** implement BE5 (combat math) in a new git worktree, with tests, and open a pull request.
 - **Result:** the `backend/internal/boss/` package with table and fuzz tests, on branch `feat/be5-combat-math` in worktree `.claude/worktrees/be5-combat`. Also restored the lost heading of the C0 entry above.
 - **Review:** St1viG chose BE5 as the next task. The rules came from the C0 contract; the agent chose to round grown damage down and to report the health actually taken. The pull request is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE4 (quiz engine) in a new git worktree, with tests, and open a pull request.
+- **Result:** `backend/internal/quiz/` on branch `feat/be4-quiz-engine` (worktree `.claude/worktrees/be4-quiz`). On the way it found that the IntelliJ IDEA sprite used another boss id than the contract, and fixed that on branch `fix/sprite-boss-id` (pull request #5).
+- **Review:** St1viG chose to start BE4 before the contract review is done, decided that the correct answer is never shown, and asked for the sprite fix as its own pull request. The code is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE7 (flags and scoring) in a new git worktree, with tests, and open a pull request.
+- **Result:** `game.Ledger` in `backend/internal/game/` (flags, passive points, fight settlement, cooldowns) with tests, on branch `feat/be7-flags-scoring` in worktree `.claude/worktrees/be7-scoring`.
+- **Review:** St1viG chose BE7 and decided that leaving during the join window costs nothing. The pull request is not reviewed yet.

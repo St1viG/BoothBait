@@ -1,0 +1,1148 @@
+{
+  "bossId": "pycharm",
+  "bossName": "PyCharm",
+  "questions": [
+    {
+      "id": "pycharm-001",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(len([1, [2, 3], 4]))",
+      "answer": "3",
+      "wrong": [
+        "4",
+        "2",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-002",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(\"abc\"[::-1])",
+      "answer": "cba",
+      "wrong": [
+        "abc",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": "pycharm-003",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(7 // 2)",
+      "answer": "3",
+      "wrong": [
+        "3.5",
+        "4",
+        "3.0"
+      ]
+    },
+    {
+      "id": "pycharm-004",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(2 ** 3)",
+      "answer": "8",
+      "wrong": [
+        "6",
+        "9",
+        "5"
+      ]
+    },
+    {
+      "id": "pycharm-005",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print([1, 2, 3][-1])",
+      "answer": "3",
+      "wrong": [
+        "1",
+        "2",
+        "IndexError"
+      ]
+    },
+    {
+      "id": "pycharm-006",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(\"hi\" * 3)",
+      "answer": "hihihi",
+      "wrong": [
+        "hi3",
+        "hi hi hi",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-007",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword defines a function in Python?",
+      "answer": "def",
+      "wrong": [
+        "func",
+        "function",
+        "fn"
+      ]
+    },
+    {
+      "id": "pycharm-008",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(bool(\"\"))",
+      "answer": "False",
+      "wrong": [
+        "True",
+        "None",
+        "\"\""
+      ]
+    },
+    {
+      "id": "pycharm-009",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(10 % 3)",
+      "answer": "1",
+      "wrong": [
+        "3",
+        "3.33",
+        "0"
+      ]
+    },
+    {
+      "id": "pycharm-010",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which built-in returns the number of items in a list?",
+      "answer": "len()",
+      "wrong": [
+        "size()",
+        "count()",
+        "length()"
+      ]
+    },
+    {
+      "id": "pycharm-011",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print([x * 2 for x in range(3)])",
+      "answer": "[0, 2, 4]",
+      "wrong": [
+        "[2, 4, 6]",
+        "[0, 1, 2]",
+        "[0, 2, 4, 6]"
+      ]
+    },
+    {
+      "id": "pycharm-012",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(\"a,b,c\".split(\",\"))",
+      "answer": "['a', 'b', 'c']",
+      "wrong": [
+        "['a,b,c']",
+        "('a', 'b', 'c')",
+        "abc"
+      ]
+    },
+    {
+      "id": "pycharm-013",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "d = {\"a\": 1}\nprint(d.get(\"b\"))",
+      "answer": "None",
+      "wrong": [
+        "KeyError",
+        "0",
+        "\"b\""
+      ]
+    },
+    {
+      "id": "pycharm-014",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "int(\"abc\")",
+      "answer": "ValueError",
+      "wrong": [
+        "TypeError",
+        "SyntaxError",
+        "NameError"
+      ]
+    },
+    {
+      "id": "pycharm-015",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "[1, 2][5]",
+      "answer": "IndexError",
+      "wrong": [
+        "KeyError",
+        "ValueError",
+        "LookupWarning"
+      ]
+    },
+    {
+      "id": "pycharm-016",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "{\"a\": 1}[\"b\"]",
+      "answer": "KeyError",
+      "wrong": [
+        "IndexError",
+        "ValueError",
+        "AttributeError"
+      ]
+    },
+    {
+      "id": "pycharm-017",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(list(range(1, 4)))",
+      "answer": "[1, 2, 3]",
+      "wrong": [
+        "[1, 2, 3, 4]",
+        "[0, 1, 2, 3]",
+        "[0, 1, 2]"
+      ]
+    },
+    {
+      "id": "pycharm-018",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(3 == 3.0)",
+      "answer": "True",
+      "wrong": [
+        "False",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-019",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which of these built-in types is immutable?",
+      "answer": "tuple",
+      "wrong": [
+        "list",
+        "dict",
+        "set"
+      ]
+    },
+    {
+      "id": "pycharm-020",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(len({1, 1, 2}))",
+      "answer": "2",
+      "wrong": [
+        "3",
+        "1",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-021",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(max([3, 7, 1]))",
+      "answer": "7",
+      "wrong": [
+        "3",
+        "1",
+        "[7]"
+      ]
+    },
+    {
+      "id": "pycharm-022",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "\"1\" + 1",
+      "answer": "TypeError",
+      "wrong": [
+        "ValueError",
+        "SyntaxError",
+        "No error, it gives \"11\""
+      ]
+    },
+    {
+      "id": "pycharm-023",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(type(3 / 1))",
+      "answer": "<class 'float'>",
+      "wrong": [
+        "<class 'int'>",
+        "<class 'number'>",
+        "<class 'double'>"
+      ]
+    },
+    {
+      "id": "pycharm-024",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword catches exceptions after a try block?",
+      "answer": "except",
+      "wrong": [
+        "catch",
+        "rescue",
+        "handle"
+      ]
+    },
+    {
+      "id": "pycharm-025",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm action searches files, classes, symbols and actions all at once?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "Recent Files",
+        "Structure"
+      ]
+    },
+    {
+      "id": "pycharm-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In PyCharm, what do you put on a line so the debugger pauses there?",
+      "answer": "A breakpoint",
+      "wrong": [
+        "A bookmark",
+        "A TODO comment",
+        "A live template"
+      ]
+    },
+    {
+      "id": "pycharm-027",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm setting picks the Python that runs your project?",
+      "answer": "Python interpreter",
+      "wrong": [
+        "Code style",
+        "File watchers",
+        "Live templates"
+      ]
+    },
+    {
+      "id": "pycharm-028",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which refactoring changes a name everywhere it is used?",
+      "answer": "Rename",
+      "wrong": [
+        "Inline",
+        "Extract Method",
+        "Move"
+      ]
+    },
+    {
+      "id": "pycharm-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature flags unused imports and likely bugs as you type?",
+      "answer": "Code inspections",
+      "wrong": [
+        "Live templates",
+        "Run configurations",
+        "Scratch files"
+      ]
+    },
+    {
+      "id": "pycharm-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm action lists every place a function is called?",
+      "answer": "Find Usages",
+      "wrong": [
+        "Quick Documentation",
+        "Recent Files",
+        "Optimize Imports"
+      ]
+    },
+    {
+      "id": "pycharm-031",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "answer": "[1, 2, 3, 4]",
+      "wrong": [
+        "[1, 2, 3]",
+        "[4]",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-032",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print([1, 2, 3, 4, 5][1:4])",
+      "answer": "[2, 3, 4]",
+      "wrong": [
+        "[1, 2, 3, 4]",
+        "[2, 3, 4, 5]",
+        "[1, 2, 3]"
+      ]
+    },
+    {
+      "id": "pycharm-033",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print({x: x * x for x in range(3)})",
+      "answer": "{0: 0, 1: 1, 2: 4}",
+      "wrong": [
+        "{1: 1, 2: 4, 3: 9}",
+        "{0, 1, 4}",
+        "[0, 1, 4]"
+      ]
+    },
+    {
+      "id": "pycharm-034",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a = [[1]]\nb = a.copy()\nb[0].append(2)\nprint(a)",
+      "answer": "[[1, 2]]",
+      "wrong": [
+        "[[1]]",
+        "[[1], 2]",
+        "[[1], [2]]"
+      ]
+    },
+    {
+      "id": "pycharm-035",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(list(zip([1, 2, 3], \"ab\")))",
+      "answer": "[(1, 'a'), (2, 'b')]",
+      "wrong": [
+        "[(1, 'a'), (2, 'b'), (3, None)]",
+        "ValueError",
+        "[(1, 2, 3), ('a', 'b')]"
+      ]
+    },
+    {
+      "id": "pycharm-036",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which dunder method makes len(obj) work?",
+      "answer": "__len__",
+      "wrong": [
+        "__size__",
+        "__count__",
+        "__length__"
+      ]
+    },
+    {
+      "id": "pycharm-037",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which dunder method runs for a + b?",
+      "answer": "__add__",
+      "wrong": [
+        "__plus__",
+        "__sum__",
+        "__concat__"
+      ]
+    },
+    {
+      "id": "pycharm-038",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(list(enumerate(\"ab\")))",
+      "answer": "[(0, 'a'), (1, 'b')]",
+      "wrong": [
+        "[(1, 'a'), (2, 'b')]",
+        "[('a', 0), ('b', 1)]",
+        "['a', 'b']"
+      ]
+    },
+    {
+      "id": "pycharm-039",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "x = 10\ndef f():\n    print(x)\n    x = 5\nf()",
+      "answer": "UnboundLocalError",
+      "wrong": [
+        "NameError",
+        "SyntaxError",
+        "No error, prints 10"
+      ]
+    },
+    {
+      "id": "pycharm-040",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which standard library module provides Counter?",
+      "answer": "collections",
+      "wrong": [
+        "itertools",
+        "functools",
+        "statistics"
+      ]
+    },
+    {
+      "id": "pycharm-041",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which decorator caches a function's return values?",
+      "answer": "@functools.cache",
+      "wrong": [
+        "@staticmethod",
+        "@property",
+        "@functools.wraps"
+      ]
+    },
+    {
+      "id": "pycharm-042",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(*[1, 2, 3], sep=\"-\")",
+      "answer": "1-2-3",
+      "wrong": [
+        "[1, 2, 3]",
+        "-1-2-3-",
+        "1 2 3"
+      ]
+    },
+    {
+      "id": "pycharm-043",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a, *b = [1, 2, 3]\nprint(b)",
+      "answer": "[2, 3]",
+      "wrong": [
+        "2",
+        "(2, 3)",
+        "[3]"
+      ]
+    },
+    {
+      "id": "pycharm-044",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "t = (1)\nprint(type(t))",
+      "answer": "<class 'int'>",
+      "wrong": [
+        "<class 'tuple'>",
+        "<class 'list'>",
+        "<class 'NoneType'>"
+      ]
+    },
+    {
+      "id": "pycharm-045",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(\"abcdef\"[::2])",
+      "answer": "ace",
+      "wrong": [
+        "bdf",
+        "ab",
+        "abc"
+      ]
+    },
+    {
+      "id": "pycharm-046",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(any([0, \"\", None]))",
+      "answer": "False",
+      "wrong": [
+        "True",
+        "None",
+        "0"
+      ]
+    },
+    {
+      "id": "pycharm-047",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "g = (x for x in range(3))\nprint(sum(g), sum(g))",
+      "answer": "3 0",
+      "wrong": [
+        "3 3",
+        "0 0",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-048",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which keyword turns a function into a generator?",
+      "answer": "yield",
+      "wrong": [
+        "return",
+        "async",
+        "lambda"
+      ]
+    },
+    {
+      "id": "pycharm-049",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print({1, 2, 3} & {2, 3, 4})",
+      "answer": "{2, 3}",
+      "wrong": [
+        "{1, 2, 3, 4}",
+        "{1, 4}",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-050",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Inside a function, which statement lets you assign to a module-level variable?",
+      "answer": "global",
+      "wrong": [
+        "nonlocal",
+        "static",
+        "extern"
+      ]
+    },
+    {
+      "id": "pycharm-051",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "next(iter([]))",
+      "answer": "StopIteration",
+      "wrong": [
+        "IndexError",
+        "ValueError",
+        "No error, returns None"
+      ]
+    },
+    {
+      "id": "pycharm-052",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def d(f):\n    return lambda: f() * 2\n@d\ndef f(): return 5\nprint(f())",
+      "answer": "10",
+      "wrong": [
+        "5",
+        "25",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-053",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(isinstance(True, int))",
+      "answer": "True",
+      "wrong": [
+        "False",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-054",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "d = {}\nd.setdefault(\"k\", []).append(1)\nprint(d)",
+      "answer": "{'k': [1]}",
+      "wrong": [
+        "{}",
+        "{'k': []}",
+        "KeyError"
+      ]
+    },
+    {
+      "id": "pycharm-055",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which refactoring turns selected code into a new function?",
+      "answer": "Extract Method",
+      "wrong": [
+        "Inline",
+        "Rename",
+        "Change Signature"
+      ]
+    },
+    {
+      "id": "pycharm-056",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which debugger action enters the function called on the current line?",
+      "answer": "Step Into",
+      "wrong": [
+        "Step Over",
+        "Resume Program",
+        "Step Out"
+      ]
+    },
+    {
+      "id": "pycharm-057",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature gives you a throwaway file outside the project for quick experiments?",
+      "answer": "Scratch file",
+      "wrong": [
+        "Live template",
+        "Run configuration",
+        "Bookmark"
+      ]
+    },
+    {
+      "id": "pycharm-058",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which refactoring reorders a function's parameters and updates every call?",
+      "answer": "Change Signature",
+      "wrong": [
+        "Rename",
+        "Inline",
+        "Extract Method"
+      ]
+    },
+    {
+      "id": "pycharm-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature expands an abbreviation into a code snippet?",
+      "answer": "Live templates",
+      "wrong": [
+        "Code folding",
+        "Scratch files",
+        "Local History"
+      ]
+    },
+    {
+      "id": "pycharm-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which shortcut shows quick-fixes for a highlighted problem?",
+      "answer": "Alt+Enter",
+      "wrong": [
+        "Ctrl+Space",
+        "Shift+F6",
+        "Ctrl+Alt+L"
+      ]
+    },
+    {
+      "id": "pycharm-061",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def f(x, l=[]):\n    l.append(x)\n    return l\nf(1)\nprint(f(2))",
+      "answer": "[1, 2]",
+      "wrong": [
+        "[2]",
+        "[1]",
+        "[[1], 2]"
+      ]
+    },
+    {
+      "id": "pycharm-062",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(round(2.5), round(3.5))",
+      "answer": "2 4",
+      "wrong": [
+        "3 4",
+        "2 3",
+        "3 3"
+      ]
+    },
+    {
+      "id": "pycharm-063",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(0.1 + 0.2 == 0.3)",
+      "answer": "False",
+      "wrong": [
+        "True",
+        "None",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-064",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a = [[0] * 2] * 2\na[0][0] = 1\nprint(a)",
+      "answer": "[[1, 0], [1, 0]]",
+      "wrong": [
+        "[[1, 0], [0, 0]]",
+        "[[1, 1], [0, 0]]",
+        "[[1, 1], [1, 1]]"
+      ]
+    },
+    {
+      "id": "pycharm-065",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "fs = [lambda: i for i in range(3)]\nprint(fs[0]())",
+      "answer": "2",
+      "wrong": [
+        "0",
+        "1",
+        "NameError"
+      ]
+    },
+    {
+      "id": "pycharm-066",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "t = ([1],)\ntry:\n    t[0] += [2]\nexcept TypeError:\n    pass\nprint(t)",
+      "answer": "([1, 2],)",
+      "wrong": [
+        "([1],)",
+        "([1], [2])",
+        "([2],)"
+      ]
+    },
+    {
+      "id": "pycharm-067",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(-7 // 2)",
+      "answer": "-4",
+      "wrong": [
+        "-3",
+        "-3.5",
+        "3"
+      ]
+    },
+    {
+      "id": "pycharm-068",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(-7 % 3)",
+      "answer": "2",
+      "wrong": [
+        "-1",
+        "1",
+        "-2"
+      ]
+    },
+    {
+      "id": "pycharm-069",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(\"a\" < \"B\")",
+      "answer": "False",
+      "wrong": [
+        "True",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-070",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def f():\n    try:\n        return 1\n    finally:\n        return 2\nprint(f())",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "None",
+        "SyntaxError"
+      ]
+    },
+    {
+      "id": "pycharm-071",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(sorted([3, 1, 2]).reverse())",
+      "answer": "None",
+      "wrong": [
+        "[3, 2, 1]",
+        "[1, 2, 3]",
+        "AttributeError"
+      ]
+    },
+    {
+      "id": "pycharm-072",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "d = {1: \"a\", 1.0: \"b\", True: \"c\"}\nprint(d)",
+      "answer": "{1: 'c'}",
+      "wrong": [
+        "{1: 'a'}",
+        "{True: 'c'}",
+        "{1: 'a', 1.0: 'b', True: 'c'}"
+      ]
+    },
+    {
+      "id": "pycharm-073",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "class A: f = lambda s: \"A\"\nclass B(A): pass\nclass C(A): f = lambda s: \"C\"\nclass D(B, C): pass\nprint(D().f())",
+      "answer": "C",
+      "wrong": [
+        "A",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-074",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a = [1, 2, 3]\nfor x in a:\n    a.remove(x)\nprint(a)",
+      "answer": "[2]",
+      "wrong": [
+        "[]",
+        "[3]",
+        "RuntimeError"
+      ]
+    },
+    {
+      "id": "pycharm-075",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(list(range(10))[::-3])",
+      "answer": "[9, 6, 3, 0]",
+      "wrong": [
+        "[9, 6, 3]",
+        "[0, 3, 6, 9]",
+        "[7, 4, 1]"
+      ]
+    },
+    {
+      "id": "pycharm-076",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "x = (1, 2)\ny = x\nx += (3,)\nprint(y)",
+      "answer": "(1, 2)",
+      "wrong": [
+        "(1, 2, 3)",
+        "TypeError",
+        "(3,)"
+      ]
+    },
+    {
+      "id": "pycharm-077",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def g():\n    print(\"A\")\n    yield 1\nx = g()\nprint(\"B\")",
+      "answer": "B",
+      "wrong": [
+        "A then B",
+        "B then A",
+        "A"
+      ]
+    },
+    {
+      "id": "pycharm-078",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def a(f): return lambda: f() + 1\ndef b(f): return lambda: f() * 2\n@a\n@b\ndef f(): return 3\nprint(f())",
+      "answer": "7",
+      "wrong": [
+        "8",
+        "6",
+        "4"
+      ]
+    },
+    {
+      "id": "pycharm-079",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "class A:\n    def __eq__(s, o): return True\nhash(A())",
+      "answer": "TypeError",
+      "wrong": [
+        "AttributeError",
+        "No error, returns an int",
+        "NotImplementedError"
+      ]
+    },
+    {
+      "id": "pycharm-080",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(int(\"1_000\"))",
+      "answer": "1000",
+      "wrong": [
+        "ValueError",
+        "1",
+        "1_000"
+      ]
+    },
+    {
+      "id": "pycharm-081",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "d = {1: 1}\nfor k in d:\n    d[k + 1] = 1",
+      "answer": "RuntimeError",
+      "wrong": [
+        "KeyError",
+        "No error, loops forever",
+        "StopIteration"
+      ]
+    },
+    {
+      "id": "pycharm-082",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print([y for x in range(4)\n       if (y := x * 2) > 2])",
+      "answer": "[4, 6]",
+      "wrong": [
+        "[2, 4, 6]",
+        "[6]",
+        "SyntaxError"
+      ]
+    },
+    {
+      "id": "pycharm-083",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(all([]))",
+      "answer": "True",
+      "wrong": [
+        "False",
+        "None",
+        "ValueError"
+      ]
+    },
+    {
+      "id": "pycharm-084",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "class A:\n    items = []\na, b = A(), A()\na.items.append(1)\nprint(b.items)",
+      "answer": "[1]",
+      "wrong": [
+        "[]",
+        "AttributeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which breakpoint setting pauses only when an expression is true?",
+      "answer": "Condition",
+      "wrong": [
+        "Remove once hit",
+        "Log message to console",
+        "Exception breakpoint"
+      ]
+    },
+    {
+      "id": "pycharm-086",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which debugger action lets you pick which call on a line to step into?",
+      "answer": "Smart Step Into",
+      "wrong": [
+        "Step Into",
+        "Force Step Into",
+        "Step Out"
+      ]
+    },
+    {
+      "id": "pycharm-087",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature restores an older version of a file even without Git?",
+      "answer": "Local History",
+      "wrong": [
+        "Shelve Changes",
+        "Scratch files",
+        "Reload from Disk"
+      ]
+    },
+    {
+      "id": "pycharm-088",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which refactoring removes a symbol only after checking nothing still uses it?",
+      "answer": "Safe Delete",
+      "wrong": [
+        "Inline",
+        "Optimize Imports",
+        "Move"
+      ]
+    },
+    {
+      "id": "pycharm-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which shortcut starts the Rename refactoring?",
+      "answer": "Shift+F6",
+      "wrong": [
+        "F2",
+        "Ctrl+R",
+        "Alt+Shift+R"
+      ]
+    },
+    {
+      "id": "pycharm-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, what does Ctrl+Alt+L do?",
+      "answer": "Reformat Code",
+      "wrong": [
+        "Optimize Imports",
+        "Go to Line",
+        "Show Local History"
+      ]
+    }
+  ]
+}

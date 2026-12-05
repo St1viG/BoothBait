@@ -43,7 +43,7 @@ Why this split:
 | FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
 | DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
-| DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA4. Question pools | Mihailo Mitrovic | done | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
@@ -53,6 +53,8 @@ Why this split:
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
+| BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 
 ## Points
 
@@ -146,13 +148,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
 
-- [ ] CLion (`clion`)
-- [ ] RustRover (`rustrover`)
-- [ ] PyCharm (`pycharm`)
-- [ ] IntelliJ IDEA (`intellij-idea`)
-- [ ] WebStorm (`webstorm`)
-- [ ] Every pool reviewed
-- [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+- [x] CLion (`clion`)
+- [x] RustRover (`rustrover`)
+- [x] PyCharm (`pycharm`)
+- [x] IntelliJ IDEA (`intellij-idea`)
+- [x] WebStorm (`webstorm`)
+- [x] Every pool reviewed, and checked with a Node script that mirrors `QuestionPool.Validate`
+- [x] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
 
 ### DA2
 
@@ -237,3 +239,21 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Keyboard reach and accessible names for every control
 - [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### BE4
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Question pools loaded from files and replaceable while the server runs
+- [x] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
+- [x] Each fighter at their own pace, with a timeout per question
+- [x] Answers checked on the server
+
+### BE7
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Flags: capture only when faster than the holder
+- [x] Passive points with decay and floor
+- [x] Capture points, and the penalty for dying or leaving
+- [x] Holder block and per-POI cooldown
