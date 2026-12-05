@@ -21,7 +21,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Questions get harder and deal more damage to both sides the longer a round runs (in progress)
 - [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins
 - [ ] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop
-- [ ] Large question pool per boss
+- [ ] Large question pool per boss, about 80% on the language and 20% on IDE features (in progress)
 - [ ] Server-side answer checking
 - [ ] Correct answers damage the boss (in progress)
 - [ ] Answer chains build stacks that cause critical hits (in progress)
@@ -94,4 +94,3 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 ## Open questions
 
 - Which bosses ship ready for the event, and how many?
-- Are boss questions about the language only, or also about IDE features such as refactorings, inspections and shortcuts? The challenge brief asks for the latter.

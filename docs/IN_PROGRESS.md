@@ -35,8 +35,17 @@ Why this split:
 | C1. Dev setup | St1viG | done | `backend/cmd/server/`, `frontend/vite.config.ts`, `frontend/vite.config.test.ts`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.node.json`, `.github/workflows/ci.yml` |
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
-| FE1. API client, WebSocket client, mock server, store | dejooo23 | in progress | `frontend/src/api/`, `frontend/src/store/` |
-| FE2. App shell and routing | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
+| FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
+| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
+| FE3. Booth registration | dejooo23 | done | `frontend/src/features/register/` |
+| FE4. Scan results | dejooo23 | done | `frontend/src/features/scan/`, `frontend/src/lib/`, `frontend/src/hooks/` (shared helpers used by FE4 to FE7) |
+| FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
+| FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
+| FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
+| DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
+| DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | in progress | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 
 ## Points
@@ -79,17 +88,82 @@ Sound is optional and was skipped; see `docs/FINDINGS.md`.
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] REST client for every endpoint in `docs/API.md`, with typed errors
-- [ ] WebSocket client: hello, reconnect, silence check, close codes
-- [ ] Mock server with fake rounds behind the same interface
-- [ ] Game store: server messages applied to state, clock offset, token and running fight in local storage
-- [ ] Tests
+- [x] REST client for every endpoint in `docs/API.md`, with typed errors
+- [x] WebSocket client: hello, reconnect, silence check, close codes
+- [x] Mock server with fake rounds behind the same interface
+- [x] Game store: server messages applied to state, clock offset, token and running fight in local storage
+- [x] Tests
 
 ### FE2
 
-- [ ] Router and the `/scan?code=` entry
-- [ ] App shell: provider, screen picked from the game state
-- [ ] Mock switch (`?mock` or `VITE_MOCK`) for working without the backend
+- [x] Router and the `/scan?code=` entry
+- [x] App shell: provider, screen picked from the game state
+- [x] Mock switch (`?mock` or `VITE_MOCK`) for working without the backend
+
+### FE3
+
+- [x] Username form that registers with the booth code of the scan
+- [x] Errors for a taken name, a bad name and an expired code
+- [x] Straight into the first fight
+
+### FE4
+
+- [x] Join countdown for a forming round, with the players in it, and a leave button
+- [x] Refusals: round in progress, round full, go to our booth, cooldown countdown, flag is yours, paused, closing soon, not started, ended, unavailable
+
+### FE5
+
+- [x] Question with code, answer buttons and a timer
+- [x] Boss and player health bars, stacks and crits, with particles and sprites
+- [x] Leave button with a warning that it costs points
+- [x] Questions that run out of time, and rounds that others are still fighting
+
+### FE6
+
+- [x] Won and captured, won but slower than the holder, died, left, beaten, cancelled
+
+### FE7
+
+- [x] Email and consent form after the first fight
+- [x] Profile with score, rank, held flags and cooldowns
+
+### DA1
+
+- [ ] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
+- [ ] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
+- [ ] Round forming: countdown and player count
+- [ ] Round in progress, paused and not started states
+- [ ] Route `/tablet`
+- [ ] Tests
+
+### DA4
+
+About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
+
+- [ ] CLion (`clion`)
+- [ ] RustRover (`rustrover`)
+- [ ] PyCharm (`pycharm`)
+- [ ] IntelliJ IDEA (`intellij-idea`)
+- [ ] WebStorm (`webstorm`)
+- [ ] Every pool reviewed
+- [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+
+### DA2
+
+- [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
+- [ ] Leaderboard
+- [ ] Venue map with POIs, bosses, flag holders and running rounds
+- [ ] Message feed
+- [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
+- [ ] Game status: paused, time of peace, next flag reset, live stats
+- [ ] Route `/display`
+- [ ] Tests
+
+### FE-QA
+
+- [ ] Browser smoke test of a whole fight on a phone-sized screen, and mobile polish
+- [ ] Review of the client, store and screens for races and bugs, with regression tests
+- [ ] Tests that the mock and the client follow `docs/API.md` and the Go model
 
 ### BE5
 

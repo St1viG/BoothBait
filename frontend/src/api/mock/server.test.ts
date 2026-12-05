@@ -1,0 +1,301 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ServerMessage } from '../../types/index.ts'
+import { ApiError } from '../errors.ts'
+import { createMockBackend, type MockBackend } from './server.ts'
+
+let token: string | null = null
+let mock: MockBackend
+let messages: ServerMessage[]
+
+function start(options: Parameters<typeof createMockBackend>[0] extends infer T ? Partial<T> : never = {}) {
+  mock = createMockBackend({
+    getToken: () => token,
+    latencyMs: 0,
+    bots: false,
+    joinWindowMs: 5_000,
+    questionTimeMs: 4_000,
+    ...options,
+  })
+}
+
+async function settle(ms = 1) {
+  await vi.advanceTimersByTimeAsync(ms)
+}
+
+/** Registers at the booth and listens, like the app does. */
+async function registerAndListen(username = 'ana') {
+  const scan = await call(mock.api.scan({ code: 'booth' }))
+  expect(scan.outcome).toBe('register')
+  const response = await call(mock.api.register({ username, code: 'booth' }))
+  token = response.token
+  messages = []
+  mock.live.connect(
+    { type: 'hello', role: 'player', token },
+    { onMessage: (message) => messages.push(message), onStatus: () => {}, onRejected: () => {} },
+  )
+  await settle()
+  return response
+}
+
+/** Lets a request that waits on a timer finish. */
+async function call<T>(promise: Promise<T>): Promise<T> {
+  const pending = promise.then(
+    (value) => ({ value }),
+    (error: unknown) => ({ error }),
+  )
+  await settle()
+  const outcome = await pending
+  if ('error' in outcome) throw outcome.error
+  return outcome.value
+}
+
+const ofType = <T extends ServerMessage['type']>(type: T) =>
+  messages.filter((message): message is Extract<ServerMessage, { type: T }> => message.type === type)
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  token = null
+  start()
+})
+afterEach(() => {
+  mock.control.dispose()
+  vi.useRealTimers()
+})
+
+describe('scanning', () => {
+  it('sends an unregistered player to the booth', async () => {
+    expect((await call(mock.api.scan({ code: 'pycharm-hall' }))).outcome).toBe('go_to_booth')
+  })
+
+  it('refuses codes that are not the game', async () => {
+    await expect(call(mock.api.scan({ code: 'nonsense' }))).rejects.toMatchObject({ code: 'invalid_code' })
+    await expect(call(mock.api.scan({ code: 'expired' }))).rejects.toMatchObject({ code: 'code_expired' })
+  })
+
+  it('gives each scenario code its refusal', async () => {
+    await registerAndListen()
+    // The booth fight is still forming, so look at a POI the player is not in.
+    const outcomes: Record<string, string> = {
+      'x-running': 'round_running',
+      'x-full': 'round_full',
+      'x-cooldown': 'cooldown',
+      'x-paused': 'paused',
+      'x-holder': 'holder',
+    }
+    for (const [code, outcome] of Object.entries(outcomes)) {
+      expect((await call(mock.api.scan({ code }))).outcome, code).toBe(outcome)
+    }
+  })
+
+  it('does not let a player fight in two places', async () => {
+    await registerAndListen()
+    const scan = await call(mock.api.scan({ code: 'pycharm-hall' }))
+    expect(scan.outcome).toBe('already_fighting')
+    expect(scan.round?.poiId).toBe('booth')
+  })
+})
+
+describe('registering', () => {
+  it('joins the first fight at once', async () => {
+    const response = await registerAndListen()
+    expect(response.profile.username).toBe('ana')
+    expect(response.scan.outcome).toBe('joined')
+    expect(response.scan.round?.status).toBe('forming')
+    expect(response.scan.round?.startsAt).toBeGreaterThan(Date.now())
+  })
+
+  it('checks the username and the code', async () => {
+    await expect(call(mock.api.register({ username: '  ', code: 'booth' }))).rejects.toMatchObject({ code: 'invalid_username' })
+    await expect(call(mock.api.register({ username: 'x'.repeat(21), code: 'booth' }))).rejects.toMatchObject({ code: 'invalid_username' })
+    await expect(call(mock.api.register({ username: 'ana', code: 'pycharm-hall' }))).rejects.toMatchObject({ code: 'not_booth_code' })
+    await registerAndListen('Ana')
+    await expect(call(mock.api.register({ username: 'ANA', code: 'booth' }))).rejects.toMatchObject({ code: 'username_taken' })
+  })
+
+  it('answers a bad token with unauthorized', async () => {
+    token = 'nope'
+    await expect(call(mock.api.me())).rejects.toBeInstanceOf(ApiError)
+    await expect(call(mock.api.me())).rejects.toMatchObject({ code: 'unauthorized' })
+  })
+
+  it('refuses a live connection with a bad token', async () => {
+    const onRejected = vi.fn()
+    mock.live.connect({ type: 'hello', role: 'player', token: 'nope' }, { onMessage: () => {}, onStatus: () => {}, onRejected })
+    await settle()
+    expect(onRejected).toHaveBeenCalledOnce()
+  })
+})
+
+describe('a fight', () => {
+  it('starts after the join window with the first question', async () => {
+    await registerAndListen()
+    expect(ofType('player.snapshot')).toHaveLength(1)
+    expect(ofType('question')).toHaveLength(0)
+
+    await settle(5_000)
+    expect(ofType('round.updated').at(-1)?.data.status).toBe('running')
+    const question = ofType('question')[0].data.question
+    expect(question).toMatchObject({ seq: 1, difficulty: 1 })
+    expect(question.choices).toHaveLength(4)
+    expect(question.deadlineAt - question.askedAt).toBe(4_000)
+  })
+
+  it('wins by answering right: captures the flag and gets points', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    const roundId = ofType('round.updated').at(-1)!.data.id
+
+    for (let seq = 1; seq < 40 && ofType('fight.result').length === 0; seq++) {
+      const choice = mock.control.correctChoice()!
+      const result = await call(mock.api.answer(roundId, { seq, choice }))
+      expect(result.outcome).toBe('correct')
+      expect(result.correctChoice).toBe(choice)
+    }
+
+    const result = ofType('fight.result')[0].data
+    expect(result).toMatchObject({ outcome: 'won', capture: 'captured', pointsDelta: 100, score: 100 })
+    expect(result.cooldownEndsAt).toBeGreaterThan(Date.now())
+    expect(ofType('flag.captured')[0].data.holder?.username).toBe('ana')
+
+    const snapshot = await call(mock.api.me())
+    expect(snapshot.round).toBeNull()
+    expect(snapshot.lastResult?.outcome).toBe('won')
+    expect(snapshot.profile).toMatchObject({ score: 100, needsEmail: true })
+    expect(snapshot.profile.flags.map((flag) => flag.id)).toEqual(['booth'])
+    expect(snapshot.cooldowns.map((cooldown) => cooldown.poiId)).toEqual(['booth'])
+  })
+
+  it('dies on wrong answers and loses points', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    const roundId = ofType('round.updated').at(-1)!.data.id
+
+    for (let seq = 1; seq < 40 && ofType('fight.result').length === 0; seq++) {
+      const wrong = (mock.control.correctChoice()! + 1) % 4
+      await call(mock.api.answer(roundId, { seq, choice: wrong }))
+    }
+    expect(ofType('fight.result')[0].data).toMatchObject({ outcome: 'died', pointsDelta: -50, score: -50 })
+  })
+
+  it('counts a question nobody answers as missed, and keeps asking', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    await settle(4_000)
+
+    expect(ofType('answer.result')[0].data).toMatchObject({ seq: 1, outcome: 'missed', choice: null, playerDamage: 10 })
+    expect(ofType('question').map((message) => message.data.question.seq)).toEqual([1, 2])
+  })
+
+  it('rejects an answer that is late, stale or out of range', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    const roundId = ofType('round.updated').at(-1)!.data.id
+
+    await expect(call(mock.api.answer(roundId, { seq: 7, choice: 0 }))).rejects.toMatchObject({ code: 'question_closed' })
+    await expect(call(mock.api.answer(roundId, { seq: 1, choice: 9 }))).rejects.toMatchObject({ code: 'invalid_choice' })
+    await expect(call(mock.api.answer('nope', { seq: 1, choice: 0 }))).rejects.toMatchObject({ code: 'round_not_found' })
+    await settle(4_000)
+    await expect(call(mock.api.answer(roundId, { seq: 1, choice: 0 }))).rejects.toMatchObject({ code: 'question_closed' })
+  })
+
+  it('leaving costs the points of dying and starts a cooldown', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    const roundId = ofType('round.updated').at(-1)!.data.id
+    const result = await call(mock.api.leave(roundId))
+    expect(result).toMatchObject({ outcome: 'left', pointsDelta: -50 })
+    expect(result.cooldownEndsAt).not.toBeNull()
+    await expect(call(mock.api.leave(roundId))).rejects.toMatchObject({ code: 'not_in_round' })
+    expect((await call(mock.api.scan({ code: 'booth' }))).outcome).toBe('cooldown')
+  })
+
+  it('leaving before the start is free', async () => {
+    const { scan } = await registerAndListen()
+    const result = await call(mock.api.leave(scan.round!.id))
+    expect(result).toMatchObject({ outcome: 'left', pointsDelta: 0, cooldownEndsAt: null })
+  })
+
+  it('cancels a running fight when the game is paused', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    mock.control.setPaused(true)
+    await settle()
+    expect(ofType('fight.result')[0].data).toMatchObject({ outcome: 'cancelled', cancelReason: 'pause', pointsDelta: 0, cooldownEndsAt: null })
+    expect(ofType('game.updated')[0].data.status).toBe('paused')
+    expect((await call(mock.api.scan({ code: 'pycharm-hall' }))).outcome).toBe('paused')
+  })
+
+  it('gives everyone in a round the same questions', async () => {
+    const first = await registerAndListen('ana')
+    const firstToken = token
+    const second = await call(mock.api.register({ username: 'ben', code: 'booth' }))
+    expect(second.scan.round?.id).toBe(first.scan.round?.id)
+    await settle(5_000)
+
+    const forAna = ofType('question')[0].data.question
+    token = second.token
+    const forBen = (await call(mock.api.me())).question
+    expect(forBen).toMatchObject({ seq: 1, prompt: forAna.prompt, choices: forAna.choices })
+    token = firstToken
+  })
+
+  it('adds bots to a forming round, and a bot can win the race', async () => {
+    mock.control.dispose()
+    start({ bots: true, random: () => 0.1 })
+    await registerAndListen()
+    await settle(5_000)
+    expect(ofType('round.updated').at(-1)!.data.fighters.length).toBeGreaterThan(1)
+
+    await settle(600_000)
+    const result = ofType('fight.result').at(-1)?.data
+    expect(result?.outcome).toMatch(/beaten|died/)
+  })
+})
+
+describe('email', () => {
+  it('checks the address and the consent', async () => {
+    await registerAndListen()
+    await expect(call(mock.api.setEmail({ email: 'nope', consent: true }))).rejects.toMatchObject({ code: 'invalid_email' })
+    await expect(call(mock.api.setEmail({ email: 'ana@example.com', consent: false }))).rejects.toMatchObject({ code: 'consent_required' })
+    const profile = await call(mock.api.setEmail({ email: 'ana@example.com', consent: true }))
+    expect(profile.emailStatus).toBe('unverified')
+  })
+})
+
+describe('connection', () => {
+  it('comes back with a new snapshot after a drop', async () => {
+    await registerAndListen()
+    const statuses: string[] = []
+    const received: ServerMessage[] = []
+    token = token ?? ''
+    mock.live.connect(
+      { type: 'hello', role: 'player', token },
+      { onMessage: (message) => received.push(message), onStatus: (status) => statuses.push(status), onRejected: () => {} },
+    )
+    await settle()
+    expect(statuses).toEqual(['connecting', 'open'])
+
+    mock.control.dropConnection(1_000)
+    expect(statuses.at(-1)).toBe('reconnecting')
+    await settle(1_001)
+    expect(statuses.slice(-2)).toEqual(['connecting', 'open'])
+    expect(received.filter((message) => message.type === 'player.snapshot')).toHaveLength(2)
+  })
+
+  it('keeps players across a reload when given storage', async () => {
+    const values = new Map<string, string>()
+    const storage = {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => void values.set(key, value),
+      removeItem: (key: string) => void values.delete(key),
+    }
+    mock.control.dispose()
+    start({ storage })
+    const response = await registerAndListen()
+
+    mock.control.dispose()
+    start({ storage })
+    token = response.token
+    expect((await call(mock.api.me())).profile.username).toBe('ana')
+  })
+})

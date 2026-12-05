@@ -1,0 +1,43 @@
+/* Layout of the player app: one column, sized for a phone held upright. */
+.app {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+  max-width: 30rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--bb-space-3);
+}
+
+.app__title {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 1.75rem;
+}
+
+.app__lead {
+  margin: 0;
+  color: var(--bb-color-text-muted);
+  line-height: 1.5;
+}
+
+.app__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+}
+
+.app__error {
+  margin: 0;
+  color: var(--bb-color-danger);
+}
+
+.app__banner {
+  margin: calc(var(--bb-space-3) * -1) calc(var(--bb-space-3) * -1) 0;
+  padding: var(--bb-space-2) var(--bb-space-3);
+  background: var(--bb-color-warning);
+  color: var(--bb-color-on-fill);
+  font-size: 0.875rem;
+  text-align: center;
+}

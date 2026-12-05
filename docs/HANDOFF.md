@@ -69,7 +69,7 @@
 
 - Branch `feat/da5-sprites` adds a sprite packer in `art/`, placeholder sheets for five bosses, five player colors and the flag, tests and a `Sprites` workflow. `art/README.md` explains how to add art and how to read `sheet.json`.
 - Next for DA5: St1viG puts the generated frames in `art/frames/<name>/`, runs `npm run build` and `npm test` in `art/`, and checks off the real art points in `docs/IN_PROGRESS.md`. DA5 stays unchecked in `ROADMAP.md` until then.
-- For C0: sprite paths use the boss ids `clion`, `rustrover`, `pycharm`, `intellij` and `webstorm`, and the player colors `red`, `blue`, `green`, `yellow` and `purple`.
+- Boss sprites are at `bosses/<bossId>/`, with the contract's boss ids (IntelliJ IDEA is `intellij-idea`; it was first shipped as `intellij`, so frames saved in `art/frames/intellij/` move to `art/frames/intellij-idea/`). Player colors are `red`, `blue`, `green`, `yellow` and `purple`.
 - For FE5, DA1 and DA2: load `/assets/sprites/<sprite>/sheet.json` and read rows and frame counts from it, because they change when real art arrives.
 
 ## 2026-12-05 (C0, API contract)
@@ -81,6 +81,20 @@
 - For DA4: the format is in `backend/data/questions/README.md`. Check a file with `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`.
 - To check in the review: C0 chose the limit of 20 characters for usernames, how stacks turn into crits (`critTiers`), and all combat and points defaults, which are placeholders for I5.
 - Still open: see the end of `ROADMAP.md` and "Not decided yet" in `docs/API.md`.
+
+## 2026-12-05 (FE1, API client, mock and store)
+
+- FE1 is done: `src/api/` (REST client for every endpoint, WebSocket client, mock server) and `src/store/` (reducer, store, React hooks). Work happens in a detached git worktree (`.claude/worktrees/fe-player`) and goes to `main` with `git push origin HEAD:main`, so no branch is created.
+- For FE3 to FE7 and the DA screens: wrap the app in `GameProvider`, read with `useGame(selector)`, act with `useGameActions()`, count down with `useServerNow()`. Create a backend with `createBackend({ getToken })`; DA screens can use `createApiClient({ getToken })` with their own token. Mock usage is in `frontend/src/api/mock/README.md`; test fixtures are in `src/store/fixtures.ts`.
+- The mock does not serve tablet and admin endpoints; Mihailo Mitrovic can extend `src/api/mock/server.ts` for them through dejooo23 (the folder belongs to FE1 until FE tasks are done).
+- Next: FE2 (app shell) and then FE3 to FE7.
+
+## 2026-12-05 (FE2 to FE7, player app screens)
+
+- FE2 to FE7 are done against the mock: shell and routing (`src/pages/`), registration, scan results and join countdown, battle, result, email and profile (`src/features/`). Open the app with `?mock=1`, then `/scan?code=booth` registers and starts a fight; the scan codes and the `window.bbMock` switches are in `frontend/src/api/mock/README.md`.
+- The screen is chosen in `src/pages/screens.ts` from the game state; its tests list the rules.
+- Not checked yet: the screens on a real phone and against the real backend (I1), and the art: the sprites are St1viG's placeholders and the UI is the DA6 kit.
+- Open questions this app had to answer for now (see `docs/API.md` "Not decided yet"): leaving during the join window shows "cost nothing"; the answer is not revealed in the UI even if `correctChoice` arrives; the booth code expiring while a name is typed shows "scan again".
 
 ## 2026-12-05 (BE5, combat math)
 

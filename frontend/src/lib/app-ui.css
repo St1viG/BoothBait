@@ -1,0 +1,96 @@
+/* Small pieces shared by the screens of the player app. They read only the kit's theme values. */
+
+.app-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-2);
+}
+
+.app-field__label {
+  font-family: var(--bb-font-display);
+  font-size: 1.125rem;
+}
+
+.app-field__hint {
+  margin: 0;
+  color: var(--bb-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.app-input {
+  min-height: 48px;
+  padding: var(--bb-space-2) var(--bb-space-3);
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+  color: var(--bb-color-text);
+  font: inherit;
+  /* 16px or more keeps iOS from zooming in on focus. */
+  font-size: 1rem;
+}
+
+.app-input:focus-visible {
+  outline: 2px solid var(--bb-color-primary);
+  outline-offset: 2px;
+}
+
+.app-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bb-space-2);
+  line-height: 1.4;
+}
+
+.app-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.app-countdown {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-2);
+}
+
+.app-tag {
+  padding: 0 var(--bb-space-2);
+  border: 1px solid var(--bb-color-border);
+  border-radius: var(--bb-radius);
+  color: var(--bb-color-text-muted);
+  font-size: 0.75rem;
+}
+
+.app-note {
+  margin: 0;
+  color: var(--bb-color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.app-points--gain {
+  color: var(--bb-color-success);
+}
+
+.app-points--loss {
+  color: var(--bb-color-danger);
+}

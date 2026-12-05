@@ -1,0 +1,77 @@
+import { useEffect, useState } from 'react'
+import { frameStyle, loadSheet, type SpriteSheet } from './sprites.ts'
+
+export interface SpriteProps {
+  /** URL of the sheet's `sheet.json`. */
+  sheetUrl: string
+  /** The animation to play. Ones that do not loop play once, then the sprite goes back to `idle`. */
+  animation: string
+  /** Changes to play the same animation again, for example once per answer. */
+  playKey?: string | number
+  /** Width of one frame on screen, in CSS pixels. */
+  size: number
+  flip?: boolean
+  label: string
+}
+
+interface Playback {
+  /** What was asked for, to notice a new request. */
+  animation: string
+  playKey: string | number | undefined
+  /** What is playing: the request, or idle once a one-shot has finished. */
+  current: string
+  frame: number
+}
+
+/** Plays a sprite sheet. While the sheet loads, or if it cannot, only empty space is drawn: the fight does not depend on it. */
+export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label }: SpriteProps) {
+  const [sheet, setSheet] = useState<SpriteSheet | null>(null)
+  const [playback, setPlayback] = useState<Playback>({ animation, playKey, current: animation, frame: 0 })
+
+  // A new animation, or the same one asked for again, starts from its first frame.
+  if (playback.animation !== animation || playback.playKey !== playKey) {
+    setPlayback({ animation, playKey, current: animation, frame: 0 })
+  }
+
+  useEffect(() => {
+    let wanted = true
+    loadSheet(sheetUrl).then(
+      (loaded) => wanted && setSheet(loaded),
+      (error: unknown) => console.warn(error),
+    )
+    return () => {
+      wanted = false
+    }
+  }, [sheetUrl])
+
+  const clip = sheet?.animations[playback.current]
+  const clipFrames = clip?.frames ?? 0
+  const clipFps = clip?.fps ?? 1
+  const clipLoops = clip?.loop ?? true
+
+  useEffect(() => {
+    if (clipFrames < 2) return
+    const timer = setInterval(() => {
+      setPlayback((previous) => {
+        const last = previous.frame + 1 >= clipFrames
+        if (!last) return { ...previous, frame: previous.frame + 1 }
+        if (clipLoops) return { ...previous, frame: 0 }
+        // A one-shot ends: hand over to idle, which loops.
+        return previous.current === 'idle' ? previous : { ...previous, current: 'idle', frame: 0 }
+      })
+    }, 1000 / clipFps)
+    return () => clearInterval(timer)
+  }, [clipFrames, clipFps, clipLoops, playback.current])
+
+  if (!sheet) return <div style={{ width: size, height: size }} aria-hidden="true" />
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      style={{
+        ...frameStyle(sheet, sheetUrl, playback.current, playback.frame, size),
+        transform: flip ? 'scaleX(-1)' : undefined,
+      }}
+    />
+  )
+}

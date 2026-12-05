@@ -1,4 +1,22 @@
+@import './assets/ui/theme.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bb-color-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--bb-color-bg);
+  color: var(--bb-color-text);
+  font-family: var(--bb-font-body);
+  /* A phone should not zoom or select text while someone taps answers quickly. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }

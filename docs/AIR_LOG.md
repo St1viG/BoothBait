@@ -61,6 +61,18 @@ For each entry, write:
 
 ### 2026-12-05, Claude (Sonnet 5.5) in Air
 
+- **Task:** implement FE1 (API client, WebSocket client, mock server and store for the player app), with tests, in its own git worktree so another agent can work in the main checkout at the same time.
+- **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
+- **Review:** not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air, with three sub-agents
+
+- **Task:** build the rest of the player app (FE2 to FE7: shell, registration, scan results, battle, result, email and profile), then check it in parallel with three agents, each in its own worktree: one drives it in a headless browser and polishes it for phones, one reviews the client and store for races and bugs, one tests that the mock and the client follow the API contract.
+- **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
+- **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
 - **Task:** implement BE5 (combat math) in a new git worktree, with tests, and open a pull request.
 - **Result:** the `backend/internal/boss/` package with table and fuzz tests, on branch `feat/be5-combat-math` in worktree `.claude/worktrees/be5-combat`. Also restored the lost heading of the C0 entry above.
 - **Review:** St1viG chose BE5 as the next task. The rules came from the C0 contract; the agent chose to round grown damage down and to report the health actually taken. The pull request is not reviewed yet.
