@@ -120,3 +120,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** write the demo material from the repo (a 5 minute script, a slide outline, measured facts, questions and answers, known gaps) and tidy this log.
 - **Result:** `docs/DEMO.md`, measured at `fb2fb00` in a clean worktree so other tasks' uncommitted work did not skew the counts. The agent ran the frontend (415 tests) and art (63 tests) suites; there was no Go toolchain on the machine, so the Go tests are counted, not run. In this log it named the task in every heading and resolved leftover merge conflict markers (the I4 entry had lost its heading, which it could only restore without agent and model). While writing the Q&A it found that the mock and `frontend/src/lib/bosses.ts` still use the boss id `intellij`, not `intellij-idea`.
 - **Review:** not reviewed yet.
+
+### 2026-12-05, DA2, Claude (Opus 5.5) in Air
+
+- **Task:** build the venue display: leaderboard, venue map with flag holders, message feed, a live view of a fight, and the game status.
+- **Result:** `frontend/src/features/display/`, `leaderboard/` and `map/`, served at `/display`, on branch `feat/da2-display` (stacked on DA1 for `main.tsx`). Includes a seeded simulation of the venue for `?mock=1` and tests for every part.
+- **Review:** not reviewed by the team yet. The layout was checked only through tests, not yet on a real screen.

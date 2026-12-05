@@ -44,7 +44,7 @@ Why this split:
 | FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
 | DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
 | DA4. Question pools | Mihailo Mitrovic | done | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
-| DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| DA2. Venue display | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
@@ -157,6 +157,15 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
 
 ### DA2
+
+- [x] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
+- [x] Leaderboard
+- [x] Venue map with POIs, bosses, flag holders and running rounds
+- [x] Message feed
+- [x] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
+- [x] Game status: paused, time of peace, next flag reset, live stats
+- [x] Route `/display`
+- [x] Tests
 
 - [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
 - [ ] Leaderboard

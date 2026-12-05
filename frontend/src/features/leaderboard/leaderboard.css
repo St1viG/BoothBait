@@ -1,0 +1,60 @@
+/* A ranking read from across the hall: big rows, the top three in colour. */
+.bb-leaderboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--bb-space-1);
+}
+
+.bb-leaderboard__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-2) var(--bb-space-3);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+  font-size: 1.25rem;
+}
+
+.bb-leaderboard__row[data-place='1'] {
+  color: var(--bb-color-warning);
+}
+
+.bb-leaderboard__row[data-place='2'] {
+  color: var(--bb-color-text);
+  font-weight: 700;
+}
+
+.bb-leaderboard__row[data-place='3'] {
+  color: var(--bb-color-primary);
+}
+
+.bb-leaderboard__rank {
+  min-width: 2ch;
+  font-family: var(--bb-font-display);
+  text-align: right;
+}
+
+.bb-leaderboard__name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-leaderboard__flags {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-1);
+  color: var(--bb-color-warning);
+}
+
+.bb-leaderboard__score {
+  font-family: var(--bb-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-leaderboard__empty {
+  color: var(--bb-color-text-muted);
+}

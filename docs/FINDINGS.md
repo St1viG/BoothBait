@@ -160,6 +160,16 @@ These replace the 1 minute round above.
 - **Tablets do not get `round.updated`.** Per `docs/API.md` they get a new `tablet.snapshot` instead, so the forming and running views only change when the server sends one.
 - **FE1's mock does not serve tablets, so the tablet has its own.** Open `/tablet?mock=1` for a looping round, or `?mock=paused`, `peace`, `ended`, `no_boss`, `closing_soon` or `full` for a fixed state; see `mockTablet.ts`.
 
+## Decisions (2026-12-05, venue display)
+
+- **Without a `featuredRoundId` from the server, the display streams the running fight with the most players still in, then the oldest; then a forming round; then the last fight for 8 seconds after it ends.** A full fight is the most fun to watch, and the oldest one is closest to its end. The server can override it once someone decides.
+- **The live fight shows the question of the fighter furthest along.** Everyone in a round gets the same questions in the same order, so the leader's question is the one the others meet next.
+- **The display keeps ended rounds and recent answers outside the snapshot.** A new `display.snapshot` only has forming and running rounds, and the live view should still show how a fight ended and play its hit effects.
+
+## Gotchas (2026-12-05, venue display)
+
+- **FE1's mock only has live rounds while a player fights, so the display has its own simulation.** Open `/display?mock=1`; `createDisplaySim` is seeded, so tests see the same fights every time.
+
 ## Decisions (2026-12-05, FE-QA: review of the player app)
 
 - **The reducer ignores a snapshot or a scan answer older than the newest fight event it has applied (`eventAt`).** The HTTP snapshot and the WebSocket messages race, and an old snapshot could bring back an ended round or a question already answered. The first snapshot is always accepted so that boot finishes.
