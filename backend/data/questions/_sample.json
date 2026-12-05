@@ -1,0 +1,32 @@
+{
+  "bossId": "sample",
+  "bossName": "Sample",
+  "questions": [
+    {
+      "id": "sample-001",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Go code print?",
+      "code": "fmt.Println(len(\"go\"))",
+      "answer": "2",
+      "wrong": ["1", "3", "It does not compile"]
+    },
+    {
+      "id": "sample-002",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In a JetBrains IDE with the default keymap, which keys open Search Everywhere?",
+      "answer": "Shift twice",
+      "wrong": ["Ctrl twice", "Alt+Enter", "Ctrl+Shift+F"]
+    },
+    {
+      "id": "sample-003",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Go code print?",
+      "code": "s := []int{1, 2, 3}\nt := append(s[:2], 9)\n_ = t\nfmt.Println(s)",
+      "answer": "[1 2 9]",
+      "wrong": ["[1 2 3]", "[1 2 3 9]", "[1 2 9 3]"]
+    }
+  ]
+}
