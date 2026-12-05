@@ -147,3 +147,9 @@ These replace the 1 minute round above.
 ## Decisions (2026-12-05, question pools)
 
 - **About 80% of boss questions are about the language and 20% about IDE features (`topic: ide`).** The booth is JetBrains', so some questions should show off the IDE, but most players know the language better than the shortcuts.
+
+## Decisions (2026-12-05, POI tablet)
+
+- **The tablet draws its QR code with `uqr` as an SVG path.** `uqr` is small, has no dependencies and ships types, and an SVG stays sharp on any tablet without injecting HTML.
+- **The tablet reads only the WebSocket, not `GET /api/tablet`.** The server sends a full `tablet.snapshot` after the hello and on every QR, game or round change, so polling adds nothing.
+- **`/tablet` is picked in `main.tsx`, before the player app's store is made.** The tablet has its own token (`bb.tabletToken`) and must never act as a player.
