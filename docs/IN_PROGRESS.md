@@ -322,6 +322,6 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] A signed code per POI that rotates, accepting the current and the previous one
-- [ ] The booth's code, which also registers
+- [x] A signed code per POI that rotates, accepting the current and the previous one
+- [x] The booth's code, which also registers
 - [ ] Tablet pairing and tablet tokens
