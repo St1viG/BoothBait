@@ -36,7 +36,7 @@ Why this split:
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 | FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
-| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
+| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/index.html`, `frontend/src/pages/` |
 | FE3. Booth registration | dejooo23 | done | `frontend/src/features/register/` |
 | FE4. Scan results | dejooo23 | done | `frontend/src/features/scan/`, `frontend/src/lib/`, `frontend/src/hooks/` (shared helpers used by FE4 to FE7) |
 | FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
@@ -45,6 +45,7 @@ Why this split:
 | DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
 | DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 
@@ -164,6 +165,19 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] Browser smoke test of a whole fight on a phone-sized screen, and mobile polish
 - [x] Review of the client, store and screens for races and bugs, with regression tests
 - [x] Tests that the mock and the client follow `docs/API.md` and the Go model
+
+### DA3
+
+- [ ] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
+- [ ] Game controls: start, pause, resume, reset map, wipe with confirmation
+- [ ] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
+- [ ] Settings: every value of `Config`
+- [ ] Schedule: times of peace and the game end
+- [ ] Prizes: configure places, show winners
+- [ ] Live stats per POI
+- [ ] Question pools: list, view and replace a pool
+- [ ] Route `/admin`
+- [ ] Tests
 
 ### BE5
 
