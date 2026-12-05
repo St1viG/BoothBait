@@ -103,6 +103,7 @@ These replace the 1 minute round above.
 - **Players are one hero in five colors.** A round has at most 5 players, so the live view can tell them apart. Each color needs its own art, because recoloring arbitrary pictures also recolors skin and props.
 - **Committed sheets are compared by pixels, not bytes.** Another zlib version can compress the same picture differently.
 - **The sprite tests have their own workflow, `.github/workflows/art.yml`.** `ci.yml` belongs to C1, and separate files let both land without a conflict.
+- **Boss sprites are named by the contract's boss ids, and a test compares them with the list in `backend/data/questions/README.md`.** Sprites and contract were written in parallel, and IntelliJ IDEA ended up as `intellij` on one side and `intellij-idea` on the other.
 
 ## Decisions (2026-12-05, cutoff, cancelled fights, resets, admin and pacing)
 
