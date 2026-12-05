@@ -1,0 +1,1133 @@
+{
+  "bossId": "intellij-idea",
+  "bossName": "IntelliJ IDEA",
+  "questions": [
+    {
+      "id": "intellij-idea-001",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(7 / 2);",
+      "answer": "3",
+      "wrong": [
+        "3.5",
+        "4",
+        "3.0"
+      ]
+    },
+    {
+      "id": "intellij-idea-002",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\"a\" + 1 + 2);",
+      "answer": "a12",
+      "wrong": [
+        "a3",
+        "3a",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-003",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(1 + 2 + \"a\");",
+      "answer": "3a",
+      "wrong": [
+        "12a",
+        "a3",
+        "a12"
+      ]
+    },
+    {
+      "id": "intellij-idea-004",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Java keyword stops a class from being extended?",
+      "answer": "final",
+      "wrong": [
+        "static",
+        "abstract",
+        "private"
+      ]
+    },
+    {
+      "id": "intellij-idea-005",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s = \"hello\";\nSystem.out.println(s.length());",
+      "answer": "5",
+      "wrong": [
+        "4",
+        "6",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-006",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int[] a = new int[3];\nSystem.out.println(a[1]);",
+      "answer": "0",
+      "wrong": [
+        "null",
+        "1",
+        "An exception"
+      ]
+    },
+    {
+      "id": "intellij-idea-007",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In IntelliJ IDEA, which action searches classes, files, actions and settings in one place?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "Find Usages",
+        "Recent Files"
+      ]
+    },
+    {
+      "id": "intellij-idea-008",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which primitive Java type holds true or false?",
+      "answer": "boolean",
+      "wrong": [
+        "bool",
+        "bit",
+        "Boolean"
+      ]
+    },
+    {
+      "id": "intellij-idea-009",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(10 % 3);",
+      "answer": "1",
+      "wrong": [
+        "3",
+        "0",
+        "3.33"
+      ]
+    },
+    {
+      "id": "intellij-idea-010",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Java method compares two strings by their content?",
+      "answer": "equals()",
+      "wrong": [
+        "==",
+        "hashCode()",
+        "same()"
+      ]
+    },
+    {
+      "id": "intellij-idea-011",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Kotlin keyword declares a read-only variable?",
+      "answer": "val",
+      "wrong": [
+        "var",
+        "let",
+        "final"
+      ]
+    },
+    {
+      "id": "intellij-idea-012",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var list = List.of(1, 2, 3);\nSystem.out.println(list.size());",
+      "answer": "3",
+      "wrong": [
+        "2",
+        "4",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-013",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword declares a Java record, a compact data class?",
+      "answer": "record",
+      "wrong": [
+        "struct",
+        "data",
+        "value"
+      ]
+    },
+    {
+      "id": "intellij-idea-014",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring renames a symbol and updates all its usages?",
+      "answer": "Rename",
+      "wrong": [
+        "Move",
+        "Inline",
+        "Extract Method"
+      ]
+    },
+    {
+      "id": "intellij-idea-015",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What is the default value of a boolean field in Java?",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "null",
+        "0"
+      ]
+    },
+    {
+      "id": "intellij-idea-016",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "char c = 'A';\nc++;\nSystem.out.println(c);",
+      "answer": "B",
+      "wrong": [
+        "66",
+        "A",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-017",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword declares a function in Kotlin?",
+      "answer": "fun",
+      "wrong": [
+        "func",
+        "def",
+        "function"
+      ]
+    },
+    {
+      "id": "intellij-idea-018",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which interface does Java's ArrayList implement?",
+      "answer": "List",
+      "wrong": [
+        "Map",
+        "Queue",
+        "SortedSet"
+      ]
+    },
+    {
+      "id": "intellij-idea-019",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s = null;\nSystem.out.println(s + \"!\");",
+      "answer": "null!",
+      "wrong": [
+        "!",
+        "NullPointerException",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-020",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In IntelliJ IDEA, which action creates getters, setters and constructors for a class?",
+      "answer": "Generate",
+      "wrong": [
+        "Reformat Code",
+        "Optimize Imports",
+        "Inline"
+      ]
+    },
+    {
+      "id": "intellij-idea-021",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does int x = 5 / 0; throw in Java?",
+      "answer": "ArithmeticException",
+      "wrong": [
+        "IllegalArgumentException",
+        "NumberFormatException",
+        "None, x is Infinity"
+      ]
+    },
+    {
+      "id": "intellij-idea-022",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Kotlin declaration generates equals, hashCode and toString from its properties?",
+      "answer": "data class",
+      "wrong": [
+        "sealed class",
+        "open class",
+        "inner class"
+      ]
+    },
+    {
+      "id": "intellij-idea-023",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int x = 5;\nx += 3 * 2;\nSystem.out.println(x);",
+      "answer": "11",
+      "wrong": [
+        "16",
+        "13",
+        "10"
+      ]
+    },
+    {
+      "id": "intellij-idea-024",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Java block always runs after try, whether or not an exception was thrown?",
+      "answer": "finally",
+      "wrong": [
+        "final",
+        "catch",
+        "default"
+      ]
+    },
+    {
+      "id": "intellij-idea-025",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s = \"Java\";\nSystem.out.println(s.charAt(1));",
+      "answer": "a",
+      "wrong": [
+        "J",
+        "v",
+        "97"
+      ]
+    },
+    {
+      "id": "intellij-idea-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "With the default Windows/Linux keymap, what does Alt+Enter open in IntelliJ IDEA?",
+      "answer": "Quick-fixes and intention actions",
+      "wrong": [
+        "Search Everywhere",
+        "The Generate menu",
+        "Recent Files"
+      ]
+    },
+    {
+      "id": "intellij-idea-027",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Does this Java code compile?",
+      "code": "final int x = 1;\nx = 2;",
+      "answer": "No",
+      "wrong": [
+        "Yes",
+        "Yes, but it throws at runtime",
+        "Yes, x stays 1"
+      ]
+    },
+    {
+      "id": "intellij-idea-028",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Kotlin operator returns a default value when the left side is null?",
+      "answer": "?:",
+      "wrong": [
+        "?.",
+        "!!",
+        "??"
+      ]
+    },
+    {
+      "id": "intellij-idea-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA action removes unused imports from a file?",
+      "answer": "Optimize Imports",
+      "wrong": [
+        "Reformat Code",
+        "Rearrange Code",
+        "Safe Delete"
+      ]
+    },
+    {
+      "id": "intellij-idea-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "What does Step Over do in the IntelliJ IDEA debugger?",
+      "answer": "Runs the line without entering calls",
+      "wrong": [
+        "Enters the method called on the line",
+        "Runs to the next breakpoint",
+        "Finishes the current method"
+      ]
+    },
+    {
+      "id": "intellij-idea-031",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Integer a = 128, b = 128;\nSystem.out.println(a == b);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "NullPointerException"
+      ]
+    },
+    {
+      "id": "intellij-idea-032",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String a = \"hi\";\nString b = new String(\"hi\");\nSystem.out.println(a == b);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "It depends on the JVM"
+      ]
+    },
+    {
+      "id": "intellij-idea-033",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var l = new ArrayList<>(\n  List.of(1, 2, 3));\nl.remove(1);\nSystem.out.println(l);",
+      "answer": "[1, 3]",
+      "wrong": [
+        "[2, 3]",
+        "[1, 2, 3]",
+        "IndexOutOfBoundsException"
+      ]
+    },
+    {
+      "id": "intellij-idea-034",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "double d = 0.1 + 0.2;\nSystem.out.println(d == 0.3);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "0.3"
+      ]
+    },
+    {
+      "id": "intellij-idea-035",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring turns a selected expression into a new local variable?",
+      "answer": "Introduce Variable",
+      "wrong": [
+        "Inline Variable",
+        "Change Signature",
+        "Safe Delete"
+      ]
+    },
+    {
+      "id": "intellij-idea-036",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What happens when this Java code runs?",
+      "code": "var l = List.of(1, 2);\nl.add(3);",
+      "answer": "UnsupportedOperationException",
+      "wrong": [
+        "l becomes [1, 2, 3]",
+        "Compile error",
+        "IllegalStateException"
+      ]
+    },
+    {
+      "id": "intellij-idea-037",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which keyword returns a value from a block inside a Java switch expression?",
+      "answer": "yield",
+      "wrong": [
+        "return",
+        "break",
+        "emit"
+      ]
+    },
+    {
+      "id": "intellij-idea-038",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "record P(int x, int y) {}\nSystem.out.println(new P(1, 2));",
+      "answer": "P[x=1, y=2]",
+      "wrong": [
+        "P(x=1, y=2)",
+        "P{x=1, y=2}",
+        "P@1b6d3586"
+      ]
+    },
+    {
+      "id": "intellij-idea-039",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Kotlin code print?",
+      "code": "val s: String? = null\nprintln(s?.length)",
+      "answer": "null",
+      "wrong": [
+        "0",
+        "NullPointerException",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-040",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "record P(int x) {}\nvar a = new P(1);\nvar b = new P(1);\nSystem.out.println(a.equals(b));",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-041",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which accessor does the Java record P(int x) generate for x?",
+      "answer": "x()",
+      "wrong": [
+        "getX()",
+        "getx()",
+        "get(\"x\")"
+      ]
+    },
+    {
+      "id": "intellij-idea-042",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA debugger feature runs any expression while paused at a breakpoint?",
+      "answer": "Evaluate Expression",
+      "wrong": [
+        "Smart Step Into",
+        "Run to Cursor",
+        "Force Return"
+      ]
+    },
+    {
+      "id": "intellij-idea-043",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Map<String, Integer> m =\n  new HashMap<>();\nm.merge(\"a\", 1, Integer::sum);\nm.merge(\"a\", 1, Integer::sum);\nSystem.out.println(m);",
+      "answer": "{a=2}",
+      "wrong": [
+        "{a=1}",
+        "{a=1, a=1}",
+        "{a=[1, 1]}"
+      ]
+    },
+    {
+      "id": "intellij-idea-044",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int x = 5;\nSystem.out.println(x++ + ++x);",
+      "answer": "12",
+      "wrong": [
+        "11",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "id": "intellij-idea-045",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which of these is a checked exception in Java?",
+      "answer": "IOException",
+      "wrong": [
+        "NullPointerException",
+        "IllegalArgumentException",
+        "ArithmeticException"
+      ]
+    },
+    {
+      "id": "intellij-idea-046",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Does this Java code compile?",
+      "code": "List<Object> l =\n  new ArrayList<String>();",
+      "answer": "No",
+      "wrong": [
+        "Yes",
+        "Yes, with an unchecked warning",
+        "Yes, but add() throws at runtime"
+      ]
+    },
+    {
+      "id": "intellij-idea-047",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Kotlin classes are final by default. Which modifier lets a class be subclassed?",
+      "answer": "open",
+      "wrong": [
+        "virtual",
+        "override",
+        "public"
+      ]
+    },
+    {
+      "id": "intellij-idea-048",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var sb = new StringBuilder(\"ab\");\nsb.append(\"c\").reverse();\nSystem.out.println(sb);",
+      "answer": "cba",
+      "wrong": [
+        "abc",
+        "bac",
+        "cab"
+      ]
+    },
+    {
+      "id": "intellij-idea-049",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which kind of IntelliJ IDEA breakpoint stops only when a given expression is true?",
+      "answer": "Conditional breakpoint",
+      "wrong": [
+        "Exception breakpoint",
+        "Method breakpoint",
+        "Field watchpoint"
+      ]
+    },
+    {
+      "id": "intellij-idea-050",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "A Java class can be used in a for-each loop if it implements which interface?",
+      "answer": "Iterable",
+      "wrong": [
+        "Iterator",
+        "Enumeration",
+        "Spliterator"
+      ]
+    },
+    {
+      "id": "intellij-idea-051",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\n  Integer.MAX_VALUE + 1);",
+      "answer": "-2147483648",
+      "wrong": [
+        "2147483648",
+        "ArithmeticException",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-052",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In Java, if you override equals(), which method should you override too?",
+      "answer": "hashCode()",
+      "wrong": [
+        "toString()",
+        "compareTo()",
+        "clone()"
+      ]
+    },
+    {
+      "id": "intellij-idea-053",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA feature restores earlier versions of a file, even without Git?",
+      "answer": "Local History",
+      "wrong": [
+        "Shelf",
+        "Git Stash",
+        "Recent Locations"
+      ]
+    },
+    {
+      "id": "intellij-idea-054",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which delimiter opens a Java text block?",
+      "answer": "\"\"\"",
+      "wrong": [
+        "```",
+        "'''",
+        "<<<"
+      ]
+    },
+    {
+      "id": "intellij-idea-055",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which Kotlin operator checks whether two references point to the same object?",
+      "answer": "===",
+      "wrong": [
+        "==",
+        "equals",
+        "is"
+      ]
+    },
+    {
+      "id": "intellij-idea-056",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which Java keyword lists the subclasses allowed to extend a sealed class?",
+      "answer": "permits",
+      "wrong": [
+        "allows",
+        "extends",
+        "only"
+      ]
+    },
+    {
+      "id": "intellij-idea-057",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int[] a = {1, 2, 3};\nint[] b = {1, 2, 3};\nSystem.out.println(a.equals(b));",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "[1, 2, 3]"
+      ]
+    },
+    {
+      "id": "intellij-idea-058",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java 21 code print?",
+      "code": "Object o = 42;\nvar s = switch (o) {\n  case Integer i when i > 9 -> \"A\";\n  case Integer i -> \"B\";\n  default -> \"C\"; };\nSystem.out.println(s);",
+      "answer": "A",
+      "wrong": [
+        "B",
+        "C",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In IntelliJ IDEA, what do Live Templates do?",
+      "answer": "Expand abbreviations into code",
+      "wrong": [
+        "Preview HTML pages live",
+        "Share code with teammates live",
+        "Rerun tests on every change"
+      ]
+    },
+    {
+      "id": "intellij-idea-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "After editing pom.xml in IntelliJ IDEA, what makes the IDE pick up new dependencies?",
+      "answer": "Reloading the Maven project",
+      "wrong": [
+        "Rebuilding the project",
+        "Running Optimize Imports",
+        "Reformatting pom.xml"
+      ]
+    },
+    {
+      "id": "intellij-idea-061",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does f() return in Java?",
+      "code": "static int f() {\n  try { return 1; }\n  finally { return 2; }\n}",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "Compile error",
+        "Throws an exception"
+      ]
+    },
+    {
+      "id": "intellij-idea-062",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s = \"a,b,,c,\";\nSystem.out.println(\n  s.split(\",\").length);",
+      "answer": "4",
+      "wrong": [
+        "5",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "intellij-idea-063",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Does this Java code compile?",
+      "code": "List<? extends Number> l =\n  new ArrayList<Integer>();\nl.add(1);",
+      "answer": "No",
+      "wrong": [
+        "Yes",
+        "Yes, but add() throws at runtime",
+        "Yes, with an unchecked warning"
+      ]
+    },
+    {
+      "id": "intellij-idea-064",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(true ? 1 : 2.0);",
+      "answer": "1.0",
+      "wrong": [
+        "1",
+        "2.0",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-065",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA debugger action lets you pick which call on a line to step into?",
+      "answer": "Smart Step Into",
+      "wrong": [
+        "Force Step Into",
+        "Step Out",
+        "Run to Cursor"
+      ]
+    },
+    {
+      "id": "intellij-idea-066",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Long l = 1L;\nSystem.out.println(l.equals(1));",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "ClassCastException"
+      ]
+    },
+    {
+      "id": "intellij-idea-067",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\n  'a' + 'b' + \"c\");",
+      "answer": "195c",
+      "wrong": [
+        "abc",
+        "195",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-068",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which Kotlin scope function passes the object as it and returns the object itself?",
+      "answer": "also",
+      "wrong": [
+        "let",
+        "apply",
+        "run"
+      ]
+    },
+    {
+      "id": "intellij-idea-069",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Set<Short> s = new HashSet<>();\nfor (short i = 0; i < 3; i++) {\n  s.add(i);\n  s.remove(i - 1);\n}\nSystem.out.println(s.size());",
+      "answer": "3",
+      "wrong": [
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "intellij-idea-070",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var l = new ArrayList<>(\n  List.of(1, 2, 3));\nfor (Integer x : l)\n  if (x == 2) l.remove(x);\nSystem.out.println(l);",
+      "answer": "[1, 3]",
+      "wrong": [
+        "ConcurrentModificationException",
+        "[1, 2, 3]",
+        "[1]"
+      ]
+    },
+    {
+      "id": "intellij-idea-071",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\n  Math.abs(Integer.MIN_VALUE));",
+      "answer": "-2147483648",
+      "wrong": [
+        "2147483648",
+        "2147483647",
+        "ArithmeticException"
+      ]
+    },
+    {
+      "id": "intellij-idea-072",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring moves a method from a class into its existing superclass?",
+      "answer": "Pull Members Up",
+      "wrong": [
+        "Push Members Down",
+        "Extract Superclass",
+        "Extract Interface"
+      ]
+    },
+    {
+      "id": "intellij-idea-073",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Stream.of(1, 2, 3)\n  .peek(System.out::print)\n  .map(x -> x * 2);\nSystem.out.println(\"!\");",
+      "answer": "!",
+      "wrong": [
+        "123!",
+        "!123",
+        "246!"
+      ]
+    },
+    {
+      "id": "intellij-idea-074",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Does this Java 21 code compile?",
+      "code": "Object o = 42;\nvar s = switch (o) {\n  case Integer i -> \"B\";\n  case Integer i when i > 9 -> \"A\";\n  default -> \"C\"; };",
+      "answer": "No, a case label is dominated",
+      "wrong": [
+        "Yes, s is \"B\"",
+        "Yes, s is \"A\"",
+        "No, default must come first"
+      ]
+    },
+    {
+      "id": "intellij-idea-075",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s1 = \"ab\";\nString s2 = \"a\" + \"b\";\nSystem.out.println(s1 == s2);",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "Compile error",
+        "It depends on the JVM"
+      ]
+    },
+    {
+      "id": "intellij-idea-076",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\n  Double.NaN == Double.NaN);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "NaN",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-077",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In Kotlin, which modifier on a type parameter lets an inline function check x is T?",
+      "answer": "reified",
+      "wrong": [
+        "inline",
+        "out",
+        "crossinline"
+      ]
+    },
+    {
+      "id": "intellij-idea-078",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Integer x = 1000;\nint y = 1000;\nSystem.out.println(x == y);",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "Compile error",
+        "NullPointerException"
+      ]
+    },
+    {
+      "id": "intellij-idea-079",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA search finds code matching a template like $a$.equals($b$)?",
+      "answer": "Structural Search",
+      "wrong": [
+        "Find in Files",
+        "Find Usages",
+        "Search Everywhere"
+      ]
+    },
+    {
+      "id": "intellij-idea-080",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "List<Integer> l =\n  Arrays.asList(1, 2);\nl.set(0, 9);\nSystem.out.println(l);",
+      "answer": "[9, 2]",
+      "wrong": [
+        "UnsupportedOperationException",
+        "[1, 2]",
+        "[9, 1, 2]"
+      ]
+    },
+    {
+      "id": "intellij-idea-081",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Stream.of(1, 2).map(x -> {\n  System.out.print(x);\n  return x;\n});",
+      "answer": "Nothing",
+      "wrong": [
+        "12",
+        "1",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-082",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Kotlin code print?",
+      "code": "println((1 until 10 step 3).last())",
+      "answer": "7",
+      "wrong": [
+        "9",
+        "10",
+        "8"
+      ]
+    },
+    {
+      "id": "intellij-idea-083",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Does this Java code compile?",
+      "code": "short s = 1;\ns = s + 1;",
+      "answer": "No",
+      "wrong": [
+        "Yes, s is 2",
+        "Yes, with a warning",
+        "Yes, but it overflows"
+      ]
+    },
+    {
+      "id": "intellij-idea-084",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Can a Java record declare an extra instance field in its body?",
+      "answer": "No, only static fields",
+      "wrong": [
+        "Yes, if it is private",
+        "Yes, if it is final",
+        "Yes, any field"
+      ]
+    },
+    {
+      "id": "intellij-idea-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA breakpoint type pauses when a field is read or written?",
+      "answer": "Field watchpoint",
+      "wrong": [
+        "Method breakpoint",
+        "Exception breakpoint",
+        "Line breakpoint"
+      ]
+    },
+    {
+      "id": "intellij-idea-086",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which overload does f(null) call in Java?",
+      "code": "void f(Object o) {}\nvoid f(String s) {}\nf(null);",
+      "answer": "f(String)",
+      "wrong": [
+        "f(Object)",
+        "Compile error: ambiguous",
+        "NullPointerException"
+      ]
+    },
+    {
+      "id": "intellij-idea-087",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int i = 0;\ni = i++;\nSystem.out.println(i);",
+      "answer": "0",
+      "wrong": [
+        "1",
+        "2",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-088",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What happens when this Java code runs?",
+      "code": "var l = List.of(\"a\", null);",
+      "answer": "NullPointerException",
+      "wrong": [
+        "l is [a, null]",
+        "Compile error",
+        "IllegalArgumentException"
+      ]
+    },
+    {
+      "id": "intellij-idea-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA view shows all the callers that lead to a method?",
+      "answer": "Call Hierarchy",
+      "wrong": [
+        "Type Hierarchy",
+        "Method Hierarchy",
+        "File Structure"
+      ]
+    },
+    {
+      "id": "intellij-idea-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring removes a symbol only after checking that it is unused?",
+      "answer": "Safe Delete",
+      "wrong": [
+        "Inline",
+        "Optimize Imports",
+        "Push Members Down"
+      ]
+    }
+  ]
+}

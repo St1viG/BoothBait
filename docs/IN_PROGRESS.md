@@ -43,7 +43,7 @@ Why this split:
 | FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
 | DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
-| DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA4. Question pools | Mihailo Mitrovic | done | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
@@ -148,13 +148,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
 
-- [ ] CLion (`clion`)
-- [ ] RustRover (`rustrover`)
-- [ ] PyCharm (`pycharm`)
-- [ ] IntelliJ IDEA (`intellij-idea`)
-- [ ] WebStorm (`webstorm`)
-- [ ] Every pool reviewed
-- [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+- [x] CLion (`clion`)
+- [x] RustRover (`rustrover`)
+- [x] PyCharm (`pycharm`)
+- [x] IntelliJ IDEA (`intellij-idea`)
+- [x] WebStorm (`webstorm`)
+- [x] Every pool reviewed, and checked with a Node script that mirrors `QuestionPool.Validate`
+- [x] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
 
 ### DA2
 
