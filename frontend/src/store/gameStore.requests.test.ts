@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../api/errors.ts'
 import type { ApiClient, LiveHandlers } from '../api/types.ts'
 import type { AnswerResult, ServerMessage } from '../types/index.ts'
-import { answerResult, fightResult, question, round, snapshot } from './fixtures.ts'
+import { answerResult, fighter, fightResult, question, round, snapshot } from './fixtures.ts'
 import { createGameStore, type GameStore } from './gameStore.ts'
 import { createMemoryStorage } from './persist.ts'
 
@@ -131,5 +131,34 @@ describe('the same answer by two routes', () => {
     respond(result)
     await pending
     expect(r.store.getState().question?.seq).toBe(2)
+  })
+})
+
+describe('a fight that ended for the player', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => vi.useRealTimers())
+
+  it('asks the server for the result when it does not arrive by the socket', async () => {
+    const r = await fighting()
+    r.api.me.mockClear()
+    r.api.me.mockResolvedValue(snapshot({ serverTime: 15_000, lastResult: fightResult({ outcome: 'died' }) }))
+
+    // The answer shows the player dead, and the socket never delivers fight.result.
+    r.send(message('answer.result', answerResult({ outcome: 'wrong', fighter: fighter({ status: 'died', health: 0 }) })))
+    expect(r.api.me).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(2_000)
+
+    expect(r.api.me).toHaveBeenCalledTimes(1)
+    expect(r.store.getState().result?.outcome).toBe('died')
+  })
+
+  it('does not ask when the result arrives in time', async () => {
+    const r = await fighting()
+    r.api.me.mockClear()
+    r.send(message('answer.result', answerResult({ outcome: 'wrong', fighter: fighter({ status: 'died', health: 0 }) })))
+    r.send(message('fight.result', fightResult({ outcome: 'died' })))
+    r.api.me.mockClear()
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(r.api.me).not.toHaveBeenCalled()
   })
 })

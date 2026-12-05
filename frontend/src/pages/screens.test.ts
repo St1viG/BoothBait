@@ -51,8 +51,15 @@ describe('pickScreen', () => {
     expect(name(ready({ round: round(), result: fightResult() }))).toBe('result')
   })
 
-  it('does not show a round the player is out of', () => {
-    expect(name(ready({ round: round({ fighters: [fighter({ status: 'died' })] }) }))).toBe('profile')
+  it('waits for the result instead of showing the profile once the player is out of the round', () => {
+    expect(name(ready({ round: round({ fighters: [fighter({ status: 'died' })] }) }))).toBe('finishing')
+    expect(name(ready({ round: round({ status: 'ended', fighters: [fighter({ status: 'beaten' })] }) }))).toBe('finishing')
+    const out = ready({ round: round({ fighters: [fighter({ status: 'died' })] }) })
+    expect(name({ ...out, result: fightResult({ outcome: 'died' }) })).toBe('result')
+  })
+
+  it('does not wait for a result of a round the player was never in', () => {
+    expect(name(ready({ round: round({ fighters: [] }) }))).toBe('profile')
   })
 
   it('registers a new player at the booth, and explains a refusal', () => {

@@ -2,6 +2,7 @@ import { ApiError, isApiError } from '../api/errors.ts'
 import type { Backend, LiveConnection, LiveStatus } from '../api/types.ts'
 import type { AnswerResult, ScanResult } from '../types/index.ts'
 import { type KeyValueStorage, loadPersisted, savePersisted } from './persist.ts'
+import { selectAwaitingResult } from './selectors.ts'
 import { type Action, type Connection, type GameState, initialState, reduce } from './state.ts'
 
 export interface GameActions {
@@ -46,6 +47,9 @@ export interface GameStoreOptions {
   now?: () => number
 }
 
+/** How long the fight result may take to follow the answer that ended the fight before the app asks for it. */
+const AWAITING_RESULT_MS = 1_500
+
 const connectionOf: Record<LiveStatus, Connection> = {
   connecting: 'connecting',
   open: 'open',
@@ -61,13 +65,34 @@ export function createGameStore(options: GameStoreOptions): GameStore {
   const { api, live } = backend
   let connection: LiveConnection | null = null
   let started = false
+  let awaitingTimer: ReturnType<typeof setTimeout> | undefined
+  let halted = false
 
   function dispatch(action: Action) {
     const before = state
     state = reduce(state, action)
     if (state === before) return
     savePersisted(storage, before, state)
+    watchAwaitingResult()
     for (const listener of [...listeners]) listener()
+  }
+
+  /**
+   * The player is out of the round and the result normally follows at once, by the socket. If it
+   * does not (the socket is down, say), the server's snapshot has it, so ask until it is here.
+   */
+  function watchAwaitingResult() {
+    if (!selectAwaitingResult(state)) {
+      clearTimeout(awaitingTimer)
+      awaitingTimer = undefined
+      return
+    }
+    if (awaitingTimer !== undefined || halted) return
+    awaitingTimer = setTimeout(() => {
+      awaitingTimer = undefined
+      if (!selectAwaitingResult(state)) return
+      void refresh().finally(watchAwaitingResult)
+    }, AWAITING_RESULT_MS)
   }
 
   function disconnect() {
@@ -203,6 +228,7 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     start() {
       if (started) return
       started = true
+      halted = false
       if (state.token) {
         connect()
         void refresh()
@@ -210,6 +236,9 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     },
     stop() {
       started = false
+      halted = true
+      clearTimeout(awaitingTimer)
+      awaitingTimer = undefined
       disconnect()
     },
     serverNow: () => now() + state.clockOffsetMs,
