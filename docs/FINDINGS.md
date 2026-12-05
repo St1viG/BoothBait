@@ -260,3 +260,16 @@ What to write down for each: what the phone showed, how long until it settled, a
 - **The boss id of IntelliJ IDEA is `intellij-idea`, but the mock and `frontend/src/lib/bosses.ts` still say `intellij`.** The sprite fix (`38021a0`) renamed only the sprite folder, and its test compares only sprites with the contract. The QA agents did not catch it either: a test comparing the mock's boss ids with `backend/data/questions/README.md` would.
 - **Two sessions that append to the end of the same shared note file leave stash conflict markers behind** (`<<<<<<< Updated upstream`). Check `git grep -n '^<<<<<<<'` after a `git stash pop`, before committing.
 
+## Decisions (2026-12-05, I3-DA: display on a big screen)
+
+- **The display always fits one screen and never scrolls.** Nobody scrolls a TV. Panels cut what does not fit, the fight takes the left column, map and feed the middle, the leaderboard the right.
+- **Display sizes follow the screen width (`html.bb-display-page` sets the root font size).** One layout then works on 720p, 1080p and 4K; kit icons and the boss sprite are scaled with it, since they are sized in pixels.
+- **Numbers on the display and the tablet use JetBrains Mono, not Pixelify Sans.** In the pixel font a 2 reads as an 8 and a 5 as an S, which turned "355" into "888" on the leaderboard.
+- **The display is a kiosk: it keeps the screen awake, hides the cursor after 3 seconds and goes full screen on a click.** It runs all day on a screen nobody touches.
+- **"Fights now" counts the running rounds the display follows, not `stats.activeRounds`.** Stats arrive only with snapshots, so the number lagged behind the live view.
+
+## Gotchas (2026-12-05, I3-DA)
+
+- **For St1viG: the kit's health bar numbers use the pixel font** (`src/assets/ui/bars/health-bar.css`), where 5 reads as S. The display and tablet override it; the player app may want the same.
+- **BE1's hub (#12) fits the display as written:** a `display` hello with `token: null` is accepted, pings come every 10 s, and a display never gets 4401. Until BE12 lands, the display snapshot fails with close code 1011 and the display keeps reconnecting. Checked by reading the code; Go was not installed to run it.
+- **Headless Chrome is enough to look at a screen:** `"Google Chrome" --headless=new --window-size=1920,1080 --virtual-time-budget=20000 --screenshot=out.png "http://localhost:5173/display?mock=1"` lets the simulation run 20 seconds before the picture.

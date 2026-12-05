@@ -55,7 +55,7 @@ Why this split:
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
-| I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
+| I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
 
 ## Points
 
@@ -274,5 +274,5 @@ The part of I3 that does not need the backend; the rest waits for BE1, BE6 and B
 
 - [x] Look at the display in a browser at 1920x1080, 1280x720 and 3840x2160, and fix the layout
 - [x] Kiosk mode: screen kept awake, cursor hidden when idle, full screen on a click
-- [ ] Check the display against BE1's WebSocket hub (#12)
-- [ ] Test plan for the display during real fights
+- [x] Check the display against BE1's WebSocket hub (#12)
+- [x] Test plan for the display during real fights

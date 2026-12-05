@@ -126,3 +126,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the venue display: leaderboard, venue map with flag holders, message feed, a live view of a fight, and the game status.
 - **Result:** `frontend/src/features/display/`, `leaderboard/` and `map/`, served at `/display`, on branch `feat/da2-display` (stacked on DA1 for `main.tsx`). Includes a seeded simulation of the venue for `?mock=1` and tests for every part.
 - **Review:** not reviewed by the team yet. The layout was checked only through tests, not yet on a real screen.
+
+### 2026-12-05, I3-DA, Claude (Opus 5.5) in Air
+
+- **Task:** the part of I3 that needs no backend: look at the display on real screen sizes, make it run all day on a TV, check it against BE1's WebSocket hub, and write the test plan for real fights.
+- **Result:** branch `feat/i3-display`: a one-screen layout scaled to the screen width, readable digits, kiosk mode, a live count of fights, and the plan in `docs/NOTES.md`. Screenshots at 1280x720, 1920x1080 and 3840x2160 came from headless Chrome against `?mock=1`.
+- **Review:** not reviewed yet. The agent found the page scrolled past the screen at 1080p, the pixel font misread digits, and the fight count lagged; all three are fixed.
