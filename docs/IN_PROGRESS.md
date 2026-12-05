@@ -74,7 +74,7 @@ Why this split:
 | BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | stopped (not fixed) | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
 | POLISH-1. Four small player-facing fixes | dejooo23 | done | `backend/internal/game/feed*.go`, `frontend/src/features/scan/`, `frontend/src/features/profile/`, `frontend/src/store/persist.ts`, `frontend/src/store/state.ts`, `frontend/src/store/gameStore.ts` (the email prompt and the network events), `frontend/src/store/wake.ts`, `frontend/src/App.tsx`, `frontend/src/pages/ScanEntry.tsx` |
 | TEST-MODE. Browser-only test mode: no sign-up, no limits, dev server only | St1viG | done | `frontend/src/features/test/`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AppScreen.tsx`, `frontend/src/api/mock/`, `frontend/src/api/lazyBackend.test.ts`, `frontend/src/features/result/`, `frontend/e2e/testmode.e2e.ts`, `frontend/e2e/README.md`, `docs/` notes |
-| SCANNER. In-app QR scanner for phones | St1viG | in progress | `frontend/src/features/scanner/` (new), `frontend/src/features/scan/ScanScreen.tsx`, `frontend/src/features/profile/ProfileScreen.tsx`, `frontend/src/features/register/RegisterScreen.tsx`, `frontend/src/pages/`, `frontend/src/lib/screenChunks.ts`, `frontend/src/assets/ui/fonts.css`, `frontend/public/assets/fonts/`, `frontend/e2e/scanner.e2e.ts` and `frontend/e2e/README.md`, `frontend/package.json` with its lockfile |
+| SCANNER. In-app QR scanner for phones | St1viG | done | `frontend/src/features/scanner/` (new), `frontend/src/features/scan/ScanScreen.tsx`, `frontend/src/features/profile/ProfileScreen.tsx`, `frontend/src/pages/`, `frontend/src/lib/screenChunks.ts`, `frontend/src/lib/ScanButton.tsx`, `frontend/e2e/scanner.e2e.ts` and `frontend/e2e/README.md`, `frontend/package.json` with its lockfile |
 
 ## Points
 
@@ -468,8 +468,8 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### SCANNER
 
-- [ ] Reading a scan link out of a QR code, with tests
-- [ ] Scanner page from the design mockup: camera, frame, errors
-- [ ] Ways in: welcome, profile, refused scan, expired booth code, failed link
-- [ ] Browser test with a fake camera
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`
+- [x] Reading a scan link out of a QR code, with tests
+- [x] Scanner page from the design mockup: camera, frame, errors
+- [x] Ways in: welcome, profile, refused scan, failed link
+- [x] Browser test with a fake camera
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`

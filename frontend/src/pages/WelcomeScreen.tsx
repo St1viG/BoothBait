@@ -1,4 +1,5 @@
 import { Icon, Panel } from '../components/ui/index.ts'
+import { ScanButton } from '../lib/ScanButton.tsx'
 
 /** Shown to someone who opened the app without scanning a code and has not registered. */
 export function WelcomeScreen() {
@@ -16,6 +17,7 @@ export function WelcomeScreen() {
           </p>
         </div>
       </Panel>
+      <ScanButton />
     </>
   )
 }

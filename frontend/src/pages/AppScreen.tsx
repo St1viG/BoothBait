@@ -1,7 +1,7 @@
 import { type ReactNode, Suspense } from 'react'
 import { RegisterScreen } from '../features/register/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
-import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen } from './lazyScreens.ts'
+import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen, ScannerScreen } from './lazyScreens.ts'
 import { LoadingScreen } from './LoadingScreen.tsx'
 import { FinishingScreen } from './FinishingScreen.tsx'
 import { OfflineScreen } from './OfflineScreen.tsx'
@@ -13,8 +13,8 @@ import { WelcomeScreen } from './WelcomeScreen.tsx'
 const ignore = () => {}
 
 /**
- * Draws one screen of the player app. The fight, the result, the email prompt and the profile
- * are loaded when they are first needed (`onPending` says when the player waits for that), and
+ * Draws one screen of the player app. The fight, the result, the email prompt, the profile and the
+ * scanner are loaded when they are first needed (`onPending` says when the player waits for that), and
  * the fight's files are fetched ahead of time, during the join countdown.
  */
 export function AppScreen({
@@ -51,6 +51,8 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return <ScanEntry code={screen.code} />
     case 'welcome':
       return <WelcomeScreen />
+    case 'scanner':
+      return <ScannerScreen />
     case 'register':
       return <RegisterScreen />
     case 'scan':

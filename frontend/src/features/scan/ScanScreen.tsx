@@ -2,6 +2,7 @@ import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
 import '../../lib/app-ui.css'
 import { formatClock } from '../../lib/format.ts'
+import { ScanButton } from '../../lib/ScanButton.tsx'
 import { useGame, useGameActions } from '../../store/index.ts'
 import { describeScan } from './describeScan.ts'
 
@@ -32,6 +33,7 @@ export function ScanScreen() {
           )}
         </div>
       </Panel>
+      <ScanButton />
       <Button variant="secondary" block onClick={actions.dismissScan}>
         OK
       </Button>
