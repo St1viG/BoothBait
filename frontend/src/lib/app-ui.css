@@ -36,6 +36,7 @@
 
 .app-check {
   display: flex;
+  min-height: 44px;
   align-items: flex-start;
   gap: var(--bb-space-2);
   line-height: 1.4;

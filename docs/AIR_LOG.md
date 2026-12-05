@@ -68,3 +68,10 @@ For each entry, write:
 - **Task:** build the POI tablet page: pairing, rotating QR code, round forming with countdown and player count, fight in progress, paused and closed states.
 - **Result:** `frontend/src/features/tablet/` and the `/tablet` route on branch `feat/da1-tablet`, using FE1's API client and WebSocket transport, with fake data (`?mock=1`) and 26 tests. Adds the `uqr` dependency for drawing QR codes.
 - **Review:** not reviewed by the team yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air, with three sub-agents
+
+- **Task:** build the rest of the player app (FE2 to FE7: shell, registration, scan results, battle, result, email and profile), then check it in parallel with three agents, each in its own worktree: one drives it in a headless browser and polishes it for phones, one reviews the client and store for races and bugs, one tests that the mock and the client follow the API contract.
+- **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
+- **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
+

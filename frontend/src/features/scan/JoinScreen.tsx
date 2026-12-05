@@ -63,7 +63,7 @@ export function JoinScreen() {
           </>
         }
       >
-        <ul className="app-list">
+        <ul className="app-list" aria-live="polite">
           {round.fighters.map((fighter) => (
             <li key={fighter.playerId}>
               <span>{fighter.username}</span>
