@@ -127,7 +127,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Flags: capture only when faster than the holder
-- [ ] Passive points with decay and floor
-- [ ] Capture points, and the penalty for dying or leaving
-- [ ] Holder block and per-POI cooldown
+- [x] Flags: capture only when faster than the holder
+- [x] Passive points with decay and floor
+- [x] Capture points, and the penalty for dying or leaving
+- [x] Holder block and per-POI cooldown
