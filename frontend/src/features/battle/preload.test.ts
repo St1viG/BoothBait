@@ -39,26 +39,26 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('warmBattle', () => {
-  it('fetches the fight code, both sprite sheets with their pictures and the particle textures', async () => {
+  it('fetches the fight code, the backdrop, the boss sheet with its picture and the particle textures', async () => {
     const { warmBattle } = await import('./preload.ts')
-    warmBattle('clion', 'red')
+    warmBattle('clion')
     await settle()
 
     expect(loadBattleChunk).toHaveBeenCalledTimes(1)
     expect(loadParticleAssets).toHaveBeenCalledTimes(1)
-    expect(images.sort()).toEqual(['/assets/sprites/bosses/clion/sheet.png', '/assets/sprites/player/red/sheet.png'])
+    expect(images.sort()).toEqual(['/assets/backgrounds/cave.gif', '/assets/sprites/bosses/clion/sheet.png'])
   })
 
   it('does each download once, however often the screen asks', async () => {
     const { warmBattle } = await import('./preload.ts')
-    warmBattle('clion', 'red')
-    warmBattle('clion', 'red')
-    warmBattle('pycharm', 'red')
+    warmBattle('clion')
+    warmBattle('clion')
+    warmBattle('pycharm')
     await settle()
 
     expect(loadBattleChunk).toHaveBeenCalledTimes(1)
     expect(loadParticleAssets).toHaveBeenCalledTimes(1)
-    // Two bosses and one player colour: three sheets, not six.
+    // The backdrop and two bosses, not one picture per call.
     expect(images).toHaveLength(3)
   })
 
@@ -70,11 +70,11 @@ describe('warmBattle', () => {
     vi.stubGlobal('fetch', failing)
     const { warmBattle } = await import('./preload.ts')
 
-    warmBattle('rustrover', 'blue')
+    warmBattle('rustrover')
     await settle()
-    expect(images).toHaveLength(1) // only the player sheet got through
+    expect(images).toHaveLength(1) // only the backdrop got through
 
-    warmBattle('rustrover', 'blue')
+    warmBattle('rustrover')
     await settle()
     expect(images).toHaveLength(2)
   })

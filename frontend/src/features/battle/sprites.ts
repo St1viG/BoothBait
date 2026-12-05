@@ -17,7 +17,10 @@ export interface SpriteSheet {
 }
 
 export const bossSheetUrl = (bossId: string) => `/assets/sprites/bosses/${bossId}/sheet.json`
-export const playerSheetUrl = (color: string) => `/assets/sprites/player/${color}/sheet.json`
+
+/** The dungeon behind every fight, and its first frame for players who asked for less motion. */
+export const BACKDROP_URL = '/assets/backgrounds/cave.gif'
+export const BACKDROP_STILL_URL = '/assets/backgrounds/cave.png'
 
 const cache = new Map<string, Promise<SpriteSheet>>()
 const loaded = new Map<string, SpriteSheet>()
@@ -49,24 +52,38 @@ export function sheetImageUrl(sheet: SpriteSheet, sheetUrl: string): string {
   return sheetUrl.slice(0, sheetUrl.lastIndexOf('/') + 1) + sheet.image
 }
 
-/** The CSS that shows one frame of an animation, scaled so a frame is `size` pixels wide. */
+/**
+ * The CSS that shows one frame of an animation, scaled so a frame is `size` pixels wide, or, with
+ * no size, as wide as its container.
+ */
 export function frameStyle(
   sheet: SpriteSheet,
   sheetUrl: string,
   animation: string,
   frame: number,
-  size: number,
+  size?: number,
 ): Record<string, string | number> {
   const clip = sheet.animations[animation] ?? sheet.animations.idle
-  const scale = size / sheet.frameWidth
   const row = clip?.row ?? 0
   const index = Math.min(Math.max(0, frame), Math.max(0, (clip?.frames ?? 1) - 1))
+  const shared = { backgroundImage: `url("${sheetImageUrl(sheet, sheetUrl)}")`, imageRendering: 'pixelated' }
+  if (size === undefined) {
+    // In percentages, a position is a share of the room the sheet has to move in, not of the sheet.
+    const share = (at: number, count: number) => (count > 1 ? (at / (count - 1)) * 100 : 0)
+    return {
+      ...shared,
+      width: '100%',
+      aspectRatio: `${sheet.frameWidth} / ${sheet.frameHeight}`,
+      backgroundSize: `${sheet.columns * 100}% ${sheet.rows * 100}%`,
+      backgroundPosition: `${share(index, sheet.columns)}% ${share(row, sheet.rows)}%`,
+    }
+  }
+  const scale = size / sheet.frameWidth
   return {
+    ...shared,
     width: size,
     height: sheet.frameHeight * scale,
-    backgroundImage: `url("${sheetImageUrl(sheet, sheetUrl)}")`,
     backgroundSize: `${sheet.columns * sheet.frameWidth * scale}px ${sheet.rows * sheet.frameHeight * scale}px`,
     backgroundPosition: `${-index * sheet.frameWidth * scale}px ${-row * sheet.frameHeight * scale}px`,
-    imageRendering: 'pixelated',
   }
 }

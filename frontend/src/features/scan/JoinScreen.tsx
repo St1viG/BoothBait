@@ -4,7 +4,7 @@ import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
 import { useTickSound } from '../../hooks/useSound.ts'
 import '../../lib/app-ui.css'
-import { bossName, playerColor } from '../../lib/bosses.ts'
+import { bossName } from '../../lib/bosses.ts'
 import { formatClock } from '../../lib/format.ts'
 import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectActiveRound, selectSpotName, useGame, useGameActions } from '../../store/index.ts'
@@ -22,12 +22,11 @@ export function JoinScreen() {
   // A tick a second for the last five seconds before the fight starts. The countdown says the same.
   useTickSound(remaining === null ? null : Math.ceil(remaining / 1000), 5, true, round?.id ?? 0)
 
-  // The countdown is the time to fetch the fight: its code, the boss and the player sprites.
+  // The countdown is the time to fetch the fight: its code, the backdrop and the boss.
   const bossId = round?.bossId
-  const myIndex = round ? Math.max(0, round.fighters.findIndex((fighter) => fighter.playerId === me)) : 0
   useEffect(() => {
-    if (bossId) warmBattle(bossId, playerColor(myIndex))
-  }, [bossId, myIndex])
+    if (bossId) warmBattle(bossId)
+  }, [bossId])
 
   if (!round) return null
 

@@ -376,3 +376,10 @@
 - Not tried on a real phone. To try over HTTPS (tunnel or deployment, see `docs/DEPLOY.md`), on an iPhone and an Android phone: allow and refuse the camera, scan a tablet's code from the venue distance, switch to another app and back, press the back arrow.
 - A phone's camera app opens a scanned link in the default browser, so a player who registered in another browser is a stranger there. The in-app scanner stays in the same browser.
 - The browser tests run slowly on a busy machine: after a restart (load over 150), 9 of 45 failed with the default workers; with `--workers=1`, 44 passed and the one click timeout passed on a rerun; later all 45 passed with `--workers=2`.
+
+## 2026-12-05 (UI-FIGHT, the fight screen)
+
+- The fight screen follows the design mockup (see `docs/FINDINGS.md`, UI-FIGHT). To see it: `cd frontend && npm run dev`, open `http://localhost:5173/?test=1` and pick the WebStorm spot.
+- Checked in headless Chromium at 375x600, 375x667, 390x844, 540x960 and 1280x800. Not seen on a real phone or in Safari: the boss is sized with container query units (iOS 16 or newer).
+- Art still missing: attack, hurt and death of the Storm Wizard (they borrow idle frames), and real art and character names of the other four bosses (`BOSS_TITLES` in `src/lib/bosses.ts`). The mockup also links a victory screen that was not in the export.
+- The restart test of `npm run e2e:real` fails on `main` without this task too: it still expects the email prompt after a reload, which POLISH-1 changed. The title menu pull request (#26) rewrites that step; this task only changed the health check of the offline test. With the stale step replaced by opening `/profile`, all 12 tests passed here.

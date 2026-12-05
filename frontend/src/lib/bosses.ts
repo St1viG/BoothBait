@@ -12,9 +12,12 @@ export function bossName(bossId: string): string {
   return BOSS_NAMES[bossId] ?? bossId.charAt(0).toUpperCase() + bossId.slice(1)
 }
 
-/** The five colours of the player sprites, in the order the round's fighters take them. */
-export const PLAYER_COLORS = ['red', 'blue', 'green', 'yellow', 'purple'] as const
+/** Bosses that have a character name. The others go by their product until their art exists. */
+const BOSS_TITLES: Record<string, string> = {
+  webstorm: 'Storm Wizard',
+}
 
-export function playerColor(index: number): (typeof PLAYER_COLORS)[number] {
-  return PLAYER_COLORS[((index % PLAYER_COLORS.length) + PLAYER_COLORS.length) % PLAYER_COLORS.length]
+/** What the fight screen calls the boss. */
+export function bossTitle(bossId: string): string {
+  return BOSS_TITLES[bossId] ?? bossName(bossId)
 }

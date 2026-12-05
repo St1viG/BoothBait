@@ -30,10 +30,13 @@ const faces: FontFace[] = [...readText(join(uiDir, 'fonts.css')).matchAll(/@font
   }),
 )
 
-const families = ['Pixelify Sans', 'JetBrains Mono']
+// The families that show player names and question text.
+const textFamilies = ['Pixelify Sans', 'JetBrains Mono']
+// Silkscreen only draws small English labels.
+const families = [...textFamilies, 'Silkscreen']
 
 describe('fonts', () => {
-  it('declares exactly the two chosen families', () => {
+  it('declares exactly the chosen families', () => {
     expect(new Set(faces.map((face) => face.family))).toEqual(new Set(families))
   })
 
@@ -50,7 +53,7 @@ describe('fonts', () => {
     expect(declared).toEqual(listFiles(fontsDir, '.woff2'))
   })
 
-  it.each(families)('covers Serbian Latin and Cyrillic player names in %s', (family) => {
+  it.each(textFamilies)('covers Serbian Latin and Cyrillic player names in %s', (family) => {
     const ranges = faces.filter((face) => face.family === family).flatMap((face) => face.ranges)
     for (const character of 'AzČčĆćŠšŽžĐđЂђЉљЊњЋћЏџ') {
       const code = character.codePointAt(0)!
@@ -65,7 +68,7 @@ describe('fonts', () => {
     expect(readText(join(uiDir, 'theme.css'))).toMatch(/:root,\s*\.bb-button\s*{\s*font-variant-ligatures: none;/)
   })
 
-  it.each(['pixelify-sans', 'jetbrains-mono'])('ships the licence next to %s', (folder) => {
+  it.each(['pixelify-sans', 'jetbrains-mono', 'silkscreen'])('ships the licence next to %s', (folder) => {
     expect(readText(join(fontsDir, folder, 'OFL.txt'))).toContain('SIL OPEN FONT LICENSE Version 1.1')
   })
 })

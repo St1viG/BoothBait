@@ -1,4 +1,3 @@
-import { Button } from '../../components/ui/index.ts'
 import { useTickSound } from '../../hooks/useSound.ts'
 import type { Question } from '../../types/index.ts'
 import { timeFraction } from './feedback.ts'
@@ -14,7 +13,7 @@ export interface QuestionCardProps {
   onChoose(index: number): void
 }
 
-/** A question with its code, a timer and one big button per choice. */
+/** A question: its timer, the prompt with its code, and the answers two to a row. */
 export function QuestionCard({ question, now, chosen, onChoose }: QuestionCardProps) {
   const fraction = timeFraction(question, now)
   const seconds = Math.ceil(Math.max(0, question.deadlineAt - now) / 1000)
@@ -32,25 +31,27 @@ export function QuestionCard({ question, now, chosen, onChoose }: QuestionCardPr
       >
         <div className="battle-question__timer-fill" style={{ width: `${fraction * 100}%` }} />
       </div>
-      <p className="battle-question__prompt">{question.prompt}</p>
-      {question.code && (
-        <pre className="battle-question__code">
-          <code>{question.code}</code>
-        </pre>
-      )}
+      <div className="battle-question__box">
+        <p className="battle-question__prompt">{question.prompt}</p>
+        {question.code && (
+          <pre className="battle-question__code">
+            <code>{question.code}</code>
+          </pre>
+        )}
+      </div>
       <div className="battle-question__choices">
         {question.choices.map((choice, index) => (
-          <Button
+          <button
             key={index}
-            variant={chosen === index ? 'primary' : 'secondary'}
-            block
+            type="button"
+            className="battle-answer"
             disabled={chosen !== null || fraction === 0}
             aria-pressed={chosen === index}
             onClick={() => onChoose(index)}
           >
             <span className="battle-question__letter">{LETTERS[index] ?? index + 1}</span>
             <span className="battle-question__choice">{choice}</span>
-          </Button>
+          </button>
         ))}
       </div>
     </section>

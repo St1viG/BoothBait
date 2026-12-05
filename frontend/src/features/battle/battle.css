@@ -1,58 +1,432 @@
+/*
+ * The fight, after the boss fight design mockup (a 540 x 960 artboard): the boss in its cave, its
+ * health above it, the player's hearts below, then the question with the answers two to a row.
+ * The cave is dark whatever the theme, so the screen keeps its own colours.
+ */
 .battle {
+  --battle-night: #05060c;
+  --battle-panel: #121629;
+  --battle-button: #1a2038;
+  --battle-spent: #11152a;
+  --battle-edge: #39405e;
+  --battle-text: #e9ecf5;
+  --battle-soft: #c8cfe0;
+  --battle-faint: #8d95b3;
+  --battle-sky: #9fc6ff;
+  --battle-gold: #fccd67;
+  --battle-glow: #fff1b8;
+  --battle-red: #e0506a;
+  --battle-red-shade: #8f2236;
+  --battle-bad: #ff8fa3;
+  --battle-ember: #f58c3f;
+  --battle-ember-shade: #b3531f;
+  --battle-small: 'Silkscreen', var(--bb-font-display);
+
+  position: relative;
+  /* Keeps the backdrop's negative layer inside the screen. */
+  isolation: isolate;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--bb-space-3);
+  gap: 12px;
+  min-width: 0;
+  color: var(--battle-text);
+  font-family: var(--bb-font-display);
 }
 
+/* The cave fills the phone, and on a wide screen the same column as the game. */
+.battle__backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0 auto;
+  left: 50%;
+  width: min(100%, 30rem);
+  transform: translateX(-50%);
+  background: var(--battle-night);
+}
+
+.battle__backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* Darkens the cave so the text on it reads. */
+.battle__backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: #05060cb8;
+  content: '';
+}
+
+.battle__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.battle__dungeon {
+  margin: 0 0 4px;
+  color: var(--battle-sky);
+  font-family: var(--battle-small);
+  font-size: 0.75rem;
+}
+
+.battle__boss-name {
+  margin: 0;
+  /* Room for the health number on the same line. */
+  padding-right: 5.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.battle-boss-health {
+  position: relative;
+}
+
+.battle-boss-health__value {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  color: var(--battle-soft);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.battle-boss-health__bar {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--battle-night);
+  box-shadow: 0 0 0 2px var(--battle-edge);
+}
+
+.battle-boss-health__segment {
+  height: 16px;
+  background: #1a1e30;
+  box-shadow: inset 0 -4px 0 #12152a;
+}
+
+.battle-boss-health__fill {
+  height: 100%;
+  background: var(--battle-red);
+  box-shadow: inset 0 -4px 0 var(--battle-red-shade);
+}
+
+/* The boss takes the height the rest leaves over, and stays square inside it. */
 .battle__arena {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--bb-space-2);
-  min-height: 160px;
-  padding: var(--bb-space-2);
-  border: var(--bb-border);
-  border-radius: var(--bb-radius);
-  background: var(--bb-color-track);
-  overflow: hidden;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  container-type: size;
 }
 
-.battle__bars {
+.battle__boss {
+  width: min(100cqw, 100cqh);
+}
+
+.battle__bob {
+  animation: battle-bob 2s steps(6) infinite;
+}
+
+.battle__boss[data-hit='true'] {
+  animation: battle-hit 0.45s steps(5) both;
+}
+
+@keyframes battle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes battle-hit {
+  0% {
+    filter: brightness(2.6) saturate(0.4);
+    transform: translateX(10px);
+  }
+  40% {
+    transform: translateX(-8px);
+  }
+  70% {
+    filter: brightness(1.5);
+    transform: translateX(4px);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+.battle__rivals {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
   display: flex;
-  flex-direction: column;
-  gap: var(--bb-space-2);
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
 }
 
-.battle__meta {
+.battle__rivals li {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  padding: 2px 8px;
+  background: #05060cd9;
+  box-shadow: 0 0 0 1px var(--battle-edge);
+  color: var(--battle-soft);
+}
+
+.battle__status {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 28px;
-  gap: var(--bb-space-2);
+  gap: 12px;
+}
+
+.battle-hearts {
+  display: flex;
+  gap: 6px;
+}
+
+.battle-heart {
+  width: 30px;
+  height: 26px;
+}
+
+.battle-heart__empty {
+  fill: #2a2f45;
+}
+
+.battle-heart__full {
+  fill: var(--battle-red);
+}
+
+.battle__health[data-hit='true'] {
+  animation: battle-hit 0.45s steps(5) both;
+}
+
+.battle__count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--battle-soft);
+  font-family: var(--battle-small);
+  font-size: 0.8125rem;
 }
 
 .battle__stacks {
   display: inline-flex;
   align-items: center;
-  gap: var(--bb-space-1);
-  color: var(--bb-color-warning);
-  font-family: var(--bb-font-display);
+  gap: 4px;
+  color: var(--battle-gold);
+}
+
+/*
+ * The question comes and goes between answers. Its place keeps the height of a typical question, so the
+ * boss and the buttons below do not jump (and are not under a thumb that has just moved) each time.
+ */
+.battle__slot {
+  min-height: 256px;
+}
+
+.battle__waiting {
+  margin: 0;
+  padding: 24px 16px;
+  background: var(--battle-panel);
+  box-shadow:
+    0 0 0 2px var(--battle-night),
+    0 0 0 4px var(--battle-edge);
+  color: var(--battle-soft);
+  text-align: center;
+}
+
+.battle-question {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.battle-question__timer {
+  height: 10px;
+  background: var(--battle-night);
+  box-shadow: 0 0 0 2px var(--battle-edge);
+}
+
+.battle-question__timer-fill {
+  height: 100%;
+  background: var(--battle-ember);
+  box-shadow: inset 0 -3px 0 var(--battle-ember-shade);
+}
+
+.battle-question__timer[data-urgent='true'] .battle-question__timer-fill {
+  background: var(--battle-red);
+  box-shadow: inset 0 -3px 0 var(--battle-red-shade);
+}
+
+.battle-question__box {
+  /* The border is drawn outside the box, as shadows: the margin makes room for it. */
+  margin: 0 4px;
+  padding: 12px 14px;
+  background: var(--battle-panel);
+  box-shadow:
+    0 0 0 2px var(--battle-night),
+    0 0 0 4px var(--battle-edge);
+}
+
+.battle-question__prompt {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.battle-question__code {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: var(--battle-night);
+  font-family: var(--bb-font-body);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  tab-size: 2;
+  /* A long line scrolls inside the block instead of widening the page. */
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* Without this the browser's own monospace font wins inside the block. */
+.battle-question__code code {
+  font-family: inherit;
+}
+
+.battle-question__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
+  padding: 0 5px;
+}
+
+.battle-answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 8px 10px;
+  border: 0;
+  background: var(--battle-button);
+  box-shadow:
+    0 0 0 3px var(--battle-night),
+    0 0 0 5px var(--battle-edge),
+    inset 0 -4px 0 #00000055;
+  color: var(--battle-text);
+  /* Not the pixel font of the mockup: an answer is often code, and there "println" reads as "printIn". */
+  font-family: var(--bb-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-ligatures: none;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.battle-answer:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.battle-answer:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.battle-answer:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 6px;
+}
+
+.battle-answer:disabled {
+  background: var(--battle-spent);
+  color: var(--battle-faint);
+  cursor: default;
+}
+
+/* The tapped answer, while it is on its way. Gold marks the choice, not that it was right. */
+.battle-answer[aria-pressed='true']:disabled {
+  background: var(--battle-gold);
+  box-shadow:
+    0 0 0 3px var(--battle-night),
+    0 0 0 5px var(--battle-glow),
+    inset 0 -4px 0 #00000055;
+  color: #1a0d06;
+}
+
+.battle-question__letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--battle-night);
+  color: var(--battle-gold);
+  font-family: var(--battle-small);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.battle-answer:disabled:not([aria-pressed='true']) .battle-question__letter {
+  color: var(--battle-faint);
+}
+
+.battle-question__choice {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.battle__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.battle__verdict {
+  flex: 1;
+  min-width: 0;
 }
 
 .battle__feedback {
   margin: 0;
-  font-family: var(--bb-font-display);
   font-size: 1.125rem;
+  font-weight: 700;
   animation: battle-pop 0.9s ease-out both;
 }
 
 .battle__feedback[data-tone='good'] {
-  color: var(--bb-color-success);
+  color: var(--battle-gold);
 }
 
 .battle__feedback[data-tone='bad'] {
-  color: var(--bb-color-danger);
+  color: var(--battle-bad);
 }
 
 @keyframes battle-pop {
@@ -65,140 +439,81 @@
     transform: none;
   }
   to {
-    /* Stays fully opaque: faded to 0.6 the green and red text fall under the 4.5:1 contrast of WCAG AA. */
+    /* Stays fully opaque, so the text keeps its contrast. */
     opacity: 1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .battle__feedback {
-    animation: none;
-  }
+.battle__footer .bb-button {
+  flex: none;
+  min-height: 44px;
 }
 
-/*
- * The question comes and goes between answers. Its place keeps the height of a typical question, so the
- * rivals and the leave button below do not jump (and are not under a thumb that has just moved) each time.
- */
-.battle__slot {
-  min-height: 304px;
+.battle__leave {
+  padding: 0 12px;
+  font-size: 1rem;
 }
 
-/* A short phone: the answers have to fit under the arena without scrolling. */
+/* The warning before leaving rises from the bottom, so it is seen wherever the page is scrolled. */
+.battle__confirm {
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(100%, 30rem);
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: var(--bb-space-3) var(--bb-space-3) max(var(--bb-space-3), env(safe-area-inset-bottom));
+  background: #05060ce6;
+  transform: translateX(-50%);
+}
+
+/* A short phone: the answers have to fit under the boss without scrolling. */
 @media (max-height: 700px) {
-  .battle,
-  .battle-question {
-    gap: var(--bb-space-2);
+  .battle {
+    gap: 8px;
+  }
+
+  .battle__boss-name {
+    font-size: 1.375rem;
+  }
+
+  .battle-boss-health__segment {
+    height: 12px;
   }
 
   .battle__arena {
     min-height: 104px;
   }
 
-  .battle__meta {
-    min-height: 24px;
+  .battle-question {
+    gap: 10px;
   }
+
+  .battle-question__prompt {
+    font-size: 1.0625rem;
+  }
+
+  .battle-question__box {
+    padding: 8px 12px;
+  }
+
+  .battle-answer {
+    min-height: 52px;
+    font-size: 0.9375rem;
+  }
+
   .battle__slot {
-    min-height: 272px;
+    min-height: 220px;
   }
 }
 
-.battle__rivals {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bb-space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.875rem;
-}
-
-.battle__rivals li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--bb-space-2);
-  color: var(--bb-color-text-muted);
-}
-
-.battle-question {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bb-space-3);
-}
-
-.battle-question__timer {
-  height: 10px;
-  border: 1px solid var(--bb-color-border);
-  border-radius: var(--bb-radius);
-  background: var(--bb-color-track);
-  overflow: hidden;
-}
-
-.battle-question__timer-fill {
-  height: 100%;
-  background: var(--bb-color-primary);
-}
-
-.battle-question__timer[data-urgent='true'] .battle-question__timer-fill {
-  background: var(--bb-color-danger);
-}
-
-.battle-question__prompt {
-  margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.4;
-}
-
-.battle-question__code {
-  margin: 0;
-  padding: var(--bb-space-3);
-  border: 1px solid var(--bb-color-border);
-  border-radius: var(--bb-radius);
-  background: var(--bb-color-track);
-  font-family: var(--bb-font-body);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  tab-size: 2;
-  /* A long line scrolls inside the block instead of widening the page. */
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-.battle-question__choices {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bb-space-2);
-}
-
-.battle-question__choices .bb-button {
-  justify-content: flex-start;
-  text-align: left;
-  font-family: var(--bb-font-body);
-  font-size: 1rem;
-}
-
-/* The answer the player tapped stays readable while the others wait: dimmed to half, its text is under 2:1. */
-.battle-question__choices .bb-button[aria-pressed='true']:disabled {
-  opacity: 1;
-}
-
-.battle-question__letter {
-  flex: none;
-  min-width: 1.5rem;
-  font-family: var(--bb-font-display);
-  opacity: 0.8;
-}
-
-.battle-question__choice {
-  overflow-wrap: anywhere;
-}
-
-/* The sound button sits in the empty middle of the arena, so nothing around it moves. */
-.battle__arena .app-sound {
-  position: absolute;
-  top: var(--bb-space-1);
-  left: calc(50% - 22px);
-  z-index: 1;
-  opacity: 0.85;
+@media (prefers-reduced-motion: reduce) {
+  .battle__bob,
+  .battle__boss[data-hit='true'],
+  .battle__health[data-hit='true'],
+  .battle__feedback {
+    animation: none;
+  }
 }

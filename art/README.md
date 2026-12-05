@@ -8,7 +8,7 @@ Source art for the bosses, players and flags. The frontend ships the packed shee
 2. Run `npm ci` once, then `npm run build`.
 3. Run `npm test`, and commit both the frames and the sheets.
 
-An animation without frames keeps its placeholder, so the art can arrive piece by piece.
+The art can arrive piece by piece. An animation without frames keeps its placeholder; once the sprite has `idle` frames, it borrows the first four of them instead, so a character never changes into its stand-in during a fight. `sheet.json` still marks it with `"placeholder": true`.
 
 | Folders in `frames/` | Packed size of a frame | Animations (`*` loops) |
 |---|---|---|

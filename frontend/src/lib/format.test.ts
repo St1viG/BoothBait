@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bossName, playerColor } from './bosses.ts'
+import { bossName } from './bosses.ts'
 import { formatClock, formatFightTime, formatPoints } from './format.ts'
 
 describe('formatClock', () => {
@@ -32,12 +32,5 @@ describe('other formats', () => {
   it('names bosses, and survives an unknown one', () => {
     expect(bossName('intellij')).toBe('IntelliJ IDEA')
     expect(bossName('goland')).toBe('Goland')
-  })
-
-  it('wraps the player colours around', () => {
-    expect(playerColor(0)).toBe('red')
-    expect(playerColor(4)).toBe('purple')
-    expect(playerColor(5)).toBe('red')
-    expect(playerColor(-1)).toBe('purple')
   })
 })
