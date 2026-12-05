@@ -36,7 +36,7 @@ Why this split:
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 | FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
-| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
+| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/index.html`, `frontend/src/pages/` |
 | FE3. Booth registration | dejooo23 | done | `frontend/src/features/register/` |
 | FE4. Scan results | dejooo23 | done | `frontend/src/features/scan/`, `frontend/src/lib/`, `frontend/src/hooks/` (shared helpers used by FE4 to FE7) |
 | FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
