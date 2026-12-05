@@ -62,7 +62,7 @@ Why this split:
 | BE3. Players | St1viG | done | `backend/internal/player/` |
 | BE9. QR codes and tablet pairing | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
 | BE10. Leaderboard and prizes | dejooo23 | done | `backend/internal/game/leaderboard*.go` |
-| BE11a. Venue and settings state | dejooo23 | in progress | `backend/internal/venue/` |
+| BE11a. Venue and settings state | dejooo23 | done | `backend/internal/venue/` |
 | BE2. Persistence: save and load all game state | dejooo23 | in progress | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
 
@@ -346,11 +346,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 The state BE11 edits and the other services read: the settings and the POIs. No other package is touched; the lead wires it.
 
-- [ ] `Settings`: current config, validation of every setting, change listeners
-- [ ] `Venue`: POIs with validation, delete, live list for the admin, default booth, restore and export
-- [ ] Compile-time checks against the interfaces of `game`, `qr` and `player`
-- [ ] Tests
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] `Settings`: current config, validation of every setting, change listeners
+- [x] `Venue`: POIs with validation, delete, live list for the admin, default booth, restore and export
+- [x] Compile-time checks against the interfaces of `game`, `qr` and `player`
+- [x] Tests
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### BE2
 

@@ -287,3 +287,11 @@
 - Wipe: call `board.Wipe()` with `Clock.Wipe()` and `Registry.Wipe()`. "Reset map" and a flag reset leave the leaderboard alone, as points are kept.
 - For Mihailo Mitrovic (DA3): `winnerIds` holds at most one player, and an empty list means nobody has held the place yet. A player shown first in the standings of a lower place may not be its winner, as they won a higher one.
 
+## 2026-12-05 (BE11a, venue and settings)
+
+- BE11a is done: `backend/internal/venue/`, tested with fakes and with the real `qr` and `quiz` parts. It is not wired into `cmd/server` yet.
+- Build order, since the parts read each other: `settings, err := venue.NewSettings(&saved.Config)` (nil gives the defaults; an invalid saved config is an error, so fall back or stop), `v, err := venue.New(saved.POIs, library)` (`*quiz.Library`; a fresh state gets the default booth), then `qr.NewCodes(key, publicURL, v, settings)`, `qr.NewTablets(v.Records(), v, rounds)`, `game.NewRounds(...)` with `Venue: v` and `Settings: settings`, and finally `v.Attach(venue.Links{Busy: venue.BusyFromRounds(rounds), Tablets: tablets, Booth: codes})`. Without `Attach`, no POI is ever busy and the admin list has no tablet flags or booth link.
+- Saving (BE2): `settings.SetChanged(func(cfg model.Config){...})` and `v.SetChanged(func(records []model.POIRecord){...})` fire first on every change; `State.POIs` is `v.Records()`, which includes the tablet token hashes from `qr.Tablets`. Pairing a tablet is not a venue change, so save after `Pair` and `Unpair` too.
+- Following changes: `settings.Subscribe` (for example to restart the QR refresh, or republish the config) and `v.Subscribe(func(){...})` (call `hub.RefreshTablets()` and `RefreshDisplays()`).
+- BE11: `PUT /api/admin/config` is `settings.Set(cfg)` then `settings.Config()`; `GET /api/admin/pois` is `v.List()`; `PUT /api/admin/pois/{id}` is `v.Put(id, req)`; `DELETE` is `v.Delete(id)` (`not_found` or `poi_busy`). After `PUT /api/admin/pools/{bossId}` call `v.SyncBosses()`. The errors are `model.APIError`s already, with the codes of `docs/API.md`.
+- `v.POIs()` lists the POIs for the display snapshot, in the order they were made; the rounds still have to fill in holder, round status and capture points (`game.Rounds.POI`).

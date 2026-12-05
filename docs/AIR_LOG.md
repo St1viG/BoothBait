@@ -199,3 +199,8 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** `game.Leaderboard` in `backend/internal/game/leaderboard.go`, pushed straight to `main`, with tests for ties, pauses, double winners, restore and wipe. It fits `*player.Registry`, `*game.Clock` and `*game.Rounds` as they are and is not wired into the server yet.
 - **Review:** the tie and double winner rules are the agent's proposals, written in `docs/FINDINGS.md`; the team has not reviewed them.
 
+### 2026-12-05, BE11a, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the state that nobody implemented yet: the settings and the POIs that `game`, `qr` and `player` each declare an interface for and that BE11 (the admin API) has to edit, in `backend/internal/venue/`, with tests, pushed straight to `main`.
+- **Result:** `venue.Settings` (validation of every setting with sane bounds, listeners, a hook for the saver) and `venue.Venue` (POIs with `invalid_poi`, `unknown_boss`, `booth_exists` and `poi_busy`, the admin list, a default booth, restore and export). Compile-time checks in `wired_test.go` against `game.Venue`, `game.Settings`, `qr.Venue`, `qr.Settings`, `player.Venue`, `quiz.Library`, `qr.Tablets` and `qr.Codes`, and a test that wires the real `qr` parts to it.
+- **Review:** the choices in `docs/FINDINGS.md` (BE11a) are the agent's own; the team has not reviewed them.
