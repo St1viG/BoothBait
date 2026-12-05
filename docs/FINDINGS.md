@@ -84,3 +84,14 @@ These replace the 1 minute round above.
 
 - **`npm run build` does not bundle the kit until a game screen imports it.** `frontend/tests/kit-build.test.ts` builds the preview page, `kit.html`, so a broken kit still fails `npm test`.
 - **Tests that need Node, such as the asset checks, go in `frontend/tests/`.** `tsconfig.test.json` gives them Node types; `tsconfig.app.json` leaves test files out, so Node globals do not leak into app code.
+
+## Decisions (2026-12-05, cutoff, cancelled fights, resets, admin and pacing)
+
+- **Nobody starts or joins a fight in the last minutes before a scheduled time of peace or game end (3 minutes by default).** A player should not begin a fight that closing time is about to cut off. The 2 hour flag reset has no cutoff.
+- **A fight still running when a pause, a flag reset, "reset map" or the game end happens is cancelled, with no points and no cooldown.** The cutoff cannot cover everything, since fights have no time limit and an admin can pause without warning, and a player should not pay for either.
+- **Admins have two resets: "reset map" and "wipe game".** A fresh map during the event must not risk anyone's points, and clearing everything should not need a developer. A wipe keeps settings, POIs, question pools and tablet pairings.
+- **The admin panel is protected by one shared password from a server environment variable.** The game is on a public address, and per-staff accounts would need account management for little gain.
+- **A wrong or missed answer resets stacks.** A stack rewards an unbroken chain of correct answers.
+- **A player is in at most one fight at a time.** A player can only stand at one POI, and the app has one fight to follow.
+- **Players move through the shared question sequence at their own pace.** Speed pays off in a race, and everyone still meets the same questions in the same order. Difficulty therefore rises with the question number, and damage with round time.
+- **Usernames are unique.** They name players on the leaderboard and in the feed.
