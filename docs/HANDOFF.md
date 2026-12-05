@@ -89,3 +89,9 @@
 - The mock does not serve tablet and admin endpoints; Mihailo Mitrovic can extend `src/api/mock/server.ts` for them through dejooo23 (the folder belongs to FE1 until FE tasks are done).
 - Next: FE2 (app shell) and then FE3 to FE7.
 
+## 2026-12-05 (DA1, POI tablet)
+
+- Branch `feat/da1-tablet` has the tablet page in `frontend/src/features/tablet/`, served at `/tablet`. Without the backend, run `npm run dev` and open `/tablet?mock=1`.
+- For dejooo23: `main.tsx` now picks the tablet page for `/tablet` before making the player store; the player app is unchanged.
+- For the backend: the tablet needs `POST /api/tablet/pair` and the `tablet` role on the WebSocket; it never calls `GET /api/tablet`.
+- Next for the DA track: DA2 (venue display), then DA3 (admin panel).
