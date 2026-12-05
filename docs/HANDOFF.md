@@ -221,3 +221,16 @@
 - `src/lib/contrast.test.ts` reads `src/assets/ui/theme.css`: whoever restyles the theme (St1viG, DA6) will see it fail when a text, fill or on-fill pair drops under WCAG AA. The border colour (2.5:1 on a panel) is the one known miss; see the list for St1viG in `FINDINGS.md`.
 - Not done: a real phone and a real screen reader (I1), long-lived cache headers for the hashed files in `deploy/Caddyfile`, a font subset, one `h1` per screen.
 - On Windows, `npm ci` fails with `EPERM` while a `vite preview` of the same folder is running, and `taskkill /IM chrome.exe` closes the user's own browser; `docs/perf/README.md` says how to stop only the processes that were started.
+
+## 2026-12-05 (BE6, round lifecycle)
+
+- BE6 is done on branch `feat/be6-round-lifecycle`, which goes into `main` through a pull request. `game.Rounds` in `backend/internal/game/round*.go` is BE1's `api.Rounds` and publishes through `api.Hub`.
+- It is not in `cmd/server` yet. `game.NewRounds` needs `Codes` (BE9), `Names` (BE3), `Gate` (BE8), `Settings` and `Venue` (the POIs; no task clearly owns keeping them, BE11 or BE2), a `quiz.Library`, the hub, a ledger and the saved fight history. Whoever has the last of them wires it up.
+- `Rounds` calls those parts while holding its lock: they must not call back, and nobody may call `Rounds` while holding a lock they take.
+- For BE3: after creating a player at the booth, call `Rounds.Join(player, booth)`. `Rounds.Player` gives the snapshot's round, question and `lastResult`; `History` tells whether someone has fought.
+- For BE8: change what `Gate` answers first, then call `Rounds.Cancel(reason, then)`. `then` runs before anyone can start another fight: on a flag reset in a running game, `PayPassive` and `Clear` there. Pay passive points regularly through `WithLedger`.
+- For BE2: save `History()`, and through `WithLedger` the scores, `Flags()` and `Cooldowns(now)`. Open rounds are not saved, and neither is `lastResult`.
+- For BE11: `RoundAt` answers `poi_busy`. Wipe is `Rounds.Wipe()`, then `Hub.Reset` and `Hub.RevokePlayers`; "reset map" is `Cancel(model.CancelMapReset, ...)`.
+- For BE12: `Open` and `POI` give a display its rounds, questions and flags. `Rounds` sends no feed events, so BE12 needs to add a hook for them in `round*.go`.
+- Nobody owns building the player and tablet snapshots (`PlayerViews`, `TabletViews`) yet.
+- For dejooo23 (I4): a restart forgets open rounds, so the first snapshot after it has no round and `lastResult` is null.

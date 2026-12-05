@@ -382,3 +382,12 @@ The registration form time was measured on the build before the mock moved out o
 - One `h1` per screen: scan, join, result and the fight start with an `h2` (the panel's heading). Focus goes to that heading, which says more than a generic title would; adding a hidden `h1` first would change what a screen reader hears at every screen change. Worth a try with a real screen reader.
 - Moving focus to the question card when a new question arrives: the tapped button is disabled, so focus falls to the page and the next Tab goes to the first answer, which works. The live region reads the question. Only a real screen reader can say whether more is wanted.
 - Real phones, and the real backend: nothing here was measured on either (I1).
+
+## Decisions (2026-12-05, BE6, round lifecycle)
+
+- **Of two kills with the same fight time, the one the server handles first wins** (decided by St1viG). It ends the round at once, so nobody waits to see whether a second kill comes.
+- **A server restart forgets forming and running rounds** (decided by St1viG): no points change, no cooldown starts and there is no result. Nothing about open rounds has to be saved, and the contract needs no new `CancelReason`.
+- **A player who leaves during the join window is taken out of the round.** Their place is free and they may scan again. A round everyone left ends as `no_survivors` with no fighters. Leaving or being cancelled then is not in the fight history, as nobody fought.
+- **Every call applies what has fallen due before anything else.** A late timer cannot let a kill beat a question that had already run out.
+- **Answering during the join window is `question_closed`,** as in the player app's mock, which answers one of its questions to St1viG.
+- **A cancelled running fight is in the history with outcome `cancelled`.** Whether it counts as the first fight for `needsEmail` stays open.
