@@ -303,6 +303,6 @@ The part of I2 that does not need the backend; the rest waits for BE8 and BE11.
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Player registry: unique usernames, tokens kept only as hashes, lookup, saving and restoring
+- [x] Player registry: unique usernames, tokens kept only as hashes, lookup, saving and restoring
 - [ ] Registration with the booth's code, followed by the first fight there
 - [ ] Email with consent, and the player's profile
