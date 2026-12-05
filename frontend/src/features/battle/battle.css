@@ -1,0 +1,150 @@
+.battle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+}
+
+.battle__arena {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bb-space-2);
+  min-height: 160px;
+  padding: var(--bb-space-2);
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+  overflow: hidden;
+}
+
+.battle__bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-2);
+}
+
+.battle__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  gap: var(--bb-space-2);
+}
+
+.battle__stacks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-1);
+  color: var(--bb-color-warning);
+  font-family: var(--bb-font-display);
+}
+
+.battle__feedback {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 1.125rem;
+  animation: battle-pop 0.9s ease-out both;
+}
+
+.battle__feedback[data-tone='good'] {
+  color: var(--bb-color-success);
+}
+
+.battle__feedback[data-tone='bad'] {
+  color: var(--bb-color-danger);
+}
+
+@keyframes battle-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+.battle__rivals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.battle__rivals li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bb-space-2);
+  color: var(--bb-color-text-muted);
+}
+
+.battle-question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+}
+
+.battle-question__timer {
+  height: 10px;
+  border: 1px solid var(--bb-color-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+  overflow: hidden;
+}
+
+.battle-question__timer-fill {
+  height: 100%;
+  background: var(--bb-color-primary);
+}
+
+.battle-question__timer[data-urgent='true'] .battle-question__timer-fill {
+  background: var(--bb-color-danger);
+}
+
+.battle-question__prompt {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.battle-question__code {
+  margin: 0;
+  padding: var(--bb-space-3);
+  border: 1px solid var(--bb-color-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+  font-size: 0.9375rem;
+  overflow-x: auto;
+}
+
+.battle-question__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-2);
+}
+
+.battle-question__choices .bb-button {
+  justify-content: flex-start;
+  text-align: left;
+  font-family: var(--bb-font-body);
+  font-size: 1rem;
+}
+
+.battle-question__letter {
+  flex: none;
+  min-width: 1.5rem;
+  font-family: var(--bb-font-display);
+  opacity: 0.8;
+}
+
+.battle-question__choice {
+  overflow-wrap: anywhere;
+}

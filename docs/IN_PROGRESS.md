@@ -37,13 +37,14 @@ Why this split:
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 | FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
 | FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
-| FE3. Booth registration | dejooo23 | in progress | `frontend/src/features/register/` |
-| FE4. Scan results | dejooo23 | in progress | `frontend/src/features/scan/` |
-| FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
-| FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
-| FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
+| FE3. Booth registration | dejooo23 | done | `frontend/src/features/register/` |
+| FE4. Scan results | dejooo23 | done | `frontend/src/features/scan/`, `frontend/src/lib/`, `frontend/src/hooks/` (shared helpers used by FE4 to FE7) |
+| FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
+| FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
+| FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
 | DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
 | DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 
 ## Points
 
@@ -99,30 +100,30 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### FE3
 
-- [ ] Username form that registers with the booth code of the scan
-- [ ] Errors for a taken name, a bad name and an expired code
-- [ ] Straight into the first fight
+- [x] Username form that registers with the booth code of the scan
+- [x] Errors for a taken name, a bad name and an expired code
+- [x] Straight into the first fight
 
 ### FE4
 
-- [ ] Join countdown for a forming round, with the players in it, and a leave button
-- [ ] Refusals: round in progress, round full, go to our booth, cooldown countdown, flag is yours, paused, closing soon, not started, ended, unavailable
+- [x] Join countdown for a forming round, with the players in it, and a leave button
+- [x] Refusals: round in progress, round full, go to our booth, cooldown countdown, flag is yours, paused, closing soon, not started, ended, unavailable
 
 ### FE5
 
-- [ ] Question with code, answer buttons and a timer
-- [ ] Boss and player health bars, stacks and crits, with particles and sprites
-- [ ] Leave button with a warning that it costs points
-- [ ] Questions that run out of time, and rounds that others are still fighting
+- [x] Question with code, answer buttons and a timer
+- [x] Boss and player health bars, stacks and crits, with particles and sprites
+- [x] Leave button with a warning that it costs points
+- [x] Questions that run out of time, and rounds that others are still fighting
 
 ### FE6
 
-- [ ] Won and captured, won but slower than the holder, died, left, beaten, cancelled
+- [x] Won and captured, won but slower than the holder, died, left, beaten, cancelled
 
 ### FE7
 
-- [ ] Email and consent form after the first fight
-- [ ] Profile with score, rank, held flags and cooldowns
+- [x] Email and consent form after the first fight
+- [x] Profile with score, rank, held flags and cooldowns
 
 ### DA1
 
@@ -144,3 +145,14 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] WebStorm (`webstorm`)
 - [ ] Every pool reviewed
 - [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+
+### DA2
+
+- [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
+- [ ] Leaderboard
+- [ ] Venue map with POIs, bosses, flag holders and running rounds
+- [ ] Message feed
+- [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
+- [ ] Game status: paused, time of peace, next flag reset, live stats
+- [ ] Route `/display`
+- [ ] Tests

@@ -1,0 +1,67 @@
+import { useEffect, useRef } from 'react'
+import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
+import { Button, Icon, Panel } from '../../components/ui/index.ts'
+import { useCountdown } from '../../hooks/useCountdown.ts'
+import '../../lib/app-ui.css'
+import { formatClock, formatPoints } from '../../lib/format.ts'
+import { selectSpotName, useGame, useGameActions } from '../../store/index.ts'
+import { describeResult } from './describeResult.ts'
+import './result.css'
+
+/** How the fight ended, what it did to the score, and when the player can fight here again. */
+export function ResultScreen() {
+  const actions = useGameActions()
+  const result = useGame((state) => state.result)
+  const spot = useGame((state) => selectSpotName(state, state.result?.poiId))
+  const cooldown = useCountdown(result?.cooldownEndsAt ?? null, 500)
+  const particles = useRef<ParticleCanvasHandle>(null)
+  const message = result ? describeResult(result, spot) : null
+  const effect = message?.effect ?? null
+
+  useEffect(() => {
+    if (!effect) return
+    // The particle textures load in the background; the first burst waits for them.
+    const timer = setTimeout(() => particles.current?.burst(effect), 400)
+    return () => clearTimeout(timer)
+  }, [effect])
+
+  if (!result || !message) return null
+  return (
+    <>
+      <Panel
+        className="result"
+        heading={
+          <>
+            <Icon name={message.icon} /> {message.title}
+          </>
+        }
+      >
+        <div className="app__stack">
+          {message.lines.map((line) => (
+            <p className="app__lead" key={line}>
+              {line}
+            </p>
+          ))}
+          <dl className="result__stats">
+            <dt>Points</dt>
+            <dd className={result.pointsDelta > 0 ? 'app-points--gain' : result.pointsDelta < 0 ? 'app-points--loss' : undefined}>
+              {formatPoints(result.pointsDelta)}
+            </dd>
+            <dt>Your score</dt>
+            <dd>{result.score}</dd>
+            {cooldown !== null && cooldown > 0 && (
+              <>
+                <dt>Fight here again in</dt>
+                <dd>{formatClock(cooldown)}</dd>
+              </>
+            )}
+          </dl>
+        </div>
+        <ParticleCanvas ref={particles} />
+      </Panel>
+      <Button block onClick={actions.acknowledgeResult}>
+        Continue
+      </Button>
+    </>
+  )
+}

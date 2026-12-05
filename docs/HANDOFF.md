@@ -95,3 +95,11 @@
 - For dejooo23: `main.tsx` now picks the tablet page for `/tablet` before making the player store; the player app is unchanged.
 - For the backend: the tablet needs `POST /api/tablet/pair` and the `tablet` role on the WebSocket; it never calls `GET /api/tablet`.
 - Next for the DA track: DA2 (venue display), then DA3 (admin panel).
+
+## 2026-12-05 (FE2 to FE7, player app screens)
+
+- FE2 to FE7 are done against the mock: shell and routing (`src/pages/`), registration, scan results and join countdown, battle, result, email and profile (`src/features/`). Open the app with `?mock=1`, then `/scan?code=booth` registers and starts a fight; the scan codes and the `window.bbMock` switches are in `frontend/src/api/mock/README.md`.
+- The screen is chosen in `src/pages/screens.ts` from the game state; its tests list the rules.
+- Not checked yet: the screens on a real phone and against the real backend (I1), and the art: the sprites are St1viG's placeholders and the UI is the DA6 kit.
+- Open questions this app had to answer for now (see `docs/API.md` "Not decided yet"): leaving during the join window shows "cost nothing"; the answer is not revealed in the UI even if `correctChoice` arrives; the booth code expiring while a name is typed shows "scan again".
+
