@@ -57,6 +57,7 @@ Why this split:
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/` |
+| I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | in progress | `frontend/src/features/admin/` |
 
 ## Points
 
@@ -287,3 +288,11 @@ The part of I3 that does not need the backend; the rest waits for BE1, BE6 and B
 - [ ] Kiosk mode: screen kept awake, cursor hidden when idle, full screen on a click
 - [ ] Check the display against BE1's WebSocket hub (#12)
 - [ ] Test plan for the display during real fights
+
+### I2-DA
+
+The part of I2 that does not need the backend; the rest waits for BE8 and BE11.
+
+- [ ] Click through every admin tab in a browser against the mock, and fix what breaks
+- [ ] Check the admin panel against BE1's admin auth and routes
+- [ ] Test plan for I2: pause, resume, flag reset, time of peace and every setting with the real backend
