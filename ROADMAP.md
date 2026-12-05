@@ -2,12 +2,19 @@
 
 Planned work, split so the three team members, and several Air agents for each of them, can work at the same time. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
+## Where things stand (2026-12-05, `main` at `436dfe1`)
+
+- **Done:** C1; BE1 and BE3 to BE7; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG).
+- **Ready to start, unclaimed:** BE2 and BE8 to BE12. The tasks they need are done.
+- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for BE8, BE9, the unowned work listed under the BE tasks and an HTTPS address for the phones.
+
 ## How to work in parallel
 
 - **Contract first.** Phase 0 fixes the API, the shared types and the data formats. After that, every track builds against the contract and none waits for another.
 - **One owner per folder.** Each task lists the folders it touches. Two tasks that run at the same time never touch the same folder, so agents can commit to `main` without conflicts.
 - **Contract changes go through C0.** If a task needs a change to `docs/API.md`, `frontend/src/types/` or `backend/internal/model/`, it asks the owner of C0 instead of editing them itself.
-- **Mock, don't wait.** The frontend works against a mock server (F1) until the real backend is ready. The backend tests its logic with unit tests, without the frontend.
+- **Mock, don't wait.** The frontend works against a mock server (FE1) until the real backend is ready. The backend tests its logic with unit tests, without the frontend.
 - **Work on `main` only.** Pull with rebase before every push, and keep each commit to one task (`feat(backend): ...`, `feat(frontend): ...`).
 - **Mark progress here.** Put `(in progress, name)` after a task when someone starts it, and check it when it is done. Track its files and finished points in `docs/IN_PROGRESS.md`. Log agent work in `docs/AIR_LOG.md`.
 
@@ -30,6 +37,7 @@ In the task tables, `internal/` paths are under `backend/`, and `src/` and `publ
 Do this first, in one sitting. Everything else depends on it.
 
 - [ ] **C0. API contract and shared types** (owner: BE, reviewed by all three) (in progress, St1viG)
+  - Written and merged (#4); only the review is missing. It should also answer the contract questions in `docs/HANDOFF.md` ("FE-QA") and "Not decided yet" in `docs/API.md`.
   - Write `docs/API.md`: REST endpoints (register, scan, join, leave, answer, email, admin, display) and WebSocket messages (round forming, round start, question, answer result, health and stacks, round end, flag captured, feed event, game paused or reset).
   - Mirror the types in `backend/internal/model/` and `frontend/src/types/`.
   - Define the question file format in `backend/data/questions/README.md`, with one sample file.
@@ -62,7 +70,14 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
 
-BE2 to BE5, BE7 and BE9 have no dependencies on each other: six agents can start the moment C0 is done.
+BE2 and BE8 to BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
+
+No task owns these yet:
+
+- Building the player and tablet snapshots (`PlayerViews`, `TabletViews`). BE6 leaves them out.
+- Keeping the settings and the POIs, which the rounds of BE6 read. BE2 or BE11 would fit.
+- Plugging the services into `backend/cmd/server`, including loading the question pools at startup. BE6 leaves it to whoever finishes the last part the rounds need.
+- The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
 
 ### FE: player app
 
@@ -104,21 +119,31 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 - [ ] **I5. Balance** (all): health, damage, escalation and points, so a round takes about a minute and a fast player can still beat a holder.
 - [ ] **I6. Load** (BE): many phones and five full rounds at once.
 
+### Extra tasks
+
+Added along the way; files and points are in `docs/IN_PROGRESS.md`.
+
+- [x] **FE-QA.** Browser smoke test, logic review and contract conformance of the player app. (dejooo23)
+- [x] **FE-E2E.** Playwright tests of the player app, with a CI job. (dejooo23)
+- [x] **I4-FE.** The player-app side of I4, against the mock. The rest of I4 needs BE2 and the rounds plugged into the server, then the phone test plan in `docs/FINDINGS.md`. (dejooo23)
+- [x] **FE-PERF.** Performance and accessibility audit of the player app; the numbers are in `docs/FINDINGS.md`. (dejooo23)
+
 ## Phase 3: event and demo
 
 - [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state. Files are in `deploy/` and `docs/DEPLOY.md`; nothing is deployed yet, so this stays open. (dejooo23)
 - [ ] **E2. Venue setup**: tablets paired to POIs, booth code printed, display cast.
-- [x] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. Script, slides, numbers and Q&A are in `docs/DEMO.md`; re-measure the numbers before presenting.
+- [x] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. Script, slides, numbers and Q&A are in `docs/DEMO.md`; it was written before BE1 was merged, so re-measure the numbers and recheck the known gaps before presenting.
 
 ## Open questions that block tasks
 
 | Question | Blocks |
 |---|---|
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
-| Who wins when two players in a round have equal fight times? | BE6 |
-| What happens to a running fight when the server restarts? | BE2, BE6 |
 | Do flags earn passive points for the time the server was down? | BE2, BE8 |
 | Does the reset clock restart after a pause or "reset map"? | BE8 |
-| Can an admin end the game by hand; ties and repeated winners for prizes | BE10 |
-| Does our booth have a capturable flag, and is its code fixed or refreshing? | BE7, BE9, E2 |
-| Which fight is streamed when several are active | BE12, DA2 |
+| What does resuming by hand do during a scheduled time of peace? | BE8 |
+| Can an admin end the game by hand? | BE8, BE10, BE11 |
+| Prizes: ties, one player winning two places, and whether leaderboard time counts during a pause | BE10 |
+| What happens to the points and flags of a player who never gives an email? | BE10 |
+| Does our booth have a capturable flag, and is its code fixed or refreshing? | BE9, E2 |
+| Which fight is streamed when several are active? (until the server sets `featuredRoundId`, the display picks one) | BE12 |
