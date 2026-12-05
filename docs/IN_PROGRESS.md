@@ -36,7 +36,12 @@ Why this split:
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 | FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
-| FE2. App shell and routing | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
+| FE2. App shell and routing | dejooo23 | done | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
+| FE3. Booth registration | dejooo23 | in progress | `frontend/src/features/register/` |
+| FE4. Scan results | dejooo23 | in progress | `frontend/src/features/scan/` |
+| FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
+| FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
+| FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 
 ## Points
@@ -87,9 +92,36 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### FE2
 
-- [ ] Router and the `/scan?code=` entry
-- [ ] App shell: provider, screen picked from the game state
-- [ ] Mock switch (`?mock` or `VITE_MOCK`) for working without the backend
+- [x] Router and the `/scan?code=` entry
+- [x] App shell: provider, screen picked from the game state
+- [x] Mock switch (`?mock` or `VITE_MOCK`) for working without the backend
+
+### FE3
+
+- [ ] Username form that registers with the booth code of the scan
+- [ ] Errors for a taken name, a bad name and an expired code
+- [ ] Straight into the first fight
+
+### FE4
+
+- [ ] Join countdown for a forming round, with the players in it, and a leave button
+- [ ] Refusals: round in progress, round full, go to our booth, cooldown countdown, flag is yours, paused, closing soon, not started, ended, unavailable
+
+### FE5
+
+- [ ] Question with code, answer buttons and a timer
+- [ ] Boss and player health bars, stacks and crits, with particles and sprites
+- [ ] Leave button with a warning that it costs points
+- [ ] Questions that run out of time, and rounds that others are still fighting
+
+### FE6
+
+- [ ] Won and captured, won but slower than the holder, died, left, beaten, cancelled
+
+### FE7
+
+- [ ] Email and consent form after the first fight
+- [ ] Profile with score, rank, held flags and cooldowns
 
 ### BE4
 

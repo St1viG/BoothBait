@@ -1,0 +1,52 @@
+import { type GameState, selectActiveRound } from '../store/index.ts'
+import type { Route } from './router.ts'
+
+/** What the player is looking at. Each name is one screen of the app. */
+export type Screen =
+  | { name: 'loading' }
+  | { name: 'offline' }
+  | { name: 'result' }
+  | { name: 'scan-entry'; code: string | null }
+  | { name: 'join' }
+  | { name: 'battle' }
+  | { name: 'register' }
+  | { name: 'scan' }
+  | { name: 'welcome' }
+  | { name: 'email' }
+  | { name: 'profile' }
+
+export interface ScreenOptions {
+  /** The player pressed "Later" on the email prompt. */
+  emailSkipped: boolean
+}
+
+/**
+ * Chooses the screen from the game state, with the URL only deciding whether a
+ * scanned link is still to be handled. The first that applies wins:
+ *
+ * 1. waiting for the server, or unable to reach it
+ * 2. a fight result the player has not seen
+ * 3. a scanned link that has not been sent to the server yet
+ * 4. a round the player is in: the join countdown, or the fight
+ * 5. the answer to a scan: the booth's registration, or a refusal
+ * 6. the welcome page for someone who has not registered
+ * 7. the email prompt after the first fight
+ * 8. the profile
+ */
+export function pickScreen(state: GameState, route: Route, options: ScreenOptions): Screen {
+  if (state.boot === 'loading') return { name: 'loading' }
+  if (state.boot === 'offline') return { name: 'offline' }
+  if (state.result) return { name: 'result' }
+  if (route.name === 'scan') return { name: 'scan-entry', code: route.code }
+
+  const round = selectActiveRound(state)
+  if (round) return { name: round.status === 'forming' ? 'join' : 'battle' }
+
+  const outcome = state.scan?.result.outcome
+  if (outcome === 'register') return { name: 'register' }
+  if (outcome && outcome !== 'joined' && outcome !== 'already_fighting') return { name: 'scan' }
+
+  if (!state.profile) return { name: 'welcome' }
+  if (state.profile.needsEmail && !options.emailSkipped) return { name: 'email' }
+  return { name: 'profile' }
+}

@@ -12,7 +12,16 @@ export function useGameStore(): GameStore {
 /** Reads a part of the game state. The selector must return the same value for the same state. */
 export function useGame<T>(select: (state: GameState) => T): T {
   const store = useGameStore()
-  return useSyncExternalStore(store.subscribe, () => select(store.getState()))
+  return useSyncExternalStore(
+    store.subscribe,
+    () => select(store.getState()),
+    () => select(store.getState()),
+  )
+}
+
+/** The whole game state. Re-renders on every change, so use `useGame` with a selector in small components. */
+export function useGameState(): GameState {
+  return useGame((state) => state)
 }
 
 export function useGameActions(): GameActions {
