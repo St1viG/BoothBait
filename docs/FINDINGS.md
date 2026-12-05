@@ -383,6 +383,32 @@ The registration form time was measured on the build before the mock moved out o
 - Moving focus to the question card when a new question arrives: the tapped button is disabled, so focus falls to the page and the next Tab goes to the first answer, which works. The live region reads the question. Only a real screen reader can say whether more is wanted.
 - Real phones, and the real backend: nothing here was measured on either (I1).
 
+## Decisions (2026-12-05, I3-DA: display on a big screen)
+
+- **The display always fits one screen and never scrolls.** Nobody scrolls a TV. Panels cut what does not fit, the fight takes the left column, map and feed the middle, the leaderboard the right.
+- **Display sizes follow the screen width (`html.bb-display-page` sets the root font size).** One layout then works on 720p, 1080p and 4K; kit icons and the boss sprite are scaled with it, since they are sized in pixels.
+- **Numbers on the display and the tablet use JetBrains Mono, not Pixelify Sans.** In the pixel font a 2 reads as an 8 and a 5 as an S, which turned "355" into "888" on the leaderboard.
+- **The display is a kiosk: it keeps the screen awake, hides the cursor after 3 seconds and goes full screen on a click.** It runs all day on a screen nobody touches.
+- **"Fights now" counts the running rounds the display follows, not `stats.activeRounds`.** Stats arrive only with snapshots, so the number lagged behind the live view.
+
+## Gotchas (2026-12-05, I3-DA)
+
+- **For St1viG: the kit's health bar numbers use the pixel font** (`src/assets/ui/bars/health-bar.css`), where 5 reads as S. The display and tablet override it; the player app may want the same.
+- **BE1's hub (#12) fits the display as written:** a `display` hello with `token: null` is accepted, pings come every 10 s, and a display never gets 4401. Until BE12 lands, the display snapshot fails with close code 1011 and the display keeps reconnecting. Checked by reading the code; Go was not installed to run it.
+- **Headless Chrome is enough to look at a screen:** `"Google Chrome" --headless=new --window-size=1920,1080 --virtual-time-budget=20000 --screenshot=out.png "http://localhost:5173/display?mock=1"` lets the simulation run 20 seconds before the picture.
+
+## Decisions (2026-12-05, I2-DA: admin panel before BE8 and BE11)
+
+- **The admin panel has a browser test, `frontend/e2e/admin.e2e.ts`, next to the player app's.** Unit tests render the panels only before their data loads; clicking through found two bugs they could not.
+- **Form labels are tied to their control by id when the control is a select.** A label wrapping a select takes the options into its name, so a screen reader heard "Kind Spot with a boss Our booth".
+- **Saving prizes reloads the standings at once.** They otherwise waited for their 30 second refresh, so a saved prize seemed to have no winner.
+
+## Gotchas (2026-12-05, I2-DA)
+
+- **For St1viG (BE11, BE12): the admin Game tab reads the game state from `GET /api/display`**, because the admin API has no game endpoint. Until BE12 serves it, the Game tab shows "this is not available yet" even when BE11 is done.
+- **BE1's admin routes on `main` match the frontend client** (all 17 paths and methods, Bearer token); they answer `internal` "this is not available yet" until BE11.
+- **Run `npx playwright install chromium` once** before `npm run e2e`; without it every test fails with "Executable doesn't exist".
+
 ## Decisions (2026-12-05, BE6, round lifecycle)
 
 - **Of two kills with the same fight time, the one the server handles first wins** (decided by St1viG). It ends the round at once, so nobody waits to see whether a second kill comes.

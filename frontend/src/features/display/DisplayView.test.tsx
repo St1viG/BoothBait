@@ -33,3 +33,13 @@ describe('DisplayView', () => {
     expect(html).toMatch(/Q\d+:/)
   })
 })
+
+describe('DisplayView live numbers', () => {
+  it('counts running fights from the live rounds, not the last snapshot', () => {
+    const state = stateAt(15_000)
+    expect(state.snapshot.stats.activeRounds).toBe(0)
+    const html = renderToStaticMarkup(<DisplayView state={state} serverNow={T0 + 15_000} idle />)
+    expect(html).toMatch(/fights now"[^>]*><\/span> 1</)
+    expect(html).toContain('bb-display--idle')
+  })
+})

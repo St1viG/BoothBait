@@ -56,9 +56,9 @@ Why this split:
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | done | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/api/index.ts`, `frontend/src/api/lazyBackend.ts` (new, with its test), the two tests that import the mock (`frontend/src/pages/App.test.tsx`, `frontend/src/features/register/RegisterScreen.test.tsx`), `frontend/src/pages/` (only `AppScreen.tsx`, `screens.ts`, `index.ts` and new files), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
+| I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
+| I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | done | `frontend/src/features/admin/`, `frontend/e2e/admin.e2e.ts` and the admin line of `frontend/e2e/README.md` (FE-E2E is done) |
 | BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
-| I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/` |
-| I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | in progress | `frontend/src/features/admin/` |
 
 ## Points
 
@@ -282,6 +282,23 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Capture points, and the penalty for dying or leaving
 - [x] Holder block and per-POI cooldown
 
+### I3-DA
+
+The part of I3 that does not need the backend; the rest waits for BE1, BE6 and BE12.
+
+- [x] Look at the display in a browser at 1920x1080, 1280x720 and 3840x2160, and fix the layout
+- [x] Kiosk mode: screen kept awake, cursor hidden when idle, full screen on a click
+- [x] Check the display against BE1's WebSocket hub (#12)
+- [x] Test plan for the display during real fights
+
+### I2-DA
+
+The part of I2 that does not need the backend; the rest waits for BE8 and BE11.
+
+- [x] Click through every admin tab in a browser against the mock, and fix what breaks
+- [x] Check the admin panel against BE1's admin auth and routes
+- [x] Test plan for I2: pause, resume, flag reset, time of peace and every setting with the real backend
+
 ### BE6
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
@@ -290,20 +307,3 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Refused scans
 - [x] Fighting: questions that never pause, death, leaving, first kill ends the round, fight time from round start
 - [x] Cancelled fights
-
-### I3-DA
-
-The part of I3 that does not need the backend; the rest waits for BE1, BE6 and BE12.
-
-- [ ] Look at the display in a browser at 1920x1080, 1280x720 and 3840x2160, and fix the layout
-- [ ] Kiosk mode: screen kept awake, cursor hidden when idle, full screen on a click
-- [ ] Check the display against BE1's WebSocket hub (#12)
-- [ ] Test plan for the display during real fights
-
-### I2-DA
-
-The part of I2 that does not need the backend; the rest waits for BE8 and BE11.
-
-- [ ] Click through every admin tab in a browser against the mock, and fix what breaks
-- [ ] Check the admin panel against BE1's admin auth and routes
-- [ ] Test plan for I2: pause, resume, flag reset, time of peace and every setting with the real backend

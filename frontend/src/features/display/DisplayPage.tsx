@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { createLiveTransport, type LiveStatus } from '../../api/index.ts'
 import { applyDisplayMessage, type DisplayState } from './displayState.ts'
 import { DisplayView } from './DisplayView.tsx'
+import { browserKioskHost, startKiosk } from './kiosk.ts'
 import { mockDisplayTransport, wantsMock } from './mockDisplay.ts'
 import './display.css'
 
@@ -23,6 +24,15 @@ export function DisplayPage() {
   const [state, setState] = useState<DisplayState | null>(null)
   const [status, setStatus] = useState<LiveStatus>('connecting')
   const serverNow = useServerNow(state?.clockOffsetMs ?? 0)
+  const [idle, setIdle] = useState(false)
+
+  useEffect(() => startKiosk(browserKioskHost(), setIdle), [])
+  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1920 : window.innerWidth))
+  useEffect(() => {
+    const resized = () => setWidth(window.innerWidth)
+    window.addEventListener('resize', resized)
+    return () => window.removeEventListener('resize', resized)
+  }, [])
 
   useEffect(() => {
     const connection = live.connect(
@@ -49,5 +59,5 @@ export function DisplayPage() {
       </div>
     )
   }
-  return <DisplayView state={state} serverNow={serverNow} offline={status !== 'open'} />
+  return <DisplayView state={state} serverNow={serverNow} offline={status !== 'open'} idle={idle} viewportWidth={width} />
 }

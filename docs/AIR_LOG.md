@@ -157,6 +157,18 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** four commits on `main` (`bcfc0ff`, `28f6d52`, `1186d83`, `ce30543`): lazy screens with the fight warmed up during the join countdown, the mock server loaded on demand, first paint 992 ms to 436 ms, layout shift 0.099 to 0.009, sprites drawn 8 ms after the fight screen instead of 147 ms, contrast and screen reader fixes, seven new test files, among them a theme contrast guard (540 tests, 31 browser tests still passing). Measurement scripts in `docs/perf/`; the table is in `docs/FINDINGS.md`. It also found that `main.tsx` ships the admin, display and tablet pages to every phone (23 kB gzipped); that file is held by DA1 to DA3, so it was reported with a patch, not changed.
 - **Review:** not reviewed yet. Two of the agent's own mistakes were caught on the way: a first attempt to stop a headless browser with `taskkill /IM chrome.exe` was refused because it would have closed the user's browsers, and a splash screen that made the page 190 ms slower was found by measuring and fixed.
 
+### 2026-12-05, I3-DA, Claude (Opus 5.5) in Air
+
+- **Task:** the part of I3 that needs no backend: look at the display on real screen sizes, make it run all day on a TV, check it against BE1's WebSocket hub, and write the test plan for real fights.
+- **Result:** branch `feat/i3-display`: a one-screen layout scaled to the screen width, readable digits, kiosk mode, a live count of fights, and the plan in `docs/NOTES.md`. Screenshots at 1280x720, 1920x1080 and 3840x2160 came from headless Chrome against `?mock=1`.
+- **Review:** not reviewed yet. The agent found the page scrolled past the screen at 1080p, the pixel font misread digits, and the fight count lagged; all three are fixed.
+
+### 2026-12-05, I2-DA, Claude (Opus 5.5) in Air
+
+- **Task:** the admin side of I2 before BE8 and BE11: click through every admin tab in a real browser, check the panel against BE1's admin routes, and write the test plan for the real backend.
+- **Result:** branch `feat/i2-admin`: 10 Playwright tests in `frontend/e2e/admin.e2e.ts`, two fixes they found (select labels, prize standings after a save), and the plan in `docs/NOTES.md`.
+- **Review:** not reviewed yet.
+
 ### 2026-12-05, BE6, Claude (Sonnet 5.5) in Air
 
 - **Task:** build the round lifecycle: join window, refused scans, fights, deaths, leaving, the first kill and cancellation, in its own git worktree, with tests and a pull request.

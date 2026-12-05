@@ -94,7 +94,9 @@
 }
 
 .bb-tablet__countdown {
-  font-family: var(--bb-font-display);
+  font-family: var(--bb-font-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   font-size: clamp(4rem, 14vw, 9rem);
   line-height: 1;
   margin: var(--bb-space-2) 0;
@@ -198,4 +200,10 @@
 .bb-tablet__error {
   margin: 0;
   color: var(--bb-color-danger);
+}
+
+/* The kit's health numbers use the pixel font, where 5 reads as S. */
+.bb-tablet .bb-health__header {
+  font-family: var(--bb-font-body);
+  font-variant-numeric: tabular-nums;
 }
