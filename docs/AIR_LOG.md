@@ -204,3 +204,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the state that nobody implemented yet: the settings and the POIs that `game`, `qr` and `player` each declare an interface for and that BE11 (the admin API) has to edit, in `backend/internal/venue/`, with tests, pushed straight to `main`.
 - **Result:** `venue.Settings` (validation of every setting with sane bounds, listeners, a hook for the saver) and `venue.Venue` (POIs with `invalid_poi`, `unknown_boss`, `booth_exists` and `poi_busy`, the admin list, a default booth, restore and export). Compile-time checks in `wired_test.go` against `game.Venue`, `game.Settings`, `qr.Venue`, `qr.Settings`, `player.Venue`, `quiz.Library`, `qr.Tablets` and `qr.Codes`, and a test that wires the real `qr` parts to it.
 - **Review:** the choices in `docs/FINDINGS.md` (BE11a) are the agent's own; the team has not reviewed them.
+
+### 2026-12-05, BE2, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the persistence of the game state in `backend/internal/store/`: SQLite without CGO, atomic save and load of `model.State`, schema versions, a debounced saver and a backup, with tests, and decide what a restart does to rounds and passive points.
+- **Result:** `store.Open`, `OpenMemory`, `Save`, `Load`, `Backup`, `Saver` and a migration list, pushed straight to `main`, with tests for round trips, rollback after each table, migration, restart, backup and the saver on a fake clock. It is not wired into `cmd/server` yet.
+- **Review:** both open rules were already decided by St1viG (rounds are forgotten, downtime pays nothing), so the agent only recorded them; the wiring list in `docs/HANDOFF.md` is not reviewed yet.

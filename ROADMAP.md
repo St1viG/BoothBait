@@ -6,7 +6,7 @@ Planned work, split so the three team members, and several Air agents for each o
 
 - **Done:** C1; BE1 and BE3 to BE10; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
 - **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Ready to start, unclaimed:** BE2, BE11 and BE12. The tasks they need are done.
+- **Ready to start, unclaimed:** BE11 and BE12. The tasks they need are done.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
@@ -58,7 +58,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | ID | Task | Needs | Touches |
 |---|---|---|---|
 | BE1 | HTTP router, WebSocket hub, player token middleware, config loading (done) | C0, C1 | `internal/api/` |
-| BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
+| BE2 | Persistence: save and load all game state, survive a restart (done) | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token (done) | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
@@ -70,7 +70,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
 
-BE2, BE11 and BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
+BE11 and BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
 
 No task owns these yet:
 
