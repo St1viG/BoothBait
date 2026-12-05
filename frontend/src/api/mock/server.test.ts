@@ -299,3 +299,126 @@ describe('connection', () => {
     expect((await call(mock.api.me())).profile.username).toBe('ana')
   })
 })
+
+describe('restart and going offline', () => {
+  /** Opens a socket the way the app does and writes down what it hears. */
+  async function listen() {
+    const statuses: string[] = []
+    const heard: ServerMessage[] = []
+    const connection = mock.live.connect(
+      { type: 'hello', role: 'player', token },
+      { onMessage: (message) => heard.push(message), onStatus: (status) => statuses.push(status), onRejected: () => {} },
+    )
+    await settle()
+    return { statuses, heard, connection }
+  }
+
+  it('drops the socket, fails requests while away and brings the sockets back after the requests', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    const { statuses } = await listen()
+
+    mock.control.restart({ downMs: 2_000 })
+    expect(statuses.at(-1)).toBe('reconnecting')
+    await expect(call(mock.api.me())).rejects.toMatchObject({ code: 'network' })
+
+    await settle(2_000)
+    expect((await call(mock.api.me())).profile.username).toBe('ana')
+    expect(statuses.at(-1)).toBe('reconnecting')
+    await settle(600)
+    expect(statuses.slice(-2)).toEqual(['connecting', 'open'])
+  })
+
+  it('keeps trying while the server is still away', async () => {
+    await registerAndListen()
+    const { statuses } = await listen()
+    mock.control.goOffline(10_000)
+    await settle(5_000)
+    expect(statuses.at(-1)).toBe('reconnecting')
+    await settle(5_100)
+    expect(statuses.at(-1)).toBe('open')
+  })
+
+  it('forgets the round and the open question, and answers a tap with 404', async () => {
+    const response = await registerAndListen()
+    await settle(5_000)
+    const roundId = response.scan.round!.id
+    mock.control.restart({ downMs: 1_000 })
+    await settle(1_000)
+
+    const me = await call(mock.api.me())
+    expect(me).toMatchObject({ round: null, question: null, lastResult: null })
+    expect(mock.control.correctChoice()).toBeNull()
+    await expect(call(mock.api.answer(roundId, { seq: 1, choice: 0 }))).rejects.toMatchObject({ code: 'round_not_found' })
+    // Nothing is left running that would ask, miss or fight on behalf of the forgotten round.
+    await settle(60_000)
+    expect((await call(mock.api.me())).round).toBeNull()
+  })
+
+  it('keeps players, scores, flags and cooldowns', async () => {
+    const response = await registerAndListen()
+    await settle(5_000)
+    await call(mock.api.leave(response.scan.round!.id))
+    const before = await call(mock.api.me())
+    expect(before.cooldowns).toHaveLength(1)
+
+    mock.control.restart({ downMs: 1_000 })
+    await settle(1_000)
+    const after = await call(mock.api.me())
+    expect(after.profile).toEqual(before.profile)
+    expect(after.cooldowns).toEqual(before.cooldowns)
+    expect(after.lastResult).toEqual(before.lastResult)
+  })
+
+  it('cancels the fights, by the snapshot only, with nothing gained or lost', async () => {
+    await registerAndListen()
+    await settle(5_000)
+    const score = (await call(mock.api.me())).profile.score
+    const { heard } = await listen()
+    heard.length = 0
+
+    mock.control.restart({ cancelFights: true, downMs: 1_000 })
+    await settle(1_000)
+    const me = await call(mock.api.me())
+    expect(me.round).toBeNull()
+    expect(me.profile.score).toBe(score)
+    expect(me.cooldowns).toEqual([])
+    expect(me.lastResult).toMatchObject({ outcome: 'cancelled', cancelReason: null, pointsDelta: 0, cooldownEndsAt: null })
+    // The socket was gone when it happened: it is told by its first snapshot, not by a `fight.result`.
+    await settle(600)
+    expect(heard.map((message) => message.type)).toEqual(['player.snapshot'])
+    expect(ofType('player.snapshot').at(-1)!.data.lastResult?.outcome).toBe('cancelled')
+  })
+
+  it('moves the server clock', async () => {
+    await registerAndListen()
+    const before = (await call(mock.api.me())).serverTime
+    mock.control.restart({ downMs: 100, clockJumpMs: -20_000 })
+    await settle(100)
+    const after = (await call(mock.api.me())).serverTime
+    expect(after).toBeLessThan(before - 19_000)
+  })
+
+  it('does not bring a closed socket back', async () => {
+    await registerAndListen()
+    const { statuses, connection } = await listen()
+    mock.control.dropConnection(1_000)
+    connection.close()
+    await settle(2_000)
+    expect(statuses.at(-1)).toBe('closed')
+  })
+
+  it('wakes a socket that is waiting to retry, if the server is there', async () => {
+    await registerAndListen()
+    const { statuses, connection } = await listen()
+    mock.control.dropConnection(60_000)
+    connection.wake()
+    await settle()
+    expect(statuses.at(-1)).toBe('open')
+
+    mock.control.goOffline(60_000)
+    connection.wake()
+    await settle(1_000)
+    expect(statuses.at(-1)).toBe('reconnecting')
+  })
+})
