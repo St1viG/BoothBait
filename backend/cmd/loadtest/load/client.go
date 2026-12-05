@@ -107,7 +107,8 @@ func (c *Client) Do(ctx context.Context, endpoint, path, token string, body, int
 // Admin is a logged in admin.
 type Admin struct {
 	*Client
-	Token string
+	Token    string
+	password string
 }
 
 // Login logs in as the admin.
@@ -116,7 +117,7 @@ func (c *Client) Login(ctx context.Context, password string) (*Admin, error) {
 	if err := c.Do(ctx, "POST /api/admin/login", "/api/admin/login", "", model.LoginRequest{Password: password}, &login); err != nil {
 		return nil, fmt.Errorf("admin login: %w", err)
 	}
-	return &Admin{Client: c, Token: login.Token}, nil
+	return &Admin{Client: c, Token: login.Token, password: password}, nil
 }
 
 // Timers are the settings the load test changes: short timers, so that fights

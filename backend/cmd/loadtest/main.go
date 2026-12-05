@@ -51,6 +51,7 @@ func main() {
 	flag.IntVar(&cfg.RoundsPerWave, "rounds", cfg.RoundsPerWave, "full rounds started at once in a wave")
 	flag.DurationVar(&cfg.Duration, "duration", cfg.Duration, "longest time for the waves")
 	flag.IntVar(&cfg.Flood, "flood", cfg.Flood, "settings saves in a row at the end, to flood the displays with snapshots")
+	flag.IntVar(&cfg.ProbeBurst, "probe-burst", cfg.ProbeBurst, "correct logins and tablet pairings sent at once, to check the rate limits (0 to skip)")
 	flag.IntVar(&cfg.RegisterParallel, "register-parallel", cfg.RegisterParallel, "registrations at once")
 	flag.Parse()
 	cfg.Timers = load.Timers{JoinWindow: *join, QuestionTime: *question, Cooldown: *cooldown, BossHealth: *bossHealth}

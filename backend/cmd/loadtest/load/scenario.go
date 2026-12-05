@@ -37,6 +37,10 @@ type Config struct {
 	// each of which sends every display a new snapshot, to fill the queue of a
 	// display that does not read.
 	Flood int
+	// ProbeBurst is how many correct logins and tablet pairings are sent at once
+	// from the one address, to see whether the limits on failed attempts refuse
+	// them. 0 skips it.
+	ProbeBurst int
 	// RegisterParallel is how many registrations run at once.
 	RegisterParallel int
 
@@ -53,7 +57,7 @@ func DefaultConfig() Config {
 		Players: 150, Spots: 10, Displays: 1, StuckPhones: 3, StuckDisplays: 2,
 		Waves: 6, RoundsPerWave: 5, Duration: 5 * time.Minute,
 		Timers: DefaultTimers, Behavior: DefaultBehavior,
-		Background: 3 * time.Second, RegisterParallel: 50, Flood: 300,
+		Background: 3 * time.Second, RegisterParallel: 50, Flood: 300, ProbeBurst: 20,
 	}
 }
 
@@ -87,6 +91,8 @@ type Report struct {
 	Stuck []StuckResult
 	// Players that registered.
 	Registered int
+	// Logins and Pairings are the bursts of correct requests from one address.
+	Logins, Pairings ProbeResult
 	// FloodTime is how long the burst of settings took.
 	FloodTime time.Duration
 	// Setup problems and other notes.
@@ -144,6 +150,13 @@ func Run(ctx context.Context, cfg Config) (*Report, error) {
 	}
 	if len(bosses) == 0 {
 		return nil, fmt.Errorf("the server has no question pools")
+	}
+
+	if cfg.ProbeBurst > 0 {
+		if report.Logins, report.Pairings, err = admin.ProbeLimits(ctx, cfg.ProbeBurst); err != nil {
+			return nil, fmt.Errorf("probing the limits: %w", err)
+		}
+		cfg.logf("burst of %d correct logins: %+v; of %d correct pairings: %+v", cfg.ProbeBurst, report.Logins, cfg.ProbeBurst, report.Pairings)
 	}
 
 	// The venue: POIs with paired tablets, and the display.
