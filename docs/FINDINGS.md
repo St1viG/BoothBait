@@ -144,3 +144,10 @@ These replace the 1 minute round above.
 - **The booth code may expire while a new player types a username.** The server accepts the current and previous code, so with `qrRefreshMs` 10 s the form has about 10 to 20 s. The app shows "scan again" on `code_expired`. If it happens in practice, the booth code should be fixed (open question in `docs/API.md`) or registration should accept older codes; ask St1viG (C0).
 - **Tests of anything with the mock need `vi.advanceTimersByTimeAsync(1)`, not `0`.** A message scheduled with zero delay by a handler that ran at zero delay needs one more tick.
 
+## Decisions (2026-12-05, BE7, flags and scoring)
+
+- **Leaving during the join window costs nothing and starts no cooldown.** No fight has started yet.
+- **A time equal to the holder's does not take the flag.** The winner has to be faster.
+- **A flag's passive rate is counted from its capture, so a new holder starts at the full rate again.**
+- **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
+- **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.

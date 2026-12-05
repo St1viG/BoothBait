@@ -63,3 +63,8 @@ For each entry, write:
 - **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
 - **Review:** not reviewed yet.
 
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE7 (flags and scoring) in a new git worktree, with tests, and open a pull request.
+- **Result:** `game.Ledger` in `backend/internal/game/` (flags, passive points, fight settlement, cooldowns) with tests, on branch `feat/be7-flags-scoring` in worktree `.claude/worktrees/be7-scoring`.
+- **Review:** St1viG chose BE7 and decided that leaving during the join window costs nothing. The pull request is not reviewed yet.

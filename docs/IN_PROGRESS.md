@@ -42,7 +42,7 @@ Why this split:
 | FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
 | FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
-| BE7. Flags and scoring | St1viG | in progress | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
+| BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 
 ## Points
 

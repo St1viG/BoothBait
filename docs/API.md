@@ -132,7 +132,7 @@ Answers the open question.
 
 ### `POST /api/rounds/{roundId}/leave`
 
-Leaves a forming or running round. In a running round it costs the same points as dying and starts a cooldown. What it costs during the join window is not decided.
+Leaves a forming or running round. In a running round it costs the same points as dying and starts a cooldown. During the join window it costs nothing and starts no cooldown.
 
 - No body.
 - Answer: `FightResult` with outcome `left`.
@@ -275,7 +275,6 @@ The contract fits either answer to each of these. Do not pick one in code withou
 |---|---|
 | Is the booth's code fixed or refreshing? | The code is opaque; a fixed one never gives `code_expired` |
 | Does the booth have a flag? | `capturable`; without one a win is `no_flag` |
-| What does leaving during the join window cost? | `FightResult.pointsDelta` and `cooldownEndsAt` |
 | What happens to running fights when the server restarts? | Cancelling them would need a new `CancelReason` |
 | Who wins when two fight times are equal? | `Fighter.timeMs` |
 | Does the reset clock restart after a pause or "reset map"? | `Game.nextFlagResetAt` |

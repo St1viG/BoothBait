@@ -89,3 +89,10 @@
 - The mock does not serve tablet and admin endpoints; Mihailo Mitrovic can extend `src/api/mock/server.ts` for them through dejooo23 (the folder belongs to FE1 until FE tasks are done).
 - Next: FE2 (app shell) and then FE3 to FE7.
 
+## 2026-12-05 (BE7, flags and scoring)
+
+- BE7 is done on branch `feat/be7-flags-scoring`, which goes into `main` through a pull request. The code is `game.Ledger` in `backend/internal/game/`, which holds flags, scores and cooldowns. It has no lock and reads no clock.
+- For BE6: ask `Refusal` on a scan (holder and cooldown only), and call `Finish` once for every player the moment they are out, with the settings the round started with and the current scoring settings. Set `BeforeStart` for a leave during the join window. `Settlement.PreviousFlag` gives the holder time and holder for `FightResult`.
+- For BE8: call `PayPassive` regularly while the game runs, and before changing the passive settings. At a pause or the game end, pay up to the instant it began and then stop. On resume only `Clear`; on a flag reset or "reset map" in a running game, `PayPassive` then `Clear`.
+- For BE2: restore with `NewLedger`; save `Flags()`, `Cooldowns(now)` and each player's `Score`. `PayPassive` after a restart pays for the downtime too, which is not decided.
+- For BE3, BE10 and BE12: scores live in the ledger. `PassiveRate` gives `FlagHolder.passivePointsPerMinute`.
