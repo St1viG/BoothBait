@@ -47,6 +47,7 @@ Why this split:
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
+| BE1. Router, WebSocket hub, token auth, config | St1viG | in progress | `backend/internal/api/`, `backend/cmd/server/`, `backend/go.mod`, `backend/go.sum`, `.github/workflows/ci.yml` |
 
 ## Points
 
@@ -177,3 +178,13 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] Question pools: list, view and replace a pool
 - [ ] Route `/admin`
 - [ ] Tests
+
+### BE1
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [ ] Server config from environment variables
+- [ ] Router with the player and tablet endpoints on service interfaces
+- [ ] Player and tablet token middleware, and the pairing rate limit
+- [ ] WebSocket hub: hello, snapshots, publishing, revocation, ping, shutdown
+- [ ] Server entry point uses the new package, and CI runs the backend tests uncached
