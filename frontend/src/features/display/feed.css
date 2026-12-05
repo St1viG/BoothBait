@@ -1,0 +1,47 @@
+.bb-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--bb-space-2);
+}
+
+.bb-feed__event {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--bb-space-2);
+  font-size: 1.05rem;
+}
+
+.bb-feed__event[data-kind='flag_captured'] {
+  color: var(--bb-color-warning);
+}
+
+.bb-feed__event[data-kind='player_died'] {
+  color: var(--bb-color-danger);
+}
+
+.bb-feed__time {
+  font-size: 0.85rem;
+  color: var(--bb-color-text-muted);
+  white-space: nowrap;
+}
+
+/* The newest event slides in. */
+.bb-feed__event:first-child {
+  animation: bb-feed-in 400ms ease-out;
+}
+
+@keyframes bb-feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-feed__event:first-child {
+    animation: none;
+  }
+}

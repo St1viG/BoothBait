@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { createBackend } from './api/index.ts'
 import App from './App.tsx'
+import { DisplayPage } from './features/display/index.ts'
 import { TabletPage } from './features/tablet/index.ts'
 import { browserStorage, createGameStore, GameProvider } from './store/index.ts'
 
@@ -19,8 +20,13 @@ function playerApp(): ReactNode {
   )
 }
 
-// The tablet runs apart from the player app: it has its own token and never
-// needs the player's store.
-const page = location.pathname === '/tablet' ? <TabletPage /> : playerApp()
+/** Pages that run apart from the player app: they have their own token, or none, and never need the player's store. */
+function pageFor(path: string): ReactNode {
+  if (path === '/tablet') return <TabletPage />
+  if (path === '/display') return <DisplayPage />
+  return playerApp()
+}
+
+const page = pageFor(location.pathname)
 
 createRoot(document.getElementById('root')!).render(<StrictMode>{page}</StrictMode>)
