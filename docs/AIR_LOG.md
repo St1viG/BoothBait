@@ -63,3 +63,8 @@ For each entry, write:
 - **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
 - **Review:** not reviewed yet.
 
+### 2026-12-05, Claude (Opus 5.5) in Air, five subagents for DA4
+
+- **Task:** write one question pool per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), 30 questions per difficulty, about 80% on the language and 20% on IDE features.
+- **Result:** five files in `backend/data/questions/`, 90 questions each, on branch `feat/da4-questions`. The agents ran the snippets they could (Python, JavaScript with Node, TypeScript with `tsc --strict`, C and C++ with clang, Java on JDK 25); Rust and Kotlin snippets were checked by hand.
+- **Review:** the lead agent read every question. It replaced `intellij-idea-073`, whose answer depended on a JDK optimisation that the spec allows but does not require. Still to do: run the Go pool check, and have a teammate play a few rounds of each.
