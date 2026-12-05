@@ -28,6 +28,11 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Wrong and missed answers cost the player health, not points
 - [ ] Death, which takes the player out of the round and costs points (the score can go below zero)
 - [ ] Same questions in the same order for every player in a round
+- [ ] Each player moves through the questions at their own pace
+- [ ] A wrong or missed answer resets the stacks
+- [ ] One fight at a time per player
+- [ ] No new fights in the last minutes before a scheduled time of peace or game end
+- [ ] Fights running at a pause, flag reset or game end are cancelled, with no points or cooldown
 - [ ] Fight time measured by the server from round start to the killing answer
 - [ ] Group fight ends at the first kill; players still in it get 0 points
 - [ ] Leaving a fight at any time, for the same point loss as death and a cooldown
@@ -52,6 +57,8 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Live view of an active fight
 - [ ] DungeonMaster admin panel that configures the whole game
 - [ ] One-click start, pause and reset
+- [ ] Admin panel protected by a shared password
+- [ ] Two resets: reset map (keeps points) and wipe game
 - [ ] No fights and no passive points during a pause
 - [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points
 - [ ] Time of peace, scheduled in advance, which works the same as a pause

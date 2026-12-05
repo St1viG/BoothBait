@@ -58,3 +58,13 @@
 - Still to do: the art style (St1viG, later). Restyling is described in `frontend/src/assets/ui/README.md`. Sound was skipped.
 - For FE3 to FE7 and DA1 to DA3: import from `src/components/ui/index.ts` and `src/components/particles/index.ts`, and wrap screens in the `bb-root` class. Put `<ParticleCanvas ref={...} />` inside a positioned element and call `burst('hit')` on the ref.
 - `package.json` and its lockfile were copied from C1's pull request (#1) to share its Vitest setup. C1 and DA6 both append to the session notes, so whichever merges second has to keep both sets of entries.
+
+## 2026-12-05 (C0, API contract)
+
+- C0 is written on branch `feat/c0-api-contract`, which goes into `main` through a pull request. It stays unchecked until all three have reviewed it.
+- The contract is `docs/API.md`. The types are in `backend/internal/model/`, and `frontend/src/types/api.gen.ts` is generated from them: after changing a Go type, run `cd backend && go test ./internal/model -update`.
+- For FE1 and the DA screens: import types from `src/types`. `ServerMessage` narrows by `type`, and the WebSocket and every endpoint are under `/api/`.
+- For the BE tasks: use `model.Routes`, `model.NewMessage`, `model.APIError` with `ErrorCode.Status()`, `model.ParseQuestionPool` and `model.State`. BE1 still has to pick a WebSocket library; C0 added no dependencies.
+- For DA4: the format is in `backend/data/questions/README.md`. Check a file with `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`.
+- To check in the review: C0 chose the limit of 20 characters for usernames, how stacks turn into crits (`critTiers`), and all combat and points defaults, which are placeholders for I5.
+- Still open: see the end of `ROADMAP.md` and "Not decided yet" in `docs/API.md`.

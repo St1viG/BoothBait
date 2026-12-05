@@ -40,12 +40,12 @@ Why this split:
 
 ### C0
 
-- [ ] REST endpoints in `docs/API.md`
-- [ ] WebSocket messages in `docs/API.md`
-- [ ] Types mirrored in `backend/internal/model/` and `frontend/src/types/`
-- [ ] Question file format in `backend/data/questions/README.md`, with one sample file
-- [ ] Admin settings with defaults in `backend/internal/model/config.go`
-- [ ] Decisions on live updates, storage and player tokens
+- [x] REST endpoints in `docs/API.md`
+- [x] WebSocket messages in `docs/API.md`
+- [x] Types mirrored in `backend/internal/model/` and `frontend/src/types/`
+- [x] Question file format in `backend/data/questions/README.md`, with one sample file
+- [x] Admin settings with defaults in `backend/internal/model/config.go`
+- [x] Decisions on live updates, storage and player tokens
 - [ ] Review by all three team members
 
 ### C1
