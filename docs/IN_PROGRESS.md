@@ -53,7 +53,7 @@ Why this split:
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | done | `frontend/e2e/`, `frontend/package.json` with its lockfile, `frontend/tsconfig.json` (reference to `e2e/`), `frontend/.gitignore`, `.github/workflows/ci.yml`, `frontend/src/api/index.ts` and `frontend/src/api/mockOptions.test.ts` (mock options from the link) |
 | E3. Demo material | dejooo23 | done | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | done | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
-| FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/api/index.ts`, `frontend/src/api/lazyBackend.ts` (new, with its test), the two tests that import the mock (`frontend/src/pages/App.test.tsx`, `frontend/src/features/register/RegisterScreen.test.tsx`), `frontend/src/pages/` (only `AppScreen.tsx`, `screens.ts`, `index.ts` and new files), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | done | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/api/index.ts`, `frontend/src/api/lazyBackend.ts` (new, with its test), the two tests that import the mock (`frontend/src/pages/App.test.tsx`, `frontend/src/features/register/RegisterScreen.test.tsx`), `frontend/src/pages/` (only `AppScreen.tsx`, `screens.ts`, `index.ts` and new files), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
@@ -255,13 +255,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### FE-PERF
 
-- [ ] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
+- [x] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
 - [x] Code split: battle screen, particles and sprite sheets lazy; boss sheet preloaded when the join countdown starts
 - [x] Layout shift and font loading fixed
 - [x] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
 - [x] Keyboard reach and accessible names for every control
-- [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] Before/after table in `docs/FINDINGS.md`, tests for changed logic
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### BE4
 
