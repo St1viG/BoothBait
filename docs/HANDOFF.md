@@ -89,3 +89,7 @@
 - The mock does not serve tablet and admin endpoints; Mihailo Mitrovic can extend `src/api/mock/server.ts` for them through dejooo23 (the folder belongs to FE1 until FE tasks are done).
 - Next: FE2 (app shell) and then FE3 to FE7.
 
+## 2026-12-05 (DA4, question pools)
+
+- Branch `feat/da4-questions` has the five pools, 90 questions each (30 per difficulty, 72 on the language, 18 `topic: ide`). IntelliJ IDEA has 10 Kotlin questions; WebStorm has 20 TypeScript ones.
+- Not yet run: `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`. Go was not installed; a Node script that mirrors `QuestionPool.Validate` passed. Run the Go check before merging.
