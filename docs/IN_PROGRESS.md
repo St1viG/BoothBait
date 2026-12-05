@@ -70,6 +70,7 @@ Why this split:
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | in progress | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
+| FE8. Game feel of the player app: particles and sound | dejooo23 | in progress | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `docs/` |
 
 ## Points
 
@@ -429,3 +430,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Bugs found, fixed with tests
 - [ ] CI job (only if headless without extra setup)
 - [ ] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`, `FEATURES`)
+
+### FE8
+
+- [ ] Particles placed on the boss and on the player: hit, crit, stack, damage, death, capture; no particles with reduced motion, one canvas, capped, paused in a hidden tab
+- [ ] Sound: Web Audio effects in `frontend/src/lib/sound.ts`, made after the first gesture, silent without AudioContext
+- [ ] Mute toggle (Icon kit) saved as `bb.sound`, on the battle and result screens
+- [ ] Haptics on a wrong answer and on death
+- [ ] Shared HealthBar checked, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
