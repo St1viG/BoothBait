@@ -1,8 +1,10 @@
 package main
 
 import (
+	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -15,22 +17,31 @@ import (
 // never read. Everything must work and nothing may be left behind, which the
 // goroutine count shows (without the race detector, which needs CGO, this is the
 // check for leaks of connections and timers).
+//
+// LOAD_PLAYERS, LOAD_SPOTS, LOAD_WAVES, LOAD_ROUNDS and LOAD_FLOOD make it bigger,
+// to measure with -v.
 func TestSmallCrowdThroughTheWiredServer(t *testing.T) {
 	if testing.Short() {
-		t.Skip("takes about ten seconds")
+		t.Skip("takes about fifteen seconds")
 	}
-	in := openInstance(t, filepath.Join(t.TempDir(), "data", "boothbait.db"))
+	dbPath := filepath.Join(t.TempDir(), "data", "boothbait.db")
+	in := openInstance(t, dbPath)
 	baseline := runtime.NumGoroutine()
 
 	cfg := load.DefaultConfig()
 	cfg.URL, cfg.Password = in.server.URL, "dev"
 	cfg.Players, cfg.Spots, cfg.Displays = 24, 4, 1
 	cfg.StuckPhones, cfg.StuckDisplays = 1, 1
-	cfg.Waves, cfg.RoundsPerWave, cfg.Duration = 2, 3, time.Minute
+	cfg.Waves, cfg.RoundsPerWave, cfg.Duration = 2, 3, 10*time.Minute
 	cfg.Timers = load.Timers{JoinWindow: time.Second, QuestionTime: 3 * time.Second, Cooldown: 200 * time.Millisecond, BossHealth: 100}
 	cfg.Behavior = load.Behavior{ThinkMin: 80 * time.Millisecond, ThinkMax: 250 * time.Millisecond, CorrectRate: 0.75}
 	cfg.Background = 200 * time.Millisecond
 	cfg.Flood = 1500
+	cfg.Players = envInt("LOAD_PLAYERS", cfg.Players)
+	cfg.Spots = envInt("LOAD_SPOTS", cfg.Spots)
+	cfg.Waves = envInt("LOAD_WAVES", cfg.Waves)
+	cfg.RoundsPerWave = envInt("LOAD_ROUNDS", cfg.RoundsPerWave)
+	cfg.Flood = envInt("LOAD_FLOOD", cfg.Flood)
 	report, err := load.Run(t.Context(), cfg)
 	if err != nil {
 		t.Fatal(err)
@@ -50,6 +61,10 @@ func TestSmallCrowdThroughTheWiredServer(t *testing.T) {
 	}
 	if n := report.Rec.Counter("fight never ended"); n > 0 {
 		t.Errorf("%d fights never ended for a phone", n)
+	}
+	// Correct logins and pairings made together from one address are not guesses.
+	if report.Logins.Succeeded != cfg.ProbeBurst || report.Pairings.Succeeded != cfg.ProbeBurst {
+		t.Errorf("a burst of %d correct requests from one address: logins %+v, pairings %+v", cfg.ProbeBurst, report.Logins, report.Pairings)
 	}
 	for name, n := range report.Rec.Counters() {
 		switch {
@@ -77,8 +92,29 @@ func TestSmallCrowdThroughTheWiredServer(t *testing.T) {
 		}
 	}
 
+	// What one save costs now: the snapshot of the whole game and its write.
+	in.app.saver.Changed()
+	saving := time.Now()
+	if err := in.app.saver.Flush(t.Context()); err != nil {
+		t.Errorf("saving: %v", err)
+	}
+	took := time.Since(saving)
+	var size int64
+	if info, err := os.Stat(dbPath); err == nil {
+		size = info.Size()
+	}
+	t.Logf("a save of %d players and %d fights took %s; the database file is %d KiB",
+		report.Registered, len(in.app.rounds.History()), took.Round(time.Millisecond), size>>10)
+
 	// The server's goroutines come back to where they were once the connections end.
 	eventually(t, "the goroutines of the connections to end", func() bool {
 		return runtime.NumGoroutine() <= baseline+3
 	})
+}
+
+func envInt(name string, fallback int) int {
+	if n, err := strconv.Atoi(os.Getenv(name)); err == nil {
+		return n
+	}
+	return fallback
 }

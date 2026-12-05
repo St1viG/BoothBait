@@ -413,10 +413,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### I6
 
 - [x] Load tool `backend/cmd/loadtest/` and its library of steps, with a test
-- [ ] Run against a freshly built server, numbers in `docs/LOAD.md`
-- [ ] Rate limiter, hub slow consumers, saver and memory checked
-- [ ] Bugs found fixed with regression tests
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] One run against a freshly built server (150 players, 10 POIs, 6 waves of 5 full rounds), numbers in `docs/LOAD.md`; no longer or bigger run yet
+- [ ] Rate limiter (checked, fixed), hub slow consumers (checked), memory and handles (one short run) done; saver cost at scale and goroutines of the real process not measured
+- [x] Bugs found fixed with regression tests (rate limiter)
+- [ ] Session notes: `HANDOFF` written; `AIR_LOG` and `FINDINGS` not yet
 
 ### I1-E2E
 
