@@ -1,0 +1,465 @@
+{
+  "bossId": "clion",
+  "bossName": "CLion",
+  "questions": [
+    {
+      "id": "clion-001",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::cout << sizeof(char);",
+      "answer": "1",
+      "wrong": [
+        "0",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "clion-002",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "int x = 7 / 2;\nstd::cout << x;",
+      "answer": "3",
+      "wrong": [
+        "3.5",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "clion-003",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::cout << 7 % 3;",
+      "answer": "1",
+      "wrong": [
+        "2",
+        "0",
+        "2.33"
+      ]
+    },
+    {
+      "id": "clion-004",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword marks a function as usable in constant expressions?",
+      "answer": "constexpr",
+      "wrong": [
+        "inline",
+        "static",
+        "mutable"
+      ]
+    },
+    {
+      "id": "clion-005",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which header declares std::vector?",
+      "answer": "<vector>",
+      "wrong": [
+        "<array>",
+        "<list>",
+        "<algorithm>"
+      ]
+    },
+    {
+      "id": "clion-006",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::vector<int> v{1, 2, 3};\nstd::cout << v.size();",
+      "answer": "3",
+      "wrong": [
+        "0",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "id": "clion-007",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which operator accesses a member through a pointer?",
+      "answer": "->",
+      "wrong": [
+        ".",
+        "::",
+        "&"
+      ]
+    },
+    {
+      "id": "clion-008",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which C++11 keyword is the null pointer literal?",
+      "answer": "nullptr",
+      "wrong": [
+        "NULL",
+        "null",
+        "nil"
+      ]
+    },
+    {
+      "id": "clion-009",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "int a = 5;\nint& r = a;\nr = 10;\nstd::cout << a;",
+      "answer": "10",
+      "wrong": [
+        "5",
+        "15",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "clion-010",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What type does x get here?",
+      "code": "auto x = 5;",
+      "answer": "int",
+      "wrong": [
+        "long",
+        "double",
+        "unsigned int"
+      ]
+    },
+    {
+      "id": "clion-011",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::string s = \"hi\";\nstd::cout << s.size();",
+      "answer": "2",
+      "wrong": [
+        "3",
+        "1",
+        "4"
+      ]
+    },
+    {
+      "id": "clion-012",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In C, which standard function allocates memory on the heap?",
+      "answer": "malloc",
+      "wrong": [
+        "alloc",
+        "new",
+        "heap_alloc"
+      ]
+    },
+    {
+      "id": "clion-031",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "int x = 5;\nauto f = [x]() mutable {\n  return ++x;\n};\nf();\nstd::cout << f() << x;",
+      "answer": "75",
+      "wrong": [
+        "65",
+        "77",
+        "76"
+      ]
+    },
+    {
+      "id": "clion-032",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "With GCC or Clang, does this compile?",
+      "code": "int& r = 42;",
+      "answer": "No",
+      "wrong": [
+        "Yes",
+        "Yes, with a warning",
+        "Only in C++20"
+      ]
+    },
+    {
+      "id": "clion-033",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::vector<int> v{3, 7};\nstd::cout << v.size();",
+      "answer": "2",
+      "wrong": [
+        "3",
+        "7",
+        "10"
+      ]
+    },
+    {
+      "id": "clion-034",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "A class declares only a copy constructor. Which of these is then NOT implicitly declared?",
+      "answer": "Move constructor",
+      "wrong": [
+        "Destructor",
+        "Copy assignment operator"
+      ]
+    },
+    {
+      "id": "clion-035",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print (using namespace std)?",
+      "code": "struct X { ~X() { cout << 'X'; } };\nstruct Y { ~Y() { cout << 'Y'; } };\nint main() { X x; Y y; }",
+      "answer": "YX",
+      "wrong": [
+        "XY",
+        "X",
+        "Nothing"
+      ]
+    },
+    {
+      "id": "clion-036",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "auto a = std::make_shared<int>(1);\nauto b = a;\nstd::cout << a.use_count();",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "0",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "clion-037",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::map<int, int> m;\nm[1];\nstd::cout << m.size();",
+      "answer": "1",
+      "wrong": [
+        "0",
+        "It throws",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "clion-038",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which cast checks the target type at run time?",
+      "answer": "dynamic_cast",
+      "wrong": [
+        "static_cast",
+        "reinterpret_cast",
+        "const_cast"
+      ]
+    },
+    {
+      "id": "clion-039",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Does this compile?",
+      "code": "auto a = std::make_unique<int>(1);\nauto b = a;",
+      "answer": "No, unique_ptr cannot be copied",
+      "wrong": [
+        "Yes, b shares ownership",
+        "Yes, a becomes null",
+        "Yes, the int is copied"
+      ]
+    },
+    {
+      "id": "clion-040",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does std::move actually do?",
+      "answer": "Casts its argument to an rvalue",
+      "wrong": [
+        "Moves the object's memory",
+        "Calls the move constructor",
+        "Swaps two objects"
+      ]
+    },
+    {
+      "id": "clion-041",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "On 64-bit Linux with GCC or Clang, what does this print?",
+      "code": "struct S {\n  virtual void f() {}\n};\nstd::cout << sizeof(S);",
+      "answer": "8",
+      "wrong": [
+        "1",
+        "0",
+        "16"
+      ]
+    },
+    {
+      "id": "clion-042",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "struct E {};\nstd::cout << sizeof(E);",
+      "answer": "1",
+      "wrong": [
+        "0",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "id": "clion-061",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In C, on 64-bit Linux with GCC, what does this print?",
+      "code": "printf(\"%zu\", sizeof('a'));",
+      "answer": "4",
+      "wrong": [
+        "1",
+        "2",
+        "8"
+      ]
+    },
+    {
+      "id": "clion-062",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In C++17, what does this print?",
+      "code": "int i = 0;\nstd::cout << i++ << i;",
+      "answer": "01",
+      "wrong": [
+        "00",
+        "11",
+        "Undefined behavior"
+      ]
+    },
+    {
+      "id": "clion-063",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::vector<bool> v{true};\nauto x = v[0];\nx = false;\nstd::cout << v[0];",
+      "answer": "0",
+      "wrong": [
+        "1",
+        "true",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "clion-064",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "int a[3] = {1, 2, 3};\nstd::cout << 2[a];",
+      "answer": "3",
+      "wrong": [
+        "2",
+        "It does not compile",
+        "Undefined behavior"
+      ]
+    },
+    {
+      "id": "clion-065",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "unsigned char c = 255;\nc++;\nstd::cout << (int)c;",
+      "answer": "0",
+      "wrong": [
+        "256",
+        "255",
+        "Undefined behavior"
+      ]
+    },
+    {
+      "id": "clion-066",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::cout << -7 / 2 << ' ';\nstd::cout << -7 % 2;",
+      "answer": "-3 -1",
+      "wrong": [
+        "-4 1",
+        "-3 1",
+        "-4 -1"
+      ]
+    },
+    {
+      "id": "clion-067",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What is the type of x?",
+      "code": "auto x = {1, 2};",
+      "answer": "std::initializer_list<int>",
+      "wrong": [
+        "std::vector<int>",
+        "int[2]",
+        "int"
+      ]
+    },
+    {
+      "id": "clion-068",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In C++17, what is the type of x?",
+      "code": "auto x{5};",
+      "answer": "int",
+      "wrong": [
+        "std::initializer_list<int>",
+        "int[1]",
+        "It does not compile"
+      ]
+    },
+    {
+      "id": "clion-069",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "struct W { int v = 1; };\nW w();\nstd::cout << w.v;",
+      "answer": "It does not compile",
+      "wrong": [
+        "1",
+        "0",
+        "Undefined behavior"
+      ]
+    },
+    {
+      "id": "clion-070",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "std::cout << (-1 < 0u);",
+      "answer": "0",
+      "wrong": [
+        "1",
+        "true",
+        "Undefined behavior"
+      ]
+    },
+    {
+      "id": "clion-071",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print (using namespace std)?",
+      "code": "struct B { B() { f(); }\n  virtual void f(){ cout<<'B'; } };\nstruct D : B {\n  void f() override{cout<<'D';} };\nD d;",
+      "answer": "B",
+      "wrong": [
+        "D",
+        "BD",
+        "Undefined behavior"
+      ]
+    },
+    {
+      "id": "clion-072",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What is the result of this code?",
+      "code": "struct B { ~B() {} };\nstruct D : B { std::string s; };\nB* p = new D;\ndelete p;",
+      "answer": "Undefined behavior",
+      "wrong": [
+        "D's members are destroyed too",
+        "It does not compile",
+        "Only s is leaked"
+      ]
+    }
+  ]
+}
