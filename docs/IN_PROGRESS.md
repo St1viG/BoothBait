@@ -324,4 +324,6 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 - [x] A signed code per POI that rotates, accepting the current and the previous one
 - [x] The booth's code, which also registers
-- [ ] Tablet pairing and tablet tokens
+- [x] Tablet pairing and tablet tokens
+- [x] What a tablet shows, sent again each time the codes change
+- [ ] `QR_SECRET` in the server config and the deployment
