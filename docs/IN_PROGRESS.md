@@ -42,13 +42,21 @@ Why this split:
 | FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
 | FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
-| DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
-| DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
-| DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
-| DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
+| DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
+| DA4. Question pools | Mihailo Mitrovic | done | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
+| DA2. Venue display | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| DA3. Admin panel | Mihailo Mitrovic | done | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE1. Router, WebSocket hub, token auth, config | St1viG | done | `backend/internal/api/`, `backend/cmd/server/`, `backend/go.mod`, `backend/go.sum`, `.github/workflows/ci.yml` |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
+| E1. Hosting and backups (files only, no backend code) | dejooo23 | done | `deploy/`, `docs/DEPLOY.md` |
+| FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
+| E3. Demo material | dejooo23 | done | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
+| I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | done | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
+| BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
+| I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/` |
 
 ## Points
 
@@ -131,26 +139,35 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### DA1
 
-- [ ] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
-- [ ] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
-- [ ] Round forming: countdown and player count
-- [ ] Round in progress, paused and not started states
-- [ ] Route `/tablet`
-- [ ] Tests
+- [x] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
+- [x] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
+- [x] Round forming: countdown and player count
+- [x] Round in progress, paused and not started states
+- [x] Route `/tablet`
+- [x] Tests
 
 ### DA4
 
 About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
 
-- [ ] CLion (`clion`)
-- [ ] RustRover (`rustrover`)
-- [ ] PyCharm (`pycharm`)
-- [ ] IntelliJ IDEA (`intellij-idea`)
-- [ ] WebStorm (`webstorm`)
-- [ ] Every pool reviewed
-- [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
+- [x] CLion (`clion`)
+- [x] RustRover (`rustrover`)
+- [x] PyCharm (`pycharm`)
+- [x] IntelliJ IDEA (`intellij-idea`)
+- [x] WebStorm (`webstorm`)
+- [x] Every pool reviewed, and checked with a Node script that mirrors `QuestionPool.Validate`
+- [x] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
 
 ### DA2
+
+- [x] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
+- [x] Leaderboard
+- [x] Venue map with POIs, bosses, flag holders and running rounds
+- [x] Message feed
+- [x] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
+- [x] Game status: paused, time of peace, next flag reset, live stats
+- [x] Route `/display`
+- [x] Tests
 
 - [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
 - [ ] Leaderboard
@@ -159,7 +176,7 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
 - [ ] Game status: paused, time of peace, next flag reset, live stats
 - [ ] Route `/display`
-- [ ] Tests
+- [x] Tests
 
 ### FE-QA
 
@@ -169,16 +186,26 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 
 ### DA3
 
-- [ ] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
-- [ ] Game controls: start, pause, resume, reset map, wipe with confirmation
-- [ ] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
-- [ ] Settings: every value of `Config`
-- [ ] Schedule: times of peace and the game end
-- [ ] Prizes: configure places, show winners
-- [ ] Live stats per POI
-- [ ] Question pools: list, view and replace a pool
-- [ ] Route `/admin`
-- [ ] Tests
+- [x] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
+- [x] Game controls: start, pause, resume, reset map, wipe with confirmation
+- [x] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
+- [x] Settings: every value of `Config`
+- [x] Schedule: times of peace and the game end
+- [x] Prizes: configure places, show winners
+- [x] Live stats per POI
+- [x] Question pools: list, view and replace a pool
+- [x] Route `/admin`
+- [x] Tests
+
+### E1
+
+Files only: Caddy, Docker, backup and smoke scripts, and the guide. The Go server is not touched; `docs/DEPLOY.md` lists what it must honour once BE1 and BE2 land.
+
+- [x] Caddyfile: automatic HTTPS, frontend with SPA fallback, `/api/` (WebSocket included) and `/health` to the backend
+- [x] `docker-compose.yml` and Dockerfiles: caddy, backend (no CGO), one-shot frontend build, data volume
+- [x] `backup.sh` (SQLite copy every N minutes, keep K) and `smoke.sh`
+- [x] `docs/DEPLOY.md`: VPS, tunnel for phone tests, booth QR code, event day checklist, list for St1viG
+- [x] Validated as far as possible without a server (compose config and script logic only; see `docs/DEPLOY.md`, "Checked and not checked")
 
 ### BE1
 
@@ -198,3 +225,65 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Correct answers: damage, stacks and critical hits
 - [x] Wrong and missed answers: damage and stack reset
 - [x] Damage growing with round time
+
+### E3
+
+- [x] 5 minute demo script: the game, and how it was built with Air
+- [x] Slide outline with speaker notes
+- [x] Table of measured facts
+- [x] Q&A and known gaps
+- [x] `docs/AIR_LOG.md` formatting tidied
+
+### FE-E2E
+
+- [ ] Playwright (chromium) added to `frontend/`, config with the mock dev server on port 5198, `npm run e2e`, Vitest left off `e2e/`
+- [ ] Mock options for tests: short join window and no bots, from the query string
+- [ ] Tests: go to booth, registration, join countdown, won and captured, lost, leaving, every `x-*` refusal
+- [ ] Tests: dropped connection, pause during a fight, email form, profile
+- [ ] CI job, under 5 minutes
+- [ ] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### I4-FE
+
+- [x] `bbMock.restart({ cancelFights })` in the mock (`MockControl`, README): connections drop, running and forming rounds are forgotten, players and scores survive
+- [x] Store and UI recover in both cases: snapshot wins over local state, no stuck battle screen, open question gone, countdowns on the new clock, token stays valid
+- [x] Tests with fake timers: restart with and without cancelled fights, 5 s offline mid-question, 60 s offline, `visibilitychange` wake, 401 after a wipe
+- [x] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### FE-PERF
+
+- [ ] Baseline: build size (gzip), requests, Lighthouse (mobile, Slow 4G, 4x CPU) for the welcome screen and `?mock=1` battle screen, first question timing, fonts, sprites and particles
+- [ ] Code split: battle screen, particles and sprite sheets lazy; boss sheet preloaded when the join countdown starts
+- [ ] Layout shift and font loading fixed
+- [ ] Contrast (WCAG AA) checked against the theme; theme problems reported for St1viG
+- [ ] Keyboard reach and accessible names for every control
+- [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### BE4
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Question pools loaded from files and replaceable while the server runs
+- [x] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
+- [x] Each fighter at their own pace, with a timeout per question
+- [x] Answers checked on the server
+
+### BE7
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Flags: capture only when faster than the holder
+- [x] Passive points with decay and floor
+- [x] Capture points, and the penalty for dying or leaving
+- [x] Holder block and per-POI cooldown
+
+### I3-DA
+
+The part of I3 that does not need the backend; the rest waits for BE1, BE6 and BE12.
+
+- [ ] Look at the display in a browser at 1920x1080, 1280x720 and 3840x2160, and fix the layout
+- [ ] Kiosk mode: screen kept awake, cursor hidden when idle, full screen on a click
+- [ ] Check the display against BE1's WebSocket hub (#12)
+- [ ] Test plan for the display during real fights

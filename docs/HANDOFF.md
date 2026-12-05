@@ -89,6 +89,25 @@
 - The mock does not serve tablet and admin endpoints; Mihailo Mitrovic can extend `src/api/mock/server.ts` for them through dejooo23 (the folder belongs to FE1 until FE tasks are done).
 - Next: FE2 (app shell) and then FE3 to FE7.
 
+## 2026-12-05 (DA4, question pools)
+
+- Branch `feat/da4-questions` has the five pools, 90 questions each (30 per difficulty, 72 on the language, 18 `topic: ide`). IntelliJ IDEA has 10 Kotlin questions; WebStorm has 20 TypeScript ones.
+- Not yet run: `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`. Go was not installed; a Node script that mirrors `QuestionPool.Validate` passed. Run the Go check before merging.
+
+## 2026-12-05 (DA1, POI tablet)
+
+- Branch `feat/da1-tablet` has the tablet page in `frontend/src/features/tablet/`, served at `/tablet`. Without the backend, run `npm run dev` and open `/tablet?mock=1`.
+- For dejooo23: `main.tsx` now picks the tablet page for `/tablet` before making the player store; the player app is unchanged.
+- For the backend: the tablet needs `POST /api/tablet/pair` and the `tablet` role on the WebSocket; it never calls `GET /api/tablet`.
+- Next for the DA track: DA2 (venue display), then DA3 (admin panel).
+
+## 2026-12-05 (DA2, venue display)
+
+- Branch `feat/da2-display` has the display at `/display`; it is stacked on `feat/da1-tablet`, so merge DA1 first. Without the backend, run `npm run dev` and open `/display?mock=1`.
+- For the backend (BE12): the display needs the `display` role on the WebSocket with `display.snapshot`, `round.updated`, `question`, `answer.result`, `flag.captured`, `feed.event` and `game.updated`. `featuredRoundId` may stay null.
+- Still to do: look at it on a real big screen, and swap the grid for a floor plan once `public/assets/maps/` has one.
+- Next for the DA track: DA3 (admin panel).
+
 ## 2026-12-05 (FE2 to FE7, player app screens)
 
 - FE2 to FE7 are done against the mock: shell and routing (`src/pages/`), registration, scan results and join countdown, battle, result, email and profile (`src/features/`). Open the app with `?mock=1`, then `/scan?code=booth` registers and starts a fight; the scan codes and the `window.bbMock` switches are in `frontend/src/api/mock/README.md`.
@@ -129,3 +148,53 @@
 - For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
 - `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
 - The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
+
+## 2026-12-05 (DA3, admin panel)
+
+- Branch `feat/da3-admin` has the admin panel at `/admin`. It is stacked: merge #9 (DA1), then #11 (DA2), then this. Without the backend, run `npm run dev` and open `/admin?mock=1`; the password is `admin`.
+- For the backend (BE11): the panel uses every endpoint under "Admin endpoints" in `docs/API.md`, and `GET /api/display` for the game state.
+- Still to do: click through every tab in a browser, and against the real backend in I2.
+- The DA track's own tasks (DA1 to DA4) are written; DA4 still waits for the Go pool check.
+
+## 2026-12-05 (BE4, quiz engine)
+
+- BE4 is done on branch `feat/be4-quiz-engine`, which goes into `main` through a pull request. `backend/internal/quiz/` loads the question files, makes each round's sequence of questions and checks answers; `doc.go` shows how to use it.
+- For BE6: give every fighter their own `Cursor` from the round's one `Sequence`. Call `Expire` until it returns false at every `Deadline` and before passing on an answer, and stop once the fighter is out. `Result.At` is the time to use for damage growth (BE5).
+- For the server startup: nothing in `cmd/server` loads questions yet. Use `quiz.LoadPools(os.DirFS(...))` and `quiz.NewLibrary`. For BE11 and BE2: admin changes go through `Library.Put`, and `Library.Pools` is what to save.
+- For dejooo23 (FE1, FE5): the correct answer is now never shown, and `AnswerResult.correctChoice` is always null. The mock in `src/api/mock/server.ts` still sends the index of the right answer and a test there expects it, so the mock needs that change, and no screen may rely on the field.
+- Still open: C0 waits for its review, and there are no question files besides `_sample.json` (DA4).
+
+## 2026-12-05 (BE7, flags and scoring)
+
+- BE7 is done on branch `feat/be7-flags-scoring`, which goes into `main` through a pull request. The code is `game.Ledger` in `backend/internal/game/`, which holds flags, scores and cooldowns. It has no lock and reads no clock.
+- For BE6: ask `Refusal` on a scan (holder and cooldown only), and call `Finish` once for every player the moment they are out, with the settings the round started with and the current scoring settings. Set `BeforeStart` for a leave during the join window. `Settlement.PreviousFlag` gives the holder time and holder for `FightResult`.
+- For BE8: call `PayPassive` regularly while the game runs, and before changing the passive settings. At a pause or the game end, pay up to the instant it began and then stop. On resume only `Clear`; on a flag reset or "reset map" in a running game, `PayPassive` then `Clear`.
+- For BE2: restore with `NewLedger`; save `Flags()`, `Cooldowns(now)` and each player's `Score`. `PayPassive` after a restart pays for the downtime too, which is not decided.
+- For BE3, BE10 and BE12: scores live in the ledger. `PassiveRate` gives `FlagHolder.passivePointsPerMinute`.
+
+## 2026-12-05 (DA4, Go check)
+
+- The Go check of the five question pools passed while merging #10, so DA4 is done. Playing a few rounds of each pool to find ambiguous questions is still open.
+
+## 2026-12-05 (I4: restart and reconnect, player-app side)
+
+- Done against the mock: `bbMock.restart({ cancelFights, downMs, clockJumpMs })` and `bbMock.goOffline(ms)` (`frontend/src/api/mock/README.md`), and tests with fake timers for a restart that forgets or cancels fights, a phone offline for 5 s and 60 s, `visibilitychange` and `online` wake-ups (`src/store/wake.ts`), and a 401 or 4401 after a wipe (`src/store/gameStore.restart.test.ts`, 28 tests, and 8 on the mock in `src/api/mock/server.test.ts`).
+- One fix was needed: the first snapshot of a new socket now replaces the app's state even when the server's clock is behind the events the app has seen, and resets the clock samples if the clock moved by more than 2 s. Everything else already recovered cleanly. Details in `docs/FINDINGS.md`.
+- Not done: nothing has been tried against the real backend or on a phone. The hand test plan is in `docs/FINDINGS.md` ("I4 test plan for real phones"); run it once BE1 to BE6 and the player snapshot with `lastResult` exist, then tick I4 in `ROADMAP.md` (it is shared with St1viG, whose side is the server).
+- For St1viG: three questions about a restart in `docs/FINDINGS.md` ("For St1viG (BE2, BE6, C0)"): forgotten or cancelled fights (and a `CancelReason` for it), the cancelled result in the first snapshot, and `serverTime` across a restart. BE2 must keep players and tokens, or every phone is signed out.
+
+## 2026-12-05 (E1, hosting and backups)
+
+- E1 is files only: `deploy/` (Caddyfile, compose file, Dockerfiles, `backup.sh`, `smoke.sh`, `.env.example`) and `docs/DEPLOY.md` with the VPS steps, the tunnel for phone tests, the booth QR code and the event day checklist. The backend was not touched. Use: `cd deploy && cp .env.example .env && docker compose up -d --build && sh smoke.sh`.
+- For St1viG: "What the backend has to honour" in `docs/DEPLOY.md` is a checklist. Two names are a proposal and not in `docs/API.md`: `DB_PATH` (SQLite file) and `QUESTIONS_DIR` (pools, writable). Say if you want other names; they are set in `deploy/docker-compose.yml` and `deploy/backend.Dockerfile`. Also there: WAL mode and a busy timeout, a WebSocket ping at least every 30 s, a rate limit that is not per IP alone, and the Origin check against `Host` or `PUBLIC_URL`.
+- The stack was never built or started: no Docker engine ran here, and `caddy` and `shellcheck` were not available. Before the first real use run `docker compose build`, `caddy validate --config deploy/Caddyfile --adapter caddyfile` (or `docker run --rm -v ./Caddyfile:/etc/caddy/Caddyfile caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` with the variables set) and `shellcheck deploy/*.sh`. Whether `golang:1.27-alpine` and `node:26-alpine` exist is unchecked.
+- Next: a first real deployment (tunnel, then a VPS) once BE1 and BE2 land, for I1. The booth QR code waits for the open question whether the booth's code is fixed.
+
+## 2026-12-05 (E3, demo material)
+
+- `docs/DEMO.md` has the 5 minute script (the game on the mock, then how Air built it), a 10 slide outline with notes, measured facts, a judge Q&A and a "Known gaps" table. The numbers are from commit `fb2fb00`; the commands to repeat them are in the file. Re-measure before presenting, `main` moves every few minutes.
+- The demo runs on the mock (`/scan?code=booth&mock=1`, codes in `frontend/src/api/mock/README.md`). When the real server lands, redo the script's part A against it and drop the "mock" warning.
+- Go tests were counted, not run: the machine had no Go toolchain. Someone with Go should run `cd backend && go test -count=1 ./...` and put the real number in the "Tests" table.
+- Found, not fixed (the task was docs only): the mock (`frontend/src/api/mock/content.ts`) and `frontend/src/lib/bosses.ts` use the boss id `intellij`, while the contract, the questions and the sprite folder use `intellij-idea`. With the real server the app would show "Intellij-idea", and the mock's `idea-lab` boss points at a sprite folder that no longer exists. Owner: the player app (dejooo23).
+- `docs/AIR_LOG.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` had stash conflict markers committed on `main` (from two sessions that both appended at the end); both sides were kept. `docs/AIR_LOG.md` has no entries for DA2, DA3 or for tasks after E1, so the demo's agent counts are a floor.
+

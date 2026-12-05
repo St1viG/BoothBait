@@ -42,6 +42,18 @@ For a link: `/scan?code=x-cooldown&mock=1`.
 | `bbMock.setPaused(true / false)` | Pauses or resumes the game; a pause cancels running fights |
 | `bbMock.resetMap()` | Clears flags and cooldowns and cancels fights |
 | `bbMock.wipe()` | Forgets all players |
+| `bbMock.restart({ cancelFights, downMs, clockJumpMs })` | The server restarts, see below |
+| `bbMock.goOffline(ms)` | The phone has no network for `ms`: the socket drops and requests fail with `network`, while the server carries on (questions keep timing out) |
+
+### Restart
+
+`bbMock.restart()` behaves like the Go server being restarted (roadmap I4): every socket drops, requests fail with `network` for `downMs` (default 3000), and the sockets come back about half a second after the requests do, as a client with back-off would. Players, tokens, scores, flags and cooldowns survive. Rounds do not: a forming or running round is forgotten, and so is the question that was open. Because `docs/API.md` leaves open what a restart does to running fights, there are two behaviours:
+
+- `restart()` or `restart({ cancelFights: false })`: the fight is gone without a word. The snapshot has no round and no new `lastResult`; a tap on the old round gets `round_not_found`.
+- `restart({ cancelFights: true })`: each player in a round gets a `cancelled` result (no points, no cooldown, `cancelReason: null`, since the contract has no reason for a restart) in the snapshot's `lastResult`. No `fight.result` message is sent, because nobody is connected when it happens.
+- `clockJumpMs` moves the server's clock, ahead or back, as when the server comes back on another machine.
+
+`goOffline(ms)` is the phone's side: the same drop, but the server keeps running, so a fight goes on and misses cost health.
 
 ## What it does not do
 

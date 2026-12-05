@@ -149,6 +149,27 @@ These replace the 1 minute round above.
 
 - **About 80% of boss questions are about the language and 20% about IDE features (`topic: ide`).** The booth is JetBrains', so some questions should show off the IDE, but most players know the language better than the shortcuts.
 
+## Decisions (2026-12-05, POI tablet)
+
+- **The tablet draws its QR code with `uqr` as an SVG path.** `uqr` is small, has no dependencies and ships types, and an SVG stays sharp on any tablet without injecting HTML.
+- **The tablet reads only the WebSocket, not `GET /api/tablet`.** The server sends a full `tablet.snapshot` after the hello and on every QR, game or round change, so polling adds nothing.
+- **`/tablet` is picked in `main.tsx`, before the player app's store is made.** The tablet has its own token (`bb.tabletToken`) and must never act as a player.
+
+## Gotchas (2026-12-05, POI tablet)
+
+- **Tablets do not get `round.updated`.** Per `docs/API.md` they get a new `tablet.snapshot` instead, so the forming and running views only change when the server sends one.
+- **FE1's mock does not serve tablets, so the tablet has its own.** Open `/tablet?mock=1` for a looping round, or `?mock=paused`, `peace`, `ended`, `no_boss`, `closing_soon` or `full` for a fixed state; see `mockTablet.ts`.
+
+## Decisions (2026-12-05, venue display)
+
+- **Without a `featuredRoundId` from the server, the display streams the running fight with the most players still in, then the oldest; then a forming round; then the last fight for 8 seconds after it ends.** A full fight is the most fun to watch, and the oldest one is closest to its end. The server can override it once someone decides.
+- **The live fight shows the question of the fighter furthest along.** Everyone in a round gets the same questions in the same order, so the leader's question is the one the others meet next.
+- **The display keeps ended rounds and recent answers outside the snapshot.** A new `display.snapshot` only has forming and running rounds, and the live view should still show how a fight ended and play its hit effects.
+
+## Gotchas (2026-12-05, venue display)
+
+- **FE1's mock only has live rounds while a player fights, so the display has its own simulation.** Open `/display?mock=1`; `createDisplaySim` is seeded, so tests see the same fights every time.
+
 ## Decisions (2026-12-05, FE-QA: review of the player app)
 
 - **The reducer ignores a snapshot or a scan answer older than the newest fight event it has applied (`eventAt`).** The HTTP snapshot and the WebSocket messages race, and an old snapshot could bring back an ended round or a question already answered. The first snapshot is always accepted so that boot finishes.
@@ -158,7 +179,7 @@ These replace the 1 minute round above.
 
 ## Gotchas (2026-12-05, FE-QA)
 
-- **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is.
+- **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is, except after a reconnect: see "Decisions (2026-12-05, I4)".
 
 ## Decisions (2026-12-05, BE1: API and WebSocket)
 
@@ -181,3 +202,90 @@ These replace the 1 minute round above.
 - **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.
 - **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
 - **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.
+
+## Decisions (2026-12-05, admin panel)
+
+- **The admin session is kept in `sessionStorage`, not `localStorage`.** The panel runs on a shared booth laptop; closing the tab should log out, and the token expires anyway.
+- **Every settings tab loads the whole `Config` fresh and saves all of it.** `PUT /api/admin/config` replaces every setting, so a tab that kept an old copy would undo another tab's changes.
+- **Settings are shown in seconds, minutes and hours, and stored in milliseconds.** `configFields.ts` lists every number setting with its unit and minimum, and a test fails if the contract gains a setting the form does not show.
+- **The panel checks a question pool file before uploading it, with the rules of the Go model.** Staff see every broken rule at once, before a round trip; the server still checks.
+- **The game state comes from `GET /api/display`.** The admin API has no endpoint for it, and the display snapshot already carries `game`.
+
+## Gotchas (2026-12-05, admin panel)
+
+- **FE1's mock does not serve admin endpoints, so the panel has its own.** Open `/admin?mock=1` and log in with `admin`; see `mockAdmin.ts`.
+- **A new contract setting needs a line in `CONFIG_FIELDS`.** The test in `configFields.test.ts` lists what is missing.
+
+## Decisions (2026-12-05, quiz engine)
+
+- **The server never says which choice was right; `AnswerResult.correctChoice` is always null.** In a group fight everyone gets the same questions at their own pace, so a faster player could pass answers to a slower one standing next to them.
+- **A round's questions follow from a random seed, the pool and the settings, and any question can be worked out on its own.** Fighters at different paces need no shared list, and a round with no time limit needs no end to the sequence.
+- **All questions of a difficulty are asked before one comes back, then in a new order, never the same one twice in a row.** The hardest level lasts to the end of a round, so it has to repeat at some point.
+- **A running round keeps the questions and settings it started with**, even if an admin replaces the pool.
+- **An answer that arrives at or after the deadline is refused and the question counts as missed.** The contract gives no allowance for network delay. If real phones lose answers sent in the last moment (I1), an allowance has to be decided.
+- **The quiz engine keeps no timers.** The caller passes in the time, so tests need no waiting and the round logic (BE6) decides when to look.
+
+## Decisions (2026-12-05, BE7, flags and scoring)
+
+- **Leaving during the join window costs nothing and starts no cooldown.** No fight has started yet.
+- **A time equal to the holder's does not take the flag.** The winner has to be faster.
+- **A flag's passive rate is counted from its capture, so a new holder starts at the full rate again.**
+- **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
+- **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.
+
+## Decisions (2026-12-05, I4: restart and reconnect, player app)
+
+Written against the mock (`bbMock.restart()`, `bbMock.goOffline()`, tests in `frontend/src/store/gameStore.restart.test.ts`); the real backend is still to be tried (test plan below).
+
+- **The first snapshot of every new socket replaces what the app holds, whatever its time.** The stale snapshot guard (`eventAt`) protects against an old HTTP snapshot overtaking socket messages. The first message of a connection cannot be overtaken, and after a restart the server's clock can be behind the fight events the app has already seen (it comes back on another machine, or the time was corrected). Without this the snapshot was thrown away and a battle screen for a round that no longer exists stayed up. The same snapshot discards the clock samples if the server's time is more than 2 s off them, so countdowns follow the new clock at once and not after 8 messages.
+- **A fight that vanished leads to the profile (or the email prompt), not to an explanation.** With a restart that forgets rounds the server has nothing to say about them, so the app only shows what the snapshot says: no round, no question. If the server sends a `cancelled` result instead, the result screen shows it ("The round was stopped."; there is no `CancelReason` for a restart).
+- **While the server is away the old screen stays.** Tapping an answer fails with a network error, the connection banner shows, and the question's timer runs down to 0 locally. When the snapshot arrives it wins over all of it. A tap that reaches the new server before the socket is back gets `round_not_found` and the app asks for a snapshot.
+- **Missed questions while the phone is offline are not replayed.** The server keeps asking and counting misses; the phone sees only the snapshot that follows (health, stacks, the question that is open then). After a minute offline that is usually the result of a lost fight, which the snapshot's `lastResult` delivers.
+- **Waking the page (`visibilitychange` to visible, `online`) reconnects at once and asks over HTTP.** It does not wait for a retry timer, and does not depend on the socket, so the fight's end shows even when the socket will not open yet. `watchWake` in `src/store/wake.ts` holds the wiring so it can be tested.
+- **The server must keep players, tokens, scores and cooldowns across a restart, or every phone is signed out.** The app copes (the 401 or a 4401 close sends the player back to the welcome page and a re-registration under the same name works once the name is free), but at the event that would be a disaster. BE2 has to save before it acknowledges anything.
+
+### For St1viG (BE2, BE6, C0)
+
+- What does a restart do to running fights (`docs/API.md` "Not decided yet")? The app handles both. If they are cancelled, a `CancelReason` for it (say `restart`) would let the result screen say why; if they are forgotten, the player gets nothing, so a message on the first snapshot (or `lastResult`) would be kinder.
+- Whichever it is, the player snapshot after a restart must carry the cancelled result in `lastResult`, as the sockets are down when it happens.
+- Does `serverTime` keep rising across a restart? The app now copes if it does not, but a clock going back makes the countdown of a cooldown that was set before the restart jump.
+
+## I4 test plan for real phones
+
+To run once the real backend and I1 exist. Two or more phones on the venue wifi, the app opened from a QR code (not the mock), the server's log open. Note each result in `docs/HANDOFF.md`.
+
+1. **Server restart, fight forgotten or cancelled.** Two phones in a running fight at different POIs, one in a forming round, one on the profile. Restart the server (`Ctrl+C`, start again). Expect: the "connection lost" banner within 25 s at worst, the banner gone and a settled screen within about 10 s of the server being back, with no spinner and no frozen question. The two fighters end on the result screen (if cancelled) or the profile (if forgotten); the forming one the same; the profile phone does not change. Check that score, flags, cooldowns and the username are the same as before.
+2. **Same, with the server down for 30 s and then 2 minutes.** The phone should keep the old screen, then recover by itself, without reloading. The `offline` screen (the full-page one) must not appear on a phone that was already in the game.
+3. **Restart in the middle of the answer.** Tap an answer at the moment the server is stopped. Expect an error under the question (or nothing), no crash, and the screen right again after the restart. Then tap an answer of the next fight: it must be a new round.
+4. **Wifi off for 5 s mid-question** (airplane mode on and off). After it comes back: the connection banner goes, the health bar is lower by the question(s) that timed out, a new question is open with time left, the next answer works.
+5. **Wifi off for 60 s mid-fight.** After it comes back: the result of the fight that ended meanwhile (most likely `died` with the penalty), shown once; the cooldown is on the profile; the score matches the server's. Do it once with a fight that the other phone wins meanwhile (`beaten`).
+6. **Sleep.** Lock the phone for 1 minute during a fight (screen off), unlock. The app reconnects without a manual reload and shows the same as case 5. Repeat with the browser in the background (switch to another app) for 30 s.
+7. **Slow wake.** On the same phone toggle wifi off, lock it, turn wifi on while locked, unlock after 20 s. Expect the right screen within a few seconds of unlocking.
+8. **Wipe while a phone is in a fight and while another is asleep.** The awake phone goes to the welcome page; the sleeping one does too when it wakes, and neither shows an old result or a battle screen. Re-registering under the same name works.
+9. **Clock.** If the server machine's clock can be set (or the server runs on another machine than usual), compare the join countdown and a cooldown countdown on a phone with a wrong clock (set it 5 minutes off) before and after a restart. They must count down to the server's time, not the phone's.
+10. **Reload.** Reload the page (pull to refresh) in a running fight: it must come back into the same fight, with the open question, in under 2 s.
+
+What to write down for each: what the phone showed, how long until it settled, any error text, and the server log lines around it.
+
+## Decisions (2026-12-05, E1, hosting and backups)
+
+- **Caddy serves the frontend, the Go server only the API.** Static files come from a volume that a one-shot container fills, so the backend image needs no Node and a frontend change is a rebuild of one small job. The Go server then never needs a static file handler.
+- **A fourth compose service, `backup`, behind a profile.** The task named three services, but something has to run `backup.sh` every few minutes. The profile keeps the stack startable without it; `.env.example` sets `COMPOSE_PROFILES=backup` so nobody forgets it.
+- **Backups use sqlite3's online `.backup` and an integrity check before a copy is kept.** A plain `cp` of a WAL database can be torn, and a failed copy must not push a good one out of the last K. The backup runs as the same user (10001) as the backend, so it never creates a `-shm` file the backend cannot open.
+- **Question pools live in the data volume, seeded from the image without overwriting.** The admin panel replaces pools, so they cannot sit in the image; the entrypoint adds only the pools that are missing, and skips names that start with `_`.
+- **Behind a tunnel Caddy serves plain HTTP (`DOMAIN=:80`).** The tunnel does the HTTPS, and a certificate cannot be ordered for a tunnel's name.
+- **Rate limits per IP do not work at the venue.** Many phones share one Wi-Fi address, and behind a tunnel the server sees one address for everybody. BE1 and BE11 should limit per token or username as well; see "What the backend has to honour" in `docs/DEPLOY.md`.
+- **A tunnel's address is the QR codes' address.** `PUBLIC_URL` goes into every code, so a quick tunnel (new address on each start) cannot be used for printed codes. Fix `PUBLIC_URL` before printing the booth's code.
+
+## Decisions (2026-12-05, E3: demo material)
+
+- **The demo says up front that the player app runs on a mock server.** The Go server serves `/health` only, and a judge who finds that out alone would doubt everything else. `docs/DEMO.md` has a "Known gaps" table for it.
+- **Every number in `docs/DEMO.md` is measured and names the commit.** Counts quoted from memory or from an agent's report drift within minutes on a repo with this many committers. Go tests are listed as counted, not run, when no Go toolchain is there to run them.
+- **Commits per author mix people and agents.** An agent commits under the git name of whoever started it, so the demo does not claim a human/agent split; `docs/AIR_LOG.md` is the record of agent work.
+
+## Gotchas (2026-12-05, E3)
+
+- **Measure in a clean worktree of `origin/main`, not in the main checkout.** Another task's uncommitted test file raised the frontend count from 353 to 356 (at the time of `8906c89`) in the main checkout.
+- **The boss id of IntelliJ IDEA is `intellij-idea`, but the mock and `frontend/src/lib/bosses.ts` still say `intellij`.** The sprite fix (`38021a0`) renamed only the sprite folder, and its test compares only sprites with the contract. The QA agents did not catch it either: a test comparing the mock's boss ids with `backend/data/questions/README.md` would.
+- **Two sessions that append to the end of the same shared note file leave stash conflict markers behind** (`<<<<<<< Updated upstream`). Check `git grep -n '^<<<<<<<'` after a `git stash pop`, before committing.
+

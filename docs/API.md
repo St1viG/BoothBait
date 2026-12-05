@@ -128,11 +128,12 @@ Answers the open question.
 
 - Body: `AnswerRequest`: `seq` of the question and `choice`, an index into its `choices` from 0.
 - Answer: `AnswerResult`. The next question follows on the WebSocket.
+- The result says whether the choice was right, never which one is: `correctChoice` is always null.
 - Errors: `round_not_found`, `not_in_round`, `question_closed`, `invalid_choice`.
 
 ### `POST /api/rounds/{roundId}/leave`
 
-Leaves a forming or running round. In a running round it costs the same points as dying and starts a cooldown. What it costs during the join window is not decided.
+Leaves a forming or running round. In a running round it costs the same points as dying and starts a cooldown. During the join window it costs nothing and starts no cooldown.
 
 - No body.
 - Answer: `FightResult` with outcome `left`.
@@ -275,11 +276,9 @@ The contract fits either answer to each of these. Do not pick one in code withou
 |---|---|
 | Is the booth's code fixed or refreshing? | The code is opaque; a fixed one never gives `code_expired` |
 | Does the booth have a flag? | `capturable`; without one a win is `no_flag` |
-| What does leaving during the join window cost? | `FightResult.pointsDelta` and `cooldownEndsAt` |
 | What happens to running fights when the server restarts? | Cancelling them would need a new `CancelReason` |
 | Who wins when two fight times are equal? | `Fighter.timeMs` |
 | Does the reset clock restart after a pause or "reset map"? | `Game.nextFlagResetAt` |
-| Is the correct answer shown after answering? | `AnswerResult.correctChoice` may be null |
 | Can players register before the game starts? | `POST /api/players` |
 | Can an admin end the game by hand? | It would add an admin endpoint |
 | What does resuming by hand do during a scheduled time of peace? | `POST /api/admin/game/resume` |

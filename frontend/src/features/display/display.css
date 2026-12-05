@@ -1,0 +1,91 @@
+/* The venue display: a landscape screen read from across the hall. */
+.bb-display {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--bb-space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'status status'
+    'fight board'
+    'map feed';
+  gap: var(--bb-space-4);
+}
+
+.bb-display__status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-4);
+}
+
+.bb-display__title {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 2.5rem;
+}
+
+.bb-display__line,
+.bb-display__stats {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-2);
+  font-size: 1.25rem;
+}
+
+.bb-display__status[data-tone='alert'] .bb-display__line {
+  color: var(--bb-color-warning);
+}
+
+.bb-display__stats {
+  margin-left: auto;
+  gap: var(--bb-space-4);
+}
+
+.bb-display__stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-1);
+}
+
+.bb-display__offline {
+  color: var(--bb-color-danger);
+}
+
+.bb-display__fight {
+  grid-area: fight;
+}
+
+.bb-display__board {
+  grid-area: board;
+  overflow: hidden;
+}
+
+.bb-display__map {
+  grid-area: map;
+}
+
+.bb-display__feed {
+  grid-area: feed;
+  overflow: hidden;
+}
+
+/* A portrait or small screen stacks everything. */
+@media (max-width: 1000px) {
+  .bb-display {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'status' 'fight' 'board' 'map' 'feed';
+  }
+
+  .bb-display__status {
+    flex-wrap: wrap;
+  }
+}
+
+.bb-display--center {
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}

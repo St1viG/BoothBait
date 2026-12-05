@@ -75,10 +75,36 @@ export interface MockControl {
   resetMap(): void
   /** Forgets all players and rounds. */
   wipe(): void
+  /**
+   * The server restarts: every connection drops and nothing answers for `downMs`, then the
+   * players, scores, flags and cooldowns are there again (they are saved) and the rounds are
+   * not: a forming or running round is forgotten. The sockets come back by themselves.
+   */
+  restart(options?: MockRestartOptions): void
+  /**
+   * The phone loses its network for `ms`: the socket drops and requests fail, and then
+   * everything comes back. The server carries on, so the questions keep timing out meanwhile.
+   */
+  goOffline(ms: number): void
   /** The index of the right choice of the question that is open, to play a perfect fight from the console. */
   correctChoice(): number | null
   /** Stops every timer. */
   dispose(): void
+}
+
+export interface MockRestartOptions {
+  /**
+   * What the restart does to the fights that were running (`docs/API.md` leaves it open).
+   * `false`, the default: they are forgotten, and the players find no round and no result.
+   * `true`: each player gets a `cancelled` result, with no points or cooldown and no
+   * `cancelReason` (the contract has none for a restart), in the snapshot's `lastResult`
+   * once they reconnect.
+   */
+  cancelFights?: boolean
+  /** How long the server is away. Default 3000. */
+  downMs?: number
+  /** How far the server's clock is off afterwards, as when it comes back on another machine. Default 0. */
+  clockJumpMs?: number
 }
 
 export type MockBackend = Backend & { control: MockControl }
@@ -104,6 +130,8 @@ export const MOCK_SCAN_SCENARIOS: Record<string, ScanOutcome> = {
 const STORAGE_KEY = 'bb.mock.players'
 const MAX_FIGHTERS = 5
 const FEED_LENGTH = 20
+/** How soon a connection that finds the server away tries again. */
+const RETRY_MS = 500
 
 interface MockPlayer {
   id: string
@@ -163,7 +191,10 @@ function seeded(seed: number): () => number {
  * backend, and a test can drive its clock with fake timers.
  */
 export function createMockBackend(options: MockOptions): MockBackend {
-  const now = options.now ?? Date.now
+  const baseNow = options.now ?? Date.now
+  // The server's clock can be moved by a restart; everything it says is stamped with it.
+  let skewMs = 0
+  const now = () => baseNow() + skewMs
   const random = options.random ?? Math.random
   const latencyMs = options.latencyMs ?? 120
   const withBots = options.bots ?? true
@@ -179,6 +210,8 @@ export function createMockBackend(options: MockOptions): MockBackend {
   const runs = new Map<string, Run>()
   const timers = new Set<ReturnType<typeof setTimeout>>()
   let nextId = 1
+  /** False while the server is away or the phone has no network: requests fail and sockets cannot open. */
+  let reachable = true
   let game: Game = freshGame('running')
 
   function freshGame(status: Game['status']): Game {
@@ -235,6 +268,10 @@ export function createMockBackend(options: MockOptions): MockBackend {
   function respond<T>(fn: () => T): Promise<T> {
     return new Promise<T>((resolve, reject) => {
       later(() => {
+        if (!reachable) {
+          reject(new ApiError('network', 'The server cannot be reached.'))
+          return
+        }
         try {
           resolve(fn())
         } catch (error) {
@@ -251,7 +288,13 @@ export function createMockBackend(options: MockOptions): MockBackend {
     open: boolean
     /** Whether the status has been told that the first message arrived. */
     announced: boolean
+    /** Closed by the app: it must not come back. */
+    closed: boolean
+    /** Lost, and waiting to come back. */
+    dropped: boolean
     ping?: ReturnType<typeof setInterval>
+    /** The reconnect that is waiting, after a drop. */
+    retry?: ReturnType<typeof setTimeout>
   }
   const connections = new Set<Connection>()
 
@@ -952,6 +995,17 @@ export function createMockBackend(options: MockOptions): MockBackend {
   // ---- live connection --------------------------------------------------------
 
   function attach(connection: Connection) {
+    connection.retry = undefined
+    if (connection.closed) return
+    if (!reachable) {
+      // Still away: try again soon, as the real client does.
+      connection.retry = later(() => attach(connection), RETRY_MS)
+      return
+    }
+    if (connection.dropped) {
+      connection.dropped = false
+      connection.handlers.onStatus('connecting')
+    }
     const { role, token } = connection.hello
     const player = role === 'player' && token ? players.find((candidate) => candidate.token === token) : undefined
     if (role === 'tablet' || (role === 'player' && !player)) {
@@ -971,35 +1025,78 @@ export function createMockBackend(options: MockOptions): MockBackend {
 
   const live: Backend['live'] = {
     connect(hello: Hello, handlers: LiveHandlers): LiveConnection {
-      const connection: Connection = { hello, handlers, playerId: null, open: false, announced: false }
+      const connection: Connection = { hello, handlers, playerId: null, open: false, announced: false, closed: false, dropped: false }
+      connection.retry = later(() => attach(connection), latencyMs)
       handlers.onStatus('connecting')
-      later(() => attach(connection), latencyMs)
       return {
         close() {
+          connection.closed = true
           connection.open = false
+          clearTimeout(connection.retry)
           clearInterval(connection.ping)
           connections.delete(connection)
           handlers.onStatus('closed')
         },
-        wake() {},
+        wake() {
+          // A phone that slept does not wait out the retry it had scheduled.
+          if (connection.closed || connection.open || connection.retry === undefined || !reachable) return
+          clearTimeout(connection.retry)
+          timers.delete(connection.retry)
+          attach(connection)
+        },
       }
     },
+  }
+
+  /** Drops every socket. Each tries to come back after `afterMs`, and keeps trying while the server is away. */
+  function dropAll(afterMs: number) {
+    for (const connection of [...connections]) {
+      connection.open = false
+      connection.dropped = true
+      clearInterval(connection.ping)
+      connections.delete(connection)
+      connection.handlers.onStatus('reconnecting')
+      connection.retry = later(() => attach(connection), afterMs)
+    }
+  }
+
+  let comeBack: ReturnType<typeof setTimeout> | undefined
+  let awayUntil = 0
+  /** Nothing answers for `ms`. A second outage inside the first only ever lengthens it. */
+  function setUnreachable(ms: number) {
+    const until = baseNow() + ms
+    reachable = false
+    if (until <= awayUntil) return
+    awayUntil = until
+    clearTimeout(comeBack)
+    comeBack = later(() => {
+      reachable = true
+    }, ms)
   }
 
   load()
 
   const control: MockControl = {
     dropConnection(afterMs = 2_000) {
-      for (const connection of [...connections]) {
-        connection.open = false
-        clearInterval(connection.ping)
-        connections.delete(connection)
-        connection.handlers.onStatus('reconnecting')
-        later(() => {
-          connection.handlers.onStatus('connecting')
-          attach(connection)
-        }, afterMs)
+      dropAll(afterMs)
+    },
+    restart({ cancelFights = false, downMs = 3_000, clockJumpMs = 0 }: MockRestartOptions = {}) {
+      setUnreachable(downMs)
+      // The requests are answered again first; the sockets, with their back-off, come a moment later.
+      dropAll(downMs + RETRY_MS)
+      for (const run of [...runs.values()]) {
+        // Nobody is connected, so this sends nothing: the players learn of it from the snapshot.
+        if (cancelFights) endRun(run, 'cancelled')
+        for (const timer of run.timers) clearTimeout(timer)
+        for (const human of run.humans.values()) if (human.open) clearTimeout(human.open.timer)
       }
+      runs.clear()
+      skewMs += clockJumpMs
+      save()
+    },
+    goOffline(ms) {
+      setUnreachable(ms)
+      dropAll(ms)
     },
     setPaused(paused) {
       game = paused ? freshGame('paused') : freshGame('running')

@@ -1,0 +1,132 @@
+.bb-fight {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--bb-space-4);
+  align-items: start;
+}
+
+.bb-fight__head {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--bb-space-3);
+}
+
+.bb-fight__title {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 1.75rem;
+}
+
+.bb-fight__clock {
+  font-family: var(--bb-font-display);
+  font-size: 1.5rem;
+  color: var(--bb-color-warning);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-boss {
+  background-repeat: no-repeat;
+}
+
+.bb-boss--text {
+  display: grid;
+  place-items: center;
+  width: 192px;
+  height: 192px;
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+  font-family: var(--bb-font-display);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.bb-fight__fighters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--bb-space-3);
+}
+
+.bb-fight__fighter {
+  display: grid;
+  gap: var(--bb-space-1);
+}
+
+.bb-fight__fighter[data-status='died'],
+.bb-fight__fighter[data-status='left'],
+.bb-fight__fighter[data-status='beaten'] {
+  opacity: 0.45;
+}
+
+.bb-fight__fighter[data-status='won'] {
+  color: var(--bb-color-warning);
+}
+
+.bb-fight__name {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-2);
+  font-weight: 700;
+}
+
+.bb-fight__stacks {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  color: var(--bb-color-warning);
+}
+
+.bb-fight__question {
+  grid-column: 1 / -1;
+  padding: var(--bb-space-3);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+}
+
+.bb-fight__prompt {
+  margin: 0 0 var(--bb-space-2);
+  font-size: 1.25rem;
+}
+
+.bb-fight__code {
+  margin: 0 0 var(--bb-space-2);
+  font-family: var(--bb-font-body);
+  white-space: pre;
+  color: var(--bb-color-primary);
+}
+
+.bb-fight__choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bb-space-2);
+}
+
+.bb-fight__choices li {
+  padding: var(--bb-space-1) var(--bb-space-2);
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+}
+
+.bb-fight__result {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 1.5rem;
+  color: var(--bb-color-warning);
+}
+
+.bb-fight--empty {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  text-align: center;
+  color: var(--bb-color-text-muted);
+  font-size: 1.25rem;
+}

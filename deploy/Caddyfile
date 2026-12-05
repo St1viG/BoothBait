@@ -1,0 +1,55 @@
+# Caddy in front of BoothBait: automatic HTTPS, the built frontend, and the Go
+# server behind /api/ and /health. See docs/DEPLOY.md.
+#
+# Environment (set in deploy/.env, passed in by docker-compose.yml):
+#   DOMAIN            the public host name, e.g. play.example.com. Caddy gets and
+#                     renews its certificate by itself. Use ":80" to serve plain
+#                     HTTP behind a tunnel that already does HTTPS.
+#   BACKEND_UPSTREAM  where the Go server listens. Defaults to the compose service.
+#
+# Not set in the compose file: FRONTEND_ROOT, where the built frontend is (default
+# /srv, the volume the one-shot build fills).
+
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	# One line per request on stdout: `docker compose logs -f caddy`.
+	log
+
+	header {
+		X-Content-Type-Options nosniff
+		# The scan link carries the QR code in its query string: do not hand it on.
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	# The Go server: REST, the WebSocket (/api/ws, upgraded automatically) and
+	# the health check. Caddy keeps the browser's Host header, which the server
+	# needs to compare with a WebSocket's Origin, and adds X-Forwarded-For and
+	# X-Forwarded-Proto. flush_interval -1 sends WebSocket and any streamed
+	# data at once instead of buffering it.
+	@backend path /api/* /health
+	handle @backend {
+		reverse_proxy {$BACKEND_UPSTREAM:backend:8080} {
+			flush_interval -1
+		}
+	}
+
+	# Files Vite built and the sprites, tilesets and fonts of frontend/public/assets.
+	# A file that is missing is a 404, not the app's page.
+	handle /assets/* {
+		root * {$FRONTEND_ROOT:/srv}
+		header Cache-Control "public, max-age=3600"
+		file_server
+	}
+
+	# Everything else is the single page app: a real file if there is one,
+	# otherwise index.html, so /scan?code=... and a reload on any route work.
+	# index.html is never cached, so a new build reaches phones at once.
+	handle {
+		root * {$FRONTEND_ROOT:/srv}
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

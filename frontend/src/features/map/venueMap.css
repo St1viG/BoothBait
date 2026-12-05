@@ -1,0 +1,82 @@
+/* The venue as a grid until a real floor plan exists in public/assets/maps/. */
+.bb-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+  background-color: var(--bb-color-track);
+  background-image:
+    linear-gradient(var(--bb-color-surface) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bb-color-surface) 1px, transparent 1px);
+  background-size: 10% 10%;
+  overflow: hidden;
+}
+
+.bb-map__poi {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  max-width: 30%;
+}
+
+.bb-map__pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--bb-border);
+  border-radius: 50%;
+  background: var(--bb-color-surface);
+  color: var(--bb-color-text-muted);
+}
+
+.bb-map__poi[data-held='true'] .bb-map__pin {
+  border-color: var(--bb-color-warning);
+  color: var(--bb-color-warning);
+}
+
+.bb-map__poi[data-round='forming'] .bb-map__pin {
+  border-color: var(--bb-color-primary);
+  color: var(--bb-color-primary);
+}
+
+.bb-map__poi[data-round='running'] .bb-map__pin {
+  border-color: var(--bb-color-danger);
+  color: var(--bb-color-danger);
+  animation: bb-map-pulse 1s ease-in-out infinite;
+}
+
+@keyframes bb-map-pulse {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-map__poi[data-round='running'] .bb-map__pin {
+    animation: none;
+  }
+}
+
+.bb-map__boss {
+  font-family: var(--bb-font-display);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.bb-map__holder {
+  font-size: 0.85rem;
+  color: var(--bb-color-warning);
+  white-space: nowrap;
+}
+
+.bb-map__place {
+  font-size: 0.8rem;
+  color: var(--bb-color-text-muted);
+  white-space: nowrap;
+}
