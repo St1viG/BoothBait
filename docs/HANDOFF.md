@@ -93,3 +93,4 @@
 
 - Branch `feat/da4-questions` has the five pools, 90 questions each (30 per difficulty, 72 on the language, 18 `topic: ide`). IntelliJ IDEA has 10 Kotlin questions; WebStorm has 20 TypeScript ones.
 - Not yet run: `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`. Go was not installed; a Node script that mirrors `QuestionPool.Validate` passed. Run the Go check before merging.
+- For St1viG: the sprite folder is `sprites/bosses/intellij`, but the boss id is `intellij-idea`, so one of them has to change for the IntelliJ boss to find its sprite.
