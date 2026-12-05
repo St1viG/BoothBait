@@ -95,7 +95,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Starting health of players and bosses
-- [ ] Correct answers: damage, stacks and critical hits
-- [ ] Wrong and missed answers: damage and stack reset
-- [ ] Damage growing with round time
+- [x] Starting health of players and bosses
+- [x] Correct answers: damage, stacks and critical hits
+- [x] Wrong and missed answers: damage and stack reset
+- [x] Damage growing with round time
