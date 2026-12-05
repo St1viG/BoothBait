@@ -118,7 +118,6 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 | Ties in fight time | BE6, BE7 |
 | Does leaving during the join window cost points and a cooldown? | BE6, BE7 |
 | What happens to a running fight when the server restarts? | BE2, BE6 |
-| Is the correct answer shown after answering? | BE4, FE5 |
 | Does the reset clock restart after a pause or "reset map"? | BE8 |
 | Can an admin end the game by hand; ties and repeated winners for prizes | BE10 |
 | Does our booth have a capturable flag, and is its code fixed or refreshing? | BE7, BE9, E2 |

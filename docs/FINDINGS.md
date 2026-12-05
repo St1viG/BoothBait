@@ -128,3 +128,7 @@ These replace the 1 minute round above.
 - **Run the backend tests with `go test -count=1 ./...`.** Some model tests read `docs/API.md` and the generated TypeScript file, which are outside the Go module, so Go's test cache keeps reporting a pass after they change.
 - **Encode the model types with `encoding/json/v2`.** Version 1 sends a nil slice as `null`, which the TypeScript types do not allow.
 - **Preset `AnswerRequest.Choice` to -1 before decoding.** A missing field would otherwise be read as the first choice.
+
+## Decisions (2026-12-05, quiz engine)
+
+- **The server never says which choice was right; `AnswerResult.correctChoice` is always null.** In a group fight everyone gets the same questions at their own pace, so a faster player could pass answers to a slower one standing next to them.
