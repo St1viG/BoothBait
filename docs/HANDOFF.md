@@ -120,3 +120,11 @@
 - For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
 - `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
 - The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
+
+## 2026-12-05 (BE4, quiz engine)
+
+- BE4 is done on branch `feat/be4-quiz-engine`, which goes into `main` through a pull request. `backend/internal/quiz/` loads the question files, makes each round's sequence of questions and checks answers; `doc.go` shows how to use it.
+- For BE6: give every fighter their own `Cursor` from the round's one `Sequence`. Call `Expire` until it returns false at every `Deadline` and before passing on an answer, and stop once the fighter is out. `Result.At` is the time to use for damage growth (BE5).
+- For the server startup: nothing in `cmd/server` loads questions yet. Use `quiz.LoadPools(os.DirFS(...))` and `quiz.NewLibrary`. For BE11 and BE2: admin changes go through `Library.Put`, and `Library.Pools` is what to save.
+- For dejooo23 (FE1, FE5): the correct answer is now never shown, and `AnswerResult.correctChoice` is always null. The mock in `src/api/mock/server.ts` still sends the index of the right answer and a test there expects it, so the mock needs that change, and no screen may rely on the field.
+- Still open: C0 waits for its review, and there are no question files besides `_sample.json` (DA4).

@@ -108,8 +108,8 @@ type AnswerResult struct {
 	Outcome  AnswerOutcome `json:"outcome"`
 	// Choice is the index the player picked, or null if they missed.
 	Choice *int `json:"choice"`
-	// CorrectChoice is the index of the right answer, or null if the server does
-	// not reveal it. Whether it should is still open.
+	// CorrectChoice is always null: the server never says which choice was right,
+	// so that a faster player in a group fight cannot pass answers on.
 	CorrectChoice *int `json:"correctChoice"`
 	BossDamage    int  `json:"bossDamage"`
 	PlayerDamage  int  `json:"playerDamage"`

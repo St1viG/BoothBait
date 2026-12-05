@@ -54,8 +54,8 @@ export interface AnswerResult {
   /** Choice is the index the player picked, or null if they missed. */
   choice: number | null
   /**
-   * CorrectChoice is the index of the right answer, or null if the server does
-   * not reveal it. Whether it should is still open.
+   * CorrectChoice is always null: the server never says which choice was right,
+   * so that a faster player in a group fight cannot pass answers on.
    */
   correctChoice: number | null
   bossDamage: number

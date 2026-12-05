@@ -31,6 +31,7 @@
 - The longer a round runs, the harder the questions get, and the more damage they deal both to the boss and to the player. This keeps rounds short. Difficulty rises with the question's number in the sequence, and damage with the time since the round started.
 - Each boss draws from a large question pool.
 - The server checks every answer. This is a hard requirement.
+- After answering, a player learns whether they were right, never which choice was.
 - A correct answer damages the boss.
 - Chained correct answers add stacks, which cause critical hits of set values. A wrong or missed answer resets the stacks to zero.
 - A wrong answer costs the player health, heavily.
@@ -73,5 +74,4 @@
 - The health, damage, crit and escalation defaults in `backend/internal/model/config.go` are placeholders. What are the final values?
 - What if two players kill their boss in the same time?
 - Does leaving during the join window cost points and start a cooldown?
-- Is the player shown the correct answer after answering?
 - What happens to a running fight when the server restarts?

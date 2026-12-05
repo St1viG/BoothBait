@@ -53,6 +53,7 @@ Why this split:
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 
 ## Points
 
@@ -237,3 +238,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Keyboard reach and accessible names for every control
 - [ ] Before/after table in `docs/FINDINGS.md`, tests for changed logic
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### BE4
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Question pools loaded from files and replaceable while the server runs
+- [x] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
+- [x] Each fighter at their own pace, with a timeout per question
+- [x] Answers checked on the server
