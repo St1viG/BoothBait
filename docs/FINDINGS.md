@@ -181,6 +181,22 @@ These replace the 1 minute round above.
 
 - **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is, except after a reconnect: see "Decisions (2026-12-05, I4)".
 
+## Decisions (2026-12-05, BE1: API and WebSocket)
+
+- **The player and tablet handlers live in `backend/internal/api` and call small interfaces (`services.go`).** No roadmap task owned the handlers; BE3, BE6 and BE9 now only implement the interfaces, and the API is tested with fakes.
+- **A missing service answers `internal` (WebSocket close 1011), never `unauthorized` or 4401.** A client drops its token on those.
+- **The WebSocket uses `github.com/coder/websocket`.** It is safe for concurrent writes and refuses pages of other origins; the server accepts its own host and the origin of `PUBLIC_URL`.
+- **The server reads only `ADDR`, `PUBLIC_URL` and `ADMIN_PASSWORD` from its environment.** Game settings are left to the admin panel, so there is one place to change them.
+- **A connection joins the hub before its snapshot is built.** Nothing published in between is lost. A client may get a message older than the snapshot, followed by the newer ones.
+- **A client that falls 256 messages behind is disconnected (1013) rather than waited for.** Publishing never blocks, so game code may publish while holding its lock.
+- **Pairing allows 10 failed attempts a minute per client address.** Behind a proxy all clients share that limit.
+
+## Gotchas (2026-12-05, BE1)
+
+- **Do not use `websocket.Conn.CloseRead` (`coder/websocket` 1.8.15).** When the client sends a message, its reader closes the connection and then waits up to 15 seconds for itself to end, which also holds up shutdown.
+- **A `coder/websocket` read or write context that expires drops the connection without a close code.** To send one, call `Close` from another goroutine.
+- **`encoding/json/v2` decodes `null` as zero even over a preset value.** Presetting `choice` to -1 does not cover `{"choice": null}`; decode into a pointer.
+
 ## Decisions (2026-12-05, BE5, combat math)
 
 - **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.

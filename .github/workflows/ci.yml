@@ -19,8 +19,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: backend/go.mod
-          # No dependencies yet, so there is no go.sum to key a cache on.
-          cache: false
+          cache-dependency-path: backend/go.sum
       - name: Check formatting
         run: |
           unformatted=$(gofmt -l .)
@@ -28,7 +27,9 @@ jobs:
           test -z "$unformatted"
       - run: go vet ./...
       - run: go build ./...
-      - run: go test -race ./...
+      # Uncached, because some tests read files outside the module, which Go's
+      # test cache does not watch.
+      - run: go test -race -count=1 ./...
 
   frontend:
     runs-on: ubuntu-latest

@@ -2,88 +2,25 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"net"
 	"net/http"
-	"net/http/httptest"
 	"testing"
 	"time"
+
+	"github.com/coder/websocket"
+
+	"BoothBait/internal/api"
 )
-
-func TestHealth(t *testing.T) {
-	response := httptest.NewRecorder()
-	newHandler().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/health", nil))
-
-	if response.Code != http.StatusOK {
-		t.Fatalf("status = %d, want %d", response.Code, http.StatusOK)
-	}
-	if got := response.Header().Get("Content-Type"); got != "application/json" {
-		t.Errorf("Content-Type = %q, want application/json", got)
-	}
-	if got := response.Header().Get("Cache-Control"); got != "no-store" {
-		t.Errorf("Cache-Control = %q, want no-store", got)
-	}
-
-	var body struct {
-		Status string `json:"status"`
-	}
-	if err := json.Unmarshal(response.Body.Bytes(), &body); err != nil {
-		t.Fatalf("body %q is not JSON: %v", response.Body, err)
-	}
-	if body.Status != "ok" {
-		t.Errorf("status field = %q, want ok", body.Status)
-	}
-}
-
-func TestUnhandledRequests(t *testing.T) {
-	tests := []struct {
-		name   string
-		method string
-		path   string
-		want   int
-	}{
-		{"wrong method", http.MethodPost, "/health", http.StatusMethodNotAllowed},
-		{"unknown path", http.MethodGet, "/unknown", http.StatusNotFound},
-		{"root", http.MethodGet, "/", http.StatusNotFound},
-		{"below health", http.MethodGet, "/health/more", http.StatusNotFound},
-	}
-
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			response := httptest.NewRecorder()
-			newHandler().ServeHTTP(response, httptest.NewRequest(test.method, test.path, nil))
-
-			if response.Code != test.want {
-				t.Errorf("%s %s: status = %d, want %d", test.method, test.path, response.Code, test.want)
-			}
-		})
-	}
-}
-
-func TestListenAddr(t *testing.T) {
-	t.Run("default", func(t *testing.T) {
-		t.Setenv("ADDR", "")
-		if got := listenAddr(); got != ":8080" {
-			t.Errorf("listenAddr() = %q, want :8080", got)
-		}
-	})
-
-	t.Run("from ADDR", func(t *testing.T) {
-		t.Setenv("ADDR", "127.0.0.1:9000")
-		if got := listenAddr(); got != "127.0.0.1:9000" {
-			t.Errorf("listenAddr() = %q, want 127.0.0.1:9000", got)
-		}
-	})
-}
 
 func TestRunServesUntilCancelled(t *testing.T) {
 	listener := listenLocal(t)
+	handler, hub := newAPI(t)
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 
 	done := make(chan error, 1)
-	go func() { done <- run(ctx, listener) }()
+	go func() { done <- run(ctx, listener, handler, hub) }()
 
 	client := &http.Client{Timeout: 5 * time.Second}
 	response, err := client.Get("http://" + listener.Addr().String() + "/health")
@@ -96,6 +33,63 @@ func TestRunServesUntilCancelled(t *testing.T) {
 	}
 
 	cancel()
+	waitForRun(t, done)
+
+	if _, err := listener.Accept(); !errors.Is(err, net.ErrClosed) {
+		t.Errorf("Accept() after run = %v, want %v", err, net.ErrClosed)
+	}
+}
+
+func TestRunClosesWebSockets(t *testing.T) {
+	listener := listenLocal(t)
+	handler, hub := newAPI(t)
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+
+	done := make(chan error, 1)
+	go func() { done <- run(ctx, listener, handler, hub) }()
+
+	dialCtx, stopDialing := context.WithTimeout(t.Context(), 5*time.Second)
+	defer stopDialing()
+	conn, _, err := websocket.Dial(dialCtx, "http://"+listener.Addr().String()+"/api/ws", nil)
+	if err != nil {
+		t.Fatalf("dial: %v", err)
+	}
+	defer conn.CloseNow()
+
+	cancel()
+	// Reading answers the server's close, which run waits for.
+	_, _, err = conn.Read(dialCtx)
+	if got := websocket.CloseStatus(err); got != websocket.StatusGoingAway {
+		t.Errorf("closed with %d (%v), want %d", got, err, websocket.StatusGoingAway)
+	}
+	waitForRun(t, done)
+}
+
+func TestRunReportsServeError(t *testing.T) {
+	listener := listenLocal(t)
+	listener.Close()
+	handler, hub := newAPI(t)
+
+	if err := run(t.Context(), listener, handler, hub); !errors.Is(err, net.ErrClosed) {
+		t.Errorf("run() = %v, want %v", err, net.ErrClosed)
+	}
+}
+
+// newAPI builds the server as main does, with an empty environment.
+func newAPI(t *testing.T) (http.Handler, *api.Hub) {
+	t.Helper()
+	config, err := api.LoadConfig(func(string) string { return "" })
+	if err != nil {
+		t.Fatalf("LoadConfig: %v", err)
+	}
+	hub := api.NewHub()
+	return api.New(config, api.Deps{Hub: hub}).Handler(), hub
+}
+
+// waitForRun waits for run to return without an error.
+func waitForRun(t *testing.T, done <-chan error) {
+	t.Helper()
 	select {
 	case err := <-done:
 		if err != nil {
@@ -103,19 +97,6 @@ func TestRunServesUntilCancelled(t *testing.T) {
 		}
 	case <-time.After(10 * time.Second):
 		t.Fatal("run() did not return after cancel")
-	}
-
-	if _, err := listener.Accept(); !errors.Is(err, net.ErrClosed) {
-		t.Errorf("Accept() after run = %v, want %v", err, net.ErrClosed)
-	}
-}
-
-func TestRunReportsServeError(t *testing.T) {
-	listener := listenLocal(t)
-	listener.Close()
-
-	if err := run(t.Context(), listener); !errors.Is(err, net.ErrClosed) {
-		t.Errorf("run() = %v, want %v", err, net.ErrClosed)
 	}
 }
 

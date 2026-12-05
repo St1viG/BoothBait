@@ -47,6 +47,7 @@ Why this split:
 | DA2. Venue display | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | done | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
+| BE1. Router, WebSocket hub, token auth, config | St1viG | done | `backend/internal/api/`, `backend/cmd/server/`, `backend/go.mod`, `backend/go.sum`, `.github/workflows/ci.yml` |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 | E1. Hosting and backups (files only, no backend code) | dejooo23 | done | `deploy/`, `docs/DEPLOY.md` |
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
@@ -205,6 +206,16 @@ Files only: Caddy, Docker, backup and smoke scripts, and the guide. The Go serve
 - [x] `backup.sh` (SQLite copy every N minutes, keep K) and `smoke.sh`
 - [x] `docs/DEPLOY.md`: VPS, tunnel for phone tests, booth QR code, event day checklist, list for St1viG
 - [x] Validated as far as possible without a server (compose config and script logic only; see `docs/DEPLOY.md`, "Checked and not checked")
+
+### BE1
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Server config from environment variables
+- [x] Router with the player and tablet endpoints on service interfaces
+- [x] Player and tablet token middleware, and the pairing rate limit
+- [x] WebSocket hub: hello, snapshots, publishing, revocation, ping, shutdown
+- [x] Server entry point uses the new package, and CI runs the backend tests uncached
 
 ### BE5
 
