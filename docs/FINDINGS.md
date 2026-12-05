@@ -70,3 +70,13 @@ These replace the 1 minute round above.
 - **A player can leave a fight at any time, but leaving costs the same points as dying.** With leaving free, a player could leave whenever their health got low and never lose points, which would make the death penalty and negative scores pointless.
 - **A player's time is the time it took to kill the boss, measured by the server from round start to the killing answer.** The same time decides who is first in a group fight and whether the winner beats the flag holder. The server measures it because the phone cannot be trusted.
 - **All players in a round get the same questions in the same order.** Different questions would make the race unfair.
+
+## Decisions (2026-12-05, sprites)
+
+- **Sprite sheets are built from one PNG per frame in `art/frames/`.** That is how the generated art arrives, and the build writes the frame data, so nobody keeps it by hand.
+- **An animation without frames gets a placeholder drawn in code.** The other tracks can build against complete sheets now, and the art can arrive piece by piece.
+- **Frame sizes are fixed per kind (boss 256, player 192, flag 128 pixels) and larger art is shrunk.** Image generators produce large pictures, a row of 1024 pixel frames is wider than the 4096 pixels phones can be relied on to load, and fixed sizes keep layouts stable.
+- **A boss is a creature for its product combined with a logo tile with the product initials.** The team may use JetBrains branding.
+- **Players are one hero in five colors.** A round has at most 5 players, so the live view can tell them apart. Each color needs its own art, because recoloring arbitrary pictures also recolors skin and props.
+- **Committed sheets are compared by pixels, not bytes.** Another zlib version can compress the same picture differently.
+- **The sprite tests have their own workflow, `.github/workflows/art.yml`.** `ci.yml` belongs to C1, and separate files let both land without a conflict.

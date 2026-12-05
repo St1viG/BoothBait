@@ -26,7 +26,7 @@ Read these before starting work, and update them when you learn something a late
 - `frontend/`: React + TypeScript app built with Vite.
 - `frontend/public/assets/`: assets the game loads by path (sprites, tilesets, maps, particles, audio, fonts). Keep each sprite sheet next to its frame data.
 - `frontend/src/assets/`: assets imported by React components.
-- `art/`: source art files, not shipped.
+- `art/`: source art files and the sprite packer, not shipped. The sheets in `frontend/public/assets/sprites/` are generated: after changing frames, run `cd art && npm ci && npm run build && npm test` (see `art/README.md`).
 - `docs/`: documentation.
 
 ## Commands

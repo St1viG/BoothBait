@@ -51,3 +51,10 @@
 
 - Tracks assigned in `docs/IN_PROGRESS.md` and `ROADMAP.md`: St1viG has the backend (with C0, C1, DA5, DA6), dejooo23 the player app (FE1 to FE7), Mihailo Mitrovic the tablets, display, admin and question pools (DA1 to DA4).
 - Next: St1viG finishes C0. Until then the other two can only read the rules; once it lands, dejooo23 starts FE1 and FE2, and Mihailo Mitrovic starts DA1 to DA4.
+
+## 2026-12-05 (DA5, sprites)
+
+- Branch `feat/da5-sprites` adds a sprite packer in `art/`, placeholder sheets for five bosses, five player colors and the flag, tests and a `Sprites` workflow. `art/README.md` explains how to add art and how to read `sheet.json`.
+- Next for DA5: St1viG puts the generated frames in `art/frames/<name>/`, runs `npm run build` and `npm test` in `art/`, and checks off the real art points in `docs/IN_PROGRESS.md`. DA5 stays unchecked in `ROADMAP.md` until then.
+- For C0: sprite paths use the boss ids `clion`, `rustrover`, `pycharm`, `intellij` and `webstorm`, and the player colors `red`, `blue`, `green`, `yellow` and `purple`.
+- For FE5, DA1 and DA2: load `/assets/sprites/<sprite>/sheet.json` and read rows and frame counts from it, because they change when real art arrives.
