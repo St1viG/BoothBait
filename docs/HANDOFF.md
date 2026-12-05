@@ -273,5 +273,25 @@
 - For BE2: save `Clock.Record()`, with the scores, flags, cooldowns and fight history from the rounds, and pass the `State` back to `NewClock`.
 - For BE9 and the tablet snapshot: `Clock.Refusal(time.Now())` says whether anyone may scan, so whether to show a code. Tablets are refreshed when that changes.
 - For BE12: `Clock.Game()` is the game of the display snapshot. The clock sends no feed events.
-- For BE10: whether leaderboard time counts during a pause is still open.
+- For BE10: leaderboard time does not count during a pause (decided in `docs/FINDINGS.md`, BE10).
 - For Mihailo Mitrovic (DA3, I2): "reset map" restarts the flag reset clock, and Resume during a time of peace skips it.
+
+## 2026-12-05 (BE10, leaderboard and prizes)
+
+- BE10 is done: `backend/internal/game/leaderboard.go`, tested with fakes. It is not wired into `cmd/server` yet.
+- To wire it: `board := game.NewLeaderboard(game.LeaderboardDeps{Roster: registry, Game: clock, Fights: clock.Rounds()}, saved.PlaceTimes)`. `*player.Registry`, `*game.Clock` and `*game.Rounds` fit its interfaces as they are.
+- Call `board.Observe(model.ToUnixMs(time.Now()), scores)` from a timer goroutine every few seconds, and after every change of scores or of the game state (capture, death, leave, pause, resume, end). `scores` comes from `rounds.WithLedger(func(l *game.Ledger) { scores = l.Scores() })`. Do not call it from inside a `ClockPublisher` method, which must not call back into the clock. Time counts only from one call to the next, and only if the game was running at the first call, so a call when a pause starts keeps the last seconds before it.
+- Leaderboard for `DisplaySnapshot.Leaderboard`: `board.Entries(scores, ledgerFlags, limit)`, with `l.Flags()` taken in the same `WithLedger`. A limit of 0 lists everyone.
+- `GET /api/admin/prizes`: `board.Prizes(config.Prizes)`. `GET /api/admin/stats` and `DisplaySnapshot.Stats`: `board.Stats(poiIDs)`, where `poiIDs` are the ids of the venue's POIs.
+- For BE2: save `board.Records()` as `State.PlaceTimes` and pass them back to `NewLeaderboard`. The order of the records carries who reached a place first, so keep it. Time during the downtime is not counted.
+- Wipe: call `board.Wipe()` with `Clock.Wipe()` and `Registry.Wipe()`. "Reset map" and a flag reset leave the leaderboard alone, as points are kept.
+- For Mihailo Mitrovic (DA3): `winnerIds` holds at most one player, and an empty list means nobody has held the place yet. A player shown first in the standings of a lower place may not be its winner, as they won a higher one.
+
+## 2026-12-05 (BE11a, venue and settings)
+
+- BE11a is done: `backend/internal/venue/`, tested with fakes and with the real `qr` and `quiz` parts. It is not wired into `cmd/server` yet.
+- Build order, since the parts read each other: `settings, err := venue.NewSettings(&saved.Config)` (nil gives the defaults; an invalid saved config is an error, so fall back or stop), `v, err := venue.New(saved.POIs, library)` (`*quiz.Library`; a fresh state gets the default booth), then `qr.NewCodes(key, publicURL, v, settings)`, `qr.NewTablets(v.Records(), v, rounds)`, `game.NewRounds(...)` with `Venue: v` and `Settings: settings`, and finally `v.Attach(venue.Links{Busy: venue.BusyFromRounds(rounds), Tablets: tablets, Booth: codes})`. Without `Attach`, no POI is ever busy and the admin list has no tablet flags or booth link.
+- Saving (BE2): `settings.SetChanged(func(cfg model.Config){...})` and `v.SetChanged(func(records []model.POIRecord){...})` fire first on every change; `State.POIs` is `v.Records()`, which includes the tablet token hashes from `qr.Tablets`. Pairing a tablet is not a venue change, so save after `Pair` and `Unpair` too.
+- Following changes: `settings.Subscribe` (for example to restart the QR refresh, or republish the config) and `v.Subscribe(func(){...})` (call `hub.RefreshTablets()` and `RefreshDisplays()`).
+- BE11: `PUT /api/admin/config` is `settings.Set(cfg)` then `settings.Config()`; `GET /api/admin/pois` is `v.List()`; `PUT /api/admin/pois/{id}` is `v.Put(id, req)`; `DELETE` is `v.Delete(id)` (`not_found` or `poi_busy`). After `PUT /api/admin/pools/{bossId}` call `v.SyncBosses()`. The errors are `model.APIError`s already, with the codes of `docs/API.md`.
+- `v.POIs()` lists the POIs for the display snapshot, in the order they were made; the rounds still have to fill in holder, round status and capture points (`game.Rounds.POI`).

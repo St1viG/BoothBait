@@ -192,3 +192,15 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the game clock: flag reset, pause and resume, times of peace, the game end and passive points, in its own git worktree, with tests and a pull request.
 - **Result:** `game.Clock` in `backend/internal/game/clock*.go`, the gate of BE6's rounds and publishing through BE1's hub, with schedule tests on a fake clock and a race test of admin against players, on branch `feat/be8-game-clock`. One field added to `model.GameRecord`. Not wired into the server.
 - **Review:** St1viG decided the four open rules: the reset clock restarts, downtime earns nothing, resuming ends a time of peace early, and the game ends by schedule only and can be reopened. A test caught a skipped fight cutoff, and re-reading the early resume showed it would have ignored a time of peace scheduled right after; both were fixed. The code is not reviewed yet.
+
+### 2026-12-05, BE10, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the leaderboard and prizes: ranking with shared places, time spent at each place, prize winners with ties and double winners decided, and the stats, with tests, in an isolated worktree.
+- **Result:** `game.Leaderboard` in `backend/internal/game/leaderboard.go`, pushed straight to `main`, with tests for ties, pauses, double winners, restore and wipe. It fits `*player.Registry`, `*game.Clock` and `*game.Rounds` as they are and is not wired into the server yet.
+- **Review:** the tie and double winner rules are the agent's proposals, written in `docs/FINDINGS.md`; the team has not reviewed them.
+
+### 2026-12-05, BE11a, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the state that nobody implemented yet: the settings and the POIs that `game`, `qr` and `player` each declare an interface for and that BE11 (the admin API) has to edit, in `backend/internal/venue/`, with tests, pushed straight to `main`.
+- **Result:** `venue.Settings` (validation of every setting with sane bounds, listeners, a hook for the saver) and `venue.Venue` (POIs with `invalid_poi`, `unknown_boss`, `booth_exists` and `poi_busy`, the admin list, a default booth, restore and export). Compile-time checks in `wired_test.go` against `game.Venue`, `game.Settings`, `qr.Venue`, `qr.Settings`, `player.Venue`, `quiz.Library`, `qr.Tablets` and `qr.Codes`, and a test that wires the real `qr` parts to it.
+- **Review:** the choices in `docs/FINDINGS.md` (BE11a) are the agent's own; the team has not reviewed them.

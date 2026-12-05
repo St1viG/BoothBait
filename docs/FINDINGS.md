@@ -450,3 +450,28 @@ The registration form time was measured on the build before the mock moved out o
 ## Gotchas (2026-12-05, BE8)
 
 - **Something that is due only while its instant is still ahead must be handled before anything else at that instant.** The start of the fight cutoff was skipped when it fell on the same instant as a passive payment.
+
+## Decisions (2026-12-05, BE10, leaderboard and prizes)
+
+These settle "Not decided yet" in `docs/API.md` for the code in `game/leaderboard.go`. They are proposals of the agent that built it and are not reviewed yet; the contract fits any of them.
+
+- **Ties in the standings of a place:** equal held time goes to the player who reached the place first, then to the lower username. Reached first means the first observation at which the player held the place, not the latest.
+- **A player wins one prize only.** Places are settled from the highest, and the winner is the first of the standings who has not won yet. So someone who is the longest at places 1 and 2 gets the first prize, and the second goes to the next player in the standings of place 2. The standings still show them first, so the admin sees why `winnerIds` differs from the top of the list. `winnerIds` has at most one id; it is a list so that a rule with shared prizes would not change the contract.
+- **Leaderboard time does not count during a pause, a time of peace, before the start or after the end.** The reason is fairness: nobody can gain or lose a place while fights are impossible, and passive points are not paid then either.
+- **Equal scores share a place,** as `Profile.Rank` does: one more than the number of players with more points. Two players on place 1 both hold it, and nobody holds place 2.
+- **A player on 0 points holds no place.** Everyone starts on 0, so without this every registered player would share first place until the first capture, and whoever registered earliest would collect time at the top for doing nothing. A player who comes back to exactly 0 stops collecting time too, which is rare.
+- **Time is counted from observation to observation,** with the places and the running state seen at the first of the two. A restart does not add the downtime, and a place time is only as exact as how often `Observe` is called.
+- **Players are removed from the standings when they are removed from the registry,** though their time is kept in the records.
+- **Prizes ignore emails.** A winner without an email still wins; `Standing.email` is null and the admin has to find them at the booth. The question of what happens to the points of a player who never gives an email stays open.
+- **The records save no "reached at" time,** because `model.PlaceTime` has none. `Records()` writes them by place and then by who reached it first, and `Restore` reads that order back, so the tie-break survives a restart.
+- **`activeRounds` counts running rounds only,** not those still forming, as the display's "fights now" does. `Stats` counts finished fights from the history, so a running fight shows up when it ends.
+
+## Decisions and gotchas (2026-12-05, BE11a, venue and settings)
+
+- **The default booth is capturable.** `docs/features/flags-and-scoring.md` leaves open whether the booth also has a flag. A fresh server gets a booth `booth` ("JetBrains booth", kind booth, capturable, at 0.5, 0.85) with the first boss that has a pool (CLion with the shipped pools), so that registration and a first fight work at once. The admin can turn `capturable` off. It is added when there are no saved POIs; a venue the admin emptied is seeded again after a restart.
+- **No lock is held across a call to the rounds.** `game.Rounds` calls `Venue.POI` while it holds its own lock, so `Put` and `Delete` ask `Busy` (which takes the rounds' lock) without the venue's read lock, and only one write runs at a time (`writeMu`). The cost is a small gap between the busy check and the change, in which a round can start; that round keeps the POI it was handed. It cannot be closed without the rounds calling into the venue.
+- **A POI keeps the boss name it had when it was saved.** `Venue.POI` is on the hot path of every scan and answer, and `quiz.Library.Pool` copies a whole pool, so the name is read once, at `Put` and at restore. After a pool is replaced the lead (or BE11) calls `Venue.SyncBosses()` to read the names again; a POI whose pool is gone shows no boss (scans get `unavailable`) but keeps its `bossId`, so the admin sees what to fix and the next save loses nothing.
+- **`Settings.Set` checks bounds on top of `model.Config.Validate`,** which only checks that values are positive and ordered: join window 1 s to 5 min, question time 1 s to 2 min, cooldown at most 24 h, fight cutoff at most 1 h, flag reset 10 s to 24 h, QR refresh 1 s to 1 h, escalation step 1 s to 1 h, health and damage at most 100 000, growth at most 1000 %, at most 10 crit tiers, points at most 1 000 000, at most 100 peace windows of at most 7 days, dates before 2100, at most 20 prizes on places up to 100. The message lists every wrong setting, separated by `; `, each starting with its JSON path. The 10 s lower bound of the flag reset keeps testing at a venue possible.
+- **Nil lists and maps become `[]` and `{}`** in `Set` and `NewSettings`, because the contract sends them so and the admin panel does not tell `null` from empty.
+- **Listeners and hooks run in the order of the changes and must not call a write method** of what they hang on (they would wait for themselves). They may read it. Listeners get their own copy of the settings.
+- **Ids:** POI ids are lower case letters, digits and single hyphens, at most 40 characters (no dot: a QR code is `<poi>.<slot>.<signature>`). Names are trimmed and at most 60 characters.

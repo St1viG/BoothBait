@@ -61,8 +61,8 @@ Why this split:
 | BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
 | BE3. Players | St1viG | done | `backend/internal/player/` |
 | BE9. QR codes and tablet pairing | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
-| BE10. Leaderboard and prizes | dejooo23 | in progress | `backend/internal/game/leaderboard*.go` |
-| BE11a. Venue and settings state | dejooo23 | in progress | `backend/internal/venue/` |
+| BE10. Leaderboard and prizes | dejooo23 | done | `backend/internal/game/leaderboard*.go` |
+| BE11a. Venue and settings state | dejooo23 | done | `backend/internal/venue/` |
 | BE2. Persistence: save and load all game state | dejooo23 | in progress | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
 
@@ -336,32 +336,32 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Ranking from the ledger, with shared ranks, as `LeaderboardEntry`s
-- [ ] Time held at each place, only while the game runs, saved and restored
-- [ ] Prize standings and winners, with ties and double winners decided
-- [ ] Stats from fight history and flags
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] Ranking from the ledger, with shared ranks, as `LeaderboardEntry`s
+- [x] Time held at each place, only while the game runs, saved and restored
+- [x] Prize standings and winners, with ties and double winners decided
+- [x] Stats from fight history and flags
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### BE11a
 
 The state BE11 edits and the other services read: the settings and the POIs. No other package is touched; the lead wires it.
 
-- [ ] `Settings`: current config, validation of every setting, change listeners
-- [ ] `Venue`: POIs with validation, delete, live list for the admin, default booth, restore and export
-- [ ] Compile-time checks against the interfaces of `game`, `qr` and `player`
-- [ ] Tests
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] `Settings`: current config, validation of every setting, change listeners
+- [x] `Venue`: POIs with validation, delete, live list for the admin, default booth, restore and export
+- [x] Compile-time checks against the interfaces of `game`, `qr` and `player`
+- [x] Tests
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### BE2
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] SQLite store (`modernc.org/sqlite`, no CGO): `Open`, `OpenMemory`, schema versioning with a migration hook
-- [ ] Atomic `Save(ctx, model.State)` and `Load(ctx)`; an empty database loads as the zero `State`
-- [ ] Debounced `Saver`: many `Changed()` calls become one save, one more save on `Close`
-- [ ] `Backup(ctx, destPath)` with `VACUUM INTO`
+- [x] SQLite store (`modernc.org/sqlite`, no CGO): `Open`, `OpenMemory`, schema versioning with a migration hook
+- [x] Atomic `Save(ctx, model.State)` and `Load(ctx)`; an empty database loads as the zero `State`
+- [x] Debounced `Saver`: many `Changed()` calls become one save, one more save on `Close`
+- [x] `Backup(ctx, destPath)` with `VACUUM INTO`
 - [ ] Decisions: rounds at a restart and passive points for the time the server was down, in `docs/FINDINGS.md`
-- [ ] Tests: round trips, empty database, concurrency, rollback, migration, saver with a fake clock, restart, backup
+- [x] Tests: round trips, empty database, concurrency, rollback, migration, saver with a fake clock, restart, backup
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
 
 ### BE8

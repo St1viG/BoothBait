@@ -4,9 +4,9 @@ Planned work, split so the three team members, and several Air agents for each o
 
 ## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1 and BE3 to BE9; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
-- **In progress:** C0 (waits for review) and DA5 (St1viG); BE2, BE10 and BE11a (dejooo23).
-- **Ready to start, unclaimed:** BE11 (the admin API; its state is BE11a) and BE12. The tasks they need are done.
+- **Done:** C1; BE1, BE3 to BE10 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG); BE2 (dejooo23).
+- **Ready to start, unclaimed:** BE11 (the admin API; its state, BE11a, is done) and BE12. The tasks they need are done.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
@@ -66,21 +66,21 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out (done) | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused (done) | BE7 | `internal/game/clock*.go` |
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
-| BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners | BE7 | `internal/game/leaderboard*.go` |
+| BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners (done) | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
 
 BE11 and BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
 
-No task owns these yet. St1viG is leaving them to the rest of the team: claim one in `docs/IN_PROGRESS.md` before starting. Keeping the settings and the POIs, which was on this list, is claimed as BE11a (dejooo23).
+No task owns these yet. St1viG is leaving them to the rest of the team: claim one in `docs/IN_PROGRESS.md` before starting. Keeping the settings and the POIs, which was on this list, is done in BE11a (dejooo23).
 
 - **The player snapshot (`api.PlayerViews`) and `player.Game`.** BE9 builds the tablet snapshot; nothing builds the player's.
   - The snapshot is `Clock.Game()` (BE8), `player.Service.Profile`, the player's running cooldowns (`Ledger.Cooldowns`, with POI names from the venue), and the round, question and last result of `Rounds.Player`.
   - `player.Game.Standing` gives every player's score and the player's flags from the ledger, and whether `Rounds.History()` has a fight of theirs.
   - Reach the ledger through `Rounds.WithLedger`, and call neither the rounds nor the clock inside it, which deadlocks. Collect there, and look up the rest afterwards.
-- **Plugging the services into `backend/cmd/server`.** BE11a's claim says its lead wires it, so ask dejooo23 first.
-  - Load the question pools (`quiz.LoadPools`, `quiz.NewLibrary`; `deploy/` passes their folder as `QUESTIONS_DIR`). Build `player.NewRegistry`, `qr.NewCodes`, `game.NewClock` (take the rounds from `Clock.Rounds()` instead of calling `NewRounds`), `player.NewService`, `qr.NewTablets` and `qr.NewViews`, and put them with the hub into `api.Deps`. Run `go codes.Rotate(ctx, hub.RefreshTablets)`, and close the clock on shutdown. `backend/internal/qr/wired_test.go` shows much of it.
-  - It needs BE11a and the player snapshot. Without BE2 a restart forgets the game. A fight also needs a started game and POIs with bosses, which come from the admin API (BE11).
+- **Plugging the services into `backend/cmd/server`.** BE11a's entry in `docs/IN_PROGRESS.md` says its lead wires it, so ask dejooo23 first.
+  - Load the question pools (`quiz.LoadPools`, `quiz.NewLibrary`; `deploy/` passes their folder as `QUESTIONS_DIR`). Then build the players, settings, venue, QR codes, tablets, leaderboard and clock (`game.NewClock`, taking the rounds from `Clock.Rounds()` instead of calling `NewRounds`), and put them with the hub into `api.Deps`. The BE3, BE8, BE9, BE10 and BE11a notes in `docs/HANDOFF.md` give the calls, and the `wired_test.go` files in `backend/internal/qr/` and `backend/internal/venue/` show much of it.
+  - It needs the player snapshot. Saving the game is BE2 (dejooo23, in progress). A fresh game has a booth with a boss, but starting it and adding other POIs take the admin API (BE11).
 - The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
 
 ### FE: player app
@@ -143,7 +143,6 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 | Question | Blocks |
 |---|---|
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
-| Prizes: ties, one player winning two places, and whether leaderboard time counts during a pause | BE10 |
-| What happens to the points and flags of a player who never gives an email? | BE10 |
+| What happens to the points and flags of a player who never gives an email? | BE10 (the prizes ignore it; see `docs/FINDINGS.md`) |
 | Does our booth have a capturable flag? | E2 |
 | Which fight is streamed when several are active? (until the server sets `featuredRoundId`, the display picks one) | BE12 |
