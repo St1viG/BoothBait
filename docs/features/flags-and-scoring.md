@@ -4,8 +4,9 @@
 
 - A new player creates an account at our booth: scanning the booth's code asks for a username and starts their first fight there.
 - Usernames are unique.
+- Registration is open at any time, also before the game starts and during a pause, when the first fight cannot start yet.
 - Scanning a POI away from our booth without an account only shows a message sending the player to our booth.
-- After their first fight, whatever their score, the player registers an email and agrees to it being stored.
+- After their first fight, whatever their score, the player registers an email and agrees to it being stored. A fight that was cancelled counts as that first fight. The email is not verified.
 
 ## POIs
 
@@ -57,7 +58,6 @@
 
 ## Open questions
 
-- Is the email verified, for example with a code or link?
 - What happens to the points and flags of a player who never gives an email?
 - After a pause or a "reset map", does the 2 hour reset clock start again?
 - In hot zones, do popular flags earn less or more?
@@ -66,4 +66,3 @@
 - What if one player has the longest time in more than one place, or two players have the same time?
 - Does our booth also have a flag that can be captured, or only the first fight?
 - Is the booth's code fixed, so it can be printed, or does it refresh like a tablet's?
-- Can players register before the game starts?

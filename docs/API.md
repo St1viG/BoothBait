@@ -50,7 +50,7 @@ Any endpoint can answer `bad_request` or `internal`, and any endpoint that needs
 | `not_found` | 404 | No such POI or pool |
 | `too_many_requests` | 429 | Too many attempts; wait and retry |
 | `internal` | 500 | The server failed |
-| `invalid_username` | 400 | Not 1 to 20 characters after trimming spaces |
+| `invalid_username` | 400 | Not 1 to 20 characters after trimming spaces, or with an invisible character |
 | `username_taken` | 409 | Another player has the name; case is ignored |
 | `invalid_code` | 400 | Not a code of this game |
 | `code_expired` | 410 | The code has changed since; scan again |
@@ -81,7 +81,8 @@ Registers a player at the booth. No token.
 
 - Body: `RegisterRequest` with the username and the scanned booth code.
 - Answer: `201` with `RegisterResponse`: the token, the profile, and the result of scanning the booth as the new player, normally `joined`.
-- Errors: `invalid_username`, `username_taken`, `invalid_code`, `code_expired`, `not_booth_code`. Whether registration is open before the game starts is not decided; if it is not, `invalid_state`.
+- Errors: `invalid_username`, `username_taken`, `invalid_code`, `code_expired`, `not_booth_code`.
+- Registration is open at any time. Before the game starts or during a pause, the scan in the answer says so.
 
 ### `POST /api/scan`
 
@@ -119,8 +120,9 @@ Answer: `PlayerSnapshot`, the same as the WebSocket's `player.snapshot`.
 - Body: `EmailRequest`. `consent` must be true.
 - Answer: `Profile`.
 - Errors: `invalid_email`, `consent_required`.
+- The address is not verified: it is stored as `unverified`. Sending another replaces it.
 
-The app asks for the email when `profile.needsEmail` is true, after the first fight.
+The app asks for the email when `profile.needsEmail` is true, after the first fight. A cancelled fight counts.
 
 ### `POST /api/rounds/{roundId}/answer`
 
@@ -279,10 +281,8 @@ The contract fits either answer to each of these. Do not pick one in code withou
 | What happens to running fights when the server restarts? | Cancelling them would need a new `CancelReason` |
 | Who wins when two fight times are equal? | `Fighter.timeMs` |
 | Does the reset clock restart after a pause or "reset map"? | `Game.nextFlagResetAt` |
-| Can players register before the game starts? | `POST /api/players` |
 | Can an admin end the game by hand? | It would add an admin endpoint |
 | What does resuming by hand do during a scheduled time of peace? | `POST /api/admin/game/resume` |
-| Is the email verified? | `Profile.emailStatus` |
 | Which fight is streamed? | `DisplaySnapshot.featuredRoundId` may be null |
 | Are questions also about IDE features? | `PoolQuestion.topic` |
 | Who gets a prize on a tie, or for two places? | `PrizePlace.winnerIds` |

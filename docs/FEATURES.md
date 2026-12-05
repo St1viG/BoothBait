@@ -6,9 +6,9 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 ## Players and POIs ([flags and scoring](features/flags-and-scoring.md))
 
-- [ ] Registration at our booth with a username, followed by the first fight there
+- [ ] Registration at our booth with a username, followed by the first fight there (in progress): player service ready, not yet served by the running server
 - [ ] Unregistered players who scan a POI away from our booth are sent to our booth
-- [ ] Email registration after the first fight, whatever the score, with consent to store it
+- [ ] Email registration after the first fight, whatever the score, with consent to store it (in progress): player service ready, not yet served by the running server
 - [ ] POIs around the venue, in addition to our booth
 - [ ] Tablet at each POI with a QR code that refreshes every few seconds (in progress): page at `/tablet`, built against fake data, waiting for the backend
 - [ ] Scanning the code starts a fight at that POI, or joins the one forming there
