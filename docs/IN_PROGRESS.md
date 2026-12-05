@@ -72,7 +72,7 @@ Why this split:
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
 | FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
 | BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | in progress | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
-| POLISH-1. Four small player-facing fixes | dejooo23 | in progress | `backend/internal/game/feed*.go`, `frontend/src/features/scan/`, `frontend/src/features/profile/`, `frontend/src/store/persist.ts`, `frontend/src/store/gameStore.ts` (only the email prompt), `frontend/src/store/wake.ts` and the provider (only online/offline events) |
+| POLISH-1. Four small player-facing fixes | dejooo23 | done | `backend/internal/game/feed*.go`, `frontend/src/features/scan/`, `frontend/src/features/profile/`, `frontend/src/store/persist.ts`, `frontend/src/store/state.ts`, `frontend/src/store/gameStore.ts` (the email prompt and the network events), `frontend/src/store/wake.ts`, `frontend/src/App.tsx`, `frontend/src/pages/ScanEntry.tsx` |
 
 ## Points
 
@@ -454,4 +454,4 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Expired-code screen: wording that fits a normal scan and registration
 - [x] Email prompt: "Later" is kept per player across a reload
 - [x] Offline and online events show the banner and reconnect at once (without `socket.ts`)
-- [ ] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`)
+- [x] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`)

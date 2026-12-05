@@ -3,7 +3,7 @@
 ## Display
 
 - JetBrains can cast the leaderboard, the map, live stats and the current game state to their devices.
-- A message feed shows what happens, for example "Ana captured the PyCharm flag".
+- A message feed shows what happens, for example "Ana captured the PyCharm flag at the Library".
 - While at least one fight is active, part of the screen streams it, so people near the booth can watch.
 
 ## DungeonMaster (admin)

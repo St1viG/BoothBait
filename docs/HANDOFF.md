@@ -356,3 +356,9 @@
 - Done: bursts placed on the boss and on the player (`features/battle/feel.ts`), sound (`lib/sound.ts`, `hooks/useSound.ts`, `lib/SoundToggle.tsx`), vibration (`lib/haptics.ts`), the ticks. Nothing here has a test: the user asked for tests later. Good first tests: `answerFeel` and `targetPoint` (pure), `useTickSound` with fake timers, `setMuted` with a fake `AudioContext`.
 - Left, needs a phone: listen to the sounds and tune volume and pitch (`MASTER_VOLUME` and `VOICES` in `lib/sound.ts`); look at where the bursts land on the sprites (`ARENA_PADDING` and the sizes in `feel.ts` follow the arena's CSS, so change them together); check that the first tap unlocks sound on iOS Safari; check the vibration on an Android phone (iOS Safari has none).
 - The sound button is hidden where the browser has no `AudioContext`.
+
+## 2026-12-05 (POLISH-1, four small fixes)
+
+- Done and on `main`: the feed names the spot of a capture, the expired-code text per situation, "Later" on the email prompt kept per player (`bb.emailSkipped`), and the offline banner at once with a new connection on `online`. Reasons in `docs/FINDINGS.md` (POLISH-1).
+- Not seen in a browser. To try: in a fight on a phone, switch on airplane mode (the banner should appear at once) and off (the fight should resume without a wait); press "Later" on the email prompt, reload, and open the profile (it asks again); scan an old tablet code.
+- Left: no tests for any of this (the user said they come later). Good first ones: `describeScanError`, `skipEmail` saved and cleared on sign-out in `persist`, `networkLost` and `networkBack` in `gameStore.restart.test.ts`. The mock servers (`api/mock/server.ts`, `features/display/mockDisplay.ts`) still write the old feed text "X captured the CLion flag"; change them if they should look the same.

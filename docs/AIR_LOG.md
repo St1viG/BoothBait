@@ -240,3 +240,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** make the player app's fight feel better: particles placed on the boss and the player, synthesized sound with a mute button, short vibrations, the shared health bar; no new tests (the user said they come later).
 - **Result:** the particles and the health bars were already wired by FE5/FE6, so the work was placing the bursts on the sprites, `lib/sound.ts` (seven sounds from oscillators and noise), `lib/haptics.ts`, a sound button on the join, battle and result screens, ticks for the last seconds of the join window and of a question, and two icons (`sound`, `mute`). Build, lint, type check and the 549 existing tests pass; nothing was added to the tests.
 - **Review:** how it looks and sounds was not checked by eye or by ear; the volume, pitches and the button's place are the agent's choices.
+
+### 2026-12-05, POLISH-1, Claude (Sonnet 5.5) in Air
+
+- **Task:** four small player-facing fixes from the I1-E2E notes: the feed names the spot of a capture, the expired-code text, "Later" on the email prompt kept across a reload, and a quicker sign that the network is gone. No new tests (the user said they come later).
+- **Result:** all four done in four commits; two existing assertions changed to the new feed text and one listener count. Checks pass (Go vet and short tests, type check, lint, build, 549 frontend tests). The app was only served once with `?mock=1`; no browser was used, so none of it was seen on a screen.
+- **Review:** the wording and the choice to keep the socket on an `offline` event are the agent's; the team has not reviewed them.
