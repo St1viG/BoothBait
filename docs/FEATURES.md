@@ -75,7 +75,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 
 ## Look and feel
 
-- [ ] Sprites and animations for bosses, players and flags
+- [ ] Sprites and animations for bosses, players and flags (in progress)
 - [ ] Particle effects
 - [ ] Game UI
 
