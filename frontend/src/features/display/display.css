@@ -1,29 +1,58 @@
-/* The venue display: a landscape screen read from across the hall. */
+/*
+ * The venue display: a landscape screen read from across the hall, with no one
+ * to scroll it. Everything fits one screen, and sizes follow the screen width
+ * (set on <html> by DisplayPage), so 720p, 1080p and 4K look the same.
+ */
+html.bb-display-page {
+  font-size: clamp(12px, 1.05vw, 44px);
+}
+
 .bb-display {
   box-sizing: border-box;
-  min-height: 100vh;
-  padding: var(--bb-space-4);
+  height: 100vh;
+  overflow: hidden;
+  padding: 1.25rem;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.15fr) minmax(0, 0.9fr);
+  grid-template-rows: auto minmax(0, 1.1fr) minmax(0, 1fr);
   grid-template-areas:
-    'status status'
-    'fight board'
-    'map feed';
-  gap: var(--bb-space-4);
+    'status status status'
+    'fight map board'
+    'fight feed board';
+  gap: 1.25rem;
+}
+
+/* Panels fill their cell and cut what does not fit, instead of growing the page. */
+.bb-display > .bb-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bb-display > .bb-panel > :not(.bb-panel__heading) {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Lists and the fight start at the top of their panel rather than spreading over it. */
+.bb-display .bb-leaderboard,
+.bb-display .bb-feed,
+.bb-display .bb-fight {
+  align-content: start;
 }
 
 .bb-display__status {
   grid-area: status;
   display: flex;
   align-items: center;
-  gap: var(--bb-space-4);
+  gap: 1.5rem;
 }
 
 .bb-display__title {
   margin: 0;
   font-family: var(--bb-font-display);
-  font-size: 2.5rem;
+  font-size: 2.25rem;
 }
 
 .bb-display__line,
@@ -31,7 +60,7 @@
   margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: var(--bb-space-2);
+  gap: 0.5rem;
   font-size: 1.25rem;
 }
 
@@ -41,13 +70,13 @@
 
 .bb-display__stats {
   margin-left: auto;
-  gap: var(--bb-space-4);
+  gap: 1.5rem;
 }
 
 .bb-display__stats > span {
   display: inline-flex;
   align-items: center;
-  gap: var(--bb-space-1);
+  gap: 0.25rem;
 }
 
 .bb-display__offline {
@@ -60,23 +89,36 @@
 
 .bb-display__board {
   grid-area: board;
-  overflow: hidden;
 }
 
 .bb-display__map {
   grid-area: map;
 }
 
-.bb-display__feed {
-  grid-area: feed;
-  overflow: hidden;
+/* On the display the map stretches to its cell; POI positions are fractions, so they follow. */
+.bb-display__map .bb-map {
+  aspect-ratio: auto;
+  height: 100%;
 }
 
-/* A portrait or small screen stacks everything. */
-@media (max-width: 1000px) {
+.bb-display__feed {
+  grid-area: feed;
+}
+
+/* A portrait screen stacks the panels, each with a share of the height. */
+@media (orientation: portrait) {
+  html.bb-display-page {
+    font-size: clamp(12px, 1.6vh, 44px);
+  }
+
   .bb-display {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'status' 'fight' 'board' 'map' 'feed';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'status status'
+      'fight fight'
+      'map board'
+      'feed board';
   }
 
   .bb-display__status {
@@ -88,4 +130,21 @@
   display: grid;
   place-items: center;
   font-size: 1.5rem;
+}
+
+/* Hidden after a few seconds without the mouse; see kiosk.ts. */
+.bb-display--idle,
+.bb-display--idle * {
+  cursor: none !important;
+}
+
+/* Kit icons take a size in pixels; on the display they follow the text, so 4K is not tiny. */
+.bb-display .bb-icon {
+  width: 1.25em !important;
+  height: 1.25em !important;
+}
+
+.bb-display .bb-map__pin .bb-icon {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
 }

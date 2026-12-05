@@ -16,6 +16,8 @@ export interface LiveFightProps {
   /** The latest answers of every round, newest first. */
   answers: AnswerResult[]
   serverNow: UnixMs
+  /** Size of the boss sprite; 1 draws its frames at their own size. */
+  spriteScale?: number
 }
 
 const STATUS_ICONS: Partial<Record<Fighter['status'], IconName>> = {
@@ -26,7 +28,7 @@ const STATUS_ICONS: Partial<Record<Fighter['status'], IconName>> = {
 }
 
 /** One fight, streamed for the people near the booth. */
-export function LiveFight({ round, bossName, placeName, question, answers, serverNow }: LiveFightProps) {
+export function LiveFight({ round, bossName, placeName, question, answers, serverNow, spriteScale = 1 }: LiveFightProps) {
   const particles = useRef<ParticleCanvasHandle>(null)
   const latest = round ? answers.find((a) => a.roundId === round.id) : undefined
   const latestKey = latest ? `${latest.playerId}:${latest.seq}` : undefined
@@ -66,7 +68,7 @@ export function LiveFight({ round, bossName, placeName, question, answers, serve
         <span className="bb-fight__clock">{fightClock(round, serverNow)}</span>
       </div>
 
-      <BossSprite bossId={round.bossId} name={bossName} hitKey={hit} dead={bossDead} />
+      <BossSprite bossId={round.bossId} name={bossName} hitKey={hit} dead={bossDead} scale={spriteScale} />
 
       <ul className="bb-fight__fighters">
         {round.fighters.map((fighter) => (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Round } from '../../types'
-import { fightClock, formatElapsed, resultText } from './fight.ts'
+import { fightClock, formatElapsed, resultText, spriteScale } from './fight.ts'
 
 const T0 = 1_765_000_000_000
 
@@ -33,5 +33,15 @@ describe('fight helpers', () => {
     expect(resultText(won)).toBe('ana killed the boss in 21.4 s!')
     expect(resultText({ ...round, status: 'ended', endReason: 'no_survivors' })).toBe('The boss won this time.')
     expect(resultText({ ...round, status: 'ended', endReason: 'cancelled' })).toBe('The fight was called off.')
+  })
+})
+
+describe('spriteScale', () => {
+  it('grows the boss with the screen, in quarter steps', () => {
+    expect(spriteScale(1920)).toBe(1)
+    expect(spriteScale(1280)).toBe(0.75)
+    expect(spriteScale(3840)).toBe(2)
+    expect(spriteScale(320)).toBe(0.5)
+    expect(spriteScale(7680)).toBe(2)
   })
 })
