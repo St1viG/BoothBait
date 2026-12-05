@@ -45,6 +45,7 @@ Why this split:
 | DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
 | DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 
 ## Points
@@ -164,3 +165,15 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] Review of the client, store and screens for races and bugs, with regression tests
 - [x] Tests that the mock and the client follow `docs/API.md` and the Go model
 
+### DA3
+
+- [ ] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
+- [ ] Game controls: start, pause, resume, reset map, wipe with confirmation
+- [ ] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
+- [ ] Settings: every value of `Config`
+- [ ] Schedule: times of peace and the game end
+- [ ] Prizes: configure places, show winners
+- [ ] Live stats per POI
+- [ ] Question pools: list, view and replace a pool
+- [ ] Route `/admin`
+- [ ] Tests
