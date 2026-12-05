@@ -75,6 +75,7 @@ Why this split:
 | POLISH-1. Four small player-facing fixes | dejooo23 | done | `backend/internal/game/feed*.go`, `frontend/src/features/scan/`, `frontend/src/features/profile/`, `frontend/src/store/persist.ts`, `frontend/src/store/state.ts`, `frontend/src/store/gameStore.ts` (the email prompt and the network events), `frontend/src/store/wake.ts`, `frontend/src/App.tsx`, `frontend/src/pages/ScanEntry.tsx` |
 | TEST-MODE. Browser-only test mode: no sign-up, no limits, dev server only | St1viG | done | `frontend/src/features/test/`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AppScreen.tsx`, `frontend/src/api/mock/`, `frontend/src/api/lazyBackend.test.ts`, `frontend/src/features/result/`, `frontend/e2e/testmode.e2e.ts`, `frontend/e2e/README.md`, `docs/` notes |
 | SCANNER. In-app QR scanner for phones | St1viG | done | `frontend/src/features/scanner/` (new), `frontend/src/features/scan/ScanScreen.tsx`, `frontend/src/features/profile/ProfileScreen.tsx`, `frontend/src/pages/`, `frontend/src/lib/screenChunks.ts`, `frontend/src/lib/ScanButton.tsx`, `frontend/e2e/scanner.e2e.ts` and `frontend/e2e/README.md`, `frontend/package.json` with its lockfile |
+| UI-FIGHT. Boss fight screen after the design mockup: cave backdrop, Storm Wizard art, hearts and segmented boss health | St1viG | done | `frontend/src/features/battle/`, `frontend/src/lib/` (`bosses.ts`), `frontend/src/features/register/RegisterScreen.tsx` and `frontend/src/features/scan/JoinScreen.tsx` (the fight warm-up call), `frontend/public/assets/` (`backgrounds/`, `fonts/silkscreen/`, `sprites/`), `frontend/src/assets/ui/fonts.css`, `frontend/src/hooks/useMediaQuery.ts`, `frontend/tests/` (the two font checks), `frontend/e2e-real/restart.e2e.ts` (the health check of one test; I1-E2E is stopped), `art/`, `docs/` notes |
 | TITLE-MENU. Title menu as the home screen of the phone app | St1viG | done | `frontend/src/features/menu/`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/features/profile/EmailScreen.tsx`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a leaderboard request), `frontend/src/assets/ui/fonts.css`, `frontend/public/assets/backgrounds/`, `frontend/public/assets/fonts/`, `frontend/e2e/`, `frontend/e2e-real/`, `frontend/tests/`, `frontend/src/store/gameStore.restart.test.ts`, `docs/` notes and `ROADMAP.md` |
 
 ## Points
@@ -474,6 +475,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Ways in: welcome, profile, refused scan, failed link
 - [x] Browser test with a fake camera
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`
+
+### UI-FIGHT
+
+- [x] Storm Wizard frames packed as the WebStorm boss
+- [x] Fight screen laid out like the mockup, on the cave backdrop, for every boss
+- [x] Tests, and checked in a browser at phone size
 
 ### TITLE-MENU
 

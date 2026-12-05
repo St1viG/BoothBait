@@ -29,13 +29,14 @@ export function answerFeel(result: AnswerResult): AnswerFeel {
   return { bursts: [{ effect: 'damage', target: 'player' }], sounds: ['wrong'], buzz: BUZZ_WRONG }
 }
 
-const ARENA_PADDING = 8
+interface Box {
+  left: number
+  top: number
+  width: number
+  height: number
+}
 
-/** Where an effect is centred in the arena: on the middle of the boss or of the player, in CSS pixels. */
-export function targetPoint(target: Target, arena: { width: number; height: number }, sizes: { player: number; boss: number }) {
-  const size = target === 'boss' ? sizes.boss : sizes.player
-  const x = target === 'boss' ? arena.width - ARENA_PADDING - size / 2 : ARENA_PADDING + size / 2
-  // The sprites stand on the bottom edge of the arena.
-  const y = Math.max(size / 2, arena.height - ARENA_PADDING - size / 2)
-  return { x, y }
+/** Where an effect is centred: the middle of the boss or of the hearts, in CSS pixels from the scene's corner. */
+export function centerWithin(target: Box, scene: Box) {
+  return { x: target.left - scene.left + target.width / 2, y: target.top - scene.top + target.height / 2 }
 }

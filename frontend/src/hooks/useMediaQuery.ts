@@ -16,5 +16,3 @@ export function useMediaQuery(query: string): boolean {
 
 /** The player asked their phone for less motion. */
 export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
-/** A short phone (a small iPhone, or one with the keyboard or a browser bar in the way): the fight has to fit. */
-export const SHORT_SCREEN = '(max-height: 700px)'

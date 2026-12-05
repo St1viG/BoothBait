@@ -9,8 +9,8 @@ export interface SpriteProps {
   animation: string
   /** Changes to play the same animation again, for example once per answer. */
   playKey?: string | number
-  /** Width of one frame on screen, in CSS pixels. */
-  size: number
+  /** Width of one frame on screen, in CSS pixels. Without it the sprite fills its container's width. */
+  size?: number
   flip?: boolean
   label: string
 }
@@ -70,7 +70,7 @@ export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label
     return () => clearInterval(timer)
   }, [clipFrames, clipFps, clipLoops, playback.current, still])
 
-  if (!sheet) return <div style={{ width: size, height: size }} aria-hidden="true" />
+  if (!sheet) return <div style={size === undefined ? { width: '100%', aspectRatio: '1' } : { width: size, height: size }} aria-hidden="true" />
   return (
     <div
       role="img"

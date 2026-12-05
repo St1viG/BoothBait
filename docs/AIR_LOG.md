@@ -259,6 +259,12 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** `/scanner` in the player app (`frontend/src/features/scanner/`, decoding with `jsqr`), a button to it on the welcome page, profile, refused scan and failed link, unit tests and `e2e/scanner.e2e.ts` with a canvas for a camera. Branch `feat/qr-scanner`.
 - **Review:** St1viG chose to leave out the mockup's "Enter code manually". Leaving out its Silkscreen font and the places of the button are the agent's choices. Seen in headless Chromium only, not on a phone.
 
+### 2026-12-05, UI-FIGHT, Claude (Sonnet 5.5) in Air
+
+- **Task:** add the team's boss fight design mockup to the player app.
+- **Result:** the fight screen rebuilt after it, the Storm Wizard packed as the WebStorm boss, the cave backdrop and the Silkscreen font added; branch `feat/boss-fight-layout`.
+- **Review:** St1viG chose five hearts for the player's health, no player sprite, and the same screen for every boss. Pull request review is still open.
+
 ### 2026-12-05, TITLE-MENU, Claude (Sonnet 5.5) in Air
 
 - **Task:** put the exported title menu mockup into the player app for mobile phones, in its own git worktree.

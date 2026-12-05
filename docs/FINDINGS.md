@@ -575,6 +575,21 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **The camera needs HTTPS** (or `localhost`). On a phone that opens the dev server by IP address over HTTP the page only says the camera cannot be opened.
 - **The mockup's second font, Silkscreen, was left out:** it styles one hint line, and the app ships two families on purpose (`tests/assets/fonts.test.ts`). The hint uses Pixelify Sans. The page keeps the mockup's own colours, apart from the app's theme.
 
+## UI-FIGHT: the fight screen after the design mockup (2026-12-05)
+
+The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the game does not have. What was done instead:
+
+- **Hearts:** the mockup has 3 lives, the game has 100 health. Five hearts, each a fifth, emptied a pixel column at a time (St1viG chose this).
+- **"Question 3 of 5":** a round has no fixed length, so only "Question 3".
+- **Right and wrong colouring of the answers, and a "Next" button:** the server opens the next question as soon as one is answered, with its timer running, and never says which choice was right. The tapped answer turns gold while it is on its way; how it went is the line at the bottom, where "Next" was.
+- **Answer font:** the mockup uses Pixelify Sans, in which `println!` reads as `printIn!` and `<vec>` as `<veo>`. Answers and code use JetBrains Mono; titles and prompts stay in the pixel font.
+- **Not in the mockup:** the leave and sound buttons sit at the bottom right, the leave warning rises from the bottom, and rivals of a group fight are chips over the top of the boss area. The player's own sprite is gone (St1viG chose this); the player sheets stay in `public/assets/sprites/` but the app no longer loads them.
+- **Silkscreen is shipped after all.** The scanner left it out for one hint line; the fight screen uses it for every small label. The scanner was not changed.
+- **The screen keeps its own colours** (in `battle.css`), not the theme's: they belong to the dark cave.
+- **Art:** the wizard GIF has 24 frames and a sheet takes 16 at most, so every second frame is packed (12 at 6 fps, about the same speed). The packer now lets an animation without art borrow the first 4 idle frames, or a hit would turn the wizard into the placeholder cloud on the phone and on the venue display. On the phone a hit also flashes and shakes the boss in CSS.
+- **Weight:** the WebStorm sheet is now about 1.2 MB and the cave GIF 217 KB. Both are fetched during the join countdown; on weak venue Wi-Fi, measure this.
+- **Gotcha: `npm run e2e` uses the fixed port 5198 and, locally, reuses a server that is already there.** Two worktrees testing at once share one, so a run may test the other branch's code, then fail with `ERR_CONNECTION_REFUSED` when its owner finishes. If another session may be testing, run with your own port.
+
 ## Decisions (2026-12-05, TITLE-MENU)
 
 - **The title menu is the home screen (`/`) for everyone** (St1viG). It replaced the welcome page, and a registered player no longer lands on the profile after a fight: the profile is at `/profile`, behind a button that the menu shows to registered players only (not in the mockup). Saving an email on the prompt after the first fight goes to the profile, which confirms it; "Later" goes to the menu.

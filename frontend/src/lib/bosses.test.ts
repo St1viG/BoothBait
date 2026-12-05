@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bossName, PLAYER_COLORS, playerColor } from './bosses.ts'
+import { bossName, bossTitle } from './bosses.ts'
 
 describe('bossName', () => {
   it('names every boss id of the contract', () => {
@@ -16,10 +16,10 @@ describe('bossName', () => {
   })
 })
 
-describe('playerColor', () => {
-  it('walks through the colours and wraps around, also for a missing fighter', () => {
-    expect(playerColor(0)).toBe(PLAYER_COLORS[0])
-    expect(playerColor(PLAYER_COLORS.length)).toBe(PLAYER_COLORS[0])
-    expect(playerColor(-1)).toBe(PLAYER_COLORS[PLAYER_COLORS.length - 1])
+describe('bossTitle', () => {
+  it('calls the WebStorm boss by its character name, and the others by their product', () => {
+    expect(bossTitle('webstorm')).toBe('Storm Wizard')
+    expect(bossTitle('clion')).toBe('CLion')
+    expect(bossTitle('intellij-idea')).toBe('IntelliJ IDEA')
   })
 })

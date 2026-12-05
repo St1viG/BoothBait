@@ -124,6 +124,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **FE-PERF.** Performance and accessibility audit of the player app; the numbers are in `docs/FINDINGS.md`. (dejooo23)
 - [x] **TEST-MODE.** Play on the dev server without signing up, scanning or waiting: `?test=1`. (St1viG)
 - [x] **SCANNER.** Scan a spot's QR code from inside the player app on a phone; not yet tried on a real one. (St1viG)
+- [x] **UI-FIGHT.** The fight screen after the team's design mockup, with the Storm Wizard art for WebStorm. (St1viG)
 - [x] **TITLE-MENU.** The title menu as the home screen of the phone app. The map behind START is a placeholder. (St1viG)
 
 ## Phase 3: event and demo
