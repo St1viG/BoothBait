@@ -9,7 +9,7 @@ Planned work, split so the three team members, and several Air agents for each o
 - **Contract changes go through C0.** If a task needs a change to `docs/API.md`, `frontend/src/types/` or `backend/internal/model/`, it asks the owner of C0 instead of editing them itself.
 - **Mock, don't wait.** The frontend works against a mock server (F1) until the real backend is ready. The backend tests its logic with unit tests, without the frontend.
 - **Work on `main` only.** Pull with rebase before every push, and keep each commit to one task (`feat(backend): ...`, `feat(frontend): ...`).
-- **Mark progress here.** Put `(in progress, name)` after a task when someone starts it, and check it when it is done. Log agent work in `docs/AIR_LOG.md`.
+- **Mark progress here.** Put `(in progress, name)` after a task when someone starts it, and check it when it is done. Track its files and finished points in `docs/IN_PROGRESS.md`. Log agent work in `docs/AIR_LOG.md`.
 
 ## Tracks
 
@@ -27,14 +27,14 @@ In the task tables, `internal/` paths are under `backend/`, and `src/` and `publ
 
 Do this first, in one sitting. Everything else depends on it.
 
-- [ ] **C0. API contract and shared types** (owner: BE, reviewed by all three)
+- [ ] **C0. API contract and shared types** (owner: BE, reviewed by all three) (in progress, St1viG)
   - Write `docs/API.md`: REST endpoints (register, scan, join, leave, answer, email, admin, display) and WebSocket messages (round forming, round start, question, answer result, health and stacks, round end, flag captured, feed event, game paused or reset).
   - Mirror the types in `backend/internal/model/` and `frontend/src/types/`.
   - Define the question file format in `backend/data/questions/README.md`, with one sample file.
   - Define all admin settings with defaults (join window, cooldown, reset interval, QR refresh, health, damage, crits, escalation, points, passive rate and floor, death penalty) in `backend/internal/model/config.go`.
   - Decide: WebSocket for live updates; storage (proposal: SQLite through `modernc.org/sqlite`, no CGO); how a player token is issued and sent.
   - Touches: `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`, `backend/data/questions/README.md`.
-- [ ] **C1. Dev setup** (owner: BE, can run alongside C0)
+- [ ] **C1. Dev setup** (owner: BE, can run alongside C0) (in progress, St1viG)
   - Replace the sample `main.go` with an HTTP server that serves `/health`.
   - Vite proxy from the frontend to the backend; one command per side, as in `CLAUDE.md`.
   - Touches: `backend/cmd/server/`, `frontend/vite.config.ts`.
@@ -84,8 +84,8 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 | DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
 | DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools | C0 | `src/features/admin/` |
 | DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions | C0 question format | `backend/data/questions/<boss>.json` |
-| DA5 | Boss, player and flag sprites with frame data | none | `art/`, `public/assets/sprites/` |
-| DA6 | Particles, UI elements, fonts, optional sound | none | `public/assets/`, `src/assets/` |
+| DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
+| DA6 | Particles, UI elements, fonts, optional sound (in progress, St1viG) | none | `public/assets/`, `src/assets/` |
 
 DA4 splits into one agent per boss, so five question pools can be written at once. DA5 and DA6 need nothing and can start before C0 is done.
 

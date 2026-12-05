@@ -6,6 +6,8 @@
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, for example `feat(frontend): add boss health bar`.
 - Never add `Co-Authored-By: Claude`, "Generated with Claude Code", or any other AI attribution to commits or pull requests.
+- Check `docs/IN_PROGRESS.md` before editing, and leave files held by someone else's task alone.
+- As soon as a point of a task is done, update its state in `docs/IN_PROGRESS.md`, in the same commit as the work. Do the same when a task starts or finishes.
 
 ## Session notes
 
@@ -13,6 +15,7 @@ Read these before starting work, and update them when you learn something a late
 
 - `docs/FEATURES.md`: what the game does, as a checklist. Keep it current when features are added, changed, dropped or finished.
 - `ROADMAP.md`: planned work and progress.
+- `docs/IN_PROGRESS.md`: tasks being worked on, their owners, files and finished points.
 - `docs/HANDOFF.md`: comments for the next session, such as where work stopped and what comes next.
 - `docs/FINDINGS.md`: discoveries, gotchas and decisions, with the reason for each.
 - `docs/NOTES.md`: anything else worth keeping.

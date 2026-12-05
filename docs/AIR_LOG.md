@@ -22,3 +22,9 @@ For each entry, write:
 - **Task:** review the docs again after a teammate's changes, fix the mismatches, and write down the team's answers on refused scans, leaving a fight, pause, prizes and round escalation.
 - **Result:** updated `docs/features/`, `docs/FEATURES.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` on `main`.
 - **Review:** the team answered each open scenario; the remaining open questions are listed in the feature files.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** track which files are being worked on, claim C0, C1, DA5 and DA6, and make updating that state a rule.
+- **Result:** added `docs/IN_PROGRESS.md`, added the rule to `CLAUDE.md` and marked the four tasks in `ROADMAP.md` on `main`.
+- **Review:** not reviewed yet.
