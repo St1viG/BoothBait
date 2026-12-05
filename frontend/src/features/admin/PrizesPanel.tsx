@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import type { Prize } from '../../types'
 import { formatDuration } from './format.ts'
@@ -10,6 +11,11 @@ import { useConfigEditor } from './useConfigEditor.ts'
 export function PrizesPanel(props: PanelProps) {
   const editor = useConfigEditor(props)
   const standings = useLoad(() => props.api.getPrizes(), props.onUnauthorized, 30_000)
+  const { reload } = standings
+  // A saved change of prizes shows at once, not with the next refresh.
+  useEffect(() => {
+    if (editor.saved) reload()
+  }, [editor.saved, reload])
   const { draft } = editor
   if (!draft) return <Panel heading="Prizes">{editor.loadError ?? 'Loading…'}</Panel>
 
