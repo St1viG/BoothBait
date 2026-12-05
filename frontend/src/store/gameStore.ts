@@ -1,0 +1,197 @@
+import { ApiError, isApiError } from '../api/errors.ts'
+import type { Backend, LiveConnection, LiveStatus } from '../api/types.ts'
+import type { AnswerResult, ScanResult } from '../types/index.ts'
+import { type KeyValueStorage, loadPersisted, savePersisted } from './persist.ts'
+import { type Action, type Connection, type GameState, initialState, reduce } from './state.ts'
+
+export interface GameActions {
+  /** Sends a scanned code to the server and keeps the answer in `state.scan`. */
+  scan(code: string): Promise<ScanResult>
+  /** Registers with the code of the last scan, which must have been the booth's. */
+  register(username: string): Promise<void>
+  /** Answers the open question. Null if there is none or its time was up. */
+  answer(choice: number): Promise<AnswerResult | null>
+  leave(): Promise<void>
+  submitEmail(email: string, consent: boolean): Promise<void>
+  /** The player has seen the fight result. */
+  acknowledgeResult(): void
+  dismissScan(): void
+  /** Asks the server for a fresh snapshot. */
+  refresh(): Promise<void>
+  /** Call when the page becomes visible or the network returns: checks the connection. */
+  wake(): void
+  signOut(): void
+}
+
+export interface GameStore {
+  getState(): GameState
+  subscribe(listener: () => void): () => void
+  actions: GameActions
+  /** Connects, if the phone has a token. Safe to call again after `stop`. */
+  start(): void
+  /** Closes the connection. The state stays. */
+  stop(): void
+  /** The server's clock now, in Unix milliseconds. */
+  serverNow(): number
+}
+
+export interface GameStoreOptions {
+  /** Gets the backend. It is handed the function that reads the player's token. */
+  backend: (getToken: () => string | null) => Backend
+  storage: KeyValueStorage
+  /** The device clock; tests replace it. */
+  now?: () => number
+}
+
+const connectionOf: Record<LiveStatus, Connection> = {
+  connecting: 'connecting',
+  open: 'open',
+  reconnecting: 'reconnecting',
+  closed: 'closed',
+}
+
+export function createGameStore(options: GameStoreOptions): GameStore {
+  const { storage, now = Date.now } = options
+  let state = initialState(loadPersisted(storage))
+  const listeners = new Set<() => void>()
+  const backend = options.backend(() => state.token)
+  const { api, live } = backend
+  let connection: LiveConnection | null = null
+  let started = false
+
+  function dispatch(action: Action) {
+    const before = state
+    state = reduce(state, action)
+    if (state === before) return
+    savePersisted(storage, before, state)
+    for (const listener of [...listeners]) listener()
+  }
+
+  function disconnect() {
+    connection?.close()
+    connection = null
+  }
+
+  function connect() {
+    disconnect()
+    const token = state.token
+    if (!token) return
+    connection = live.connect(
+      { type: 'hello', role: 'player', token },
+      {
+        onMessage(message) {
+          dispatch({ type: 'message', message, receivedAt: now() })
+          // A fight that ends also moves the score, rank and cooldowns; the server's word on them is better than ours.
+          if (message.type === 'fight.result' || message.type === 'game.reset') void refresh()
+        },
+        onStatus: (status) => dispatch({ type: 'connection', connection: connectionOf[status] }),
+        onRejected: () => signOut(),
+      },
+    )
+  }
+
+  async function refresh() {
+    if (!state.token) return
+    dispatch({ type: 'loading' })
+    try {
+      const snapshot = await api.me()
+      dispatch({ type: 'snapshot', snapshot, receivedAt: now() })
+    } catch (error) {
+      if (isApiError(error, 'unauthorized')) signOut()
+      else dispatch({ type: 'offline' })
+    }
+  }
+
+  function signOut() {
+    disconnect()
+    dispatch({ type: 'signedOut' })
+  }
+
+  async function scan(code: string): Promise<ScanResult> {
+    let result: ScanResult
+    try {
+      result = await api.scan({ code })
+    } catch (error) {
+      if (!isApiError(error, 'unauthorized') || !state.token) throw error
+      // The server does not know this token any more: scan as a new player instead.
+      signOut()
+      result = await api.scan({ code })
+    }
+    dispatch({ type: 'scanned', code, result, receivedAt: now() })
+    return result
+  }
+
+  async function register(username: string) {
+    const code = state.scan?.code
+    if (!code) throw new ApiError('invalid_code', 'Scan the booth code first.', 400)
+    const response = await api.register({ username, code })
+    dispatch({ type: 'registered', response, code, receivedAt: now() })
+    connect()
+  }
+
+  async function answer(choice: number): Promise<AnswerResult | null> {
+    const { round, question } = state
+    if (!round || !question) return null
+    try {
+      const result = await api.answer(round.id, { seq: question.seq, choice })
+      dispatch({ type: 'answered', result })
+      return result
+    } catch (error) {
+      // Too late: the miss reaches the app as a message of its own.
+      if (isApiError(error, 'question_closed')) return null
+      if (isApiError(error, 'not_in_round') || isApiError(error, 'round_not_found')) {
+        void refresh()
+        return null
+      }
+      throw error
+    }
+  }
+
+  async function leave() {
+    const round = state.round
+    if (!round) return
+    const result = await api.leave(round.id)
+    dispatch({ type: 'fightEnded', result })
+  }
+
+  async function submitEmail(email: string, consent: boolean) {
+    const profile = await api.setEmail({ email: email.trim(), consent })
+    dispatch({ type: 'profile', profile })
+  }
+
+  return {
+    getState: () => state,
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => void listeners.delete(listener)
+    },
+    actions: {
+      scan,
+      register,
+      answer,
+      leave,
+      submitEmail,
+      acknowledgeResult: () => dispatch({ type: 'acknowledge' }),
+      dismissScan: () => dispatch({ type: 'dismissScan' }),
+      refresh,
+      wake() {
+        connection?.wake()
+        if (state.token && state.connection !== 'open') void refresh()
+      },
+      signOut,
+    },
+    start() {
+      if (started) return
+      started = true
+      if (state.token) {
+        connect()
+        void refresh()
+      }
+    },
+    stop() {
+      started = false
+      disconnect()
+    },
+    serverNow: () => now() + state.clockOffsetMs,
+  }
+}

@@ -128,3 +128,19 @@ These replace the 1 minute round above.
 - **Run the backend tests with `go test -count=1 ./...`.** Some model tests read `docs/API.md` and the generated TypeScript file, which are outside the Go module, so Go's test cache keeps reporting a pass after they change.
 - **Encode the model types with `encoding/json/v2`.** Version 1 sends a nil slice as `null`, which the TypeScript types do not allow.
 - **Preset `AnswerRequest.Choice` to -1 before decoding.** A missing field would otherwise be read as the first choice.
+
+## Decisions (2026-12-05, FE1: player app client and store)
+
+- **The app talks to a `Backend` (`api` and `live`), and the mock implements the same interface as the real client.** Screens never know which one they use, so switching to the real server in I1 changes no screen. `?mock=1` turns the mock on and keeps the choice; see `frontend/src/api/mock/README.md`.
+- **The store is a plain external store (`useSyncExternalStore`) with a pure reducer in `src/store/state.ts`.** No state library is needed for one player's state, and a pure reducer is easy to test against every message in `docs/API.md`.
+- **The screen is chosen from the state, not from the URL.** The URL only matters for entering through `/scan?code=...`; what the player sees afterwards follows the round, result and scan in the store, so a reload or a reconnect always lands on the right screen.
+- **Countdowns use the server's clock.** The store estimates the offset from every message and keeps the largest of the last 8 samples, because a delayed message can only make the offset look smaller.
+- **A fight result is shown until the player has seen it, and the id of the last seen one is kept in local storage.** A snapshot carries `lastResult` every time, so without that memory a reload would show the same result again. A result also reaches the app twice (HTTP and WebSocket) and is ignored after it was seen.
+- **Local storage holds only the token, the last seen result id and a hint of the running fight.** None is trusted: the hint only chooses what to draw until the first snapshot.
+- **The WebSocket reconnects by itself with a growing delay, and replaces a connection after 25 s of silence or when a woken phone has heard nothing for 12 s.** Phones that sleep leave sockets that look open; `close` code 4401 drops the token and 4400 is not retried.
+
+## Gotchas (2026-12-05, FE1)
+
+- **The booth code may expire while a new player types a username.** The server accepts the current and previous code, so with `qrRefreshMs` 10 s the form has about 10 to 20 s. The app shows "scan again" on `code_expired`. If it happens in practice, the booth code should be fixed (open question in `docs/API.md`) or registration should accept older codes; ask St1viG (C0).
+- **Tests of anything with the mock need `vi.advanceTimersByTimeAsync(1)`, not `0`.** A message scheduled with zero delay by a handler that ran at zero delay needs one more tick.
+

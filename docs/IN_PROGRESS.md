@@ -35,7 +35,7 @@ Why this split:
 | C1. Dev setup | St1viG | done | `backend/cmd/server/`, `frontend/vite.config.ts`, `frontend/vite.config.test.ts`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/tsconfig.node.json`, `.github/workflows/ci.yml` |
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
-| FE1. API client, WebSocket client, mock server, store | dejooo23 | in progress | `frontend/src/api/`, `frontend/src/store/` |
+| FE1. API client, WebSocket client, mock server, store | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/` |
 | FE2. App shell and routing | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
 
 ## Points
@@ -78,11 +78,11 @@ Sound is optional and was skipped; see `docs/FINDINGS.md`.
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] REST client for every endpoint in `docs/API.md`, with typed errors
-- [ ] WebSocket client: hello, reconnect, silence check, close codes
-- [ ] Mock server with fake rounds behind the same interface
-- [ ] Game store: server messages applied to state, clock offset, token and running fight in local storage
-- [ ] Tests
+- [x] REST client for every endpoint in `docs/API.md`, with typed errors
+- [x] WebSocket client: hello, reconnect, silence check, close codes
+- [x] Mock server with fake rounds behind the same interface
+- [x] Game store: server messages applied to state, clock offset, token and running fight in local storage
+- [x] Tests
 
 ### FE2
 

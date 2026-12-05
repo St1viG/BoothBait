@@ -56,3 +56,10 @@ For each entry, write:
 - **Task:** implement C0 (API contract and shared types) in a new git worktree, asking the questions needed, with tests, and open a pull request.
 - **Result:** `docs/API.md`, the `backend/internal/model/` package (settings, question file format, wire types, saved state), TypeScript types generated from it and checked by tests, and a sample question file, on branch `feat/c0-api-contract` in worktree `.claude/worktrees/c0-contract`. One planning sub-agent reviewed the design.
 - **Review:** the team decided on a cutoff before a time of peace or the game end, cancelling running fights, two resets, a shared admin password, stacks resetting on wrong or missed answers, one fight at a time and own-pace questions, and approved the plan. The pull request is not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement FE1 (API client, WebSocket client, mock server and store for the player app), with tests, in its own git worktree so another agent can work in the main checkout at the same time.
+- **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
+- **Review:** not reviewed yet.
+
