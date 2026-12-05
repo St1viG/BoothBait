@@ -18,17 +18,18 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 - [ ] Bosses with their own health
 - [ ] Rounds with no time limit, lasting until a boss is killed or every player is dead or gone
-- [ ] Questions get harder and deal more damage to both sides the longer a round runs
+- [ ] Questions get harder and deal more damage to both sides the longer a round runs (in progress): quiz engine ready, not yet used by a round
 - [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins
-- [ ] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop
+- [ ] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop (in progress): quiz engine ready, not yet used by a round
 - [ ] Large question pool per boss
-- [ ] Server-side answer checking
+- [ ] Server-side answer checking (in progress): quiz engine ready, not yet used by a round
+- [ ] After answering, a player learns whether they were right, never which choice was (in progress): quiz engine ready, not yet used by a round
 - [ ] Correct answers damage the boss
 - [ ] Answer chains build stacks that cause critical hits
 - [ ] Wrong and missed answers cost the player health, not points
 - [ ] Death, which takes the player out of the round and costs points (the score can go below zero)
-- [ ] Same questions in the same order for every player in a round
-- [ ] Each player moves through the questions at their own pace
+- [ ] Same questions in the same order for every player in a round (in progress): quiz engine ready, not yet used by a round
+- [ ] Each player moves through the questions at their own pace (in progress): quiz engine ready, not yet used by a round
 - [ ] A wrong or missed answer resets the stacks
 - [ ] One fight at a time per player
 - [ ] No new fights in the last minutes before a scheduled time of peace or game end

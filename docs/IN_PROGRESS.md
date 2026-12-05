@@ -37,7 +37,7 @@ Why this split:
 | DA6. Particles, UI, fonts, sound | St1viG | done | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 | FE1. API client, WebSocket client, mock server, store | dejooo23 | in progress | `frontend/src/api/`, `frontend/src/store/` |
 | FE2. App shell and routing | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/index.css`, `frontend/src/pages/` |
-| BE4. Quiz engine | St1viG | in progress | `backend/internal/quiz/` |
+| BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 
 ## Points
 
@@ -95,7 +95,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Question pools loaded from files and replaceable while the server runs
-- [ ] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
-- [ ] Each fighter at their own pace, with a timeout per question
-- [ ] Answers checked on the server
+- [x] Question pools loaded from files and replaceable while the server runs
+- [x] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
+- [x] Each fighter at their own pace, with a timeout per question
+- [x] Answers checked on the server
