@@ -142,5 +142,5 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] PyCharm (`pycharm`)
 - [x] IntelliJ IDEA (`intellij-idea`)
 - [x] WebStorm (`webstorm`)
-- [ ] Every pool reviewed
+- [x] Every pool reviewed, and checked with a Node script that mirrors `QuestionPool.Validate`
 - [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
