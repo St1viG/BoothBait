@@ -48,7 +48,7 @@ Why this split:
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
-| E1. Hosting and backups (files only, no backend code) | dejooo23 | in progress | `deploy/`, `docs/DEPLOY.md` |
+| E1. Hosting and backups (files only, no backend code) | dejooo23 | done | `deploy/`, `docs/DEPLOY.md` |
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | done | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
@@ -190,11 +190,11 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 
 Files only: Caddy, Docker, backup and smoke scripts, and the guide. The Go server is not touched; `docs/DEPLOY.md` lists what it must honour once BE1 and BE2 land.
 
-- [ ] Caddyfile: automatic HTTPS, frontend with SPA fallback, `/api/` (WebSocket included) and `/health` to the backend
-- [ ] `docker-compose.yml` and Dockerfiles: caddy, backend (no CGO), one-shot frontend build, data volume
-- [ ] `backup.sh` (SQLite copy every N minutes, keep K) and `smoke.sh`
-- [ ] `docs/DEPLOY.md`: VPS, tunnel for phone tests, booth QR code, event day checklist, list for St1viG
-- [ ] Validated as far as possible without a server
+- [x] Caddyfile: automatic HTTPS, frontend with SPA fallback, `/api/` (WebSocket included) and `/health` to the backend
+- [x] `docker-compose.yml` and Dockerfiles: caddy, backend (no CGO), one-shot frontend build, data volume
+- [x] `backup.sh` (SQLite copy every N minutes, keep K) and `smoke.sh`
+- [x] `docs/DEPLOY.md`: VPS, tunnel for phone tests, booth QR code, event day checklist, list for St1viG
+- [x] Validated as far as possible without a server (compose config and script logic only; see `docs/DEPLOY.md`, "Checked and not checked")
 
 ### BE5
 

@@ -95,6 +95,14 @@ For each entry, write:
 - **Result:** `game.Ledger` in `backend/internal/game/` (flags, passive points, fight settlement, cooldowns) with tests, on branch `feat/be7-flags-scoring` in worktree `.claude/worktrees/be7-scoring`.
 - **Review:** St1viG chose BE7 and decided that leaving during the join window costs nothing. The pull request is not reviewed yet.
 
+<<<<<<< Updated upstream
 - **Task:** prepare roadmap task I4 (restart and reconnect) on the player-app side with the mock: a switchable restart in the mock, a check that the store and screens recover in each case, tests with fake timers, and a test plan for real phones.
 - **Result:** `bbMock.restart()` and `bbMock.goOffline()` in the mock, 36 new tests, one fix in the store (first snapshot of a connection wins, clock samples reset on a clock jump), and the plan in `docs/FINDINGS.md`. Worked in its own worktree (`.claude/worktrees/i4`) because another agent was changing `frontend/package.json` in the main checkout.
 - **Review:** not reviewed yet. The agent chose `cancelReason: null` for a cancelled restart, since the contract has no reason for it, and sends the cancelled result by the snapshot only.
+=======
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** E1, hosting and backups as files only: a Caddyfile, compose file, Dockerfiles, backup and smoke scripts in `deploy/`, and `docs/DEPLOY.md`. No backend code.
+- **Result:** the files above. Checked: `docker compose config`, shell syntax, `backup.sh` against a stand-in `sqlite3`, `smoke.sh` against a local fake server. Not checked: image builds, `caddy validate`, `shellcheck`, the real `sqlite3` (no Docker engine running, and the sandbox refused to run downloaded binaries).
+- **Review:** not reviewed yet.
+>>>>>>> Stashed changes

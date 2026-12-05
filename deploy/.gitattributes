@@ -1,0 +1,2 @@
+# Keep LF: these run on Linux (a CRLF in a script or Dockerfile breaks the build).
+* text=auto eol=lf

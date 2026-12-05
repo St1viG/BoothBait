@@ -106,7 +106,7 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 
 ## Phase 3: event and demo
 
-- [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state. (in progress, dejooo23)
+- [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state. Files are in `deploy/` and `docs/DEPLOY.md`; nothing is deployed or built yet. (dejooo23)
 - [ ] **E2. Venue setup**: tablets paired to POIs, booth code printed, display cast.
 - [ ] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. (in progress, dejooo23)
 

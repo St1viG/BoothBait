@@ -183,6 +183,7 @@ These replace the 1 minute round above.
 - **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
 - **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.
 
+<<<<<<< Updated upstream
 ## Decisions (2026-12-05, I4: restart and reconnect, player app)
 
 Written against the mock (`bbMock.restart()`, `bbMock.goOffline()`, tests in `frontend/src/store/gameStore.restart.test.ts`); the real backend is still to be tried (test plan below).
@@ -216,3 +217,14 @@ To run once the real backend and I1 exist. Two or more phones on the venue wifi,
 10. **Reload.** Reload the page (pull to refresh) in a running fight: it must come back into the same fight, with the open question, in under 2 s.
 
 What to write down for each: what the phone showed, how long until it settled, any error text, and the server log lines around it.
+=======
+## Decisions (2026-12-05, E1, hosting and backups)
+
+- **Caddy serves the frontend, the Go server only the API.** Static files come from a volume that a one-shot container fills, so the backend image needs no Node and a frontend change is a rebuild of one small job. The Go server then never needs a static file handler.
+- **A fourth compose service, `backup`, behind a profile.** The task named three services, but something has to run `backup.sh` every few minutes. The profile keeps the stack startable without it; `.env.example` sets `COMPOSE_PROFILES=backup` so nobody forgets it.
+- **Backups use sqlite3's online `.backup` and an integrity check before a copy is kept.** A plain `cp` of a WAL database can be torn, and a failed copy must not push a good one out of the last K. The backup runs as the same user (10001) as the backend, so it never creates a `-shm` file the backend cannot open.
+- **Question pools live in the data volume, seeded from the image without overwriting.** The admin panel replaces pools, so they cannot sit in the image; the entrypoint adds only the pools that are missing, and skips names that start with `_`.
+- **Behind a tunnel Caddy serves plain HTTP (`DOMAIN=:80`).** The tunnel does the HTTPS, and a certificate cannot be ordered for a tunnel's name.
+- **Rate limits per IP do not work at the venue.** Many phones share one Wi-Fi address, and behind a tunnel the server sees one address for everybody. BE1 and BE11 should limit per token or username as well; see "What the backend has to honour" in `docs/DEPLOY.md`.
+- **A tunnel's address is the QR codes' address.** `PUBLIC_URL` goes into every code, so a quick tunnel (new address on each start) cannot be used for printed codes. Fix `PUBLIC_URL` before printing the booth's code.
+>>>>>>> Stashed changes
