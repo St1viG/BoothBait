@@ -1,0 +1,44 @@
+{
+  "image": "sheet.png",
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "columns": 4,
+  "rows": 5,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "placeholder": true
+    },
+    "attack": {
+      "row": 1,
+      "frames": 4,
+      "fps": 10,
+      "loop": false,
+      "placeholder": true
+    },
+    "hurt": {
+      "row": 2,
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "placeholder": true
+    },
+    "death": {
+      "row": 3,
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "placeholder": true
+    },
+    "victory": {
+      "row": 4,
+      "frames": 4,
+      "fps": 8,
+      "loop": true,
+      "placeholder": true
+    }
+  }
+}

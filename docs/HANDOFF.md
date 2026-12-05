@@ -65,6 +65,13 @@
 - For FE3 to FE7 and DA1 to DA3: import from `src/components/ui/index.ts` and `src/components/particles/index.ts`, and wrap screens in the `bb-root` class. Put `<ParticleCanvas ref={...} />` inside a positioned element and call `burst('hit')` on the ref.
 - `package.json` and its lockfile were copied from C1's pull request (#1) to share its Vitest setup. C1 and DA6 both append to the session notes, so whichever merges second has to keep both sets of entries.
 
+## 2026-12-05 (DA5, sprites)
+
+- Branch `feat/da5-sprites` adds a sprite packer in `art/`, placeholder sheets for five bosses, five player colors and the flag, tests and a `Sprites` workflow. `art/README.md` explains how to add art and how to read `sheet.json`.
+- Next for DA5: St1viG puts the generated frames in `art/frames/<name>/`, runs `npm run build` and `npm test` in `art/`, and checks off the real art points in `docs/IN_PROGRESS.md`. DA5 stays unchecked in `ROADMAP.md` until then.
+- For C0: sprite paths use the boss ids `clion`, `rustrover`, `pycharm`, `intellij` and `webstorm`, and the player colors `red`, `blue`, `green`, `yellow` and `purple`.
+- For FE5, DA1 and DA2: load `/assets/sprites/<sprite>/sheet.json` and read rows and frame counts from it, because they change when real art arrives.
+
 ## 2026-12-05 (C0, API contract)
 
 - C0 is written on branch `feat/c0-api-contract`, which goes into `main` through a pull request. It stays unchecked until all three have reviewed it.

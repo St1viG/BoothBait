@@ -94,6 +94,16 @@ These replace the 1 minute round above.
 - **`npm run build` does not bundle the kit until a game screen imports it.** `frontend/tests/kit-build.test.ts` builds the preview page, `kit.html`, so a broken kit still fails `npm test`.
 - **Tests that need Node, such as the asset checks, go in `frontend/tests/`.** `tsconfig.test.json` gives them Node types; `tsconfig.app.json` leaves test files out, so Node globals do not leak into app code.
 
+## Decisions (2026-12-05, sprites)
+
+- **Sprite sheets are built from one PNG per frame in `art/frames/`.** That is how the generated art arrives, and the build writes the frame data, so nobody keeps it by hand.
+- **An animation without frames gets a placeholder drawn in code.** The other tracks can build against complete sheets now, and the art can arrive piece by piece.
+- **Frame sizes are fixed per kind (boss 256, player 192, flag 128 pixels) and larger art is shrunk.** Image generators produce large pictures, a row of 1024 pixel frames is wider than the 4096 pixels phones can be relied on to load, and fixed sizes keep layouts stable.
+- **A boss is a creature for its product combined with a logo tile with the product initials.** The team may use JetBrains branding.
+- **Players are one hero in five colors.** A round has at most 5 players, so the live view can tell them apart. Each color needs its own art, because recoloring arbitrary pictures also recolors skin and props.
+- **Committed sheets are compared by pixels, not bytes.** Another zlib version can compress the same picture differently.
+- **The sprite tests have their own workflow, `.github/workflows/art.yml`.** `ci.yml` belongs to C1, and separate files let both land without a conflict.
+
 ## Decisions (2026-12-05, cutoff, cancelled fights, resets, admin and pacing)
 
 - **Nobody starts or joins a fight in the last minutes before a scheduled time of peace or game end (3 minutes by default).** A player should not begin a fight that closing time is about to cut off. The 2 hour flag reset has no cutoff.

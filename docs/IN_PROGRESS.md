@@ -56,9 +56,12 @@ Why this split:
 
 ### DA5
 
-- [ ] Boss sprites with frame data
-- [ ] Player sprites with frame data
-- [ ] Flag sprites with frame data
+- [x] Frame data format and a packer for single frame PNGs
+- [x] Placeholder boss, player and flag sheets with frame data
+- [x] Workflow that runs the sprite tests
+- [ ] Real boss art packed
+- [ ] Real player art packed
+- [ ] Real flag art packed
 
 ### DA6
 
