@@ -14,9 +14,19 @@ import {
 } from '../../store/index.ts'
 import './battle.css'
 import { answerFeedback, LEAVE_WARNING } from './feedback.ts'
-import { QuestionCard } from './QuestionCard.tsx'
+import { warmAfterBattle } from './preload.ts'
+import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
 import { Sprite } from './Sprite.tsx'
 import { bossSheetUrl, playerSheetUrl } from './sprites.ts'
+
+/**
+ * The question with its running timer. The clock ticks here and nowhere else: if the whole
+ * screen followed it, the bars, sprites and rivals would be redrawn ten times a second for nothing.
+ */
+function LiveQuestionCard(props: Omit<QuestionCardProps, 'now'>) {
+  const now = useServerNow(100)
+  return <QuestionCard {...props} now={now} />
+}
 
 /**
  * The fight: both health bars, the open question and the answer buttons. Every
@@ -28,7 +38,6 @@ export function BattleScreen() {
   const me = useGame(selectMyFighter)
   const question = useGame((state) => state.question)
   const lastAnswer = useGame((state) => state.lastAnswer)
-  const now = useServerNow(100)
   const short = useMediaQuery(SHORT_SCREEN)
   const particles = useRef<ParticleCanvasHandle>(null)
   const played = useRef<string | null>(null)
@@ -37,6 +46,9 @@ export function BattleScreen() {
   const [confirmLeave, setConfirmLeave] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [leaving, setLeaving] = useState(false)
+
+  // The result and the profile come next: fetch them now, while the fight is on.
+  useEffect(() => warmAfterBattle(), [])
 
   // One burst per answer, whichever route it arrived by.
   const answerKey = lastAnswer ? `${lastAnswer.roundId}:${lastAnswer.seq}` : null
@@ -118,15 +130,18 @@ export function BattleScreen() {
         )}
       </div>
 
-      {question ? (
-        <QuestionCard question={question} now={now} chosen={tapped} onChoose={(index) => void choose(index)} />
-      ) : (
-        <Panel>
-          <p className="app__lead" role="status">
-            Next question…
-          </p>
-        </Panel>
-      )}
+      {/* Polite, so a screen reader reads each new question out: nothing else says that one has arrived. */}
+      <div className="battle__slot" aria-live="polite">
+        {question ? (
+          <LiveQuestionCard question={question} chosen={tapped} onChoose={(index) => void choose(index)} />
+        ) : (
+          <Panel>
+            <p className="app__lead" aria-hidden="true">
+              Next question…
+            </p>
+          </Panel>
+        )}
+      </div>
 
       {error && (
         <p className="app__error" role="alert">

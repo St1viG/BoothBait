@@ -74,6 +74,15 @@ describe('BattleScreen', () => {
     expect(renderWithState(<BattleScreen />, readyState({ round: round() }))).toContain('Next question')
   })
 
+  it('announces each new question, and keeps their place between questions so the buttons below do not jump', () => {
+    const open = renderWithState(<BattleScreen />, fighting)
+    const between = renderWithState(<BattleScreen />, readyState({ round: round() }))
+    // The same container holds the question and the filler, so the page below it does not move.
+    for (const html of [open, between]) expect(html).toContain('class="battle__slot" aria-live="polite"')
+    // The filler is not read out: only the question that follows is.
+    expect(between).toContain('aria-hidden="true">Next question')
+  })
+
   it('shows the stacks and how the last answer went', () => {
     const state = readyState({
       round: round({ fighters: [fighter({ stacks: 3 })] }),
