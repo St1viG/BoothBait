@@ -2,10 +2,10 @@
 
 Planned work, split so the three team members, and several Air agents for each of them, can work at the same time. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
-## Where things stand (2026-12-05, `main` at `63af1ab`)
+## Where things stand (2026-12-05, `main` at `3f0c82c`)
 
-- **Done:** C1; BE1, BE4, BE5, BE7; FE1 to FE7; DA1 to DA4 and DA6; E3.
-- **In pull requests:** BE6 (#18, St1viG), I2-DA (#17) and I3-DA (#14, both Mihailo Mitrovic).
+- **Done:** C1; BE1, BE4, BE5, BE7; FE1 to FE7; DA1 to DA4 and DA6; I3-DA; E3.
+- **In pull requests:** BE6 (#18, St1viG) and I2-DA (#17, Mihailo Mitrovic).
 - **In progress:** C0 (waits for review), BE3 and DA5 (St1viG).
 - **Ready to start, unclaimed:** BE2 and BE8 to BE12. The tasks they need are done.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for BE3, BE6, BE8, BE9, the unowned work listed under the BE tasks and an HTTPS address for the phones.
@@ -84,13 +84,13 @@ No task owns these yet:
 
 | ID | Task | Needs | Touches |
 |---|---|---|---|
-| FE1 | API and WebSocket client, mock server with fake rounds, token and running fight kept in local storage for reconnects (done) | C0 | `src/api/`, `src/store/` |
-| FE2 | App shell and routing, opening the app from a scanned QR link (done) | C0 | `src/App.tsx`, `src/pages/` |
-| FE3 | Booth registration: username, then straight into the first fight (done) | FE1 | `src/features/register/` |
-| FE4 | Scan results: join and countdown, "round in progress, wait", "go to our booth", cooldown countdown, "this flag is yours", "game paused" (done) | FE1 | `src/features/scan/` |
-| FE5 | Battle screen: question, answer buttons, question timer, both health bars, stacks and crits, leave button with a warning that it costs points (done) | FE1 | `src/features/battle/` |
-| FE6 | Round result: won and captured, won but slower than the holder, died, left, someone else won (0 points) (done) | FE1 | `src/features/result/` |
-| FE7 | Email and consent after the first fight; player profile with score and held flags (done) | FE1 | `src/features/profile/` |
+| FE1 | [x] API and WebSocket client, mock server with fake rounds, token and running fight kept in local storage for reconnects | C0 | `src/api/`, `src/store/` |
+| FE2 | [x] App shell and routing, opening the app from a scanned QR link | C0 | `src/App.tsx`, `src/pages/` |
+| FE3 | [x] Booth registration: username, then straight into the first fight | FE1 | `src/features/register/` |
+| FE4 | [x] Scan results: join and countdown, "round in progress, wait", "go to our booth", cooldown countdown, "this flag is yours", "game paused" | FE1 | `src/features/scan/` |
+| FE5 | [x] Battle screen: question, answer buttons, question timer, both health bars, stacks and crits, leave button with a warning that it costs points | FE1 | `src/features/battle/` |
+| FE6 | [x] Round result: won and captured, won but slower than the holder, died, left, someone else won (0 points) | FE1 | `src/features/result/` |
+| FE7 | [x] Email and consent after the first fight; player profile with score and held flags | FE1 | `src/features/profile/` |
 
 FE3 to FE7 only need FE1's mock, so they run at the same time.
 
@@ -115,8 +115,8 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 
 - [ ] **I1. Full round end to end** (all): booth registration, scan at a POI, solo and group fights, capture, cooldown, on real phones.
 - [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (in progress, Mihailo Mitrovic: I2-DA, the admin side before BE8 and BE11)
-- [ ] **I3. Display end to end** (DA): feed, leaderboard and live fight on a big screen during real fights. (in progress, Mihailo Mitrovic: the part without the backend)
-- [ ] **I4. Restart and reconnect** (BE, FE): restart the server mid-game, drop a phone's connection mid-fight.
+- [ ] **I3. Display end to end** (DA): feed, leaderboard and live fight on a big screen during real fights. (I3-DA, the part without the backend, is done; the rest waits for BE1, BE6 and BE12)
+- [ ] **I4. Restart and reconnect** (BE, FE): restart the server mid-game, drop a phone's connection mid-fight. (The player-app side is done against the mock, dejooo23; the real server and real phones are still to try.)
 - [ ] **I5. Balance** (all): health, damage, escalation and points, so a round takes about a minute and a fast player can still beat a holder.
 - [ ] **I6. Load** (BE): many phones and five full rounds at once.
 
@@ -131,7 +131,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 
 ## Phase 3: event and demo
 
-- [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state. The files are done (`deploy/`, `docs/DEPLOY.md`); the stack has never been built or deployed. (dejooo23)
+- [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state. Files are in `deploy/` and `docs/DEPLOY.md`; nothing is deployed yet, so this stays open. (dejooo23)
 - [ ] **E2. Venue setup**: tablets paired to POIs, booth code printed, display cast.
 - [x] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. Script, slides, numbers and Q&A are in `docs/DEMO.md`; it was written before BE1 was merged, so re-measure the numbers and recheck the known gaps before presenting.
 

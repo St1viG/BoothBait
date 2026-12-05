@@ -1,4 +1,7 @@
-/* A ranking read from across the hall: big rows, the top three in colour. */
+/*
+ * A ranking read from across the hall: big rows, the top three in colour.
+ * Numbers use the body font: in Pixelify Sans a 2 looks like an 8 and a 5 like an S.
+ */
 .bb-leaderboard {
   list-style: none;
   margin: 0;
@@ -32,7 +35,9 @@
 
 .bb-leaderboard__rank {
   min-width: 2ch;
-  font-family: var(--bb-font-display);
+  font-family: var(--bb-font-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
@@ -51,7 +56,8 @@
 }
 
 .bb-leaderboard__score {
-  font-family: var(--bb-font-display);
+  font-family: var(--bb-font-body);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 

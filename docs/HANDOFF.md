@@ -221,3 +221,9 @@
 - `src/lib/contrast.test.ts` reads `src/assets/ui/theme.css`: whoever restyles the theme (St1viG, DA6) will see it fail when a text, fill or on-fill pair drops under WCAG AA. The border colour (2.5:1 on a panel) is the one known miss; see the list for St1viG in `FINDINGS.md`.
 - Not done: a real phone and a real screen reader (I1), long-lived cache headers for the hashed files in `deploy/Caddyfile`, a font subset, one `h1` per screen.
 - On Windows, `npm ci` fails with `EPERM` while a `vite preview` of the same folder is running, and `taskkill /IM chrome.exe` closes the user's own browser; `docs/perf/README.md` says how to stop only the processes that were started.
+
+## 2026-12-05 (I3-DA, display on a big screen)
+
+- Branch `feat/i3-display`: the display now fits any landscape or portrait screen without scrolling, and runs as a kiosk (awake, cursor hidden, full screen on a click). Look at it with `npm run dev` and `/display?mock=1`.
+- The rest of I3 waits for BE1 (#12), BE6 and BE12; the steps are in `docs/NOTES.md` ("I3: venue display test plan").
+- For St1viG: see the I3-DA gotchas in `docs/FINDINGS.md` about the kit's health bar font and BE1's hub.

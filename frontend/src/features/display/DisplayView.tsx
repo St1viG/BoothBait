@@ -3,6 +3,7 @@ import type { UnixMs } from '../../types'
 import { Leaderboard } from '../leaderboard/index.ts'
 import { VenueMap } from '../map/index.ts'
 import { type DisplayState, leadingQuestion, pickFeaturedRound } from './displayState.ts'
+import { spriteScale } from './fight.ts'
 import { FeedList } from './FeedList.tsx'
 import { LiveFight } from './LiveFight.tsx'
 import { StatusBar } from './StatusBar.tsx'
@@ -12,17 +13,23 @@ export interface DisplayViewProps {
   state: DisplayState
   serverNow: UnixMs
   offline?: boolean
+  /** Hides the cursor. */
+  idle?: boolean
+  /** Width of the screen, to size the boss sprite. */
+  viewportWidth?: number
 }
 
 /** Everything the venue display shows: status, a live fight, the leaderboard, the map and the feed. */
-export function DisplayView({ state, serverNow, offline = false }: DisplayViewProps) {
+export function DisplayView({ state, serverNow, offline = false, idle = false, viewportWidth = 1920 }: DisplayViewProps) {
   const { snapshot } = state
   const round = pickFeaturedRound(state, serverNow)
   const poi = round ? snapshot.pois.find((p) => p.id === round.poiId) : undefined
+  // Stats arrive with snapshots only, but the display follows every round live.
+  const stats = { ...snapshot.stats, activeRounds: snapshot.rounds.filter((r) => r.status === 'running').length }
 
   return (
-    <div className="bb-root bb-display">
-      <StatusBar game={snapshot.game} stats={snapshot.stats} serverNow={serverNow} offline={offline} />
+    <div className={idle ? 'bb-root bb-display bb-display--idle' : 'bb-root bb-display'}>
+      <StatusBar game={snapshot.game} stats={stats} serverNow={serverNow} offline={offline} />
       <Panel heading="Live fight" className="bb-display__fight">
         <LiveFight
           round={round}
@@ -31,6 +38,7 @@ export function DisplayView({ state, serverNow, offline = false }: DisplayViewPr
           question={round ? leadingQuestion(state, round.id) : null}
           answers={state.answers}
           serverNow={serverNow}
+          spriteScale={spriteScale(viewportWidth)}
         />
       </Panel>
       <Panel heading="Leaderboard" className="bb-display__board">

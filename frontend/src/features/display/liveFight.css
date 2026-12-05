@@ -21,7 +21,8 @@
 }
 
 .bb-fight__clock {
-  font-family: var(--bb-font-display);
+  font-family: var(--bb-font-body);
+  font-weight: 700;
   font-size: 1.5rem;
   color: var(--bb-color-warning);
   font-variant-numeric: tabular-nums;
@@ -48,6 +49,7 @@
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: var(--bb-space-3);
 }
 
@@ -117,7 +119,8 @@
 .bb-fight__result {
   grid-column: 1 / -1;
   margin: 0;
-  font-family: var(--bb-font-display);
+  font-family: var(--bb-font-body);
+  font-weight: 700;
   font-size: 1.5rem;
   color: var(--bb-color-warning);
 }
@@ -129,4 +132,10 @@
   text-align: center;
   color: var(--bb-color-text-muted);
   font-size: 1.25rem;
+}
+
+/* The kit's health numbers use the pixel font, where 5 reads as S; the screen needs digits. */
+.bb-fight .bb-health__header {
+  font-family: var(--bb-font-body);
+  font-variant-numeric: tabular-nums;
 }
