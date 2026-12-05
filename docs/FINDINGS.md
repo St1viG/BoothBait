@@ -95,3 +95,17 @@ These replace the 1 minute round above.
 - **A player is in at most one fight at a time.** A player can only stand at one POI, and the app has one fight to follow.
 - **Players move through the shared question sequence at their own pace.** Speed pays off in a race, and everyone still meets the same questions in the same order. Difficulty therefore rises with the question number, and damage with round time.
 - **Usernames are unique.** They name players on the leaderboard and in the feed.
+
+## Decisions (2026-12-05, API contract)
+
+- **Live updates go over a WebSocket, from the server to the client only; player actions are HTTP requests.** Each action gets a clear answer or error, and a reconnect only needs a fresh snapshot, with no replay.
+- **State is saved in SQLite through `modernc.org/sqlite`.** It needs no CGO, so the server stays easy to build and host.
+- **A token is an opaque random string, sent as a Bearer header and in the first WebSocket message, never in a URL; the server keeps only its hash.** URLs end up in logs and history, and a leaked database should not let anyone play as someone else.
+- **The TypeScript types are generated from the Go types in `backend/internal/model/`.** Types mirrored by hand drift without anyone noticing; a test fails when the generated file is out of date.
+- **Every endpoint is under `/api/`.** The frontend dev server forwards only `/api/*` and `/health` (task C1).
+
+## Gotchas
+
+- **Run the backend tests with `go test -count=1 ./...`.** Some model tests read `docs/API.md` and the generated TypeScript file, which are outside the Go module, so Go's test cache keeps reporting a pass after they change.
+- **Encode the model types with `encoding/json/v2`.** Version 1 sends a nil slice as `null`, which the TypeScript types do not allow.
+- **Preset `AnswerRequest.Choice` to -1 before decoding.** A missing field would otherwise be read as the first choice.
