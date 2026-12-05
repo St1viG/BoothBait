@@ -63,3 +63,55 @@ func TestPairingIsRateLimited(t *testing.T) {
 	now = now.Add(pairingWindow)
 	decode[model.PairResponse](t, pair("10.0.0.1:2000", "good"), http.StatusOK)
 }
+
+// Behind Caddy every request comes from the proxy's address.
+func TestPairingLimitsClientsBehindAProxySeparately(t *testing.T) {
+	handler := New(testConfig(t), testDeps()).Handler()
+	pair := func(client, code string) *httptest.ResponseRecorder {
+		request := httptest.NewRequest(http.MethodPost, "/api/tablet/pair",
+			strings.NewReader(`{"pairingCode":"`+code+`"}`))
+		request.RemoteAddr = "172.18.0.2:40000"
+		request.Header.Set("X-Forwarded-For", client)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		return response
+	}
+
+	for range pairingAttempts {
+		wantError(t, pair("198.51.100.4", "bad"), model.ErrInvalidPairingCode)
+	}
+	wantError(t, pair("198.51.100.4", "good"), model.ErrTooManyRequests)
+
+	decode[model.PairResponse](t, pair("198.51.100.5", "good"), http.StatusOK)
+}
+
+func TestClientAddress(t *testing.T) {
+	tests := []struct {
+		name      string
+		peer      string
+		forwarded []string
+		want      string
+	}{
+		{"direct", "203.0.113.7:5000", nil, "203.0.113.7"},
+		{"public peer cannot claim an address", "203.0.113.7:5000", []string{"198.51.100.4"}, "203.0.113.7"},
+		{"proxy on a private network", "172.18.0.2:5000", []string{"198.51.100.4"}, "198.51.100.4"},
+		{"proxy on this machine", "[::1]:5000", []string{"2001:db8::1"}, "2001:db8::1"},
+		{"proxy on a mapped address", "[::ffff:10.0.0.2]:5000", []string{"198.51.100.4"}, "198.51.100.4"},
+		{"client sent its own entry", "172.18.0.2:5000", []string{"1.2.3.4, 198.51.100.4"}, "198.51.100.4"},
+		{"client sent its own header", "172.18.0.2:5000", []string{"1.2.3.4", "198.51.100.4"}, "198.51.100.4"},
+		{"not an address", "172.18.0.2:5000", []string{"unknown"}, "172.18.0.2"},
+		{"no header", "172.18.0.2:5000", nil, "172.18.0.2"},
+		{"peer without a port", "203.0.113.7", nil, "203.0.113.7"},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			request := httptest.NewRequest(http.MethodPost, "/api/tablet/pair", nil)
+			request.RemoteAddr = test.peer
+			request.Header["X-Forwarded-For"] = test.forwarded
+
+			if got := clientAddress(request); got != test.want {
+				t.Errorf("clientAddress = %q, want %q", got, test.want)
+			}
+		})
+	}
+}

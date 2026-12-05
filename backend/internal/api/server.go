@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"runtime/debug"
+	"strings"
 	"time"
 
 	"BoothBait/internal/model"
@@ -68,7 +69,43 @@ func New(config Config, deps Deps) *Server {
 
 // Handler is what the HTTP server serves.
 func (s *Server) Handler() http.Handler {
-	return recoverPanics(s.mux)
+	return recoverPanics(explainUnknownPaths(s.mux))
+}
+
+// explainUnknownPaths answers an unknown path under /api/ with an APIError, like
+// any failed request, where the mux would send plain text. A catch-all route
+// would do the same, but would also turn a wrong method into not found.
+func explainUnknownPaths(mux *http.ServeMux) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if _, pattern := mux.Handler(r); pattern == "" && strings.HasPrefix(r.URL.Path, "/api/") {
+			w = &notFoundWriter{ResponseWriter: w, request: r}
+		}
+		mux.ServeHTTP(w, r)
+	})
+}
+
+// notFoundWriter replaces the answer of a 404 and passes any other on. It is only
+// used for the mux's own answers.
+type notFoundWriter struct {
+	http.ResponseWriter
+	request  *http.Request
+	replaced bool
+}
+
+func (w *notFoundWriter) WriteHeader(status int) {
+	if status != http.StatusNotFound {
+		w.ResponseWriter.WriteHeader(status)
+		return
+	}
+	w.replaced = true
+	writeError(w.ResponseWriter, w.request, errNoEndpoint)
+}
+
+func (w *notFoundWriter) Write(body []byte) (int, error) {
+	if w.replaced {
+		return len(body), nil
+	}
+	return w.ResponseWriter.Write(body)
 }
 
 func handleHealth(w http.ResponseWriter, _ *http.Request) {

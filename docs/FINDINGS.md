@@ -189,7 +189,8 @@ These replace the 1 minute round above.
 - **The server reads only `ADDR`, `PUBLIC_URL` and `ADMIN_PASSWORD` from its environment.** Game settings are left to the admin panel, so there is one place to change them.
 - **A connection joins the hub before its snapshot is built.** Nothing published in between is lost. A client may get a message older than the snapshot, followed by the newer ones.
 - **A client that falls 256 messages behind is disconnected (1013) rather than waited for.** Publishing never blocks, so game code may publish while holding its lock.
-- **Pairing allows 10 failed attempts a minute per client address.** Behind a proxy all clients share that limit.
+- **Pairing allows 10 failed attempts a minute per client address.** From a peer on a loopback or private address, taken to be a proxy such as Caddy, the client is the last entry of `X-Forwarded-For`. Clients behind one public address, such as the venue's Wi-Fi or a tunnel, still share the limit, since a pairing request has nothing else to tell them apart. A phone on the same local network as a server without Caddy, as with `npm run dev -- --host`, can send a made-up header.
+- **An unknown path under `/api/` answers an `APIError` by wrapping the mux, not with a catch-all route.** In `net/http` a method-less `/api/` route would turn every wrong method into not found.
 
 ## Gotchas (2026-12-05, BE1)
 

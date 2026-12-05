@@ -47,7 +47,7 @@ Why this split:
 | DA2. Venue display | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | done | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
-| BE1. Router, WebSocket hub, token auth, config | St1viG | done | `backend/internal/api/`, `backend/cmd/server/`, `backend/go.mod`, `backend/go.sum`, `.github/workflows/ci.yml` |
+| BE1. Router, WebSocket hub, token auth, config | St1viG | done | `backend/internal/api/`, `backend/cmd/server/`, `backend/go.mod`, `backend/go.sum`, `.github/workflows/ci.yml`, `docs/DEPLOY.md` (its backend checklist) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 | E1. Hosting and backups (files only, no backend code) | dejooo23 | done | `deploy/`, `docs/DEPLOY.md` |
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | done | `frontend/e2e/`, `frontend/package.json` with its lockfile, `frontend/tsconfig.json` (reference to `e2e/`), `frontend/.gitignore`, `.github/workflows/ci.yml`, `frontend/src/api/index.ts` and `frontend/src/api/mockOptions.test.ts` (mock options from the link) |
@@ -217,6 +217,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Player and tablet token middleware, and the pairing rate limit
 - [x] WebSocket hub: hello, snapshots, publishing, revocation, ping, shutdown
 - [x] Server entry point uses the new package, and CI runs the backend tests uncached
+- [x] Deployment checklist: error body for unknown `/api/` paths, pairing limit behind a proxy, logs on stdout
 
 ### BE5
 

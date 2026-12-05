@@ -57,11 +57,11 @@ As of this task, `backend/cmd/server/main.go` only reads `ADDR` (default `:8080`
 - [ ] `QUESTIONS_DIR`: the folder of question pools. In the container `/data/questions`. Load every `*.json` in it; skip names that start with `_` (the sample). The admin panel writes pools here, so it must be writable (BE4, BE11). Without the variable, use `data/questions` next to the binary's working directory, as `go run` from `backend/` needs.
 - [ ] SQLite is opened in WAL mode with a busy timeout (`PRAGMA journal_mode=WAL`, `busy_timeout`). `backup.sh` uses `.backup`, which then never blocks a game write for long. The pure Go driver (`modernc.org/sqlite`) is used, no CGO: the image is built that way and has no C compiler.
 - [ ] A restart restores rounds and players from the database (BE2, I4). `backup.sh` and "restore" below depend on the database being the whole state.
-- [ ] The server does not serve the frontend: Caddy does. Unknown `/api/` paths answer with an error body, not HTML.
-- [ ] WebSocket origin check: compare the `Origin` host with the `Host` header, which Caddy passes on unchanged, or with the host of `PUBLIC_URL`. Behind a tunnel both are the tunnel's name.
-- [ ] A WebSocket ping at least every 30 seconds, or the proxy and tunnels (Cloudflare closes idle connections after about 100 seconds) cut quiet connections.
-- [ ] Rate limits (`too_many_requests` on login and pairing) must not be per IP alone. On the venue Wi-Fi many phones share one address, and behind Caddy the server sees only Caddy (use `X-Forwarded-For`); behind a tunnel it sees one address for everybody.
-- [ ] Logs go to stdout, without the admin password, tokens or emails.
+- [x] The server does not serve the frontend: Caddy does. Unknown `/api/` paths answer with an error body, not HTML.
+- [x] WebSocket origin check: compare the `Origin` host with the `Host` header, which Caddy passes on unchanged, or with the host of `PUBLIC_URL`. Behind a tunnel both are the tunnel's name.
+- [x] A WebSocket ping at least every 30 seconds, or the proxy and tunnels (Cloudflare closes idle connections after about 100 seconds) cut quiet connections.
+- [ ] Rate limits (`too_many_requests` on login and pairing) must not be per IP alone. On the venue Wi-Fi many phones share one address, and behind Caddy the server sees only Caddy (use `X-Forwarded-For`); behind a tunnel it sees one address for everybody. Partly done: pairing (BE1) reads `X-Forwarded-For` from a proxy and counts only wrong codes, but clients behind one public address still share a limit. The login is BE11.
+- [x] Logs go to stdout, without the admin password, tokens or emails.
 - [ ] The server runs as a user that can write only `/data`, and does not need root or the network.
 
 ## Rented server (the event)

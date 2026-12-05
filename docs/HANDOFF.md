@@ -206,3 +206,9 @@
 - If the app's wording changes, the tests that name it change too: they find things by role and visible text (`describeScan.ts`, `describeResult.ts`, the screens).
 - Not covered: restoring a fight after a reload (the mock keeps rounds in memory, so only the real backend can), the `/tablet`, `/display` and `/admin` screens, and any browser but Chromium. Once the backend is up (I1, I4), the same tests could run against it with the mock switched off, but they need its own seed data and a way to shorten the join window.
 - Question for the team: should the `e2e` job be a required check on pull requests? It is a separate job and can be marked so in the branch protection settings.
+
+## 2026-12-05 (BE1, deployment checklist)
+
+- The BE1 pull request was merged before these fixes, so they follow on branch `fix/be1-deploy-checklist`: unknown `/api/` paths answer an `APIError`, the pairing limit reads `X-Forwarded-For` behind a proxy, and logs go to stdout. The items are ticked in `docs/DEPLOY.md`.
+- For dejooo23: the rate limit item stays open there. Behind a tunnel, Caddy passes on the tunnel's address unless it is told to trust the tunnel (`trusted_proxies`).
+- For BE11: `newRateLimiter` and `attempt` fit the login too. On the venue's Wi-Fi anyone could use up its attempts, and an admin who cannot log in cannot pause the game.

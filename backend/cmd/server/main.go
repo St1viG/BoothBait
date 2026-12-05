@@ -20,6 +20,9 @@ const (
 )
 
 func main() {
+	// The deployment collects the logs from stdout.
+	log.SetOutput(os.Stdout)
+
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 

@@ -5,6 +5,9 @@ import (
 	"errors"
 	"net"
 	"net/http"
+	"os"
+	"os/exec"
+	"strings"
 	"testing"
 	"time"
 
@@ -73,6 +76,26 @@ func TestRunReportsServeError(t *testing.T) {
 
 	if err := run(t.Context(), listener, handler, hub); !errors.Is(err, net.ErrClosed) {
 		t.Errorf("run() = %v, want %v", err, net.ErrClosed)
+	}
+}
+
+// The test runs itself again as the server, with a setting that stops it right
+// after it has logged why.
+func TestLogsGoToStdout(t *testing.T) {
+	if os.Getenv("RUN_MAIN") == "1" {
+		main()
+		return
+	}
+	command := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestLogsGoToStdout$")
+	command.Env = append(os.Environ(), "RUN_MAIN=1", "PUBLIC_URL=nonsense")
+	var stdout, stderr strings.Builder
+	command.Stdout, command.Stderr = &stdout, &stderr
+
+	if err := command.Run(); err == nil {
+		t.Fatal("main accepted a bad PUBLIC_URL")
+	}
+	if !strings.Contains(stdout.String(), "PUBLIC_URL") {
+		t.Errorf("stdout %q does not have the log; stderr %q", stdout.String(), stderr.String())
 	}
 }
 
