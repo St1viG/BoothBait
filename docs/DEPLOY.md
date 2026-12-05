@@ -36,6 +36,7 @@ All in `deploy/.env` (from `.env.example`). The file is ignored by git.
 | `DOMAIN` | Caddy | Host name phones open, for example `play.example.com`. Use `:80` behind a tunnel (see below) |
 | `PUBLIC_URL` | backend | Start of the links in QR codes, `https://play.example.com`, no trailing slash. With a tunnel, the tunnel's address |
 | `ADMIN_PASSWORD` | backend | Password of the admin panel. Without it the admin API is off |
+| `QR_SECRET` | backend | Signs the QR codes, at least 16 characters. Keep it: with another one the printed booth code stops working |
 | `COMPOSE_PROFILES` | compose | `backup` starts the backup container |
 | `BACKUP_INTERVAL_MIN`, `BACKUP_KEEP` | backup | Minutes between copies (10) and how many copies to keep (36, so six hours) |
 | `HTTP_PORT`, `HTTPS_PORT` | compose | Host ports for Caddy, 80 and 443 |
@@ -44,7 +45,7 @@ All in `deploy/.env` (from `.env.example`). The file is ignored by git.
 
 ## What the backend has to honour
 
-`docs/API.md` names `ADMIN_PASSWORD`, `PUBLIC_URL` and `ADDR`. The two paths below are not in the contract yet: the names are this task's proposal, and the compose file sets them. For St1viG to check off, or to answer with other names.
+`docs/API.md` names `ADMIN_PASSWORD`, `PUBLIC_URL`, `QR_SECRET` and `ADDR`. The two paths below are not in the contract yet: the names are this task's proposal, and the compose file sets them. For St1viG to check off, or to answer with other names.
 
 As of this task, `backend/cmd/server/main.go` only reads `ADDR` (default `:8080`), serves `GET /health` as `{"status":"ok"}` and shuts down on SIGTERM. Everything else is open.
 
@@ -53,6 +54,7 @@ As of this task, `backend/cmd/server/main.go` only reads `ADDR` (default `:8080`
 - [x] SIGTERM stops the server cleanly (exists). Compose waits 15 seconds before it kills it, so the final save has time.
 - [ ] `PUBLIC_URL`: used for the links in QR codes and the booth's `boothUrl` (BE9, BE11).
 - [ ] `ADMIN_PASSWORD`: unset means `admin_disabled` (BE11).
+- [ ] `QR_SECRET`: signs the QR codes. The server reads it (BE9); it is used once `internal/qr` is wired into `main.go`.
 - [ ] `DB_PATH`: the SQLite file. In the container `/data/boothbait.db`. The server creates the file if it is missing and makes no other path writable (BE2).
 - [ ] `QUESTIONS_DIR`: the folder of question pools. In the container `/data/questions`. Load every `*.json` in it; skip names that start with `_` (the sample). The admin panel writes pools here, so it must be writable (BE4, BE11). Without the variable, use `data/questions` next to the binary's working directory, as `go run` from `backend/` needs.
 - [ ] SQLite is opened in WAL mode with a busy timeout (`PRAGMA journal_mode=WAL`, `busy_timeout`). `backup.sh` uses `.backup`, which then never blocks a game write for long. The pure Go driver (`modernc.org/sqlite`) is used, no CGO: the image is built that way and has no C compiler.
@@ -72,7 +74,7 @@ Any small Linux VPS works: 1 to 2 vCPU and 2 GB of memory is plenty for the game
 2. **Machine.** Ubuntu 24.04 LTS or similar. Open the firewall for 22 (SSH), 80 and 443, both TCP and UDP for 443 (HTTP/3). Port 80 must be open even if you only use HTTPS: the certificate is ordered over it.
 3. **Docker.** Install Docker Engine and the compose plugin from Docker's own instructions for your distribution (`docs.docker.com/engine/install`). `docker compose version` must work.
 4. **Code.** `git clone https://github.com/St1viG/BoothBait.git && cd BoothBait/deploy`
-5. **Settings.** `cp .env.example .env`, then edit: `DOMAIN`, `PUBLIC_URL` (`https://` plus the same name) and a long `ADMIN_PASSWORD` (`openssl rand -base64 18`). Keep the password somewhere the team can read it.
+5. **Settings.** `cp .env.example .env`, then edit: `DOMAIN`, `PUBLIC_URL` (`https://` plus the same name), a long `ADMIN_PASSWORD` (`openssl rand -base64 18`) and `QR_SECRET` (`openssl rand -base64 32`). Keep the password and the secret somewhere the team can read them.
 6. **Start.** `docker compose up -d --build`. The first build takes a few minutes. `docker compose ps` shows `backend` as healthy and `frontend` as exited with code 0 (that is right: it is a one-shot job).
 7. **Check.** `sh smoke.sh https://your-name`. Then open the address on a phone that is on mobile data, not on your Wi-Fi. The padlock must be there. If Caddy says it cannot get a certificate, `docker compose logs caddy` has the reason, usually DNS that has not spread yet or a closed port 80.
 8. **Admin.** Open `https://your-name/admin`, log in, create the POIs and pair the tablets (`docs/features/display-and-admin.md`).
@@ -95,7 +97,7 @@ A tunnel gives a public HTTPS address to the Docker stack on your laptop, so pho
 2. Start the tunnel first, because the backend needs its address:
    - Cloudflare, no account needed: `cloudflared tunnel --url http://localhost:80`. It prints `https://<random words>.trycloudflare.com`. The address changes every time the tunnel starts, so QR codes printed from it stop working.
    - ngrok: `ngrok http 80`. The free plan can have one fixed address per account; check ngrok's current instructions for the flag. Free addresses show a warning page to a browser's first visit, which will confuse players: prefer Cloudflare for phone tests.
-3. Set `PUBLIC_URL` to that address and `ADMIN_PASSWORD`, then `docker compose up -d --build`.
+3. Set `PUBLIC_URL` to that address, and `ADMIN_PASSWORD` and `QR_SECRET`, then `docker compose up -d --build`.
 4. `sh smoke.sh https://<tunnel address>`, then open it on phones. For a fixed address that survives restarts, use a named Cloudflare tunnel on a domain you own (`cloudflared tunnel create`, see Cloudflare's docs), and run it on the same machine as the stack.
 
 Without Docker, `go run ./cmd/server` and `npm run dev` also work behind a tunnel, but Vite refuses requests whose `Host` is not allowed (it answers "Blocked request"). That setting is `server.allowedHosts` in `frontend/vite.config.ts`, which is not part of this task; the Docker stack is what the event uses, so test that one.
@@ -137,9 +139,9 @@ The `-wal` and `-shm` files belong to the old database and must go, or SQLite wo
 
 Players register by scanning the booth's code, so the booth needs a printed QR code. It holds the booth's link: `<PUBLIC_URL>/scan?code=<booth code>`.
 
-1. Settle `PUBLIC_URL` first: the code contains it. Change the address later and every printed code is wrong.
+1. Settle `PUBLIC_URL` and `QR_SECRET` first: the code depends on both. Change either later and every printed code is wrong.
 2. Create the booth POI in the admin panel (`kind` `booth`). Its `boothUrl` is the link to print.
-3. This works only if the booth's code is fixed. Whether it is, or refreshes like a tablet's, is still open (`docs/API.md`, "Not decided yet"). If it refreshes, show it on the booth's tablet and do not print it.
+3. The booth's code is fixed, so it can be printed. A tablet at the booth, if there is one, shows the same code. Moving the booth to another POI makes a new code.
 4. Make the picture, with one of (neither was run for this task):
    - `qrencode -t SVG -l H -m 4 -o booth-qr.svg 'https://...'` (package `qrencode`)
    - `npx qrcode -t svg -o booth-qr.svg 'https://...'` (the npm package `qrcode`)
@@ -158,6 +160,7 @@ Days before:
 - [ ] Restart test: `docker compose restart backend` in the middle of a fight, and the phones come back.
 - [ ] Restore test: take a copy, change something, restore the copy, check the change is gone.
 - [ ] `ADMIN_PASSWORD` is in the team's shared place; at least two people can log in.
+- [ ] `QR_SECRET` is kept with it, and has not changed since the booth code was printed.
 - [ ] POIs, bosses, pools, settings and the schedule are set in the admin panel; every pool has questions at all three difficulties.
 - [ ] Tablets paired, charged or on power, screen sleep off, browser in full screen. The display is cast and readable from where people stand.
 - [ ] Booth QR printed, scanned on both phone types, and a spare printed (see above).

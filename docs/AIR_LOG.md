@@ -181,6 +181,12 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** `game.Rounds` in `backend/internal/game/round*.go`, built on BE4, BE5 and BE7 and fitting BE1's `api.Rounds` and WebSocket hub, with timer tests on a fake clock (`testing/synctest`), on branch `feat/be6-round-lifecycle`. Not wired into the server, which waits for BE3, BE8, BE9 and the settings and POIs.
 - **Review:** St1viG chose this task after BE7, asked for first, turned out to be merged already, and decided the two open rules: the first handled of two equal kills wins, and a restart forgets open rounds. The code is not reviewed yet.
 
+### 2026-12-05, BE9, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE9 (QR codes and tablet pairing) in a new git worktree, asking the questions needed, with tests, and open a pull request.
+- **Result:** `backend/internal/qr/` with signed rotating codes, the fixed booth code, tablet pairing and the tablet snapshot, `QR_SECRET` in the server config and the deployment files, on branch `feat/be9-qr-tokens` in worktree `.claude/worktrees/be9-qr`.
+- **Review:** St1viG decided on a fixed booth code and a secret from the environment, and added the tablet snapshot to the task. The pull request is not reviewed yet.
+
 ### 2026-12-05, BE8, Claude (Sonnet 5.5) in Air
 
 - **Task:** build the game clock: flag reset, pause and resume, times of peace, the game end and passive points, in its own git worktree, with tests and a pull request.

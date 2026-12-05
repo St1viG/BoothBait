@@ -12,6 +12,7 @@
 
 - Besides our booth, there are points of interest around the venue, each with a flag and a boss.
 - Each POI has a tablet showing a QR code that refreshes every few seconds, so a screenshot of it cannot be used to fight remotely.
+- Our booth's code is fixed and printed, so that nobody is rushed while typing a username.
 
 ## Capturing a flag
 
@@ -65,4 +66,3 @@
 - Does time on the leaderboard count during a pause?
 - What if one player has the longest time in more than one place, or two players have the same time?
 - Does our booth also have a flag that can be captured, or only the first fight?
-- Is the booth's code fixed, so it can be printed, or does it refresh like a tablet's?

@@ -13,6 +13,9 @@ const (
 	defaultAddr = ":8080"
 	// defaultPublicURL is the frontend's dev server.
 	defaultPublicURL = "http://localhost:5173"
+	// minQRSecretLength keeps the secret out of reach of someone who tries every
+	// short one against a printed code.
+	minQRSecretLength = 16
 )
 
 // Config is how the server runs, read from its environment. The settings of the
@@ -25,9 +28,11 @@ type Config struct {
 	PublicURL *url.URL
 	// AdminPassword protects the admin API, which is off without one.
 	AdminPassword string
+	// QRSecret signs the QR codes. Without it they only last until a restart.
+	QRSecret string
 }
 
-// LoadConfig reads ADDR, PUBLIC_URL and ADMIN_PASSWORD through getenv.
+// LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD and QR_SECRET through getenv.
 func LoadConfig(getenv func(string) string) (Config, error) {
 	rawURL := getenv("PUBLIC_URL")
 	if rawURL == "" {
@@ -38,10 +43,18 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 	if err != nil {
 		return Config{}, fmt.Errorf("PUBLIC_URL: %w", err)
 	}
+	qrSecret := getenv("QR_SECRET")
+	switch {
+	case qrSecret == "":
+		log.Print("QR_SECRET is not set; QR codes, the printed booth code included, stop working at a restart")
+	case len(qrSecret) < minQRSecretLength:
+		return Config{}, fmt.Errorf("QR_SECRET: must be at least %d characters", minQRSecretLength)
+	}
 	return Config{
 		Addr:          cmp.Or(getenv("ADDR"), defaultAddr),
 		PublicURL:     publicURL,
 		AdminPassword: getenv("ADMIN_PASSWORD"),
+		QRSecret:      qrSecret,
 	}, nil
 }
 

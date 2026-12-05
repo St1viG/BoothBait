@@ -4,10 +4,10 @@ Planned work, split so the three team members, and several Air agents for each o
 
 ## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1 and BE3 to BE8; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **Done:** C1; BE1 and BE3 to BE9; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
 - **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Ready to start, unclaimed:** BE2 and BE9 to BE12. The tasks they need are done.
-- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for BE9, the unowned work listed under the BE tasks and an HTTPS address for the phones.
+- **Ready to start, unclaimed:** BE2 and BE10 to BE12. The tasks they need are done.
+- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
 
@@ -65,16 +65,16 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start (done) | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out (done) | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused (done) | BE7 | `internal/game/clock*.go` |
-| BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing | C0 | `internal/qr/` |
+| BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
 
-BE2 and BE9 to BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
+BE2 and BE10 to BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
 
 No task owns these yet:
 
-- Building the player and tablet snapshots (`PlayerViews`, `TabletViews`). BE6 leaves them out.
+- Building the player snapshot (`PlayerViews`). BE6 leaves it out; BE9 builds the tablet one.
 - Keeping the settings and the POIs, which the rounds of BE6 read. BE2 or BE11 would fit.
 - Plugging the services into `backend/cmd/server`, including loading the question pools at startup. BE6 leaves it to whoever finishes the last part the rounds need.
 - The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
@@ -141,5 +141,5 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
 | Prizes: ties, one player winning two places, and whether leaderboard time counts during a pause | BE10 |
 | What happens to the points and flags of a player who never gives an email? | BE10 |
-| Does our booth have a capturable flag, and is its code fixed or refreshing? | BE9, E2 |
+| Does our booth have a capturable flag? | E2 |
 | Which fight is streamed when several are active? (until the server sets `featuredRoundId`, the display picks one) | BE12 |
