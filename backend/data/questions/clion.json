@@ -304,6 +304,78 @@
       ]
     },
     {
+      "id": "clion-025",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which CLion refactoring renames a symbol and updates all its usages?",
+      "answer": "Rename",
+      "wrong": [
+        "Find and Replace",
+        "Reformat Code",
+        "Inline"
+      ]
+    },
+    {
+      "id": "clion-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which build system is CLion's main project model?",
+      "answer": "CMake",
+      "wrong": [
+        "Gradle",
+        "Maven",
+        "SCons"
+      ]
+    },
+    {
+      "id": "clion-027",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which CLion popup searches classes, files, actions and settings at once?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "Recent Files",
+        "Go to Line"
+      ]
+    },
+    {
+      "id": "clion-028",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In CLion's debugger, what does Step Over do?",
+      "answer": "Runs the line without entering calls",
+      "wrong": [
+        "Enters the function called here",
+        "Runs to the next breakpoint",
+        "Leaves the current function"
+      ]
+    },
+    {
+      "id": "clion-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which CLion menu adds constructors, getters and setters to a class?",
+      "answer": "Code | Generate",
+      "wrong": [
+        "Refactor | Inline",
+        "Code | Reformat Code",
+        "Navigate | Declaration"
+      ]
+    },
+    {
+      "id": "clion-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which keys show quick-fixes and intention actions?",
+      "answer": "Alt+Enter",
+      "wrong": [
+        "Ctrl+Space",
+        "Ctrl+Q",
+        "Shift+F6"
+      ]
+    },
+    {
       "id": "clion-031",
       "difficulty": 2,
       "topic": "language",
@@ -605,6 +677,78 @@
         "5",
         "4.5",
         "4.0"
+      ]
+    },
+    {
+      "id": "clion-055",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which CLion refactoring turns a selected expression into a named local?",
+      "answer": "Introduce Variable",
+      "wrong": [
+        "Extract Function",
+        "Inline",
+        "Change Signature"
+      ]
+    },
+    {
+      "id": "clion-056",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which file does CLion read to load a CMake project?",
+      "answer": "CMakeLists.txt",
+      "wrong": [
+        "CMakeCache.txt",
+        "Makefile.am",
+        "build.ninja"
+      ]
+    },
+    {
+      "id": "clion-057",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which linter's checks does CLion run out of the box as code inspections?",
+      "answer": "Clang-Tidy",
+      "wrong": [
+        "Cppcheck",
+        "Coverity",
+        "SonarQube"
+      ]
+    },
+    {
+      "id": "clion-058",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which CLion debugger feature pauses at a line only when an expression is true?",
+      "answer": "Conditional breakpoint",
+      "wrong": [
+        "Watchpoint",
+        "Exception breakpoint",
+        "Temporary breakpoint"
+      ]
+    },
+    {
+      "id": "clion-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which CLion debugger feature stops when a variable's memory is written?",
+      "answer": "Watchpoint",
+      "wrong": [
+        "Conditional breakpoint",
+        "Evaluate Expression",
+        "Run to Cursor"
+      ]
+    },
+    {
+      "id": "clion-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which shortcut starts the Rename refactoring?",
+      "answer": "Shift+F6",
+      "wrong": [
+        "F2",
+        "Ctrl+R",
+        "Ctrl+Shift+R"
       ]
     },
     {
@@ -916,6 +1060,78 @@
         "In C++, but not in C",
         "In both C and C++",
         "In neither"
+      ]
+    },
+    {
+      "id": "clion-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In CLion, what does a CMake profile define?",
+      "answer": "Build type, toolchain and CMake options",
+      "wrong": [
+        "Code style and inspection rules",
+        "The default run configuration",
+        "The Git branch to build from"
+      ]
+    },
+    {
+      "id": "clion-086",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In CLion's settings, what is a Toolchain?",
+      "answer": "Compiler, debugger and build tools",
+      "wrong": [
+        "A list of run configurations",
+        "A set of code style rules",
+        "A chain of CMake targets"
+      ]
+    },
+    {
+      "id": "clion-087",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which CLion debugger action resumes and stops at the caret line, with no breakpoint?",
+      "answer": "Run to Cursor",
+      "wrong": [
+        "Force Step Into",
+        "Step Out",
+        "Resume Program"
+      ]
+    },
+    {
+      "id": "clion-088",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which CLion debugger view shows the machine instructions of the current frame?",
+      "answer": "Disassembly",
+      "wrong": [
+        "Memory View",
+        "Variables",
+        "Frames"
+      ]
+    },
+    {
+      "id": "clion-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which memory-error checker can CLion run and show results for inside the IDE?",
+      "answer": "Valgrind Memcheck",
+      "wrong": [
+        "gprof",
+        "ccache",
+        "Doxygen"
+      ]
+    },
+    {
+      "id": "clion-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which shortcut runs Reformat Code?",
+      "answer": "Ctrl+Alt+L",
+      "wrong": [
+        "Ctrl+Shift+F",
+        "Ctrl+Alt+O",
+        "Alt+Shift+F"
       ]
     }
   ]
