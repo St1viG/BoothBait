@@ -161,6 +161,6 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 ### FE-QA
 
 - [ ] Browser smoke test of a whole fight on a phone-sized screen, and mobile polish
-- [ ] Review of the client, store and screens for races and bugs, with regression tests
+- [x] Review of the client, store and screens for races and bugs, with regression tests
 - [x] Tests that the mock and the client follow `docs/API.md` and the Go model
 
