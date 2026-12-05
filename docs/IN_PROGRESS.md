@@ -51,7 +51,7 @@ Why this split:
 | E1. Hosting and backups (files only, no backend code) | dejooo23 | in progress | `deploy/`, `docs/DEPLOY.md` |
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
-| I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
+| I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | done | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
@@ -227,8 +227,8 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] `bbMock.restart({ cancelFights })` in the mock (`MockControl`, README): connections drop, running and forming rounds are forgotten, players and scores survive
 - [x] Store and UI recover in both cases: snapshot wins over local state, no stuck battle screen, open question gone, countdowns on the new clock, token stays valid
 - [x] Tests with fake timers: restart with and without cancelled fights, 5 s offline mid-question, 60 s offline, `visibilitychange` wake, 401 after a wipe
-- [ ] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
 
 ### FE-PERF
 

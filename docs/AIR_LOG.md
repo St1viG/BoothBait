@@ -94,3 +94,7 @@ For each entry, write:
 - **Task:** implement BE7 (flags and scoring) in a new git worktree, with tests, and open a pull request.
 - **Result:** `game.Ledger` in `backend/internal/game/` (flags, passive points, fight settlement, cooldowns) with tests, on branch `feat/be7-flags-scoring` in worktree `.claude/worktrees/be7-scoring`.
 - **Review:** St1viG chose BE7 and decided that leaving during the join window costs nothing. The pull request is not reviewed yet.
+
+- **Task:** prepare roadmap task I4 (restart and reconnect) on the player-app side with the mock: a switchable restart in the mock, a check that the store and screens recover in each case, tests with fake timers, and a test plan for real phones.
+- **Result:** `bbMock.restart()` and `bbMock.goOffline()` in the mock, 36 new tests, one fix in the store (first snapshot of a connection wins, clock samples reset on a clock jump), and the plan in `docs/FINDINGS.md`. Worked in its own worktree (`.claude/worktrees/i4`) because another agent was changing `frontend/package.json` in the main checkout.
+- **Review:** not reviewed yet. The agent chose `cancelReason: null` for a cancelled restart, since the contract has no reason for it, and sends the cancelled result by the snapshot only.

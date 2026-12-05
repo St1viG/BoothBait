@@ -145,3 +145,10 @@
 ## 2026-12-05 (DA4, Go check)
 
 - The Go check of the five question pools passed while merging #10, so DA4 is done. Playing a few rounds of each pool to find ambiguous questions is still open.
+
+## 2026-12-05 (I4: restart and reconnect, player-app side)
+
+- Done against the mock: `bbMock.restart({ cancelFights, downMs, clockJumpMs })` and `bbMock.goOffline(ms)` (`frontend/src/api/mock/README.md`), and tests with fake timers for a restart that forgets or cancels fights, a phone offline for 5 s and 60 s, `visibilitychange` and `online` wake-ups (`src/store/wake.ts`), and a 401 or 4401 after a wipe (`src/store/gameStore.restart.test.ts`, 28 tests, and 8 on the mock in `src/api/mock/server.test.ts`).
+- One fix was needed: the first snapshot of a new socket now replaces the app's state even when the server's clock is behind the events the app has seen, and resets the clock samples if the clock moved by more than 2 s. Everything else already recovered cleanly. Details in `docs/FINDINGS.md`.
+- Not done: nothing has been tried against the real backend or on a phone. The hand test plan is in `docs/FINDINGS.md` ("I4 test plan for real phones"); run it once BE1 to BE6 and the player snapshot with `lastResult` exist, then tick I4 in `ROADMAP.md` (it is shared with St1viG, whose side is the server).
+- For St1viG: three questions about a restart in `docs/FINDINGS.md` ("For St1viG (BE2, BE6, C0)"): forgotten or cancelled fights (and a `CancelReason` for it), the cancelled result in the first snapshot, and `serverTime` across a restart. BE2 must keep players and tokens, or every phone is signed out.

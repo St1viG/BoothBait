@@ -158,7 +158,7 @@ These replace the 1 minute round above.
 
 ## Gotchas (2026-12-05, FE-QA)
 
-- **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is.
+- **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is, except after a reconnect: see "Decisions (2026-12-05, I4)".
 
 ## Decisions (2026-12-05, BE5, combat math)
 
@@ -182,3 +182,37 @@ These replace the 1 minute round above.
 - **A flag's passive rate is counted from its capture, so a new holder starts at the full rate again.**
 - **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
 - **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.
+
+## Decisions (2026-12-05, I4: restart and reconnect, player app)
+
+Written against the mock (`bbMock.restart()`, `bbMock.goOffline()`, tests in `frontend/src/store/gameStore.restart.test.ts`); the real backend is still to be tried (test plan below).
+
+- **The first snapshot of every new socket replaces what the app holds, whatever its time.** The stale snapshot guard (`eventAt`) protects against an old HTTP snapshot overtaking socket messages. The first message of a connection cannot be overtaken, and after a restart the server's clock can be behind the fight events the app has already seen (it comes back on another machine, or the time was corrected). Without this the snapshot was thrown away and a battle screen for a round that no longer exists stayed up. The same snapshot discards the clock samples if the server's time is more than 2 s off them, so countdowns follow the new clock at once and not after 8 messages.
+- **A fight that vanished leads to the profile (or the email prompt), not to an explanation.** With a restart that forgets rounds the server has nothing to say about them, so the app only shows what the snapshot says: no round, no question. If the server sends a `cancelled` result instead, the result screen shows it ("The round was stopped."; there is no `CancelReason` for a restart).
+- **While the server is away the old screen stays.** Tapping an answer fails with a network error, the connection banner shows, and the question's timer runs down to 0 locally. When the snapshot arrives it wins over all of it. A tap that reaches the new server before the socket is back gets `round_not_found` and the app asks for a snapshot.
+- **Missed questions while the phone is offline are not replayed.** The server keeps asking and counting misses; the phone sees only the snapshot that follows (health, stacks, the question that is open then). After a minute offline that is usually the result of a lost fight, which the snapshot's `lastResult` delivers.
+- **Waking the page (`visibilitychange` to visible, `online`) reconnects at once and asks over HTTP.** It does not wait for a retry timer, and does not depend on the socket, so the fight's end shows even when the socket will not open yet. `watchWake` in `src/store/wake.ts` holds the wiring so it can be tested.
+- **The server must keep players, tokens, scores and cooldowns across a restart, or every phone is signed out.** The app copes (the 401 or a 4401 close sends the player back to the welcome page and a re-registration under the same name works once the name is free), but at the event that would be a disaster. BE2 has to save before it acknowledges anything.
+
+### For St1viG (BE2, BE6, C0)
+
+- What does a restart do to running fights (`docs/API.md` "Not decided yet")? The app handles both. If they are cancelled, a `CancelReason` for it (say `restart`) would let the result screen say why; if they are forgotten, the player gets nothing, so a message on the first snapshot (or `lastResult`) would be kinder.
+- Whichever it is, the player snapshot after a restart must carry the cancelled result in `lastResult`, as the sockets are down when it happens.
+- Does `serverTime` keep rising across a restart? The app now copes if it does not, but a clock going back makes the countdown of a cooldown that was set before the restart jump.
+
+## I4 test plan for real phones
+
+To run once the real backend and I1 exist. Two or more phones on the venue wifi, the app opened from a QR code (not the mock), the server's log open. Note each result in `docs/HANDOFF.md`.
+
+1. **Server restart, fight forgotten or cancelled.** Two phones in a running fight at different POIs, one in a forming round, one on the profile. Restart the server (`Ctrl+C`, start again). Expect: the "connection lost" banner within 25 s at worst, the banner gone and a settled screen within about 10 s of the server being back, with no spinner and no frozen question. The two fighters end on the result screen (if cancelled) or the profile (if forgotten); the forming one the same; the profile phone does not change. Check that score, flags, cooldowns and the username are the same as before.
+2. **Same, with the server down for 30 s and then 2 minutes.** The phone should keep the old screen, then recover by itself, without reloading. The `offline` screen (the full-page one) must not appear on a phone that was already in the game.
+3. **Restart in the middle of the answer.** Tap an answer at the moment the server is stopped. Expect an error under the question (or nothing), no crash, and the screen right again after the restart. Then tap an answer of the next fight: it must be a new round.
+4. **Wifi off for 5 s mid-question** (airplane mode on and off). After it comes back: the connection banner goes, the health bar is lower by the question(s) that timed out, a new question is open with time left, the next answer works.
+5. **Wifi off for 60 s mid-fight.** After it comes back: the result of the fight that ended meanwhile (most likely `died` with the penalty), shown once; the cooldown is on the profile; the score matches the server's. Do it once with a fight that the other phone wins meanwhile (`beaten`).
+6. **Sleep.** Lock the phone for 1 minute during a fight (screen off), unlock. The app reconnects without a manual reload and shows the same as case 5. Repeat with the browser in the background (switch to another app) for 30 s.
+7. **Slow wake.** On the same phone toggle wifi off, lock it, turn wifi on while locked, unlock after 20 s. Expect the right screen within a few seconds of unlocking.
+8. **Wipe while a phone is in a fight and while another is asleep.** The awake phone goes to the welcome page; the sleeping one does too when it wakes, and neither shows an old result or a battle screen. Re-registering under the same name works.
+9. **Clock.** If the server machine's clock can be set (or the server runs on another machine than usual), compare the join countdown and a cooldown countdown on a phone with a wrong clock (set it 5 minutes off) before and after a restart. They must count down to the server's time, not the phone's.
+10. **Reload.** Reload the page (pull to refresh) in a running fight: it must come back into the same fight, with the open question, in under 2 s.
+
+What to write down for each: what the phone showed, how long until it settled, any error text, and the server log lines around it.
