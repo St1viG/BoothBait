@@ -1,6 +1,6 @@
 # BoothBait
 
-2D capture-the-flag booth game for a JetBrains hackathon. Players go to flags and fight JetBrains product bosses (CLion, RustRover, PyCharm, ...). Each boss fight is an interactive quiz.
+2D capture-the-flag booth game for a JetBrains hackathon. Players walk to points of interest around the venue, scan a QR code and fight that spot's JetBrains product boss (CLion, RustRover, PyCharm, ...) in a timed quiz. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
 ## Rules
 
