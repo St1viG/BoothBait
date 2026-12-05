@@ -67,7 +67,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused (done) | BE7 | `internal/game/clock*.go` |
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners (done) | BE7 | `internal/game/leaderboard*.go` |
-| BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
+| BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats (done) | BE1 | `internal/api/admin*.go` |
 | BE12 | Display API: feed events, live fight stream, map state (in progress, dejooo23) | BE1 | `internal/api/display*.go` |
 
 Every backend task is done or claimed. C0 still waits for its review, so tasks use the contract as written.

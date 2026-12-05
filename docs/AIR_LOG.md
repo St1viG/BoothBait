@@ -210,3 +210,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the persistence of the game state in `backend/internal/store/`: SQLite without CGO, atomic save and load of `model.State`, schema versions, a debounced saver and a backup, with tests, and decide what a restart does to rounds and passive points.
 - **Result:** `store.Open`, `OpenMemory`, `Save`, `Load`, `Backup`, `Saver` and a migration list, pushed straight to `main`, with tests for round trips, rollback after each table, migration, restart, backup and the saver on a fake clock. It is not wired into `cmd/server` yet.
 - **Review:** both open rules were already decided by St1viG (rounds are forgotten, downtime pays nothing), so the agent only recorded them; the wiring list in `docs/HANDOFF.md` is not reviewed yet.
+
+### 2026-12-05, BE11, Claude (Sonnet 5.5) in Air
+
+- **Task:** build the admin API and its auth in `backend/internal/api/admin*.go`: every route of `docs/API.md`'s admin section, with the parts it needs behind small interfaces, tested with fakes, pushed straight to `main`.
+- **Result:** login with a rate limit and expiring tokens, config, the five game actions, POIs, pairing codes, question pools, stats and prizes, with tests for auth, every error code, the order of calls and secrets in the log. A test with the real settings, venue, pool library and tablets, and compile-time checks that the real parts fit. Not wired into `cmd/server` yet.
+- **Review:** the choices in `docs/FINDINGS.md` (BE11) are the agent's own; the team has not reviewed them.

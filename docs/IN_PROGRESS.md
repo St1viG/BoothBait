@@ -66,7 +66,7 @@ Why this split:
 | BE2. Persistence: save and load all game state | dejooo23 | done | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
 | BE12. Display API | dejooo23 | in progress | `backend/internal/api/display*.go`, `backend/internal/game/feed*.go` |
-| BE11. Admin API and auth | dejooo23 | in progress | `backend/internal/api/admin*.go` |
+| BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
 
 ## Points
 
@@ -370,13 +370,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Admin auth: login, token, rate limit
-- [ ] Config, start, pause, resume, reset map, wipe
-- [ ] POIs: list, set, delete, pair
-- [ ] Question pools: list, get, replace
-- [ ] Stats and prizes
-- [ ] Tests with fakes and compile-time checks
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
+- [x] Admin auth: login, token, rate limit
+- [x] Config, start, pause, resume, reset map, wipe
+- [x] POIs: list, set, delete, pair
+- [x] Question pools: list, get, replace
+- [x] Stats and prizes
+- [x] Tests with fakes and compile-time checks
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
 
 ### BE8
 
