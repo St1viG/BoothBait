@@ -31,6 +31,10 @@ type Server struct {
 
 	pairingLimit *rateLimiter
 	mux          *http.ServeMux
+
+	// helloTimeout and pingInterval are the contract's, shortened by tests.
+	helloTimeout time.Duration
+	pingInterval time.Duration
 }
 
 // New builds the server.
@@ -48,6 +52,8 @@ func New(config Config, deps Deps) *Server {
 		tabletViews:  cmp.Or(deps.TabletViews, TabletViews(noViews{})),
 		pairingLimit: newRateLimiter(pairingAttempts, pairingWindow),
 		mux:          http.NewServeMux(),
+		helloTimeout: model.HelloTimeout,
+		pingInterval: model.PingInterval,
 	}
 	s.display = newDisplayAPI(s, deps.Display)
 
@@ -56,7 +62,7 @@ func New(config Config, deps Deps) *Server {
 	s.tabletRoutes()
 	newAdminAPI(s, deps.Admin).register(s.mux)
 	s.display.register(s.mux)
-	s.mux.HandleFunc(model.RouteWebSocket, notAvailable)
+	s.mux.HandleFunc(model.RouteWebSocket, s.serveWebSocket)
 	return s
 }
 

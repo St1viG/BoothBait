@@ -239,6 +239,15 @@ func (c *client) close(code int, reason string) {
 	})
 }
 
+func (c *client) isStopped() bool {
+	select {
+	case <-c.stopped:
+		return true
+	default:
+		return false
+	}
+}
+
 func anyone(*client) bool { return true }
 
 func hasRole(role model.Role) func(*client) bool {

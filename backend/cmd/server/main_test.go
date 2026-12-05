@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/coder/websocket"
+
 	"BoothBait/internal/api"
 )
 
@@ -36,6 +38,32 @@ func TestRunServesUntilCancelled(t *testing.T) {
 	if _, err := listener.Accept(); !errors.Is(err, net.ErrClosed) {
 		t.Errorf("Accept() after run = %v, want %v", err, net.ErrClosed)
 	}
+}
+
+func TestRunClosesWebSockets(t *testing.T) {
+	listener := listenLocal(t)
+	handler, hub := newAPI(t)
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+
+	done := make(chan error, 1)
+	go func() { done <- run(ctx, listener, handler, hub) }()
+
+	dialCtx, stopDialing := context.WithTimeout(t.Context(), 5*time.Second)
+	defer stopDialing()
+	conn, _, err := websocket.Dial(dialCtx, "http://"+listener.Addr().String()+"/api/ws", nil)
+	if err != nil {
+		t.Fatalf("dial: %v", err)
+	}
+	defer conn.CloseNow()
+
+	cancel()
+	// Reading answers the server's close, which run waits for.
+	_, _, err = conn.Read(dialCtx)
+	if got := websocket.CloseStatus(err); got != websocket.StatusGoingAway {
+		t.Errorf("closed with %d (%v), want %d", got, err, websocket.StatusGoingAway)
+	}
+	waitForRun(t, done)
 }
 
 func TestRunReportsServeError(t *testing.T) {
