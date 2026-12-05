@@ -46,3 +46,7 @@ For each entry, write:
 - **Task:** implement DA5 (boss, player and flag sprites with frame data) in a new worktree, with tests, a passing build and a pull request.
 - **Result:** a packer that turns single frame PNGs into sprite sheets, placeholder sheets, tests and a sprite workflow on branch `feat/da5-sprites` (worktree `.claude/worktrees/da5-sprites`). A planning subagent reviewed the design first and found that the open C1 pull request already adds CI.
 - **Review:** St1viG asked for placeholders while generating the real art in parallel, chose single frame PNGs as input, the boss style, five player colors and CI, and approved the plan. The code is not reviewed yet.
+
+- **Task:** implement C0 (API contract and shared types) in a new git worktree, asking the questions needed, with tests, and open a pull request.
+- **Result:** `docs/API.md`, the `backend/internal/model/` package (settings, question file format, wire types, saved state), TypeScript types generated from it and checked by tests, and a sample question file, on branch `feat/c0-api-contract` in worktree `.claude/worktrees/c0-contract`. One planning sub-agent reviewed the design.
+- **Review:** the team decided on a cutoff before a time of peace or the game end, cancelling running fights, two resets, a shared admin password, stacks resetting on wrong or missed answers, one fight at a time and own-pace questions, and approved the plan. The pull request is not reviewed yet.

@@ -10,10 +10,12 @@
 
 The admin panel configures the whole game, so booth staff never need code or a terminal.
 
+- The panel is protected by one shared password, set in an environment variable on the server. Logging in gives the browser an admin session.
 - Start, pause and reset the game with one click. Resuming after a pause removes all flags and clears all cooldowns, but keeps points.
+- Two resets: "reset map" clears flags and cooldowns and keeps points; "wipe game" also deletes players, points and history, after a confirmation.
 - Choose the active bosses and which POI hosts which boss.
 - Manage question pools and difficulty, and how fast difficulty and damage grow during a round.
-- Set join window, fight cooldown, flag reset interval and QR refresh rate.
+- Set join window, fight cooldown, flag reset interval, QR refresh rate and the cutoff for new fights before a time of peace or the game end.
 - Set point values: capture, passive rate and floor, death penalty, player health, damage and crit values.
 - Schedule a time of peace, which works the same as a pause.
 - Configure prizes, which go to the players who held each leaderboard place the longest.
@@ -22,5 +24,3 @@ The admin panel configures the whole game, so booth staff never need code or a t
 ## Open questions
 
 - When several fights are active, which one is streamed?
-- Who can open the admin panel, and how is it protected?
-- What does the reset button reset: flags and cooldowns only, like a pause, or the whole game including points?

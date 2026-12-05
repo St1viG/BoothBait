@@ -94,3 +94,28 @@ These replace the 1 minute round above.
 - **Players are one hero in five colors.** A round has at most 5 players, so the live view can tell them apart. Each color needs its own art, because recoloring arbitrary pictures also recolors skin and props.
 - **Committed sheets are compared by pixels, not bytes.** Another zlib version can compress the same picture differently.
 - **The sprite tests have their own workflow, `.github/workflows/art.yml`.** `ci.yml` belongs to C1, and separate files let both land without a conflict.
+
+## Decisions (2026-12-05, cutoff, cancelled fights, resets, admin and pacing)
+
+- **Nobody starts or joins a fight in the last minutes before a scheduled time of peace or game end (3 minutes by default).** A player should not begin a fight that closing time is about to cut off. The 2 hour flag reset has no cutoff.
+- **A fight still running when a pause, a flag reset, "reset map" or the game end happens is cancelled, with no points and no cooldown.** The cutoff cannot cover everything, since fights have no time limit and an admin can pause without warning, and a player should not pay for either.
+- **Admins have two resets: "reset map" and "wipe game".** A fresh map during the event must not risk anyone's points, and clearing everything should not need a developer. A wipe keeps settings, POIs, question pools and tablet pairings.
+- **The admin panel is protected by one shared password from a server environment variable.** The game is on a public address, and per-staff accounts would need account management for little gain.
+- **A wrong or missed answer resets stacks.** A stack rewards an unbroken chain of correct answers.
+- **A player is in at most one fight at a time.** A player can only stand at one POI, and the app has one fight to follow.
+- **Players move through the shared question sequence at their own pace.** Speed pays off in a race, and everyone still meets the same questions in the same order. Difficulty therefore rises with the question number, and damage with round time.
+- **Usernames are unique.** They name players on the leaderboard and in the feed.
+
+## Decisions (2026-12-05, API contract)
+
+- **Live updates go over a WebSocket, from the server to the client only; player actions are HTTP requests.** Each action gets a clear answer or error, and a reconnect only needs a fresh snapshot, with no replay.
+- **State is saved in SQLite through `modernc.org/sqlite`.** It needs no CGO, so the server stays easy to build and host.
+- **A token is an opaque random string, sent as a Bearer header and in the first WebSocket message, never in a URL; the server keeps only its hash.** URLs end up in logs and history, and a leaked database should not let anyone play as someone else.
+- **The TypeScript types are generated from the Go types in `backend/internal/model/`.** Types mirrored by hand drift without anyone noticing; a test fails when the generated file is out of date.
+- **Every endpoint is under `/api/`.** The frontend dev server forwards only `/api/*` and `/health` (task C1).
+
+## Gotchas (2026-12-05, API contract)
+
+- **Run the backend tests with `go test -count=1 ./...`.** Some model tests read `docs/API.md` and the generated TypeScript file, which are outside the Go module, so Go's test cache keeps reporting a pass after they change.
+- **Encode the model types with `encoding/json/v2`.** Version 1 sends a nil slice as `null`, which the TypeScript types do not allow.
+- **Preset `AnswerRequest.Choice` to -1 before decoding.** A missing field would otherwise be read as the first choice.

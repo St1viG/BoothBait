@@ -65,3 +65,13 @@
 - Next for DA5: St1viG puts the generated frames in `art/frames/<name>/`, runs `npm run build` and `npm test` in `art/`, and checks off the real art points in `docs/IN_PROGRESS.md`. DA5 stays unchecked in `ROADMAP.md` until then.
 - For C0: sprite paths use the boss ids `clion`, `rustrover`, `pycharm`, `intellij` and `webstorm`, and the player colors `red`, `blue`, `green`, `yellow` and `purple`.
 - For FE5, DA1 and DA2: load `/assets/sprites/<sprite>/sheet.json` and read rows and frame counts from it, because they change when real art arrives.
+
+## 2026-12-05 (C0, API contract)
+
+- C0 is written on branch `feat/c0-api-contract`, which goes into `main` through a pull request. It stays unchecked until all three have reviewed it.
+- The contract is `docs/API.md`. The types are in `backend/internal/model/`, and `frontend/src/types/api.gen.ts` is generated from them: after changing a Go type, run `cd backend && go test ./internal/model -update`.
+- For FE1 and the DA screens: import types from `src/types`. `ServerMessage` narrows by `type`, and the WebSocket and every endpoint are under `/api/`.
+- For the BE tasks: use `model.Routes`, `model.NewMessage`, `model.APIError` with `ErrorCode.Status()`, `model.ParseQuestionPool` and `model.State`. BE1 still has to pick a WebSocket library; C0 added no dependencies.
+- For DA4: the format is in `backend/data/questions/README.md`. Check a file with `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`.
+- To check in the review: C0 chose the limit of 20 characters for usernames, how stacks turn into crits (`critTiers`), and all combat and points defaults, which are placeholders for I5.
+- Still open: see the end of `ROADMAP.md` and "Not decided yet" in `docs/API.md`.

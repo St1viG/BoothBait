@@ -3,6 +3,7 @@
 ## Players
 
 - A new player creates an account at our booth: scanning the booth's code asks for a username and starts their first fight there.
+- Usernames are unique.
 - Scanning a POI away from our booth without an account only shows a message sending the player to our booth.
 - After their first fight, whatever their score, the player registers an email and agrees to it being stored.
 
@@ -34,6 +35,10 @@
 - All flags reset every 2 hours, leaving every flag uncaptured. The reset also clears every fight cooldown. Player points are kept. The reset runs on its own clock, and the interval is set in the admin panel.
 - Admins can pause the game. While it is paused, no fights start and no passive points are earned. When the game resumes, everything is reset: all flags are removed and all cooldowns are cleared. Points earned until then are kept.
 - A time of peace, such as overnight or after closing, is the same thing as a pause. Admins (the "DungeonMaster") can pause by hand or schedule a time of peace in advance.
+- The game can also have a scheduled end.
+- No new fights start in the last minutes before a scheduled time of peace or the scheduled end (see [boss fight](boss-fight.md)).
+- Fights that are still running when a pause starts, when the flags reset or when the game ends are cancelled, with no points gained or lost and no cooldown.
+- Admins have two resets. "Reset map" removes all flags and clears all cooldowns, keeping points, and cancels running fights like the 2 hour reset does. "Wipe game" also deletes players, points and history, and asks for confirmation first. Settings, POIs, question pools and tablet pairings stay, and the game goes back to not started.
 
 ## Saving state
 
@@ -54,11 +59,11 @@
 
 - Is the email verified, for example with a code or link?
 - What happens to the points and flags of a player who never gives an email?
-- What happens to rounds that are running when the game is paused?
-- After a pause, does the 2 hour reset clock start again from the resume?
-- What happens to a fight that is running when the reset hits?
+- After a pause or a "reset map", does the 2 hour reset clock start again?
 - In hot zones, do popular flags earn less or more?
-- When does the game end: at a set time, or when an admin ends it?
+- Can an admin also end the game by hand, besides the scheduled end?
 - Does time on the leaderboard count during a pause?
 - What if one player has the longest time in more than one place, or two players have the same time?
 - Does our booth also have a flag that can be captured, or only the first fight?
+- Is the booth's code fixed, so it can be printed, or does it refresh like a tablet's?
+- Can players register before the game starts?
