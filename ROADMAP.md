@@ -124,6 +124,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **FE-E2E.** Playwright tests of the player app, with a CI job. (dejooo23)
 - [x] **I4-FE.** The player-app side of I4, against the mock. The rest of I4 needs BE2 and the rounds plugged into the server, then the phone test plan in `docs/FINDINGS.md`. (dejooo23)
 - [x] **FE-PERF.** Performance and accessibility audit of the player app; the numbers are in `docs/FINDINGS.md`. (dejooo23)
+- [ ] **TEST-MODE.** Play on the dev server without signing up, scanning or waiting. (in progress, St1viG)
 
 ## Phase 3: event and demo
 

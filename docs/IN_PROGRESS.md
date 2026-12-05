@@ -70,6 +70,7 @@ Why this split:
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | in progress | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
+| TEST-MODE. Browser-only test mode: no sign-up, no limits, dev server only | St1viG | in progress | `frontend/src/features/test/`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AppScreen.tsx`, `frontend/src/store/persist.ts`, `frontend/src/api/mock/`, `frontend/src/features/result/`, `frontend/e2e/testmode.e2e.ts`, `frontend/e2e/README.md`, `docs/` notes |
 
 ## Points
 
@@ -429,3 +430,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Bugs found, fixed with tests
 - [ ] CI job (only if headless without extra setup)
 - [ ] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`, `FEATURES`)
+
+### TEST-MODE
+
+- [ ] Mock: a ready-made player, no cooldown, holder block or email prompt, and the real question pools
+- [ ] `?test=1` on the dev server: a menu of spots in place of registration and QR codes, left out of the production build
+- [ ] Mock calls IntelliJ IDEA `intellij-idea`, as the contract and the sprites do
+- [ ] Unit and browser tests
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`
