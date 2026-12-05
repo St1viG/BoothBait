@@ -397,6 +397,16 @@ The registration form time was measured on the build before the mock moved out o
 - **BE1's hub (#12) fits the display as written:** a `display` hello with `token: null` is accepted, pings come every 10 s, and a display never gets 4401. Until BE12 lands, the display snapshot fails with close code 1011 and the display keeps reconnecting. Checked by reading the code; Go was not installed to run it.
 - **Headless Chrome is enough to look at a screen:** `"Google Chrome" --headless=new --window-size=1920,1080 --virtual-time-budget=20000 --screenshot=out.png "http://localhost:5173/display?mock=1"` lets the simulation run 20 seconds before the picture.
 
+## Decisions (2026-12-05, BE3: players)
+
+- **Registration is open at any time, also before the game starts and during a pause.** People can sign up while the booth is being set up; the first scan then says why no fight starts.
+- **Emails are not verified.** Verification would need a mail service and new endpoints, for little gain at a one day event. A player can send the email again to correct it.
+- **A cancelled fight counts as the first fight, after which the email is asked for.** The player app already works that way.
+- **Usernames are counted in code points, compared ignoring case, and may not hold invisible characters.** They are shown on the venue display, where a line break or a direction mark would garble it. This also refuses emoji joined by a zero width joiner. Names that differ only in how Unicode composes an accent count as different.
+- **The booth code is checked before the username.** Without the code, nobody can find out which names are taken.
+- **A player whose first fight cannot be joined is removed again.** Their token would be lost with the failed answer, and the name with it.
+- **`player.Registry` holds no scores.** They live in `game.Ledger`; two copies would drift.
+
 ## Decisions (2026-12-05, I2-DA: admin panel before BE8 and BE11)
 
 - **The admin panel has a browser test, `frontend/e2e/admin.e2e.ts`, next to the player app's.** Unit tests render the panels only before their data loads; clicking through found two bugs they could not.

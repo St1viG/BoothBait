@@ -173,8 +173,8 @@ export interface EmailRequest {
 }
 
 /**
- * EmailStatus says what the server knows about a player's email. Whether emails
- * are verified is still open; without verification they stay unverified.
+ * EmailStatus says what the server knows about a player's email. Emails are not
+ * verified, so a stored one is unverified.
  */
 export type EmailStatus = 'none' | 'unverified' | 'verified'
 
@@ -489,7 +489,10 @@ export interface Profile {
   /** Rank is the place on the leaderboard, from 1. Equal scores share a rank. */
   rank: number
   emailStatus: EmailStatus
-  /** NeedsEmail is true once the first fight is over and no email is registered. */
+  /**
+   * NeedsEmail is true once the first fight is over, even a cancelled one, and no
+   * email is registered.
+   */
   needsEmail: boolean
   /** Flags are the POIs whose flag the player holds. */
   flags: POI[]

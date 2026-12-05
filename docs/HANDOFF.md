@@ -227,6 +227,17 @@
 - The rest of I3 waits for BE1 (#12), BE6 and BE12; the steps are in `docs/NOTES.md` ("I3: venue display test plan").
 - For St1viG: see the I3-DA gotchas in `docs/FINDINGS.md` about the kit's health bar font and BE1's hub.
 
+## 2026-12-05 (BE3, players)
+
+- BE3 is done on branch `feat/be3-players`, which goes into `main` through a pull request. The code is `backend/internal/player/`.
+- It is not in `cmd/server` yet. To wire it: `players := player.NewRegistry(saved)`, then `player.NewService(players, player.Parts{...})` as `api.Deps.Players`. `Codes` is BE9's, `Venue` the same one BE6 needs, `Fights` is `*game.Rounds`, and `players` itself is BE6's `Names`.
+- Whoever wires it writes `player.Game`: `Scores` from the ledger (`Rounds.WithLedger`), `Flags` from the POIs the player holds, and `Fought` if `Rounds.History()` has a fight of theirs. History includes cancelled fights, but not leaving or a cancellation during the join window, which is no fight yet. `Standing` is called without the registry's lock.
+- For the player snapshot (`PlayerViews`, still nobody's): `Service.Profile` gives its profile.
+- For BE2: save `Registry.Records()`, filling in each `Score` from the ledger, and restore with `NewRegistry` and `game.NewLedger` from the same records.
+- For BE11: a wipe is `Registry.Wipe()` besides what BE6 lists; revoke the players on the hub after it.
+- For dejooo23: the server refuses usernames with invisible characters as `invalid_username`.
+- BE3 recorded the team's answers in `docs/API.md` and corrected two comments in `backend/internal/model/player.go`.
+
 ## 2026-12-05 (I2-DA, admin panel before BE8 and BE11)
 
 - Branch `feat/i2-admin`: `npm run e2e` now also clicks through the admin panel (`e2e/admin.e2e.ts`). Two bugs it found are fixed.

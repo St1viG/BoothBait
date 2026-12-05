@@ -59,6 +59,7 @@ Why this split:
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
 | I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | done | `frontend/src/features/admin/`, `frontend/e2e/admin.e2e.ts` and the admin line of `frontend/e2e/README.md` (FE-E2E is done) |
 | BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
+| BE3. Players | St1viG | done | `backend/internal/player/` |
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
 
 ## Points
@@ -308,6 +309,14 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Refused scans
 - [x] Fighting: questions that never pause, death, leaving, first kill ends the round, fight time from round start
 - [x] Cancelled fights
+
+### BE3
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Player registry: unique usernames, tokens kept only as hashes, lookup, saving and restoring
+- [x] Registration with the booth's code, followed by the first fight there
+- [x] Email with consent, and the player's profile
 
 ### BE8
 
