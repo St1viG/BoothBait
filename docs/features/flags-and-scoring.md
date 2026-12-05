@@ -2,8 +2,9 @@
 
 ## Players
 
-- A player registers at our booth with a username.
-- After their first fight, once they have points, they register an email and agree to it being stored.
+- A new player creates an account at our booth: scanning the booth's code asks for a username and starts their first fight there.
+- Scanning a POI away from our booth without an account only shows a message sending the player to our booth.
+- After their first fight, whatever their score, the player registers an email and agrees to it being stored.
 
 ## POIs
 
@@ -24,19 +25,25 @@
 - The passive rate falls over time until it reaches a floor.
 - A player the boss kills loses points, in a solo or a group fight. This is the only way to lose points; losing health on wrong or missed answers costs no points.
 - A score can go below zero.
-- In a group fight, players who are still alive when someone else kills the boss get 0 points.
+- In a group fight, players who are still in the round when someone else kills their boss get 0 points.
+- A player who leaves a fight gets 0 points.
 
 ## Resets, pause and time of peace
 
 - All flags reset every 2 hours, leaving every flag uncaptured. The reset also clears every fight cooldown. Player points are kept. The reset runs on its own clock, and the interval is set in the admin panel.
-- Admins can pause the game. When the game resumes, everything is reset: all flags are removed and all cooldowns are cleared. Points earned until then are kept.
-- Admins (the "DungeonMaster") can configure a time of peace, such as overnight or after closing. No passive points are earned during it.
+- Admins can pause the game. While it is paused, no fights start and no passive points are earned. When the game resumes, everything is reset: all flags are removed and all cooldowns are cleared. Points earned until then are kept.
+- A time of peace, such as overnight or after closing, is the same thing as a pause. Admins (the "DungeonMaster") can pause by hand or schedule a time of peace in advance.
 
 ## Saving state
 
 - The server holds the real game state and keeps it across a restart.
 - The phone keeps a local copy, such as the player token and the running fight, to recover from a short connection drop.
 - The local copy is never trusted for points or results, because players can edit it.
+
+## End of the game and prizes
+
+- Prizes go by how long a player held a place on the leaderboard. The player who spent the longest time in first place gets the first prize.
+- The other prizes follow the same rule for their place: the longest time in second place gets the second prize, and so on.
 
 ## Hot zones (experimental)
 
@@ -46,9 +53,11 @@
 
 - Is the email verified, for example with a code or link?
 - What happens to the points and flags of a player who never gives an email?
-- Can players start fights during a time of peace?
-- Does passive decay pause during a time of peace?
 - What happens to rounds that are running when the game is paused?
 - After a pause, does the 2 hour reset clock start again from the resume?
 - What happens to a fight that is running when the reset hits?
 - In hot zones, do popular flags earn less or more?
+- When does the game end: at a set time, or when an admin ends it?
+- Does time on the leaderboard count during a pause?
+- What if one player has the longest time in more than one place, or two players have the same time?
+- Does our booth also have a flag that can be captured, or only the first fight?

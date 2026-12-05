@@ -28,3 +28,10 @@
 - "Killing the boss is the only way to earn points" now says "in a fight", since held flags also earn passive points.
 - Still open: what happens to running rounds on pause or reset, how "first" is measured, and whether boss questions also cover IDE features. Email registration says "once they have points", which may need rewording now that scores can be negative.
 - Next: answer those, then fill in `ROADMAP.md`.
+
+## 2026-12-05 (refused scans, leaving, pause and prizes)
+
+- Settled: messages for refused scans (round running or full, not registered, on cooldown, flag holder), leaving a fight for 0 points, cooldown starting when the player is out of the round, questions that never pause, escalating difficulty and damage, pause and time of peace as one thing, prizes by time held on each leaderboard place, and email after the first fight whatever the score. Details in `docs/features/`, reasons in `docs/FINDINGS.md`.
+- Still open: how "first" is measured, same questions for everyone, the escalation numbers, what the admin reset button resets, running rounds on pause or reset, when the game ends, and whether boss questions also cover IDE features.
+- All work goes on `main`; the `docs/group-fight-rules` branch was merged and deleted.
+- Next: answer those, then fill in `ROADMAP.md`.

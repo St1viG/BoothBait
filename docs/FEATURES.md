@@ -1,13 +1,14 @@
 # Features
 
-A capture-the-flag game played around the venue. Players register at our booth, walk to a point of interest (POI), scan its QR code and fight that POI's JetBrains boss in a fast quiz. Winning captures the flag.
+A capture-the-flag game played around the venue. Players register at our booth, walk to a point of interest (POI), scan its QR code and fight that POI's JetBrains boss in a fast quiz. Winning captures the flag, if the winner is also faster than the current holder.
 
 Check a box once the feature works end to end. Add `(in progress)` after one that someone is building. Rules and open questions are in the linked files.
 
 ## Players and POIs ([flags and scoring](features/flags-and-scoring.md))
 
-- [ ] Registration at our booth with a username
-- [ ] Email registration after the first fight, once the player has points, with consent to store it
+- [ ] Registration at our booth with a username, followed by the first fight there
+- [ ] Unregistered players who scan a POI away from our booth are sent to our booth
+- [ ] Email registration after the first fight, whatever the score, with consent to store it
 - [ ] POIs around the venue, in addition to our booth
 - [ ] Tablet at each POI with a QR code that refreshes every few seconds
 - [ ] Scanning the code starts a fight at that POI, or joins the one forming there
@@ -16,19 +17,22 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 ## Boss fight ([details](features/boss-fight.md))
 
 - [ ] Bosses with their own health
-- [ ] Rounds with no time limit, lasting until the boss or every player is dead
+- [ ] Rounds with no time limit, lasting until a boss is killed or every player is dead or gone
+- [ ] Questions get harder and deal more damage to both sides the longer a round runs
 - [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins
-- [ ] Stream of timed multiple-choice questions, a few seconds each
+- [ ] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop
 - [ ] Large question pool per boss
 - [ ] Server-side answer checking
 - [ ] Correct answers damage the boss
 - [ ] Answer chains build stacks that cause critical hits
 - [ ] Wrong and missed answers cost the player health, not points
 - [ ] Death, which takes the player out of the round and costs points (the score can go below zero)
-- [ ] Group fight ends at the first kill; players still alive get 0 points
-- [ ] 15 minute cooldown per POI after a fight, while other POIs stay open
-- [ ] Rounds of up to 5 players, each fighting the boss 1 on 1 and racing to kill it first
-- [ ] Players who scan during a running round see that a fight is in progress (no queue)
+- [ ] Group fight ends at the first kill; players still in it get 0 points
+- [ ] Leaving a fight, for 0 points and a cooldown
+- [ ] 15 minute cooldown per POI, starting when the player is out of the round, while other POIs stay open
+- [ ] Rounds of up to 5 players, each fighting the boss 1 on 1; in a group fight they race to kill it first
+- [ ] Players who scan during a running round, or when a forming round is full, are told to wait (no queue)
+- [ ] Players on cooldown see a countdown; flag holders are told the flag is theirs
 
 ## Flags and scoring ([details](features/flags-and-scoring.md))
 
@@ -46,8 +50,11 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Live view of an active fight
 - [ ] DungeonMaster admin panel that configures the whole game
 - [ ] One-click start, pause and reset
+- [ ] No fights and no passive points during a pause
 - [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points
-- [ ] Configurable time of peace
+- [ ] Time of peace, scheduled in advance, which works the same as a pause
+- [ ] Live stats in the admin panel: players, fights and captures per POI
+- [ ] Prizes for the players who held each leaderboard place the longest
 
 ## Bosses
 

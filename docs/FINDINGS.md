@@ -3,7 +3,7 @@
 ## Decisions (2026-12-05)
 
 - **POI QR codes are shown on tablets and update dynamically.** A static code could be shared and used remotely.
-- **Players register with a username first, and an email after their first fight once they have points.**
+- **Players register with a username first, and an email after their first fight once they have points.** Replaced: the email is asked for after the first fight whatever the score, since scores can be negative (see below).
 - **The live view needs no special protection against leaking questions.** The question pool is planned to be large.
 - **Boss health scales with squad size.** Replaced: squads are gone, and each player fights their own copy of the boss (see the round rules below).
 - **Answers are checked on the server.** This is a must.
@@ -48,6 +48,19 @@ These refine the round rules above.
 
 These replace the 1 minute round above.
 
-- **A round has no time limit. It ends when the boss is killed or every player in it has died.** Missed answers cost health too, so a round cannot run forever.
+- **A round has no time limit. It ends when the boss is killed or every player in it has died.** Missed answers cost health too, so a round cannot run forever. Refined below: questions escalate, and players can leave.
 - **Wrong and missed answers cost health, never points. Points are lost only when the boss kills the player, in a solo or a group fight.** One rule for both fight types, and a bad answer is already punished through health.
 - **A score can go below zero.** Death has to cost something even for a new player with no points yet.
+
+## Decisions (2026-12-05, refused scans, leaving, pause and prizes)
+
+- **A scan during a running round, or into a full forming round, tells the player to wait for the round to end.** There is still no queue, but the player knows why they cannot join.
+- **Unregistered players are sent to our booth, where they create an account and play their first fight.** The booth is where players learn the game, and it brings them to our stand.
+- **A player on cooldown sees a countdown for that boss, and a flag holder is told the flag is already theirs.** A refused scan should always say why and for how long.
+- **A player can leave a fight, for 0 points and a cooldown.** Leaving is a way out without the death penalty, but the cooldown stops it from being used to retry right away.
+- **A cooldown starts as soon as the player is out of the round.** A player who dies early or leaves should not wait for the others to finish.
+- **Questions never pause, even when the connection drops.** Pausing would let a player buy time by going offline.
+- **The longer a round runs, the harder the questions and the more damage they deal to both sides.** This keeps rounds short without a time limit, so a POI is not blocked for long.
+- **A pause and a time of peace are the same thing.** No fights and no passive points while paused; resuming removes all flags and clears cooldowns, and points are kept. One mechanism is simpler for staff.
+- **Prizes go to the players who held each leaderboard place the longest.** This rewards staying on top over the whole event, not just being there at the last moment.
+- **The email is asked for after the first fight, whatever the score.** A first fight can end with a negative score, and the player should not miss the email step because of it.
