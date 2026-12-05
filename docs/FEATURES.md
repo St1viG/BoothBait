@@ -6,12 +6,12 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 ## Players and POIs ([flags and scoring](features/flags-and-scoring.md))
 
-- [ ] Registration at our booth with a username, followed by the first fight there (in progress): player service ready, not yet served by the running server
-- [ ] Unregistered players who scan a POI away from our booth are sent to our booth
-- [ ] Email registration after the first fight, whatever the score, with consent to store it (in progress): player service ready, not yet served by the running server
-- [ ] POIs around the venue, in addition to our booth
+- [x] Registration at our booth with a username, followed by the first fight there (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
+- [x] Unregistered players who scan a POI away from our booth are sent to our booth (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
+- [x] Email registration after the first fight, whatever the score, with consent to store it (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
+- [x] POIs around the venue, in addition to our booth (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] Tablet at each POI with a QR code that refreshes every few seconds (in progress): page at `/tablet` and the codes, pairing and tablet data ready, not yet served by the running server
-- [ ] Scanning the code starts a fight at that POI, or joins the one forming there (in progress): round logic ready, not yet served by the running server
+- [x] Scanning the code starts a fight at that POI, or joins the one forming there (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] Game state kept on the server, with a local copy on the phone to recover from short connection drops
 
 ## Boss fight ([details](features/boss-fight.md))
@@ -22,9 +22,9 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins (in progress): round logic ready, not yet served by the running server
 - [ ] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop (in progress): round logic ready, not yet served by the running server
 - [ ] Large question pool per boss, about 80% on the language and 20% on IDE features (in progress)
-- [ ] Server-side answer checking (in progress): round logic ready, not yet served by the running server
+- [x] Server-side answer checking (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] After answering, a player learns whether they were right, never which choice was (in progress): round logic ready, not yet served by the running server
-- [ ] Correct answers damage the boss (in progress): round logic ready, not yet served by the running server
+- [x] Correct answers damage the boss (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] Answer chains build stacks that cause critical hits (in progress): round logic ready, not yet served by the running server
 - [ ] Wrong and missed answers cost the player health, not points (in progress): round logic ready, not yet served by the running server
 - [ ] Death, which takes the player out of the round and costs points (the score can go below zero) (in progress): round logic ready, not yet served by the running server
@@ -37,7 +37,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Fight time measured by the server from round start to the killing answer (in progress): round logic ready, not yet served by the running server
 - [ ] Group fight ends at the first kill; players still in it get 0 points (in progress): round logic ready, not yet served by the running server
 - [ ] Leaving a fight at any time, for the same point loss as death and a cooldown (in progress): round logic ready, not yet served by the running server
-- [ ] Leaving during the join window costs nothing (in progress): round logic ready, not yet served by the running server
+- [x] Leaving during the join window costs nothing (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] 15 minute cooldown per POI, starting when the player is out of the round, while other POIs stay open (in progress): round logic ready, not yet served by the running server
 - [ ] Rounds of up to 5 players, each fighting the boss 1 on 1; in a group fight they race to kill it first (in progress): round logic ready, not yet served by the running server
 - [ ] Players who scan during a running round, or when a forming round is full, are told to wait (no queue) (in progress): round logic ready, not yet served by the running server
@@ -47,7 +47,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 - [ ] The player who kills the boss (first, in a group fight) captures the flag, if also faster than the current holder (in progress): round logic ready, not yet served by the running server
 - [ ] No capture if nobody kills the boss (in progress): round logic ready, not yet served by the running server
-- [ ] Capturing a flag awards fixed points (in progress): round logic ready, not yet served by the running server
+- [x] Capturing a flag awards fixed points (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] Owned flags earn passive points that decay to a floor (in progress)
 - [ ] Flag holder cannot fight for their own flag (in progress): round logic ready, not yet served by the running server
 - [ ] All flags and cooldowns reset every 2 hours, keeping player points (in progress): game clock ready, not yet served by the running server
@@ -58,8 +58,8 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Leaderboard, map, live stats and event messages on JetBrains screens (in progress): page at `/display`, built against a simulation, waiting for the backend
 - [ ] Live view of an active fight (in progress): on the same page
 - [ ] DungeonMaster admin panel that configures the whole game (in progress): page at `/admin`, built against a mock, waiting for the backend
-- [ ] One-click start, pause and reset (in progress): buttons in the admin panel
-- [ ] Admin panel protected by a shared password (in progress): login form, session kept per browser tab
+- [x] One-click start, pause and reset (start checked end to end by `backend/cmd/server/wired_test.go`; pause and reset by the admin API tests; the buttons are not clicked through yet)
+- [x] Admin panel protected by a shared password (the API side: login with the right and a wrong password, checked by a real run and `wired_test.go`; the login form is not clicked through yet)
 - [ ] Two resets: reset map (keeps points) and wipe game (in progress): wipe needs the word WIPE typed
 - [ ] No fights and no passive points during a pause (in progress): game clock ready, not yet served by the running server
 - [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points (in progress): game clock ready, not yet served by the running server

@@ -222,3 +222,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the display API: the feed of events, the display snapshot, `GET /api/display`, the live pushes and the choice of the fight to stream, with tests, in an isolated worktree, pushed straight to `main`.
 - **Result:** `game.Feed` (`backend/internal/game/feed.go`: a bounded ring, a wrapper around the hub that writes events from what the game already announces) and the display API (`backend/internal/api/display.go`, `display_featured.go`), with tests on the real `Clock` and `Rounds` in a fake-time bubble and on a real hub with display, player and tablet sockets. Neither is wired into `cmd/server` yet.
 - **Review:** the rule for the streamed fight and the wording of the feed are the agent's proposals, in `docs/FINDINGS.md` (BE12); the team has not reviewed them.
+
+### 2026-12-05, BE-WIRE, Claude (Sonnet 5.5) in Air
+
+- **Task:** plug every finished backend service into `backend/cmd/server`: config, startup from the saved game, the order the parts need, goroutines, saving, shutdown, a test over HTTP and WebSocket with a restart, and a real run of the server and of the Vite proxy.
+- **Result:** `cmd/server` now serves the whole API (`app.go`, `adapters.go`, `main.go`) and saves through a `store.Saver`. `DB_PATH` and `QUESTIONS_DIR` are in `api.Config`. `wired_test.go` plays a game through the real handler and a restart; the built server was driven with curl-style requests and killed without a clean shutdown, and the player, score and flag were still there. No contract mismatch found; no browser was used.
+- **Review:** the choices in `docs/FINDINGS.md` (BE-WIRE) are the agent's own; the team has not reviewed them.

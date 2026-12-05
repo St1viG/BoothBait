@@ -326,6 +326,25 @@ func TestWholeGameThroughTheServerAndARestart(t *testing.T) {
 	}
 	in.call("PUT", "/api/me/email", token, model.EmailRequest{Email: "ana@example.com", Consent: true}, 200, nil)
 
+	// Scanning a tablet's code: a stranger is sent to the booth, and a player joins
+	// the fight there, which they may leave during the join window at no cost.
+	in.call("GET", "/api/tablet", tablet.Token, nil, 200, &shown)
+	hallCode := codeOf(t, shown.QR.URL)
+	var scanned model.ScanResult
+	in.call("POST", "/api/scan", "", model.ScanRequest{Code: hallCode}, 200, &scanned)
+	if scanned.Outcome != model.ScanGoToBooth || scanned.POI.ID != "hall-a" {
+		t.Errorf("a stranger's scan = %+v, want go_to_booth", scanned)
+	}
+	in.call("POST", "/api/scan", token, model.ScanRequest{Code: hallCode}, 200, &scanned)
+	if scanned.Outcome != model.ScanJoined || scanned.Round == nil || scanned.Round.POIID != "hall-a" {
+		t.Fatalf("a player's scan = %+v, want joined at hall-a", scanned)
+	}
+	var left model.FightResult
+	in.call("POST", "/api/rounds/"+string(scanned.Round.ID)+"/leave", token, nil, 200, &left)
+	if left.Outcome != model.OutcomeLeft || in.me(token).Profile.Score != score {
+		t.Errorf("leaving during the join window: %q, score %d, want %d", left.Outcome, in.me(token).Profile.Score, score)
+	}
+
 	// The display shows it.
 	eventually(t, "the leaderboard", func() bool {
 		d := in.display()

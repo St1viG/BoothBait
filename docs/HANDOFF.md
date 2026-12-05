@@ -327,3 +327,11 @@
 - Not covered by BE12, to wire: `board.Observe(now, scores)` on a timer and when scores change, so places are timed, and `hub.RefreshDisplays()` after it if the leaderboard changed (the rounds and the clock already refresh the displays after a fight, a capture or paid points). A display is also refreshed by the clock's `announce`.
 - The frontend display fits the contract with no changes: it applies `round.updated`, `question`, `answer.result`, `flag.captured`, `feed.event` and `game.updated` to the snapshot, and a `feed.event` it has seen (same id) is dropped. It reads `featuredRoundId` first, which the server now sets, and falls back to the same rule.
 - The admin Game tab reads `GET /api/display` for the game state; it works once the display is wired.
+
+## 2026-12-05 (BE-WIRE, the server is wired)
+
+- `backend/cmd/server` serves everything now: `go run ./cmd/server` from `backend/` with `ADMIN_PASSWORD` and `QR_SECRET` (16+ characters) set. The game is saved in `data/boothbait.db` (`DB_PATH`) and the pools come from `data/questions` (`QUESTIONS_DIR`); Docker sets both and needs no change. A new game has the booth only and is not started: log in to the admin panel, start it, and add POIs.
+- Proven by `cmd/server/wired_test.go` (HTTP, WebSocket and a restart on the same file) and by a run of the built server with the Vite proxy in front of it (page, `/health`, `/api/display` and the WebSocket of the display and of a player through `localhost:5173`). Not done: a browser, a phone, a clean SIGTERM on Windows, and `go test -race` (no 64-bit C compiler here).
+- For I1 (dejooo23, everyone): the first real game on phones can start now. The admin password is `ADMIN_PASSWORD`; `PUBLIC_URL` must be what the phones open or the QR codes point nowhere.
+- For whoever balances (I5): `rounds.joinWindowMs` has a floor of 1 s, so a test that wants fast fights sets it to 1000 and `combat.bossHealth` low through `PUT /api/admin/config`.
+- Open: the admin and the display screens have not been clicked through against this server; the notes in `docs/NOTES.md` ("I2: admin and clock test plan") are the plan. Every fight result, flag capture and passive payout is saved within a second; a crash loses at most that.
