@@ -36,7 +36,7 @@ Do this first, in one sitting. Everything else depends on it.
   - Define all admin settings with defaults (join window, cooldown, reset interval, QR refresh, health, damage, crits, escalation, points, passive rate and floor, death penalty) in `backend/internal/model/config.go`.
   - Decide: WebSocket for live updates; storage (proposal: SQLite through `modernc.org/sqlite`, no CGO); how a player token is issued and sent.
   - Touches: `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`, `backend/data/questions/README.md`.
-- [ ] **C1. Dev setup** (owner: BE, can run alongside C0) (in progress, St1viG)
+- [x] **C1. Dev setup** (owner: BE, can run alongside C0)
   - Replace the sample `main.go` with an HTTP server that serves `/health`.
   - Vite proxy from the frontend to the backend; one command per side, as in `CLAUDE.md`.
   - Touches: `backend/cmd/server/`, `frontend/vite.config.ts`.

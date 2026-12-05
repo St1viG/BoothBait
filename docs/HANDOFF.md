@@ -47,6 +47,12 @@
 - `ROADMAP.md` is filled in: a short Phase 0 contract (C0, C1), then three tracks (backend, player app, display/admin/content) whose tasks own separate folders, so people and agents can work at once on `main`.
 - Next: whoever owns the backend does C0 first; the art tasks (DA5, DA6) can start right away. Open questions that block tasks are listed at the end of the roadmap.
 
+## 2026-12-05 (C1, dev setup)
+
+- C1 is done on branch `feat/c1-dev-setup`, which goes into `main` through a pull request. The server serves `/health`, Vite forwards `/api/` and `/health` to it, and CI runs on pull requests.
+- For C0: put all endpoints and the WebSocket under `/api/`.
+- For BE1: routing is in `newHandler` in `backend/cmd/server/main.go`; move it to `internal/api/` and keep `/health`.
+
 ## 2026-12-05 (track owners)
 
 - Tracks assigned in `docs/IN_PROGRESS.md` and `ROADMAP.md`: St1viG has the backend (with C0, C1, DA5, DA6), dejooo23 the player app (FE1 to FE7), Mihailo Mitrovic the tablets, display, admin and question pools (DA1 to DA4).
