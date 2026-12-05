@@ -58,6 +58,7 @@ Why this split:
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
 | I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | in progress | `frontend/src/features/admin/` |
+| BE3. Players | St1viG | in progress | `backend/internal/player/` |
 
 ## Points
 
@@ -297,3 +298,11 @@ The part of I2 that does not need the backend; the rest waits for BE8 and BE11.
 - [ ] Click through every admin tab in a browser against the mock, and fix what breaks
 - [ ] Check the admin panel against BE1's admin auth and routes
 - [ ] Test plan for I2: pause, resume, flag reset, time of peace and every setting with the real backend
+
+### BE3
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [ ] Player registry: unique usernames, tokens kept only as hashes, lookup, saving and restoring
+- [ ] Registration with the booth's code, followed by the first fight there
+- [ ] Email with consent, and the player's profile
