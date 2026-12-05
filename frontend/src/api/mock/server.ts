@@ -39,6 +39,7 @@ import {
   MOCK_RIVALS,
   MOCK_ROUNDS,
   MOCK_SCORING,
+  type MockQuestion,
 } from './content.ts'
 
 /** The few `localStorage` calls the mock needs. */
@@ -61,6 +62,12 @@ export interface MockOptions {
   questionTimeMs?: number
   /** Whether bots join forming rounds and race the player. */
   bots?: boolean
+  /** A player who exists from the start, so that the app can open signed in with this token. */
+  player?: { username: string; token: string }
+  /** Nothing keeps a player waiting: no cooldowns, their own flag can be fought for again, and no email is asked for. */
+  unlimited?: boolean
+  /** The questions of each boss, by boss id. A boss without any gets `MOCK_QUESTIONS`. */
+  questions?: Record<string, MockQuestion[]>
   now?: () => number
   random?: () => number
 }
@@ -185,6 +192,16 @@ function seeded(seed: number): () => number {
   }
 }
 
+/** A copy in another order. */
+function shuffled<T>(items: readonly T[], random: () => number): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
 /**
  * Stands in for the Go server: the same endpoints and messages as `docs/API.md`,
  * with the rules of `docs/features/` simplified, all in memory. Works without a
@@ -198,6 +215,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
   const random = options.random ?? Math.random
   const latencyMs = options.latencyMs ?? 120
   const withBots = options.bots ?? true
+  const unlimited = options.unlimited ?? false
   const storage = options.storage ?? null
   const rounds = { ...MOCK_ROUNDS }
   if (options.joinWindowMs !== undefined) rounds.joinWindowMs = options.joinWindowMs
@@ -394,7 +412,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       score: player.score,
       rank: rankOf(player),
       emailStatus: player.emailStatus,
-      needsEmail: player.fought && player.emailStatus === 'none',
+      needsEmail: !unlimited && player.fought && player.emailStatus === 'none',
       flags: Object.keys(player.holds).map(poiView),
     }
   }
@@ -525,7 +543,8 @@ export function createMockBackend(options: MockOptions): MockBackend {
       startedAt: null,
       humans: new Map([[player.id, { playerId: player.id, stacks: 0, open: null }]]),
       timers: new Set(),
-      seed: hash(id),
+      // The time too: the ids start over with every page load, and the questions should not.
+      seed: hash(`${id}-${createdAt}`),
       bossName: MOCK_BOSSES.find((boss) => boss.id === seed.bossId)?.name ?? seed.bossId,
     }
     runs.set(id, run)
@@ -563,17 +582,20 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return Math.min(3, 1 + Math.floor((seq - 1) / combat.questionsPerDifficulty)) as 1 | 2 | 3
   }
 
-  /** The same question and order of choices for everyone in the round. */
+  /**
+   * The same question and order of choices for everyone in the round. None comes twice
+   * until its difficulty has run out of them.
+   */
   function makeQuestion(run: Run, seq: number): { question: Question; answerIndex: number } {
     const difficulty = difficultyOf(seq)
-    const pool = MOCK_QUESTIONS.filter((candidate) => candidate.difficulty === difficulty)
-    const rng = seeded(run.seed + seq * 7919)
-    const source = pool[Math.floor(rng() * pool.length)]
-    const choices = [source.answer, ...source.wrong]
-    for (let i = choices.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1))
-      ;[choices[i], choices[j]] = [choices[j], choices[i]]
-    }
+    const bank = options.questions?.[run.round.bossId] ?? MOCK_QUESTIONS
+    const pool = shuffled(
+      bank.filter((candidate) => candidate.difficulty === difficulty),
+      seeded(run.seed + difficulty * 104_729),
+    )
+    const firstOfDifficulty = (difficulty - 1) * combat.questionsPerDifficulty + 1
+    const source = pool[(seq - firstOfDifficulty) % pool.length]
+    const choices = shuffled([source.answer, ...source.wrong], seeded(run.seed + seq * 7919))
     const askedAt = now()
     return {
       answerIndex: choices.indexOf(source.answer),
@@ -729,7 +751,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
     fighter.timeMs = timeMs
     const holder = holders.get(run.round.poiId)
     const capture: CaptureOutcome = holder && holder.timeMs <= timeMs ? 'too_slow' : 'captured'
-    finish(run, human, fighter, 'won', { capture, timeMs, holder })
+    // Only an unlimited player can win back a flag that is theirs: nobody was taken from then.
+    const own = capture === 'captured' && holder?.playerId === human.playerId
+    finish(run, human, fighter, 'won', { capture, timeMs, holder: own ? undefined : holder })
     if (capture === 'captured') emitAll('flag.captured', poiView(run.round.poiId))
     endRun(run, 'boss_killed', fighter)
   }
@@ -755,7 +779,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     const formingLeave = outcome === 'left' && run.round.status === 'forming'
     if (formingLeave) pointsDelta = 0
 
-    const cooldownEndsAt = outcome === 'cancelled' || formingLeave ? null : now() + rounds.cooldownMs
+    const cooldownEndsAt = unlimited || outcome === 'cancelled' || formingLeave ? null : now() + rounds.cooldownMs
     if (cooldownEndsAt !== null) player.cooldowns[poiId] = cooldownEndsAt
 
     if (outcome === 'won' && extras.capture === 'captured') {
@@ -837,7 +861,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     if (scenario === 'closing_soon') return reply('closing_soon', null, now() + 600_000)
     if (game.fightsBlockedAt !== null && game.fightsBlockedAt <= now()) return reply('closing_soon', null, game.resumesAt)
     if (scenario === 'unavailable') return reply('unavailable')
-    if (scenario === 'holder' || holders.get(poiId)?.playerId === player.id) return reply('holder')
+    if (scenario === 'holder' || (!unlimited && holders.get(poiId)?.playerId === player.id)) return reply('holder')
     if (scenario === 'cooldown') return reply('cooldown', null, now() + 300_000)
     const cooldown = player.cooldowns[poiId]
     if (cooldown && cooldown > now()) return reply('cooldown', null, cooldown)
@@ -879,6 +903,24 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return options.getToken() ? authenticate() : null
   }
 
+  function addPlayer(username: string, token: string): MockPlayer {
+    const player: MockPlayer = {
+      id: `player-${nextId++}`,
+      username,
+      token,
+      score: 0,
+      email: null,
+      emailStatus: 'none',
+      fought: false,
+      holds: {},
+      cooldowns: {},
+      lastResult: null,
+    }
+    players.push(player)
+    save()
+    return player
+  }
+
   function register(request: RegisterRequest): RegisterResponse {
     const username = request.username.trim()
     // Characters are counted as people see them, not as UTF-16 units.
@@ -894,20 +936,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     if (!poi) throw new ApiError('invalid_code', 'Not a code of this game', 400)
     if (poi.kind !== 'booth') throw new ApiError('not_booth_code', 'Registration needs the booth code', 403)
 
-    const player: MockPlayer = {
-      id: `player-${nextId++}`,
-      username,
-      token: `mock-${hash(username + now())}-${Math.floor(random() * 1e9)}`,
-      score: 0,
-      email: null,
-      emailStatus: 'none',
-      fought: false,
-      holds: {},
-      cooldowns: {},
-      lastResult: null,
-    }
-    players.push(player)
-    save()
+    const player = addPlayer(username, `mock-${hash(username + now())}-${Math.floor(random() * 1e9)}`)
     pushFeed('player_registered', `${username} joined the game`, null, username)
     return { token: player.token, profile: profileOf(player), scan: scanOutcome(player, request.code) }
   }
@@ -1075,6 +1104,8 @@ export function createMockBackend(options: MockOptions): MockBackend {
   }
 
   load()
+  const ready = options.player
+  if (ready && !players.some((player) => player.token === ready.token)) addPlayer(ready.username, ready.token)
 
   const control: MockControl = {
     dropConnection(afterMs = 2_000) {

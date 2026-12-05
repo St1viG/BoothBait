@@ -63,7 +63,11 @@ export function describeResult(result: FightResult, spot: string): ResultMessage
     case 'died':
       return {
         title: 'The boss got you',
-        lines: [`${boss} wore you down. You lose points, and you cannot fight at ${spot} for a while.`],
+        lines: [
+          result.cooldownEndsAt === null
+            ? `${boss} wore you down. You lose points.`
+            : `${boss} wore you down. You lose points, and you cannot fight at ${spot} for a while.`,
+        ],
         tone: 'lose',
         icon: 'skull',
         effect: 'death',

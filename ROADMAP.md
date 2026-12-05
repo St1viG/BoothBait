@@ -6,7 +6,7 @@ Planned work, split so the three team members, and several Air agents for each o
 
 - **Done:** C1; BE1 to BE12, BE11a and BE-WIRE (all of it served by `cmd/server`); FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
 - **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Unclaimed:** no backend task. The two jobs listed under the BE tasks are not tasks yet.
+- **Unclaimed:** no backend task.
 - **Connected:** the server serves every service (BE-WIRE). The screens have been tried against it only with requests and the Vite proxy, not in a browser; I1 waits for an HTTPS address for the phones.
 
 ## How to work in parallel
@@ -72,9 +72,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 
 Every backend task is done or claimed. C0 still waits for its review, so tasks use the contract as written.
 
-Wiring the services into the server, with the player snapshot, is done (BE-WIRE). No task owns the rest yet. St1viG is leaving them to the rest of the team: claim one in `docs/IN_PROGRESS.md` before starting. Keeping the settings and the POIs, which was on this list, is done in BE11a (dejooo23).
-
-- The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
+Wiring the services into the server, with the player snapshot, is done (BE-WIRE), and so are the settings and the POIs (BE11a, dejooo23).
 
 ### FE: player app
 
@@ -124,7 +122,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **FE-E2E.** Playwright tests of the player app, with a CI job. (dejooo23)
 - [x] **I4-FE.** The player-app side of I4, against the mock. The rest of I4 needs BE2 and the rounds plugged into the server, then the phone test plan in `docs/FINDINGS.md`. (dejooo23)
 - [x] **FE-PERF.** Performance and accessibility audit of the player app; the numbers are in `docs/FINDINGS.md`. (dejooo23)
-- [ ] **TEST-MODE.** Play on the dev server without signing up, scanning or waiting. (in progress, St1viG)
+- [x] **TEST-MODE.** Play on the dev server without signing up, scanning or waiting: `?test=1`. (St1viG)
 
 ## Phase 3: event and demo
 

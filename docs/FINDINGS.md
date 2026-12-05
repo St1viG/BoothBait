@@ -532,3 +532,10 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **The snapshot of the saved game is not one moment:** the ledger is read in one piece, then the clock record, the fights and the players. A save between a fight's settlement and its history entry could differ by one fight; the next save, one delay later, repairs it, and the loss is bounded by the same delay as a crash.
 - **Graceful shutdown order, as BE2 asks:** HTTP server and WebSockets, then the goroutines and the clock, then `Saver.Close` (the last save), then the database. `go test -race` could not run here (no 64-bit C compiler).
 - **Checked by killing the process:** a game with a captured flag came back after the server was killed without a clean shutdown (Windows has no SIGTERM to send from the shell), with the player's token, score, flag, email, the feed and the config. The graceful path is the one `wired_test.go` takes.
+
+## Decisions (2026-12-05, TEST-MODE)
+
+- **Test mode runs in the browser, on the mock** (St1viG chose this over a switch in the Go server): it needs only `npm run dev` and cannot touch a real game. Its rules are the mock's simplified copy, so it is no tool for balancing (I5).
+- **It exists on the dev server only,** because it reads `backend/data/questions/`, which holds the answers. `main.tsx` imports it only under `import.meta.env.DEV`, and `src/api/lazyBackend.test.ts` fails if anything else imports it statically, which would bring the mock and the pools into a player's download.
+- **What it removes** is waiting and signing up: a ready player, a menu in place of QR codes, a 3 s join window, no bots, no cooldown, no holder block, no email prompt. Death and leaving still cost points. Nothing is saved: a reload starts over. The choice is kept per tab, in session storage, and the normal app's token is never touched.
+- **The mock called IntelliJ IDEA `intellij`,** so its boss had no sprite sheet. It is `intellij-idea` now, as in the contract, the sprites and the pools.

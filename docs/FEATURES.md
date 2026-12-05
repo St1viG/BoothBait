@@ -77,6 +77,10 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 - [ ] IntelliJ IDEA
 - [ ] WebStorm
 
+## Trying the game
+
+- [x] Test mode on the dev server (`?test=1`): fight any boss from a menu as often as wanted, with no sign-up, QR code, cooldown or email prompt. It runs in the browser on the mock server, never against the real game
+
 ## Building with JetBrains Air
 
 - [ ] Development done with several Air agents, with Claude as the runner

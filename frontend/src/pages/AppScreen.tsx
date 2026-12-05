@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { type ReactNode, Suspense } from 'react'
 import { RegisterScreen } from '../features/register/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
 import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen } from './lazyScreens.ts'
@@ -19,10 +19,13 @@ const ignore = () => {}
  */
 export function AppScreen({
   screen,
+  home,
   onSkipEmail,
   onPending = ignore,
 }: {
   screen: Screen
+  /** Shown instead of the profile screen. */
+  home?: ReactNode
   onSkipEmail: () => void
   onPending?: (pending: boolean) => void
 }) {
@@ -30,13 +33,13 @@ export function AppScreen({
     // A new screen starts with a fresh boundary, so one failure does not block the next screen.
     <ScreenBoundary key={screen.name}>
       <Suspense fallback={<ScreenPending onPending={onPending} />}>
-        <ScreenOf screen={screen} onSkipEmail={onSkipEmail} />
+        <ScreenOf screen={screen} home={home} onSkipEmail={onSkipEmail} />
       </Suspense>
     </ScreenBoundary>
   )
 }
 
-function ScreenOf({ screen, onSkipEmail }: { screen: Screen; onSkipEmail: () => void }) {
+function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactNode; onSkipEmail: () => void }) {
   switch (screen.name) {
     case 'loading':
       return <LoadingScreen />
@@ -61,6 +64,6 @@ function ScreenOf({ screen, onSkipEmail }: { screen: Screen; onSkipEmail: () => 
     case 'email':
       return <EmailScreen onSkip={onSkipEmail} />
     case 'profile':
-      return <ProfileScreen />
+      return home ?? <ProfileScreen />
   }
 }

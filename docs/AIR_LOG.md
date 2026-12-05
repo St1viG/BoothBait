@@ -228,3 +228,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** plug every finished backend service into `backend/cmd/server`: config, startup from the saved game, the order the parts need, goroutines, saving, shutdown, a test over HTTP and WebSocket with a restart, and a real run of the server and of the Vite proxy.
 - **Result:** `cmd/server` now serves the whole API (`app.go`, `adapters.go`, `main.go`) and saves through a `store.Saver`. `DB_PATH` and `QUESTIONS_DIR` are in `api.Config`. `wired_test.go` plays a game through the real handler and a restart; the built server was driven with curl-style requests and killed without a clean shutdown, and the player, score and flag were still there. No contract mismatch found; no browser was used.
 - **Review:** the choices in `docs/FINDINGS.md` (BE-WIRE) are the agent's own; the team has not reviewed them.
+
+### 2026-12-05, TEST-MODE, Claude (Sonnet 5.5) in Air
+
+- **Task:** a test mode for playing without logging in or typing a name, as often as wanted, in its own git worktree, with tests and a pull request.
+- **Result:** `?test=1` on the dev server (`frontend/src/features/test/`): a ready player, a menu of spots, the real question pools, no cooldown, holder block or email prompt; three new options of the mock. Unit tests and a browser test. The production build leaves it out. On the way, the mock's IntelliJ IDEA id was fixed to `intellij-idea`.
+- **Review:** St1viG chose browser only over a server switch; the rest of the choices in `docs/FINDINGS.md` (TEST-MODE) are the agent's own. The code is not reviewed yet.

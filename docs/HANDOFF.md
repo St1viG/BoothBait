@@ -335,3 +335,9 @@
 - For I1 (dejooo23, everyone): the first real game on phones can start now. The admin password is `ADMIN_PASSWORD`; `PUBLIC_URL` must be what the phones open or the QR codes point nowhere.
 - For whoever balances (I5): `rounds.joinWindowMs` has a floor of 1 s, so a test that wants fast fights sets it to 1000 and `combat.bossHealth` low through `PUT /api/admin/config`.
 - Open: the admin and the display screens have not been clicked through against this server; the notes in `docs/NOTES.md` ("I2: admin and clock test plan") are the plan. Every fight result, flag capture and passive payout is saved within a second; a crash loses at most that.
+
+## 2026-12-05 (TEST-MODE)
+
+- To try the fights alone: `cd frontend && npm run dev`, then open `http://localhost:5173/?test=1`. No backend needed. "Leave test mode" or `?test=0` goes back. `window.bbMock.correctChoice()` in the console tells the right answer.
+- It is in `frontend/src/features/test/`; the mock options behind it (`player`, `unlimited`, `questions`) are described in `src/api/mock/README.md`.
+- It does not exist in a production build. Playing against the real Go server without limits would need a server switch; nobody has that task.
