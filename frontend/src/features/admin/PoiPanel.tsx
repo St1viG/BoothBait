@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, type ReactNode, useState } from 'react'
 import { Button, Panel } from '../../components/ui/index.ts'
 import type { AdminPOI, Boss, PairingCodeResponse, POIRequest } from '../../types'
 import { QrCode } from '../tablet/QrCode.tsx'
@@ -149,25 +149,20 @@ function PoiForm({ draft, bosses, busy, onChange, onCancel, onSave }: PoiFormPro
     <form onSubmit={submit} className="bb-admin__sections">
       <h3>{draft.isNew ? 'New POI' : `Edit ${draft.name}`}</h3>
       <div className="bb-admin__grid">
-        <label className="bb-admin__field">
-          Id
-          <input value={draft.id} disabled={!draft.isNew} onChange={(e) => set({ id: e.target.value })} />
-          <small>Lower case letters, digits and hyphens. It cannot change later.</small>
-        </label>
-        <label className="bb-admin__field">
-          Name
-          <input value={draft.name} onChange={(e) => set({ name: e.target.value })} />
-        </label>
-        <label className="bb-admin__field">
-          Kind
-          <select value={draft.kind} onChange={(e) => set({ kind: e.target.value as PoiDraft['kind'] })}>
+        <Field id="poi-id" label="Id" help="Lower case letters, digits and hyphens. It cannot change later.">
+          <input id="poi-id" aria-describedby="poi-id-help" value={draft.id} disabled={!draft.isNew} onChange={(e) => set({ id: e.target.value })} />
+        </Field>
+        <Field id="poi-name" label="Name">
+          <input id="poi-name" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
+        </Field>
+        <Field id="poi-kind" label="Kind">
+          <select id="poi-kind" value={draft.kind} onChange={(e) => set({ kind: e.target.value as PoiDraft['kind'] })}>
             <option value="spot">Spot with a boss</option>
             <option value="booth">Our booth (registration)</option>
           </select>
-        </label>
-        <label className="bb-admin__field">
-          Boss
-          <select value={draft.bossId} onChange={(e) => set({ bossId: e.target.value })}>
+        </Field>
+        <Field id="poi-boss" label="Boss">
+          <select id="poi-boss" value={draft.bossId} onChange={(e) => set({ bossId: e.target.value })}>
             <option value="">No boss</option>
             {bosses.map((boss) => (
               <option key={boss.id} value={boss.id}>
@@ -175,15 +170,13 @@ function PoiForm({ draft, bosses, busy, onChange, onCancel, onSave }: PoiFormPro
               </option>
             ))}
           </select>
-        </label>
-        <label className="bb-admin__field">
-          Map position across (0 to 1)
-          <input type="number" step="0.01" min="0" max="1" value={draft.mapX} onChange={(e) => set({ mapX: e.target.value })} />
-        </label>
-        <label className="bb-admin__field">
-          Map position down (0 to 1)
-          <input type="number" step="0.01" min="0" max="1" value={draft.mapY} onChange={(e) => set({ mapY: e.target.value })} />
-        </label>
+        </Field>
+        <Field id="poi-x" label="Map position across (0 to 1)">
+          <input id="poi-x" type="number" step="0.01" min="0" max="1" value={draft.mapX} onChange={(e) => set({ mapX: e.target.value })} />
+        </Field>
+        <Field id="poi-y" label="Map position down (0 to 1)">
+          <input id="poi-y" type="number" step="0.01" min="0" max="1" value={draft.mapY} onChange={(e) => set({ mapY: e.target.value })} />
+        </Field>
         <label className="bb-admin__row">
           <input type="checkbox" checked={draft.capturable} onChange={(e) => set({ capturable: e.target.checked })} />
           Has a flag to capture
@@ -199,5 +192,19 @@ function PoiForm({ draft, bosses, busy, onChange, onCancel, onSave }: PoiFormPro
         </Button>
       </div>
     </form>
+  )
+}
+
+/**
+ * A labelled form field. The label is tied to the control by id rather than
+ * wrapping it, so a select's options do not become part of its name.
+ */
+function Field({ id, label, help, children }: { id: string; label: string; help?: string; children: ReactNode }) {
+  return (
+    <div className="bb-admin__field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {help && <small id={`${id}-help`}>{help}</small>}
+    </div>
   )
 }

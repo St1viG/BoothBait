@@ -1,4 +1,4 @@
-# End-to-end tests of the player app
+# End-to-end tests of the player app and the admin panel
 
 [Playwright](https://playwright.dev) drives the player app in headless Chromium on a phone-sized screen (390x800), against the mock server of `src/api/mock/` (see its `README.md`). The mock runs inside the page, so no backend is needed and every test has a mock of its own: the tests run side by side and cannot disturb one another.
 
@@ -24,6 +24,7 @@ npx playwright test --config e2e/playwright.config.ts --ui    # watch it work
 | `scan.e2e.ts` | A scan from an unregistered player (far spot: go to the booth, expired and unknown codes, no code); every `x-*` refusal of the mock |
 | `fight.e2e.ts` | Registration at `/scan?code=booth`, the real 15 s join countdown, leaving the join window, a won fight (flag captured), a lost one, leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
 | `profile.e2e.ts` | The email form (bad address, missing consent, saved), "Later", the profile |
+| `admin.e2e.ts` | The admin panel at `/admin?mock=1` on a laptop screen (1366x900), against its own mock (`src/features/admin/mockAdmin.ts`, password `admin`): login, game controls, POIs and pairing, settings, schedule, prizes, live stats, question pools, a reload |
 
 ## How the tests steer the mock
 

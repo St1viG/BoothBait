@@ -198,7 +198,6 @@
 - Found, not fixed (the task was docs only): the mock (`frontend/src/api/mock/content.ts`) and `frontend/src/lib/bosses.ts` use the boss id `intellij`, while the contract, the questions and the sprite folder use `intellij-idea`. With the real server the app would show "Intellij-idea", and the mock's `idea-lab` boss points at a sprite folder that no longer exists. Owner: the player app (dejooo23).
 - `docs/AIR_LOG.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` had stash conflict markers committed on `main` (from two sessions that both appended at the end); both sides were kept. `docs/AIR_LOG.md` has no entries for DA2, DA3 or for tasks after E1, so the demo's agent counts are a floor.
 
-
 ## 2026-12-05 (FE-E2E, browser tests of the player app)
 
 - The browser check of FE-QA is now repeatable: `cd frontend && npx playwright install chromium && npm run e2e` (31 tests, about 20 s). How it works and how to add a test: `frontend/e2e/README.md`. CI has its own `e2e` job (limit 5 minutes; it uploads the traces when it fails).
@@ -227,3 +226,8 @@
 - Branch `feat/i3-display`: the display now fits any landscape or portrait screen without scrolling, and runs as a kiosk (awake, cursor hidden, full screen on a click). Look at it with `npm run dev` and `/display?mock=1`.
 - The rest of I3 waits for BE1 (#12), BE6 and BE12; the steps are in `docs/NOTES.md` ("I3: venue display test plan").
 - For St1viG: see the I3-DA gotchas in `docs/FINDINGS.md` about the kit's health bar font and BE1's hub.
+
+## 2026-12-05 (I2-DA, admin panel before BE8 and BE11)
+
+- Branch `feat/i2-admin`: `npm run e2e` now also clicks through the admin panel (`e2e/admin.e2e.ts`). Two bugs it found are fixed.
+- The rest of I2 waits for BE8 and BE11, and for BE12's `GET /api/display` (the Game tab reads the game state there). The steps are in `docs/NOTES.md` ("I2: admin and clock test plan").
