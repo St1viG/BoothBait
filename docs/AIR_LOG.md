@@ -162,3 +162,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** the part of I3 that needs no backend: look at the display on real screen sizes, make it run all day on a TV, check it against BE1's WebSocket hub, and write the test plan for real fights.
 - **Result:** branch `feat/i3-display`: a one-screen layout scaled to the screen width, readable digits, kiosk mode, a live count of fights, and the plan in `docs/NOTES.md`. Screenshots at 1280x720, 1920x1080 and 3840x2160 came from headless Chrome against `?mock=1`.
 - **Review:** not reviewed yet. The agent found the page scrolled past the screen at 1080p, the pixel font misread digits, and the fight count lagged; all three are fixed.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement BE3 (players) in a new git worktree, asking the questions needed, with tests, and open a pull request.
+- **Result:** `backend/internal/player/`, a registry and the service behind BE1's `Players` interface, on branch `feat/be3-players` in worktree `.claude/worktrees/be3-players`.
+- **Review:** St1viG chose the scope and decided on registration at any time, unverified emails and cancelled fights counting. The pull request is not reviewed yet.

@@ -58,7 +58,7 @@ Why this split:
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, `frontend/src/features/tablet/tablet.css` (readable digits) |
 | I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | in progress | `frontend/src/features/admin/` |
-| BE3. Players | St1viG | in progress | `backend/internal/player/` |
+| BE3. Players | St1viG | done | `backend/internal/player/` |
 
 ## Points
 

@@ -51,7 +51,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 |---|---|---|---|
 | BE1 | HTTP router, WebSocket hub, player token middleware, config loading (done) | C0, C1 | `internal/api/` |
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
-| BE3 | Players: register with a username at the booth, email with consent, lookup by token (in progress, St1viG) | C0 | `internal/player/` |
+| BE3 | Players: register with a username at the booth, email with consent, lookup by token (done) | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
@@ -121,5 +121,4 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 | Does the reset clock restart after a pause or "reset map"? | BE8 |
 | Can an admin end the game by hand; ties and repeated winners for prizes | BE10 |
 | Does our booth have a capturable flag, and is its code fixed or refreshing? | BE7, BE9, E2 |
-| Can players register before the game starts? | BE3, BE6 |
 | Which fight is streamed when several are active | BE12, DA2 |
