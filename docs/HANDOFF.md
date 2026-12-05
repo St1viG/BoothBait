@@ -81,3 +81,11 @@
 - For DA4: the format is in `backend/data/questions/README.md`. Check a file with `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`.
 - To check in the review: C0 chose the limit of 20 characters for usernames, how stacks turn into crits (`critTiers`), and all combat and points defaults, which are placeholders for I5.
 - Still open: see the end of `ROADMAP.md` and "Not decided yet" in `docs/API.md`.
+
+## 2026-12-05 (BE4, quiz engine)
+
+- BE4 is done on branch `feat/be4-quiz-engine`, which goes into `main` through a pull request. `backend/internal/quiz/` loads the question files, makes each round's sequence of questions and checks answers; `doc.go` shows how to use it.
+- For BE6: give every fighter their own `Cursor` from the round's one `Sequence`. Call `Expire` until it returns false at every `Deadline` and before passing on an answer, and stop once the fighter is out. `Result.At` is the time to use for damage growth (BE5).
+- For the server startup: nothing in `cmd/server` loads questions yet. Use `quiz.LoadPools(os.DirFS(...))` and `quiz.NewLibrary`. For BE11 and BE2: admin changes go through `Library.Put`, and `Library.Pools` is what to save.
+- For FE1 and FE5: `AnswerResult.correctChoice` is always null, so the app only shows right or wrong.
+- Still open: C0 waits for its review, and there are no question files besides `_sample.json` (DA4).
