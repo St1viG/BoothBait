@@ -532,3 +532,13 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **The snapshot of the saved game is not one moment:** the ledger is read in one piece, then the clock record, the fights and the players. A save between a fight's settlement and its history entry could differ by one fight; the next save, one delay later, repairs it, and the loss is bounded by the same delay as a crash.
 - **Graceful shutdown order, as BE2 asks:** HTTP server and WebSockets, then the goroutines and the clock, then `Saver.Close` (the last save), then the database. `go test -race` could not run here (no 64-bit C compiler).
 - **Checked by killing the process:** a game with a captured flag came back after the server was killed without a clean shutdown (Windows has no SIGTERM to send from the shell), with the player's token, score, flag, email, the feed and the config. The graceful path is the one `wired_test.go` takes.
+
+## I1-E2E: browser tests against the real server (2026-12-05)
+
+- **Layout:** `frontend/e2e-real/`. `global-setup.ts` builds the server once; `stack.ts` starts a server and a Vite per test file, so files run side by side; `api.ts` is the admin and tablet helper over HTTP; `fight.ts` plays a fight. The server never says which choice is right (`correctChoice` is null), so the tests read the right answers from `GET /api/admin/pools/{boss}` and match by prompt and code.
+- **Vite 8 refuses a second dev server for one project** ("another Vite dev process"); the stack passes `--bypass-lock`.
+- **A tablet's link is read with the tablet's own token** (taken from the paired page's local storage), because pairing a POI again revokes the first tablet. The QR drawn by the tablet page is compared with the SVG path built from the link the server holds.
+- **Reading the phone screen has to be one `page.evaluate`:** asking for the question, then its text, in separate calls races the screen change and waits on a vanished element.
+- **Admin sessions do not survive a restart** (in memory by design): the test helper logs in again on a 401.
+- **Saves are waited for by the database file's modification time**, since the server logs nothing on a save.
+- **Behaviour that matches the contract and was checked:** a restart forgets running rounds and the phone settles on the profile with no cooldown; the display keeps an ended fight on screen 8 s; the booth is capturable and registration fights it.

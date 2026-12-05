@@ -228,3 +228,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** plug every finished backend service into `backend/cmd/server`: config, startup from the saved game, the order the parts need, goroutines, saving, shutdown, a test over HTTP and WebSocket with a restart, and a real run of the server and of the Vite proxy.
 - **Result:** `cmd/server` now serves the whole API (`app.go`, `adapters.go`, `main.go`) and saves through a `store.Saver`. `DB_PATH` and `QUESTIONS_DIR` are in `api.Config`. `wired_test.go` plays a game through the real handler and a restart; the built server was driven with curl-style requests and killed without a clean shutdown, and the player, score and flag were still there. No contract mismatch found; no browser was used.
 - **Review:** the choices in `docs/FINDINGS.md` (BE-WIRE) are the agent's own; the team has not reviewed them.
+
+### 2026-12-05, I1-E2E, Claude (Sonnet 5.5) in Air
+
+- **Task:** Playwright tests of the player app, display, tablet and admin panel against the real Go server and a Vite proxy, without the mock.
+- **Result:** `frontend/e2e-real/` with `npm run e2e:real`: a journey file (admin, tablet pairing and QR, booth registration, wins and a loss, display, pause and resume, a group fight) and a restart file (restart on the same database, dropped server, offline banner). All but the last scan-refusal test were seen passing; no frontend/backend mismatch was found, only the small notes in `docs/HANDOFF.md`. No CI job yet; no real phone.
+- **Review:** the tests encode the agent's reading of the current wording; the team has not reviewed them.
