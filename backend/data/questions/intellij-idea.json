@@ -1,0 +1,465 @@
+{
+  "bossId": "intellij-idea",
+  "bossName": "IntelliJ IDEA",
+  "questions": [
+    {
+      "id": "intellij-idea-001",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(7 / 2);",
+      "answer": "3",
+      "wrong": [
+        "3.5",
+        "4",
+        "3.0"
+      ]
+    },
+    {
+      "id": "intellij-idea-002",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\"a\" + 1 + 2);",
+      "answer": "a12",
+      "wrong": [
+        "a3",
+        "3a",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-003",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(1 + 2 + \"a\");",
+      "answer": "3a",
+      "wrong": [
+        "12a",
+        "a3",
+        "a12"
+      ]
+    },
+    {
+      "id": "intellij-idea-004",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Java keyword stops a class from being extended?",
+      "answer": "final",
+      "wrong": [
+        "static",
+        "abstract",
+        "private"
+      ]
+    },
+    {
+      "id": "intellij-idea-005",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s = \"hello\";\nSystem.out.println(s.length());",
+      "answer": "5",
+      "wrong": [
+        "4",
+        "6",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-006",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int[] a = new int[3];\nSystem.out.println(a[1]);",
+      "answer": "0",
+      "wrong": [
+        "null",
+        "1",
+        "An exception"
+      ]
+    },
+    {
+      "id": "intellij-idea-008",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which primitive Java type holds true or false?",
+      "answer": "boolean",
+      "wrong": [
+        "bool",
+        "bit",
+        "Boolean"
+      ]
+    },
+    {
+      "id": "intellij-idea-009",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(10 % 3);",
+      "answer": "1",
+      "wrong": [
+        "3",
+        "0",
+        "3.33"
+      ]
+    },
+    {
+      "id": "intellij-idea-010",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Java method compares two strings by their content?",
+      "answer": "equals()",
+      "wrong": [
+        "==",
+        "hashCode()",
+        "same()"
+      ]
+    },
+    {
+      "id": "intellij-idea-011",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which Kotlin keyword declares a read-only variable?",
+      "answer": "val",
+      "wrong": [
+        "var",
+        "let",
+        "final"
+      ]
+    },
+    {
+      "id": "intellij-idea-012",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var list = List.of(1, 2, 3);\nSystem.out.println(list.size());",
+      "answer": "3",
+      "wrong": [
+        "2",
+        "4",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-013",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword declares a Java record, a compact data class?",
+      "answer": "record",
+      "wrong": [
+        "struct",
+        "data",
+        "value"
+      ]
+    },
+    {
+      "id": "intellij-idea-031",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Integer a = 128, b = 128;\nSystem.out.println(a == b);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "NullPointerException"
+      ]
+    },
+    {
+      "id": "intellij-idea-032",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String a = \"hi\";\nString b = new String(\"hi\");\nSystem.out.println(a == b);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "It depends on the JVM"
+      ]
+    },
+    {
+      "id": "intellij-idea-033",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var l = new ArrayList<>(\n  List.of(1, 2, 3));\nl.remove(1);\nSystem.out.println(l);",
+      "answer": "[1, 3]",
+      "wrong": [
+        "[2, 3]",
+        "[1, 2, 3]",
+        "IndexOutOfBoundsException"
+      ]
+    },
+    {
+      "id": "intellij-idea-034",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "double d = 0.1 + 0.2;\nSystem.out.println(d == 0.3);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "0.3"
+      ]
+    },
+    {
+      "id": "intellij-idea-036",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What happens when this Java code runs?",
+      "code": "var l = List.of(1, 2);\nl.add(3);",
+      "answer": "UnsupportedOperationException",
+      "wrong": [
+        "l becomes [1, 2, 3]",
+        "Compile error",
+        "IllegalStateException"
+      ]
+    },
+    {
+      "id": "intellij-idea-037",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which keyword returns a value from a block inside a Java switch expression?",
+      "answer": "yield",
+      "wrong": [
+        "return",
+        "break",
+        "emit"
+      ]
+    },
+    {
+      "id": "intellij-idea-038",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "record P(int x, int y) {}\nSystem.out.println(new P(1, 2));",
+      "answer": "P[x=1, y=2]",
+      "wrong": [
+        "P(x=1, y=2)",
+        "P{x=1, y=2}",
+        "P@1b6d3586"
+      ]
+    },
+    {
+      "id": "intellij-idea-039",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Kotlin code print?",
+      "code": "val s: String? = null\nprintln(s?.length)",
+      "answer": "null",
+      "wrong": [
+        "0",
+        "NullPointerException",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-040",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "record P(int x) {}\nvar a = new P(1);\nvar b = new P(1);\nSystem.out.println(a.equals(b));",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-041",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which accessor does the Java record P(int x) generate for x?",
+      "answer": "x()",
+      "wrong": [
+        "getX()",
+        "getx()",
+        "get(\"x\")"
+      ]
+    },
+    {
+      "id": "intellij-idea-043",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Map<String, Integer> m =\n  new HashMap<>();\nm.merge(\"a\", 1, Integer::sum);\nm.merge(\"a\", 1, Integer::sum);\nSystem.out.println(m);",
+      "answer": "{a=2}",
+      "wrong": [
+        "{a=1}",
+        "{a=1, a=1}",
+        "{a=[1, 1]}"
+      ]
+    },
+    {
+      "id": "intellij-idea-044",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "int x = 5;\nSystem.out.println(x++ + ++x);",
+      "answer": "12",
+      "wrong": [
+        "11",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "id": "intellij-idea-061",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does f() return in Java?",
+      "code": "static int f() {\n  try { return 1; }\n  finally { return 2; }\n}",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "Compile error",
+        "Throws an exception"
+      ]
+    },
+    {
+      "id": "intellij-idea-062",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "String s = \"a,b,,c,\";\nSystem.out.println(\n  s.split(\",\").length);",
+      "answer": "4",
+      "wrong": [
+        "5",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "intellij-idea-063",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Does this Java code compile?",
+      "code": "List<? extends Number> l =\n  new ArrayList<Integer>();\nl.add(1);",
+      "answer": "No",
+      "wrong": [
+        "Yes",
+        "Yes, but add() throws at runtime",
+        "Yes, with an unchecked warning"
+      ]
+    },
+    {
+      "id": "intellij-idea-064",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(true ? 1 : 2.0);",
+      "answer": "1.0",
+      "wrong": [
+        "1",
+        "2.0",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-066",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Long l = 1L;\nSystem.out.println(l.equals(1));",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "Compile error",
+        "ClassCastException"
+      ]
+    },
+    {
+      "id": "intellij-idea-067",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\n  'a' + 'b' + \"c\");",
+      "answer": "195c",
+      "wrong": [
+        "abc",
+        "195",
+        "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-068",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which Kotlin scope function passes the object as it and returns the object itself?",
+      "answer": "also",
+      "wrong": [
+        "let",
+        "apply",
+        "run"
+      ]
+    },
+    {
+      "id": "intellij-idea-069",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Set<Short> s = new HashSet<>();\nfor (short i = 0; i < 3; i++) {\n  s.add(i);\n  s.remove(i - 1);\n}\nSystem.out.println(s.size());",
+      "answer": "3",
+      "wrong": [
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "intellij-idea-070",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "var l = new ArrayList<>(\n  List.of(1, 2, 3));\nfor (Integer x : l)\n  if (x == 2) l.remove(x);\nSystem.out.println(l);",
+      "answer": "[1, 3]",
+      "wrong": [
+        "ConcurrentModificationException",
+        "[1, 2, 3]",
+        "[1]"
+      ]
+    },
+    {
+      "id": "intellij-idea-071",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "System.out.println(\n  Math.abs(Integer.MIN_VALUE));",
+      "answer": "-2147483648",
+      "wrong": [
+        "2147483648",
+        "2147483647",
+        "ArithmeticException"
+      ]
+    },
+    {
+      "id": "intellij-idea-073",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this Java code print?",
+      "code": "Stream.of(1, 2, 3)\n  .peek(System.out::print)\n  .map(x -> x * 2);\nSystem.out.println(\"!\");",
+      "answer": "!",
+      "wrong": [
+        "123!",
+        "!123",
+        "246!"
+      ]
+    },
+    {
+      "id": "intellij-idea-074",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Does this Java 21 code compile?",
+      "code": "Object o = 42;\nvar s = switch (o) {\n  case Integer i -> \"B\";\n  case Integer i when i > 9 -> \"A\";\n  default -> \"C\"; };",
+      "answer": "No, a case label is dominated",
+      "wrong": [
+        "Yes, s is \"B\"",
+        "Yes, s is \"A\"",
+        "No, default must come first"
+      ]
+    }
+  ]
+}
