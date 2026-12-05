@@ -4,9 +4,9 @@ Planned work, split so the three team members, and several Air agents for each o
 
 ## Where things stand (2026-12-05, with BE8)
 
-- **Done:** C1; BE1, BE3 to BE10 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
-- **In progress:** C0 (waits for review) and DA5 (St1viG); BE2 (dejooo23).
-- **Ready to start, unclaimed:** BE11 (the admin API; its state, BE11a, is done) and BE12. The tasks they need are done.
+- **Done:** C1; BE1 to BE10 and BE11a; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG); BE12 (dejooo23).
+- **Ready to start, unclaimed:** BE11 (the admin API; its state, BE11a, is done). The tasks it needs are done.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
@@ -58,7 +58,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | ID | Task | Needs | Touches |
 |---|---|---|---|
 | BE1 | HTTP router, WebSocket hub, player token middleware, config loading (done) | C0, C1 | `internal/api/` |
-| BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
+| BE2 | Persistence: save and load all game state, survive a restart (done) | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token (done) | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
@@ -68,9 +68,9 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners (done) | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
-| BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
+| BE12 | Display API: feed events, live fight stream, map state (in progress, dejooo23) | BE1 | `internal/api/display*.go` |
 
-BE11 and BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
+BE11 can start now. C0 still waits for its review, so tasks use the contract as written.
 
 No task owns these yet. St1viG is leaving them to the rest of the team: claim one in `docs/IN_PROGRESS.md` before starting. Keeping the settings and the POIs, which was on this list, is done in BE11a (dejooo23).
 
@@ -79,8 +79,8 @@ No task owns these yet. St1viG is leaving them to the rest of the team: claim on
   - `player.Game.Standing` gives every player's score and the player's flags from the ledger, and whether `Rounds.History()` has a fight of theirs.
   - Reach the ledger through `Rounds.WithLedger`, and call neither the rounds nor the clock inside it, which deadlocks. Collect there, and look up the rest afterwards.
 - **Plugging the services into `backend/cmd/server`.** BE11a's entry in `docs/IN_PROGRESS.md` says its lead wires it, so ask dejooo23 first.
-  - Load the question pools (`quiz.LoadPools`, `quiz.NewLibrary`; `deploy/` passes their folder as `QUESTIONS_DIR`). Then build the players, settings, venue, QR codes, tablets, leaderboard and clock (`game.NewClock`, taking the rounds from `Clock.Rounds()` instead of calling `NewRounds`), and put them with the hub into `api.Deps`. The BE3, BE8, BE9, BE10 and BE11a notes in `docs/HANDOFF.md` give the calls, and the `wired_test.go` files in `backend/internal/qr/` and `backend/internal/venue/` show much of it.
-  - It needs the player snapshot. Saving the game is BE2 (dejooo23, in progress). A fresh game has a booth with a boss, but starting it and adding other POIs take the admin API (BE11).
+  - Load the question pools (`quiz.LoadPools`, `quiz.NewLibrary`; `deploy/` passes their folder as `QUESTIONS_DIR`) and the saved game (`store.Open`, `Load`). Then build the players, settings, venue, QR codes, tablets, leaderboard and clock (`game.NewClock`, taking the rounds from `Clock.Rounds()` instead of calling `NewRounds`), put them with the hub into `api.Deps`, and save through a `store.Saver`. The BE2, BE3, BE8, BE9, BE10 and BE11a notes in `docs/HANDOFF.md` give the calls, and the `wired_test.go` files in `backend/internal/qr/` and `backend/internal/venue/` show much of it.
+  - It needs the player snapshot. A fresh game has a booth with a boss, but starting it and adding other POIs take the admin API (BE11).
 - The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
 
 ### FE: player app

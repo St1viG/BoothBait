@@ -63,8 +63,9 @@ Why this split:
 | BE9. QR codes and tablet pairing | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
 | BE10. Leaderboard and prizes | dejooo23 | done | `backend/internal/game/leaderboard*.go` |
 | BE11a. Venue and settings state | dejooo23 | done | `backend/internal/venue/` |
-| BE2. Persistence: save and load all game state | dejooo23 | in progress | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
+| BE2. Persistence: save and load all game state | dejooo23 | done | `backend/internal/store/`, `backend/go.mod`, `backend/go.sum` (the SQLite dependency) |
 | BE8. Game clock | St1viG | done | `backend/internal/game/clock*.go` |
+| BE12. Display API | dejooo23 | in progress | `backend/internal/api/display*.go`, `backend/internal/game/feed*.go` |
 
 ## Points
 
@@ -360,9 +361,9 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Atomic `Save(ctx, model.State)` and `Load(ctx)`; an empty database loads as the zero `State`
 - [x] Debounced `Saver`: many `Changed()` calls become one save, one more save on `Close`
 - [x] `Backup(ctx, destPath)` with `VACUUM INTO`
-- [ ] Decisions: rounds at a restart and passive points for the time the server was down, in `docs/FINDINGS.md`
+- [x] Decisions: rounds at a restart and passive points for the time the server was down, in `docs/FINDINGS.md`
 - [x] Tests: round trips, empty database, concurrency, rollback, migration, saver with a fake clock, restart, backup
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
 
 ### BE8
 
@@ -372,3 +373,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Flag reset on its interval
 - [x] Scheduled times of peace and game end, with the cutoff before them
 - [x] Passive points paid while the game runs, and not while it is paused or over
+
+### BE12
+
+- [ ] `game.Feed`: bounded ring of feed events
+- [ ] Display snapshot (`displayAPI.snapshot`) and `GET` display endpoint
+- [ ] Live fight stream and the rule for which fight is featured
+- [ ] Live pushes to display sockets
+- [ ] Tests
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`) and `ROADMAP.md`
