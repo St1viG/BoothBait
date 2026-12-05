@@ -234,3 +234,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** Playwright tests of the player app, display, tablet and admin panel against the real Go server and a Vite proxy, without the mock.
 - **Result:** `frontend/e2e-real/` with `npm run e2e:real`: a journey file (admin, tablet pairing and QR, booth registration, wins and a loss, display, pause and resume, a group fight) and a restart file (restart on the same database, dropped server, offline banner). All but the last scan-refusal test were seen passing; no frontend/backend mismatch was found, only the small notes in `docs/HANDOFF.md`. No CI job yet; no real phone.
 - **Review:** the tests encode the agent's reading of the current wording; the team has not reviewed them.
+
+### 2026-12-05, FE8, Claude (Sonnet 5.5) in Air
+
+- **Task:** make the player app's fight feel better: particles placed on the boss and the player, synthesized sound with a mute button, short vibrations, the shared health bar; no new tests (the user said they come later).
+- **Result:** the particles and the health bars were already wired by FE5/FE6, so the work was placing the bursts on the sprites, `lib/sound.ts` (seven sounds from oscillators and noise), `lib/haptics.ts`, a sound button on the join, battle and result screens, ticks for the last seconds of the join window and of a question, and two icons (`sound`, `mute`). Build, lint, type check and the 549 existing tests pass; nothing was added to the tests.
+- **Review:** how it looks and sounds was not checked by eye or by ear; the volume, pitches and the button's place are the agent's choices.

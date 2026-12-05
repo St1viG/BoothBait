@@ -70,7 +70,7 @@ Why this split:
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
-| FE8. Game feel of the player app: particles and sound | dejooo23 | in progress | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
+| FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
 | BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | in progress | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
 
 ## Points
@@ -438,7 +438,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Sound: Web Audio effects in `frontend/src/lib/sound.ts`, made after the first gesture, silent without AudioContext
 - [x] Mute toggle (Icon kit) saved as `bb.sound`, on the battle and result screens
 - [x] Haptics on a wrong answer and on death
-- [ ] Shared HealthBar checked, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
+- [x] Shared HealthBar checked, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
 
 ### BUG-START
 

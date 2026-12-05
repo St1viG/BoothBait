@@ -542,3 +542,12 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **Admin sessions do not survive a restart** (in memory by design): the test helper logs in again on a 401.
 - **Saves are waited for by the database file's modification time**, since the server logs nothing on a save.
 - **Behaviour that matches the contract and was checked:** a restart forgets running rounds and the phone settles on the profile with no cooldown; the display keeps an ended fight on screen 8 s; the booth is capturable and registration fights it.
+
+## FE8: game feel (2026-12-05)
+
+- **The particle kit was already used.** FE5 and FE6 already fired `hit`, `crit`, `stack`, `damage`, `death` and `capture` (in the middle of the arena), and the screens already used the shared `HealthBar`; FE8 only moved the bursts onto the boss and the player. Reduced motion, the cap of 400 particles, one canvas per screen, and the loop that stops when nothing is left were already in `components/particles/player.ts`. A hidden tab is covered by the browser stopping `requestAnimationFrame`; FE8 also drops bursts while `document.hidden`, so none pile up.
+- **Lazy loading:** the particle code and textures are in the battle chunk and load with the fight (the build shows them there, not in the main bundle). The sound code (about 3 kB) is in the main bundle because the join screen ticks.
+- **Sound is made, not shipped:** no audio files, so no download and no licence question. The audio context is made inside the first tap, key or click (every later one also tries to wake it, because a phone may suspend it), nothing plays before that, and without `AudioContext` the button is not shown. Volume is low on purpose (`MASTER_VOLUME` 0.18). Sound is not tied to reduced motion: it is a separate choice, on by default, with a button on the join, battle and result screens.
+- **Death:** the fight ends the moment the player dies, so the `death` burst, sound and vibration play on the result screen, not on the battle screen.
+- **Vibration** is skipped with reduced motion, and where `navigator.vibrate` is missing (iOS Safari).
+- **Not checked by eye or ear:** the app was only built, type checked, linted, tested and served; the look of the bursts and the sound were not seen or heard.
