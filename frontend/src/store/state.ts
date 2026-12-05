@@ -65,12 +65,16 @@ export interface GameState {
   /** `roundId:seq` of recent answers, because each reaches the app twice. */
   answerKeys: string[]
   hint: FightHint | null
+  /** The id of the player who pressed "Later" on the email prompt, so a reload does not ask again. */
+  emailSkippedFor: string | null
 }
 
 export interface Persisted {
   token: string | null
   ackedRoundId: string | null
   hint: FightHint | null
+  /** Optional: a phone that kept nothing has not skipped the prompt. */
+  emailSkippedFor?: string | null
 }
 
 export function initialState(persisted: Persisted): GameState {
@@ -92,6 +96,7 @@ export function initialState(persisted: Persisted): GameState {
     scan: null,
     answerKeys: [],
     hint: persisted.hint,
+    emailSkippedFor: persisted.emailSkippedFor ?? null,
   }
 }
 
@@ -109,6 +114,7 @@ export type Action =
   | { type: 'profile'; profile: Profile }
   | { type: 'acknowledge' }
   | { type: 'dismissScan' }
+  | { type: 'skipEmail' }
   | { type: 'connection'; connection: Connection }
   | { type: 'loading' }
   | { type: 'offline' }
@@ -327,6 +333,8 @@ export function reduce(state: GameState, action: Action): GameState {
     }
     case 'dismissScan':
       return { ...state, scan: null }
+    case 'skipEmail':
+      return state.profile ? { ...state, emailSkippedFor: state.profile.id } : state
     case 'connection':
       return { ...state, connection: action.connection }
     case 'loading':

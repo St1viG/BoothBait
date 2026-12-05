@@ -20,6 +20,8 @@ export interface GameActions {
   /** The player has seen the fight result. */
   acknowledgeResult(): void
   dismissScan(): void
+  /** The player pressed "Later" on the email prompt. Kept across reloads; the profile asks again. */
+  skipEmail(): void
   /** Asks the server for a fresh snapshot. */
   refresh(): Promise<void>
   /** Call when the page becomes visible or the network returns: checks the connection. */
@@ -227,6 +229,7 @@ export function createGameStore(options: GameStoreOptions): GameStore {
       submitEmail,
       acknowledgeResult: () => dispatch({ type: 'acknowledge' }),
       dismissScan: () => dispatch({ type: 'dismissScan' }),
+      skipEmail: () => dispatch({ type: 'skipEmail' }),
       refresh,
       wake() {
         connection?.wake()

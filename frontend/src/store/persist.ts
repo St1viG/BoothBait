@@ -10,6 +10,8 @@ export interface KeyValueStorage {
 const TOKEN_KEY = 'bb.token'
 const ACKED_KEY = 'bb.acked'
 const FIGHT_KEY = 'bb.fight'
+/** The id of the player who skipped the email prompt: another player is asked again. */
+const EMAIL_SKIPPED_KEY = 'bb.emailSkipped'
 
 /** A storage that forgets everything when the page closes, for tests and for browsers that refuse `localStorage`. */
 export function createMemoryStorage(): KeyValueStorage {
@@ -58,9 +60,10 @@ export function loadPersisted(storage: KeyValueStorage): Persisted {
       token: storage.getItem(TOKEN_KEY) || null,
       ackedRoundId: storage.getItem(ACKED_KEY) || null,
       hint: parseHint(storage.getItem(FIGHT_KEY)),
+      emailSkippedFor: storage.getItem(EMAIL_SKIPPED_KEY) || null,
     }
   } catch {
-    return { token: null, ackedRoundId: null, hint: null }
+    return { token: null, ackedRoundId: null, hint: null, emailSkippedFor: null }
   }
 }
 
@@ -74,6 +77,7 @@ export function savePersisted(storage: KeyValueStorage, before: GameState, after
   try {
     if (before.token !== after.token) write(storage, TOKEN_KEY, after.token)
     if (before.ackedRoundId !== after.ackedRoundId) write(storage, ACKED_KEY, after.ackedRoundId)
+    if (before.emailSkippedFor !== after.emailSkippedFor) write(storage, EMAIL_SKIPPED_KEY, after.emailSkippedFor)
     if (before.hint !== after.hint) write(storage, FIGHT_KEY, after.hint ? JSON.stringify(after.hint) : null)
   } catch {
     // A full or blocked storage only costs the reconnect help.

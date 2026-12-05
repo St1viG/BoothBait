@@ -24,6 +24,7 @@ const noActions: GameActions = {
   acknowledgeResult: () => {},
   dismissScan: () => {},
   refresh: () => Promise.resolve(),
+  skipEmail: () => {},
   wake: () => {},
   signOut: () => {},
 }

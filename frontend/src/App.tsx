@@ -4,13 +4,15 @@ import './assets/ui/theme.css'
 import { useScreenFocus } from './hooks/useScreenFocus.ts'
 import { AppScreen, focusKey, pickScreen, useRoute } from './pages/index.ts'
 import { StatusBanner } from './pages/StatusBanner.tsx'
-import { useGameState } from './store/index.ts'
+import { useGameActions, useGameState } from './store/index.ts'
 
 /** The player's phone app. Which screen shows follows from the game state; see `pages/screens.ts`. */
 function App() {
   const state = useGameState()
   const route = useRoute()
-  const [emailSkipped, setEmailSkipped] = useState(false)
+  const actions = useGameActions()
+  // "Later" is kept for the player, so a reload does not ask again and a new player is asked.
+  const emailSkipped = state.profile !== null && state.emailSkippedFor === state.profile.id
   const screen = pickScreen(state, route, { emailSkipped })
   // While a screen's code downloads, the placeholder is the screen; focus moves again once the real one is there.
   const [pending, setPending] = useState(false)
@@ -20,7 +22,7 @@ function App() {
   return (
     <main className="bb-root app" ref={root}>
       <StatusBanner />
-      <AppScreen screen={screen} onSkipEmail={() => setEmailSkipped(true)} onPending={setPending} />
+      <AppScreen screen={screen} onSkipEmail={actions.skipEmail} onPending={setPending} />
     </main>
   )
 }
