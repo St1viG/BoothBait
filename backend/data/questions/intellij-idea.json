@@ -80,6 +80,18 @@
       ]
     },
     {
+      "id": "intellij-idea-007",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In IntelliJ IDEA, which action searches classes, files, actions and settings in one place?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "Find Usages",
+        "Recent Files"
+      ]
+    },
+    {
       "id": "intellij-idea-008",
       "difficulty": 1,
       "topic": "language",
@@ -154,6 +166,18 @@
       ]
     },
     {
+      "id": "intellij-idea-014",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring renames a symbol and updates all its usages?",
+      "answer": "Rename",
+      "wrong": [
+        "Move",
+        "Inline",
+        "Extract Method"
+      ]
+    },
+    {
       "id": "intellij-idea-015",
       "difficulty": 1,
       "topic": "language",
@@ -213,6 +237,18 @@
         "!",
         "NullPointerException",
         "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-020",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In IntelliJ IDEA, which action creates getters, setters and constructors for a class?",
+      "answer": "Generate",
+      "wrong": [
+        "Reformat Code",
+        "Optimize Imports",
+        "Inline"
       ]
     },
     {
@@ -278,6 +314,18 @@
       ]
     },
     {
+      "id": "intellij-idea-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "With the default Windows/Linux keymap, what does Alt+Enter open in IntelliJ IDEA?",
+      "answer": "Quick-fixes and intention actions",
+      "wrong": [
+        "Search Everywhere",
+        "The Generate menu",
+        "Recent Files"
+      ]
+    },
+    {
       "id": "intellij-idea-027",
       "difficulty": 1,
       "topic": "language",
@@ -300,6 +348,30 @@
         "?.",
         "!!",
         "??"
+      ]
+    },
+    {
+      "id": "intellij-idea-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA action removes unused imports from a file?",
+      "answer": "Optimize Imports",
+      "wrong": [
+        "Reformat Code",
+        "Rearrange Code",
+        "Safe Delete"
+      ]
+    },
+    {
+      "id": "intellij-idea-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "What does Step Over do in the IntelliJ IDEA debugger?",
+      "answer": "Runs the line without entering calls",
+      "wrong": [
+        "Enters the method called on the line",
+        "Runs to the next breakpoint",
+        "Finishes the current method"
       ]
     },
     {
@@ -352,6 +424,18 @@
         "true",
         "Compile error",
         "0.3"
+      ]
+    },
+    {
+      "id": "intellij-idea-035",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring turns a selected expression into a new local variable?",
+      "answer": "Introduce Variable",
+      "wrong": [
+        "Inline Variable",
+        "Change Signature",
+        "Safe Delete"
       ]
     },
     {
@@ -427,6 +511,18 @@
         "getX()",
         "getx()",
         "get(\"x\")"
+      ]
+    },
+    {
+      "id": "intellij-idea-042",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA debugger feature runs any expression while paused at a breakpoint?",
+      "answer": "Evaluate Expression",
+      "wrong": [
+        "Smart Step Into",
+        "Run to Cursor",
+        "Force Return"
       ]
     },
     {
@@ -506,6 +602,18 @@
       ]
     },
     {
+      "id": "intellij-idea-049",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which kind of IntelliJ IDEA breakpoint stops only when a given expression is true?",
+      "answer": "Conditional breakpoint",
+      "wrong": [
+        "Exception breakpoint",
+        "Method breakpoint",
+        "Field watchpoint"
+      ]
+    },
+    {
       "id": "intellij-idea-050",
       "difficulty": 2,
       "topic": "language",
@@ -540,6 +648,18 @@
         "toString()",
         "compareTo()",
         "clone()"
+      ]
+    },
+    {
+      "id": "intellij-idea-053",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA feature restores earlier versions of a file, even without Git?",
+      "answer": "Local History",
+      "wrong": [
+        "Shelf",
+        "Git Stash",
+        "Recent Locations"
       ]
     },
     {
@@ -605,6 +725,30 @@
       ]
     },
     {
+      "id": "intellij-idea-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In IntelliJ IDEA, what do Live Templates do?",
+      "answer": "Expand abbreviations into code",
+      "wrong": [
+        "Preview HTML pages live",
+        "Share code with teammates live",
+        "Rerun tests on every change"
+      ]
+    },
+    {
+      "id": "intellij-idea-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "After editing pom.xml in IntelliJ IDEA, what makes the IDE pick up new dependencies?",
+      "answer": "Reloading the Maven project",
+      "wrong": [
+        "Rebuilding the project",
+        "Running Optimize Imports",
+        "Reformatting pom.xml"
+      ]
+    },
+    {
       "id": "intellij-idea-061",
       "difficulty": 3,
       "topic": "language",
@@ -654,6 +798,18 @@
         "1",
         "2.0",
         "Compile error"
+      ]
+    },
+    {
+      "id": "intellij-idea-065",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA debugger action lets you pick which call on a line to step into?",
+      "answer": "Smart Step Into",
+      "wrong": [
+        "Force Step Into",
+        "Step Out",
+        "Run to Cursor"
       ]
     },
     {
@@ -734,6 +890,18 @@
       ]
     },
     {
+      "id": "intellij-idea-072",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring moves a method from a class into its existing superclass?",
+      "answer": "Pull Members Up",
+      "wrong": [
+        "Push Members Down",
+        "Extract Superclass",
+        "Extract Interface"
+      ]
+    },
+    {
       "id": "intellij-idea-073",
       "difficulty": 3,
       "topic": "language",
@@ -811,6 +979,18 @@
       ]
     },
     {
+      "id": "intellij-idea-079",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA search finds code matching a template like $a$.equals($b$)?",
+      "answer": "Structural Search",
+      "wrong": [
+        "Find in Files",
+        "Find Usages",
+        "Search Everywhere"
+      ]
+    },
+    {
       "id": "intellij-idea-080",
       "difficulty": 3,
       "topic": "language",
@@ -875,6 +1055,18 @@
       ]
     },
     {
+      "id": "intellij-idea-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA breakpoint type pauses when a field is read or written?",
+      "answer": "Field watchpoint",
+      "wrong": [
+        "Method breakpoint",
+        "Exception breakpoint",
+        "Line breakpoint"
+      ]
+    },
+    {
       "id": "intellij-idea-086",
       "difficulty": 3,
       "topic": "language",
@@ -911,6 +1103,30 @@
         "l is [a, null]",
         "Compile error",
         "IllegalArgumentException"
+      ]
+    },
+    {
+      "id": "intellij-idea-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA view shows all the callers that lead to a method?",
+      "answer": "Call Hierarchy",
+      "wrong": [
+        "Type Hierarchy",
+        "Method Hierarchy",
+        "File Structure"
+      ]
+    },
+    {
+      "id": "intellij-idea-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which IntelliJ IDEA refactoring removes a symbol only after checking that it is unused?",
+      "answer": "Safe Delete",
+      "wrong": [
+        "Inline",
+        "Optimize Imports",
+        "Push Members Down"
       ]
     }
   ]

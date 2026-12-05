@@ -140,7 +140,7 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] CLion (`clion`)
 - [x] RustRover (`rustrover`)
 - [x] PyCharm (`pycharm`)
-- [ ] IntelliJ IDEA (`intellij-idea`)
+- [x] IntelliJ IDEA (`intellij-idea`)
 - [x] WebStorm (`webstorm`)
 - [ ] Every pool reviewed
 - [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
