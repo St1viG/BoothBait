@@ -56,7 +56,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start (done) | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out (done) | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
-| BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused (in progress, St1viG) | BE7 | `internal/game/clock*.go` |
+| BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused (done) | BE7 | `internal/game/clock*.go` |
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |

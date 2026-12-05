@@ -25,6 +25,9 @@ type GameRecord struct {
 	Status          GameStatus
 	PauseKind       *PauseKind
 	NextFlagResetAt *UnixMs
+	// PeaceSkippedUntil is set once an admin has resumed during a time of peace, to
+	// when that one was to end. No time of peace applies before it.
+	PeaceSkippedUntil *UnixMs
 }
 
 // PlayerRecord is a saved player.
