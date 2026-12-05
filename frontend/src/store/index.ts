@@ -2,7 +2,7 @@ export { createGameStore, type GameActions, type GameStore, type GameStoreOption
 export { GameProvider } from './GameProvider.tsx'
 export { useGame, useGameActions, useGameState, useGameStore, useServerNow } from './hooks.ts'
 export { browserStorage, createMemoryStorage, type KeyValueStorage } from './persist.ts'
-export { selectActiveCooldowns, selectActiveRound, selectMyFighter } from './selectors.ts'
+export { selectActiveCooldowns, selectActiveRound, selectMyFighter, selectSpotName } from './selectors.ts'
 export {
   type Action,
   type Boot,

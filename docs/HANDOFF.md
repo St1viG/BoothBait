@@ -94,3 +94,11 @@
 - Branch `feat/da4-questions` has the five pools, 90 questions each (30 per difficulty, 72 on the language, 18 `topic: ide`). IntelliJ IDEA has 10 Kotlin questions; WebStorm has 20 TypeScript ones.
 - Not yet run: `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`. Go was not installed; a Node script that mirrors `QuestionPool.Validate` passed. Run the Go check before merging.
 - For St1viG: the sprite folder is `sprites/bosses/intellij`, but the boss id is `intellij-idea`, so one of them has to change for the IntelliJ boss to find its sprite.
+
+## 2026-12-05 (FE2 to FE7, player app screens)
+
+- FE2 to FE7 are done against the mock: shell and routing (`src/pages/`), registration, scan results and join countdown, battle, result, email and profile (`src/features/`). Open the app with `?mock=1`, then `/scan?code=booth` registers and starts a fight; the scan codes and the `window.bbMock` switches are in `frontend/src/api/mock/README.md`.
+- The screen is chosen in `src/pages/screens.ts` from the game state; its tests list the rules.
+- Not checked yet: the screens on a real phone and against the real backend (I1), and the art: the sprites are St1viG's placeholders and the UI is the DA6 kit.
+- Open questions this app had to answer for now (see `docs/API.md` "Not decided yet"): leaving during the join window shows "cost nothing"; the answer is not revealed in the UI even if `correctChoice` arrives; the booth code expiring while a name is typed shows "scan again".
+
