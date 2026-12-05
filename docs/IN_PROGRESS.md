@@ -326,4 +326,4 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] The booth's code, which also registers
 - [x] Tablet pairing and tablet tokens
 - [x] What a tablet shows, sent again each time the codes change
-- [ ] `QR_SECRET` in the server config and the deployment
+- [x] `QR_SECRET` in the server config and the deployment
