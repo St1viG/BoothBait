@@ -158,6 +158,158 @@
       ]
     },
     {
+      "id": "webstorm-013",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "let x = 1;\n{\n  let x = 2;\n}\nconsole.log(x);",
+      "answer": "1",
+      "wrong": [
+        "2",
+        "undefined",
+        "SyntaxError"
+      ]
+    },
+    {
+      "id": "webstorm-014",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(typeof function () {});",
+      "answer": "function",
+      "wrong": [
+        "object",
+        "undefined",
+        "callable"
+      ]
+    },
+    {
+      "id": "webstorm-015",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which JavaScript array method changes the original array?",
+      "answer": "push",
+      "wrong": [
+        "map",
+        "filter",
+        "slice"
+      ]
+    },
+    {
+      "id": "webstorm-016",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Boolean(\"\"));",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "\"\"",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-017",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const n = 2;\nconsole.log(`${n}${n}`);",
+      "answer": "22",
+      "wrong": [
+        "4",
+        "nn",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-018",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, which type accepts any value but must be narrowed before you use it?",
+      "answer": "unknown",
+      "wrong": [
+        "any",
+        "never",
+        "void"
+      ]
+    },
+    {
+      "id": "webstorm-019",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, what is the type of x?",
+      "code": "let x = 5;",
+      "answer": "number",
+      "wrong": [
+        "5",
+        "any",
+        "unknown"
+      ]
+    },
+    {
+      "id": "webstorm-020",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, what is the type of x?",
+      "code": "const x = 5;",
+      "answer": "5",
+      "wrong": [
+        "number",
+        "any",
+        "Number"
+      ]
+    },
+    {
+      "id": "webstorm-021",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Does this TypeScript compile with tsc --strict?",
+      "code": "let s: string = 42;",
+      "answer": "No, it is a type error",
+      "wrong": [
+        "Yes",
+        "Yes, 42 becomes \"42\"",
+        "Yes, s becomes any"
+      ]
+    },
+    {
+      "id": "webstorm-022",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "How do you mark a property as optional in a TypeScript interface?",
+      "answer": "name?: string",
+      "wrong": [
+        "name!: string",
+        "optional name: string",
+        "name: string = undefined"
+      ]
+    },
+    {
+      "id": "webstorm-023",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, what is the type of x?",
+      "code": "const x = [1, \"a\"];",
+      "answer": "(string | number)[]",
+      "wrong": [
+        "[number, string]",
+        "any[]",
+        "unknown[]"
+      ]
+    },
+    {
+      "id": "webstorm-024",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which file configures the TypeScript compiler for a project?",
+      "answer": "tsconfig.json",
+      "wrong": [
+        "tslint.json",
+        "ts.config.js",
+        ".tsrc"
+      ]
+    },
+    {
       "id": "webstorm-031",
       "difficulty": 2,
       "topic": "language",
@@ -314,6 +466,161 @@
       ]
     },
     {
+      "id": "webstorm-043",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const [x, , y] = [1, 2, 3];\nconsole.log(x + y);",
+      "answer": "4",
+      "wrong": [
+        "3",
+        "5",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-044",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Array.from(\n  { length: 3 }, (_, i) => i * i\n));",
+      "answer": "[0, 1, 4]",
+      "wrong": [
+        "[1, 4, 9]",
+        "[0, 0, 0]",
+        "[]"
+      ]
+    },
+    {
+      "id": "webstorm-045",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log in Node.js?",
+      "code": "async function f() { return 1; }\nconsole.log(f());",
+      "answer": "Promise { 1 }",
+      "wrong": [
+        "1",
+        "undefined",
+        "Promise { <pending> }"
+      ]
+    },
+    {
+      "id": "webstorm-046",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log([1, [2, [3]]].flat());",
+      "answer": "[1, 2, [3]]",
+      "wrong": [
+        "[1, 2, 3]",
+        "[1, [2, [3]]]",
+        "[[1], [2], [3]]"
+      ]
+    },
+    {
+      "id": "webstorm-047",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const o = null;\nconsole.log(o?.a.b.c);",
+      "answer": "undefined",
+      "wrong": [
+        "TypeError",
+        "null",
+        "ReferenceError"
+      ]
+    },
+    {
+      "id": "webstorm-048",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is R?",
+      "code": "type R = ReturnType<\n  () => string[]\n>;",
+      "answer": "string[]",
+      "wrong": [
+        "() => string[]",
+        "string",
+        "unknown"
+      ]
+    },
+    {
+      "id": "webstorm-049",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does the TypeScript utility type Partial<T> do?",
+      "answer": "Makes every property optional",
+      "wrong": [
+        "Makes every property readonly",
+        "Removes every method",
+        "Allows extra properties"
+      ]
+    },
+    {
+      "id": "webstorm-050",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is the type of x on the last line?",
+      "code": "function f(x: string | number) {\n  if (typeof x === \"string\")\n    return;\n  x;\n}",
+      "answer": "number",
+      "wrong": [
+        "string | number",
+        "string",
+        "never"
+      ]
+    },
+    {
+      "id": "webstorm-051",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is K?",
+      "code": "type K = keyof { a: 1; b: 2 };",
+      "answer": "\"a\" | \"b\"",
+      "wrong": [
+        "1 | 2",
+        "string",
+        "{ a: 1; b: 2 }"
+      ]
+    },
+    {
+      "id": "webstorm-052",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Does this TypeScript compile with tsc --strict?",
+      "code": "const n: number = null;",
+      "answer": "No, null is not a number",
+      "wrong": [
+        "Yes",
+        "Yes, n becomes 0",
+        "Yes, n becomes any"
+      ]
+    },
+    {
+      "id": "webstorm-053",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is the type of t?",
+      "code": "const t = [1, \"x\"] as const;",
+      "answer": "readonly [1, \"x\"]",
+      "wrong": [
+        "(number | string)[]",
+        "[number, string]",
+        "readonly (1 | \"x\")[]"
+      ]
+    },
+    {
+      "id": "webstorm-054",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is E?",
+      "code": "type E = Exclude<\n  \"a\" | \"b\" | \"c\", \"a\"\n>;",
+      "answer": "\"b\" | \"c\"",
+      "wrong": [
+        "\"a\"",
+        "\"a\" | \"b\" | \"c\"",
+        "never"
+      ]
+    },
+    {
       "id": "webstorm-061",
       "difficulty": 3,
       "topic": "language",
@@ -467,6 +774,162 @@
         "[object Object]1",
         "421",
         "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-073",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log([0] == false);",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "TypeError",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-074",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\na.length = 1;\nconsole.log(a);",
+      "answer": "[1]",
+      "wrong": [
+        "[1, 2, 3]",
+        "[]",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-075",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(1 < 2 < 3, 3 > 2 > 1);",
+      "answer": "true false",
+      "wrong": [
+        "true true",
+        "false true",
+        "false false"
+      ]
+    },
+    {
+      "id": "webstorm-076",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "class C { m() { return this; } }\nconst m = new C().m;\nconsole.log(m());",
+      "answer": "undefined",
+      "wrong": [
+        "C {}",
+        "globalThis",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-077",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "Promise.all([1, Promise.reject(2)])\n  .then(v => console.log(v))\n  .catch(e => console.log(e));",
+      "answer": "2",
+      "wrong": [
+        "[1, 2]",
+        "[1, undefined]",
+        "1"
+      ]
+    },
+    {
+      "id": "webstorm-078",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const p = Promise.resolve(1);\np.then(v => v + 1);\np.then(v => console.log(v));",
+      "answer": "1",
+      "wrong": [
+        "2",
+        "undefined",
+        "Promise { 2 }"
+      ]
+    },
+    {
+      "id": "webstorm-079",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In TypeScript, what is T?",
+      "code": "type T = string & number;",
+      "answer": "never",
+      "wrong": [
+        "string | number",
+        "unknown",
+        "any"
+      ]
+    },
+    {
+      "id": "webstorm-080",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In TypeScript, what is R?",
+      "code": "type F<T> =\n  T extends string ? 1 : 2;\ntype R = F<string | number>;",
+      "answer": "1 | 2",
+      "wrong": [
+        "1",
+        "2",
+        "never"
+      ]
+    },
+    {
+      "id": "webstorm-081",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In TypeScript, what is R?",
+      "code": "type F<T> =\n  T extends string ? 1 : 2;\ntype R = F<never>;",
+      "answer": "never",
+      "wrong": [
+        "1",
+        "2",
+        "1 | 2"
+      ]
+    },
+    {
+      "id": "webstorm-082",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Does this TypeScript compile with tsc --strict?",
+      "code": "const o: { a: number } =\n  { a: 1, b: 2 };",
+      "answer": "No, b is an excess property",
+      "wrong": [
+        "Yes, extra props are fine",
+        "Yes, b is dropped",
+        "No, a must be optional"
+      ]
+    },
+    {
+      "id": "webstorm-083",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In TypeScript, what is K?",
+      "code": "type K = keyof any;",
+      "answer": "string | number | symbol",
+      "wrong": [
+        "string",
+        "never",
+        "any"
+      ]
+    },
+    {
+      "id": "webstorm-084",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "In TypeScript, what is L?",
+      "code": "type L = [1, 2, 3][\"length\"];",
+      "answer": "3",
+      "wrong": [
+        "number",
+        "2",
+        "1 | 2 | 3"
       ]
     }
   ]
