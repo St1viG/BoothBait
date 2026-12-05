@@ -56,7 +56,7 @@ Why this split:
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | done | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/api/index.ts`, `frontend/src/api/lazyBackend.ts` (new, with its test), the two tests that import the mock (`frontend/src/pages/App.test.tsx`, `frontend/src/features/register/RegisterScreen.test.tsx`), `frontend/src/pages/` (only `AppScreen.tsx`, `screens.ts`, `index.ts` and new files), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
 | BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
-| BE6. Round lifecycle | St1viG | in progress | `backend/internal/game/round*.go` |
+| BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
 | I3-DA. Display on a big screen, before the backend | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/` |
 | I2-DA. Admin panel against the contract, before BE8 and BE11 | Mihailo Mitrovic | in progress | `frontend/src/features/admin/` |
 
@@ -286,10 +286,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Joining: the join window, at most 5 players, solo or group
-- [ ] Refused scans
-- [ ] Fighting: questions that never pause, death, leaving, first kill ends the round, fight time from round start
-- [ ] Cancelled fights
+- [x] Joining: the join window, at most 5 players, solo or group
+- [x] Refused scans
+- [x] Fighting: questions that never pause, death, leaving, first kill ends the round, fight time from round start
+- [x] Cancelled fights
 
 ### I3-DA
 
