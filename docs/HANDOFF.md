@@ -123,3 +123,9 @@
 - For BE11 and BE12: edit only `admin*.go` and `display*.go`. Dependencies go in `AdminDeps` and `DisplayDeps`. `withToken`, `readJSON` (give pool uploads a larger limit), `respond` and `newRateLimiter` (for the login) are there to use. The admin password is `server.config.AdminPassword`; without one the admin API answers `admin_disabled`.
 - On the player app's questions above: the hub keeps each client's messages in publish order, so (1) is up to BE6. For (2), `Envelope.at` is the server's wall clock (`time.Now`), and services should use it for `serverTime`; nothing stops it going back if the machine's clock is set back. For (3), `RevokePlayers` closes with 4401; whoever builds the wipe must call it. (4) is still open.
 
+## 2026-12-05 (BE5, combat math)
+
+- BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.
+- For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
+- `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
+- The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.

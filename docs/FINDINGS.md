@@ -176,3 +176,8 @@ These replace the 1 minute round above.
 - **A `coder/websocket` read or write context that expires drops the connection without a close code.** To send one, call `Close` from another goroutine.
 - **`encoding/json/v2` decodes `null` as zero even over a preset value.** Presetting `choice` to -1 does not cover `{"choice": null}`; decode into a pointer.
 
+## Decisions (2026-12-05, BE5, combat math)
+
+- **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.
+- **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
+- **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.
