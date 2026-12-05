@@ -138,7 +138,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
 
 - [ ] CLion (`clion`)
-- [ ] RustRover (`rustrover`)
+- [x] RustRover (`rustrover`)
 - [x] PyCharm (`pycharm`)
 - [ ] IntelliJ IDEA (`intellij-idea`)
 - [ ] WebStorm (`webstorm`)

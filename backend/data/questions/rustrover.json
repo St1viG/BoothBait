@@ -297,6 +297,78 @@
       ]
     },
     {
+      "id": "rustrover-025",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which RustRover feature searches files, symbols, actions and settings from one box?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "Go to Line",
+        "Recent Files"
+      ]
+    },
+    {
+      "id": "rustrover-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which RustRover refactoring changes a function's name and updates all its usages?",
+      "answer": "Rename",
+      "wrong": [
+        "Inline",
+        "Extract Variable",
+        "Move"
+      ]
+    },
+    {
+      "id": "rustrover-027",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which RustRover tool window lists Cargo packages, targets and commands?",
+      "answer": "Cargo",
+      "wrong": [
+        "Problems",
+        "Bookmarks",
+        "TODO"
+      ]
+    },
+    {
+      "id": "rustrover-028",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which RustRover tool pauses your program at a breakpoint so you can inspect variables?",
+      "answer": "Debugger",
+      "wrong": [
+        "Profiler",
+        "Clippy",
+        "rustfmt"
+      ]
+    },
+    {
+      "id": "rustrover-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which RustRover feature shows the code that a macro call generates?",
+      "answer": "Macro expansion",
+      "wrong": [
+        "Quick Documentation",
+        "Parameter Info",
+        "Code folding"
+      ]
+    },
+    {
+      "id": "rustrover-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Default Windows/Linux keymap: which shortcut shows quick-fixes and intention actions?",
+      "answer": "Alt+Enter",
+      "wrong": [
+        "Ctrl+Space",
+        "Ctrl+Q",
+        "Shift+F6"
+      ]
+    },
+    {
       "id": "rustrover-031",
       "difficulty": 2,
       "topic": "language",
@@ -594,6 +666,78 @@
         "[1, 2, 3, 4]",
         "[0, 1, 2, 3]",
         "[4]"
+      ]
+    },
+    {
+      "id": "rustrover-055",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which RustRover refactoring turns a selected expression into a new local variable?",
+      "answer": "Introduce Variable",
+      "wrong": [
+        "Inline Variable",
+        "Change Signature",
+        "Safe Delete"
+      ]
+    },
+    {
+      "id": "rustrover-056",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which RustRover refactoring moves selected statements into a new function?",
+      "answer": "Extract Function",
+      "wrong": [
+        "Inline Function",
+        "Safe Delete",
+        "Introduce Parameter"
+      ]
+    },
+    {
+      "id": "rustrover-057",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which RustRover feature shows inferred types right in the editor next to let bindings?",
+      "answer": "Inlay hints",
+      "wrong": [
+        "Breadcrumbs",
+        "Bookmarks",
+        "Code folding"
+      ]
+    },
+    {
+      "id": "rustrover-058",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which external Rust linter can RustRover run to report extra warnings in the editor?",
+      "answer": "Clippy",
+      "wrong": [
+        "rustfmt",
+        "rustdoc",
+        "rustup"
+      ]
+    },
+    {
+      "id": "rustrover-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In RustRover, what is the quickest way to run a single #[test] function?",
+      "answer": "Its Run icon in the gutter",
+      "wrong": [
+        "Build | Rebuild Project",
+        "Run cargo publish",
+        "Reformat Code"
+      ]
+    },
+    {
+      "id": "rustrover-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Default Windows/Linux keymap: which shortcut starts the Rename refactoring in RustRover?",
+      "answer": "Shift+F6",
+      "wrong": [
+        "F2",
+        "Ctrl+R",
+        "Ctrl+Shift+R"
       ]
     },
     {
@@ -900,6 +1044,78 @@
         "No compile: v borrowed twice",
         "Prints [0, 0]",
         "It panics at runtime"
+      ]
+    },
+    {
+      "id": "rustrover-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Besides the function itself, what does RustRover's Change Signature refactoring update?",
+      "answer": "All of its call sites",
+      "wrong": [
+        "Only its doc comment",
+        "The Cargo.toml file",
+        "Nothing else"
+      ]
+    },
+    {
+      "id": "rustrover-086",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "What does RustRover's Safe Delete refactoring check before removing an item?",
+      "answer": "That nothing still uses it",
+      "wrong": [
+        "That all tests pass",
+        "That the item is pub",
+        "That it is committed to Git"
+      ]
+    },
+    {
+      "id": "rustrover-087",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which RustRover debugger action computes any expression you type while paused?",
+      "answer": "Evaluate Expression",
+      "wrong": [
+        "Run to Cursor",
+        "Step Over",
+        "Force Return"
+      ]
+    },
+    {
+      "id": "rustrover-088",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which RustRover debugger action resumes and stops again at the line with the caret?",
+      "answer": "Run to Cursor",
+      "wrong": [
+        "Step Into",
+        "Step Out",
+        "Evaluate Expression"
+      ]
+    },
+    {
+      "id": "rustrover-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which Cargo command does RustRover call to learn a project's packages and dependencies?",
+      "answer": "cargo metadata",
+      "wrong": [
+        "cargo tree",
+        "cargo check",
+        "cargo fetch"
+      ]
+    },
+    {
+      "id": "rustrover-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Default Windows/Linux keymap: which shortcut shows Parameter Info for a call?",
+      "answer": "Ctrl+P",
+      "wrong": [
+        "Ctrl+Q",
+        "Ctrl+B",
+        "Ctrl+Shift+I"
       ]
     }
   ]
