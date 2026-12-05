@@ -67,6 +67,8 @@ export function createGameStore(options: GameStoreOptions): GameStore {
   let started = false
   let awaitingTimer: ReturnType<typeof setTimeout> | undefined
   let halted = false
+  // The first snapshot of every connection is the server's word on where things stand.
+  let freshConnection = true
 
   function dispatch(action: Action) {
     const before = state
@@ -104,15 +106,22 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     disconnect()
     const token = state.token
     if (!token) return
+    freshConnection = true
     connection = live.connect(
       { type: 'hello', role: 'player', token },
       {
         onMessage(message) {
-          dispatch({ type: 'message', message, receivedAt: now() })
+          const fresh = freshConnection && message.type === 'player.snapshot'
+          if (fresh) freshConnection = false
+          dispatch({ type: 'message', message, receivedAt: now(), fresh })
           // A fight that ends also moves the score, rank and cooldowns; the server's word on them is better than ours.
           if (message.type === 'fight.result' || message.type === 'game.reset') void refresh()
         },
-        onStatus: (status) => dispatch({ type: 'connection', connection: connectionOf[status] }),
+        onStatus(status) {
+          // Whatever the socket says before it is open again, what follows is a new connection's snapshot.
+          if (status !== 'open') freshConnection = true
+          dispatch({ type: 'connection', connection: connectionOf[status] })
+        },
         onRejected: () => signOut(),
       },
     )

@@ -96,7 +96,11 @@ export function initialState(persisted: Persisted): GameState {
 }
 
 export type Action =
-  | { type: 'message'; message: ServerMessage; receivedAt: number }
+  /**
+   * `fresh` marks the first snapshot of a new connection. Nothing newer can be on its way, so it
+   * replaces what the app holds even if the server's clock is behind it, as after a restart.
+   */
+  | { type: 'message'; message: ServerMessage; receivedAt: number; fresh?: boolean }
   | { type: 'snapshot'; snapshot: PlayerSnapshot; receivedAt: number }
   | { type: 'registered'; response: RegisterResponse; code: string; receivedAt: number }
   | { type: 'scanned'; code: string; result: ScanResult; receivedAt: number }
@@ -111,6 +115,8 @@ export type Action =
   | { type: 'signedOut' }
 
 const CLOCK_WINDOW = 8
+/** A server clock this far from the samples taken so far has moved: the old samples say nothing about it. */
+const CLOCK_JUMP_MS = 2_000
 const ANSWER_KEYS = 40
 
 /**
@@ -251,7 +257,14 @@ function applyRound(state: GameState, round: Round): GameState {
 
 const FIGHT_MESSAGES: ReadonlySet<ServerMessage['type']> = new Set(['round.updated', 'question', 'answer.result', 'fight.result'])
 
-function applyMessage(state: GameState, message: ServerMessage, receivedAt: number): GameState {
+/** Forgets what the app knows of the server's time, so that a snapshot from a clock that went back is taken. */
+function forgetTime(state: GameState, serverTime: number, receivedAt: number): GameState {
+  const moved = Math.abs(serverTime - receivedAt - state.clockOffsetMs) > CLOCK_JUMP_MS
+  return { ...state, eventAt: 0, clockSamples: moved ? [] : state.clockSamples }
+}
+
+function applyMessage(state: GameState, message: ServerMessage, receivedAt: number, fresh: boolean): GameState {
+  if (fresh && message.type === 'player.snapshot') state = forgetTime(state, message.data.serverTime, receivedAt)
   let next = withClock(state, message.at, receivedAt)
   if (FIGHT_MESSAGES.has(message.type)) next = { ...next, eventAt: Math.max(next.eventAt, message.at) }
   switch (message.type) {
@@ -280,7 +293,7 @@ function applyMessage(state: GameState, message: ServerMessage, receivedAt: numb
 export function reduce(state: GameState, action: Action): GameState {
   switch (action.type) {
     case 'message':
-      return applyMessage(state, action.message, action.receivedAt)
+      return applyMessage(state, action.message, action.receivedAt, action.fresh === true)
     case 'snapshot':
       return applySnapshot(state, action.snapshot, action.receivedAt)
     case 'registered':
