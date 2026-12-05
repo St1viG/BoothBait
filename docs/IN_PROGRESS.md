@@ -58,7 +58,7 @@ Why this split:
 
 - [x] Frame data format and a packer for single frame PNGs
 - [x] Placeholder boss, player and flag sheets with frame data
-- [ ] Workflow that runs the sprite tests
+- [x] Workflow that runs the sprite tests
 - [ ] Real boss art packed
 - [ ] Real player art packed
 - [ ] Real flag art packed
