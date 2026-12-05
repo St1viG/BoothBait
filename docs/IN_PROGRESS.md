@@ -139,7 +139,7 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 
 - [ ] CLion (`clion`)
 - [ ] RustRover (`rustrover`)
-- [ ] PyCharm (`pycharm`)
+- [x] PyCharm (`pycharm`)
 - [ ] IntelliJ IDEA (`intellij-idea`)
 - [ ] WebStorm (`webstorm`)
 - [ ] Every pool reviewed

@@ -311,6 +311,78 @@
       ]
     },
     {
+      "id": "pycharm-025",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm action searches files, classes, symbols and actions all at once?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "Recent Files",
+        "Structure"
+      ]
+    },
+    {
+      "id": "pycharm-026",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "In PyCharm, what do you put on a line so the debugger pauses there?",
+      "answer": "A breakpoint",
+      "wrong": [
+        "A bookmark",
+        "A TODO comment",
+        "A live template"
+      ]
+    },
+    {
+      "id": "pycharm-027",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm setting picks the Python that runs your project?",
+      "answer": "Python interpreter",
+      "wrong": [
+        "Code style",
+        "File watchers",
+        "Live templates"
+      ]
+    },
+    {
+      "id": "pycharm-028",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which refactoring changes a name everywhere it is used?",
+      "answer": "Rename",
+      "wrong": [
+        "Inline",
+        "Extract Method",
+        "Move"
+      ]
+    },
+    {
+      "id": "pycharm-029",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature flags unused imports and likely bugs as you type?",
+      "answer": "Code inspections",
+      "wrong": [
+        "Live templates",
+        "Run configurations",
+        "Scratch files"
+      ]
+    },
+    {
+      "id": "pycharm-030",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which PyCharm action lists every place a function is called?",
+      "answer": "Find Usages",
+      "wrong": [
+        "Quick Documentation",
+        "Recent Files",
+        "Optimize Imports"
+      ]
+    },
+    {
       "id": "pycharm-031",
       "difficulty": 2,
       "topic": "language",
@@ -614,6 +686,78 @@
         "{}",
         "{'k': []}",
         "KeyError"
+      ]
+    },
+    {
+      "id": "pycharm-055",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which refactoring turns selected code into a new function?",
+      "answer": "Extract Method",
+      "wrong": [
+        "Inline",
+        "Rename",
+        "Change Signature"
+      ]
+    },
+    {
+      "id": "pycharm-056",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which debugger action enters the function called on the current line?",
+      "answer": "Step Into",
+      "wrong": [
+        "Step Over",
+        "Resume Program",
+        "Step Out"
+      ]
+    },
+    {
+      "id": "pycharm-057",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature gives you a throwaway file outside the project for quick experiments?",
+      "answer": "Scratch file",
+      "wrong": [
+        "Live template",
+        "Run configuration",
+        "Bookmark"
+      ]
+    },
+    {
+      "id": "pycharm-058",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which refactoring reorders a function's parameters and updates every call?",
+      "answer": "Change Signature",
+      "wrong": [
+        "Rename",
+        "Inline",
+        "Extract Method"
+      ]
+    },
+    {
+      "id": "pycharm-059",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature expands an abbreviation into a code snippet?",
+      "answer": "Live templates",
+      "wrong": [
+        "Code folding",
+        "Scratch files",
+        "Local History"
+      ]
+    },
+    {
+      "id": "pycharm-060",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which shortcut shows quick-fixes for a highlighted problem?",
+      "answer": "Alt+Enter",
+      "wrong": [
+        "Ctrl+Space",
+        "Shift+F6",
+        "Ctrl+Alt+L"
       ]
     },
     {
@@ -926,6 +1070,78 @@
         "[]",
         "AttributeError",
         "None"
+      ]
+    },
+    {
+      "id": "pycharm-085",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which breakpoint setting pauses only when an expression is true?",
+      "answer": "Condition",
+      "wrong": [
+        "Remove once hit",
+        "Log message to console",
+        "Exception breakpoint"
+      ]
+    },
+    {
+      "id": "pycharm-086",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which debugger action lets you pick which call on a line to step into?",
+      "answer": "Smart Step Into",
+      "wrong": [
+        "Step Into",
+        "Force Step Into",
+        "Step Out"
+      ]
+    },
+    {
+      "id": "pycharm-087",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which PyCharm feature restores an older version of a file even without Git?",
+      "answer": "Local History",
+      "wrong": [
+        "Shelve Changes",
+        "Scratch files",
+        "Reload from Disk"
+      ]
+    },
+    {
+      "id": "pycharm-088",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "Which refactoring removes a symbol only after checking nothing still uses it?",
+      "answer": "Safe Delete",
+      "wrong": [
+        "Inline",
+        "Optimize Imports",
+        "Move"
+      ]
+    },
+    {
+      "id": "pycharm-089",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, which shortcut starts the Rename refactoring?",
+      "answer": "Shift+F6",
+      "wrong": [
+        "F2",
+        "Ctrl+R",
+        "Alt+Shift+R"
+      ]
+    },
+    {
+      "id": "pycharm-090",
+      "difficulty": 3,
+      "topic": "ide",
+      "prompt": "In the default Windows/Linux keymap, what does Ctrl+Alt+L do?",
+      "answer": "Reformat Code",
+      "wrong": [
+        "Optimize Imports",
+        "Go to Line",
+        "Show Local History"
       ]
     }
   ]
