@@ -140,6 +140,13 @@
 - `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
 - The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
 
+## 2026-12-05 (DA3, admin panel)
+
+- Branch `feat/da3-admin` has the admin panel at `/admin`. It is stacked: merge #9 (DA1), then #11 (DA2), then this. Without the backend, run `npm run dev` and open `/admin?mock=1`; the password is `admin`.
+- For the backend (BE11): the panel uses every endpoint under "Admin endpoints" in `docs/API.md`, and `GET /api/display` for the game state.
+- Still to do: click through every tab in a browser, and against the real backend in I2.
+- The DA track's own tasks (DA1 to DA4) are written; DA4 still waits for the Go pool check.
+
 ## 2026-12-05 (BE4, quiz engine)
 
 - BE4 is done on branch `feat/be4-quiz-engine`, which goes into `main` through a pull request. `backend/internal/quiz/` loads the question files, makes each round's sequence of questions and checks answers; `doc.go` shows how to use it.
