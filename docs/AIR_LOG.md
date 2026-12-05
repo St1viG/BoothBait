@@ -144,3 +144,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** FE-E2E: turn the manual browser check of the player app into Playwright tests that run in CI against the mock.
 - **Result:** `frontend/e2e/` with 31 tests (scan, fight, profile) and its README, `npm run e2e`, a separate `e2e` CI job, and `?mockJoinMs=` / `?mockBots=0` for the mock. All pass locally in about 20 s, and 124 of 124 in a repeated run with 2 workers.
 - **Review:** not reviewed yet. The job has not run on GitHub yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** make BE1 meet the backend checklist of `docs/DEPLOY.md`: unknown `/api/` paths, the rate limit behind a proxy, and where logs go.
+- **Result:** the three fixes with tests, on branch `fix/be1-deploy-checklist` in worktree `.claude/worktrees/be1-api`.
+- **Review:** St1viG asked for the fixes. The pull request is not reviewed yet.

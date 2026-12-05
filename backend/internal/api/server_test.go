@@ -57,6 +57,24 @@ func TestUnknownRequests(t *testing.T) {
 	}
 }
 
+func TestUnknownAPIPathHasAnErrorBody(t *testing.T) {
+	handler := New(testConfig(t), testDeps()).Handler()
+
+	for _, path := range []string{"/api/", "/api/nothing", "/api/me/more", "/api/rounds/r1"} {
+		wantError(t, send(handler, http.MethodGet, path, "", ""), model.ErrNotFound)
+	}
+
+	// Outside the API, and for a wrong method, the mux answers as usual.
+	outside := send(handler, http.MethodGet, "/nothing", "", "")
+	if got := outside.Header().Get("Content-Type"); !strings.HasPrefix(got, "text/plain") {
+		t.Errorf("outside the API: Content-Type = %q, want plain text", got)
+	}
+	wrongMethod := send(handler, http.MethodDelete, "/api/me", "ana", "")
+	if wrongMethod.Code != http.StatusMethodNotAllowed || !strings.Contains(wrongMethod.Header().Get("Allow"), "GET") {
+		t.Errorf("wrong method: status %d, Allow %q", wrongMethod.Code, wrongMethod.Header().Get("Allow"))
+	}
+}
+
 // A missing service must never answer unauthorized: the phone would drop its
 // token.
 func TestMissingServicesAreNotAvailable(t *testing.T) {

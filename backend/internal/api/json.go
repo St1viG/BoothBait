@@ -15,6 +15,8 @@ const maxBodyBytes = 16 << 10
 // errInternal answers an unexpected error, whose own text stays in the log.
 var errInternal = model.APIError{Code: model.ErrInternal, Message: "something went wrong"}
 
+var errNoEndpoint = model.APIError{Code: model.ErrNotFound, Message: "there is no such endpoint"}
+
 // readJSON decodes a request body of at most limit bytes into value, which must
 // be a pointer. Unknown fields are rejected. A null decodes as the zero value,
 // also over a value set beforehand.
