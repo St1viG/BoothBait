@@ -45,6 +45,7 @@ Why this split:
 | DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
 | DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
+| FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | in progress | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 
 ## Points
 
@@ -156,3 +157,10 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] Game status: paused, time of peace, next flag reset, live stats
 - [ ] Route `/display`
 - [ ] Tests
+
+### FE-QA
+
+- [ ] Browser smoke test of a whole fight on a phone-sized screen, and mobile polish
+- [ ] Review of the client, store and screens for races and bugs, with regression tests
+- [ ] Tests that the mock and the client follow `docs/API.md` and the Go model
+
