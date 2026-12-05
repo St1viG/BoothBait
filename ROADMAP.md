@@ -53,7 +53,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check | C0 | `internal/quiz/` |
-| BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage | C0 | `internal/boss/` |
+| BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
 | BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused | BE7 | `internal/game/clock*.go` |
@@ -84,7 +84,7 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 |---|---|---|---|
 | DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress (in progress, Mihailo Mitrovic) | C0 | `src/features/tablet/` |
 | DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight (in progress, Mihailo Mitrovic) | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
-| DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools | C0 | `src/features/admin/` |
+| DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools (in progress, Mihailo Mitrovic) | C0 | `src/features/admin/` |
 | DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions (in progress, Mihailo Mitrovic) | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
 | DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
