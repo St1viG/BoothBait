@@ -49,7 +49,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 
 | ID | Task | Needs | Touches |
 |---|---|---|---|
-| BE1 | HTTP router, WebSocket hub, player token middleware, config loading | C0, C1 | `internal/api/` |
+| BE1 | HTTP router, WebSocket hub, player token middleware, config loading (done) | C0, C1 | `internal/api/` |
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
@@ -84,7 +84,7 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 |---|---|---|---|
 | DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress (done) | C0 | `src/features/tablet/` |
 | DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight (done) | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
-| DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools (in progress, Mihailo Mitrovic) | C0 | `src/features/admin/` |
+| DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools (done) | C0 | `src/features/admin/` |
 | DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions (done) | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
 | DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
@@ -98,7 +98,7 @@ The art style is not made yet; St1viG makes it later. DA6 shipped placeholders t
 Starts when a track's tasks are done, and switches the frontend from the mock to the real backend.
 
 - [ ] **I1. Full round end to end** (all): booth registration, scan at a POI, solo and group fights, capture, cooldown, on real phones.
-- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect.
+- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (in progress, Mihailo Mitrovic: I2-DA, the admin side before BE8 and BE11)
 - [ ] **I3. Display end to end** (DA): feed, leaderboard and live fight on a big screen during real fights. (I3-DA, the part without the backend, is done; the rest waits for BE1, BE6 and BE12)
 - [ ] **I4. Restart and reconnect** (BE, FE): restart the server mid-game, drop a phone's connection mid-fight.
 - [ ] **I5. Balance** (all): health, damage, escalation and points, so a round takes about a minute and a fast player can still beat a holder.

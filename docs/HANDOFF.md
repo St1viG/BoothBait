@@ -133,12 +133,28 @@
 - Still open: restoring a fight after a reload can only be tried against the real backend (the mock keeps rounds in memory); `env(safe-area-inset-*)` only works if `frontend/index.html` has `viewport-fit=cover` (add it with the art style work, it is not an FE file); the fourth answer needs a scroll on a 320x568 phone; nothing has been tried on a real phone (I1).
 - Next for dejooo23: I1 and I4 once St1viG's BE1 to BE6 land: switch off the mock (it is on only with `?mock=1` or `VITE_MOCK=1`), play real rounds on phones, then restart the server and drop a phone mid-fight.
 
+## 2026-12-05 (BE1, router and WebSocket hub)
+
+- BE1 is done on branch `feat/be1-api`, which goes into `main` through a pull request.
+- For BE3, BE6 and BE9: implement the interfaces in `backend/internal/api/services.go` and add them to `api.Deps` in `backend/cmd/server/main.go`. Until then their endpoints answer `internal`, "this is not available yet". Return `model.APIError` values for expected failures, and `unauthorized` only for a token that is not valid.
+- No roadmap task owns building the snapshots (`PlayerViews`, `TabletViews`). BE6, which holds the game state, is the natural place.
+- Publishing: call the hub after applying a change, in the order of the changes. `ToPlayer`, `ToTablet`, `ToDisplays` and `ToAll` send messages; `Reset` after flags or cooldowns are cleared; `RefreshTablet` when a POI's QR code or round changes; `RevokeTablet` when a POI is unpaired or deleted; `RevokePlayers` after a wipe. Game code can declare its own interface for the methods it needs.
+- For BE11 and BE12: edit only `admin*.go` and `display*.go`. Dependencies go in `AdminDeps` and `DisplayDeps`. `withToken`, `readJSON` (give pool uploads a larger limit), `respond` and `newRateLimiter` (for the login) are there to use. The admin password is `server.config.AdminPassword`; without one the admin API answers `admin_disabled`.
+- On the player app's questions above: the hub keeps each client's messages in publish order, so (1) is up to BE6. For (2), `Envelope.at` is the server's wall clock (`time.Now`), and services should use it for `serverTime`; nothing stops it going back if the machine's clock is set back. For (3), `RevokePlayers` closes with 4401; whoever builds the wipe must call it. (4) is still open.
+
 ## 2026-12-05 (BE5, combat math)
 
 - BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.
 - For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
 - `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
 - The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
+
+## 2026-12-05 (DA3, admin panel)
+
+- Branch `feat/da3-admin` has the admin panel at `/admin`. It is stacked: merge #9 (DA1), then #11 (DA2), then this. Without the backend, run `npm run dev` and open `/admin?mock=1`; the password is `admin`.
+- For the backend (BE11): the panel uses every endpoint under "Admin endpoints" in `docs/API.md`, and `GET /api/display` for the game state.
+- Still to do: click through every tab in a browser, and against the real backend in I2.
+- The DA track's own tasks (DA1 to DA4) are written; DA4 still waits for the Go pool check.
 
 ## 2026-12-05 (BE4, quiz engine)
 
@@ -181,6 +197,21 @@
 - Go tests were counted, not run: the machine had no Go toolchain. Someone with Go should run `cd backend && go test -count=1 ./...` and put the real number in the "Tests" table.
 - Found, not fixed (the task was docs only): the mock (`frontend/src/api/mock/content.ts`) and `frontend/src/lib/bosses.ts` use the boss id `intellij`, while the contract, the questions and the sprite folder use `intellij-idea`. With the real server the app would show "Intellij-idea", and the mock's `idea-lab` boss points at a sprite folder that no longer exists. Owner: the player app (dejooo23).
 - `docs/AIR_LOG.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` had stash conflict markers committed on `main` (from two sessions that both appended at the end); both sides were kept. `docs/AIR_LOG.md` has no entries for DA2, DA3 or for tasks after E1, so the demo's agent counts are a floor.
+
+
+## 2026-12-05 (FE-E2E, browser tests of the player app)
+
+- The browser check of FE-QA is now repeatable: `cd frontend && npx playwright install chromium && npm run e2e` (31 tests, about 20 s). How it works and how to add a test: `frontend/e2e/README.md`. CI has its own `e2e` job (limit 5 minutes; it uploads the traces when it fails).
+- The mock takes `?mockJoinMs=3000&mockBots=0` in the link (`mockOptionsFromSearch` in `src/api/index.ts`), so a test fights alone and does not wait 15 s. One test still waits out the real window.
+- If the app's wording changes, the tests that name it change too: they find things by role and visible text (`describeScan.ts`, `describeResult.ts`, the screens).
+- Not covered: restoring a fight after a reload (the mock keeps rounds in memory, so only the real backend can), the `/tablet`, `/display` and `/admin` screens, and any browser but Chromium. Once the backend is up (I1, I4), the same tests could run against it with the mock switched off, but they need its own seed data and a way to shorten the join window.
+- Question for the team: should the `e2e` job be a required check on pull requests? It is a separate job and can be marked so in the branch protection settings.
+
+## 2026-12-05 (BE1, deployment checklist)
+
+- The BE1 pull request was merged before these fixes, so they follow on branch `fix/be1-deploy-checklist`: unknown `/api/` paths answer an `APIError`, the pairing limit reads `X-Forwarded-For` behind a proxy, and logs go to stdout. The items are ticked in `docs/DEPLOY.md`.
+- For dejooo23: the rate limit item stays open there. Behind a tunnel, Caddy passes on the tunnel's address unless it is told to trust the tunnel (`trusted_proxies`).
+- For BE11: `newRateLimiter` and `attempt` fit the login too. On the venue's Wi-Fi anyone could use up its attempts, and an admin who cannot log in cannot pause the game.
 
 ## 2026-12-05 (I3-DA, display on a big screen)
 

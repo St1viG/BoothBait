@@ -181,11 +181,41 @@ These replace the 1 minute round above.
 
 - **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is, except after a reconnect: see "Decisions (2026-12-05, I4)".
 
+## Decisions (2026-12-05, BE1: API and WebSocket)
+
+- **The player and tablet handlers live in `backend/internal/api` and call small interfaces (`services.go`).** No roadmap task owned the handlers; BE3, BE6 and BE9 now only implement the interfaces, and the API is tested with fakes.
+- **A missing service answers `internal` (WebSocket close 1011), never `unauthorized` or 4401.** A client drops its token on those.
+- **The WebSocket uses `github.com/coder/websocket`.** It is safe for concurrent writes and refuses pages of other origins; the server accepts its own host and the origin of `PUBLIC_URL`.
+- **The server reads only `ADDR`, `PUBLIC_URL` and `ADMIN_PASSWORD` from its environment.** Game settings are left to the admin panel, so there is one place to change them.
+- **A connection joins the hub before its snapshot is built.** Nothing published in between is lost. A client may get a message older than the snapshot, followed by the newer ones.
+- **A client that falls 256 messages behind is disconnected (1013) rather than waited for.** Publishing never blocks, so game code may publish while holding its lock.
+- **Pairing allows 10 failed attempts a minute per client address.** From a peer on a loopback or private address, taken to be a proxy such as Caddy, the client is the last entry of `X-Forwarded-For`. Clients behind one public address, such as the venue's Wi-Fi or a tunnel, still share the limit, since a pairing request has nothing else to tell them apart. A phone on the same local network as a server without Caddy, as with `npm run dev -- --host`, can send a made-up header.
+- **An unknown path under `/api/` answers an `APIError` by wrapping the mux, not with a catch-all route.** In `net/http` a method-less `/api/` route would turn every wrong method into not found.
+
+## Gotchas (2026-12-05, BE1)
+
+- **Do not use `websocket.Conn.CloseRead` (`coder/websocket` 1.8.15).** When the client sends a message, its reader closes the connection and then waits up to 15 seconds for itself to end, which also holds up shutdown.
+- **A `coder/websocket` read or write context that expires drops the connection without a close code.** To send one, call `Close` from another goroutine.
+- **`encoding/json/v2` decodes `null` as zero even over a preset value.** Presetting `choice` to -1 does not cover `{"choice": null}`; decode into a pointer.
+
 ## Decisions (2026-12-05, BE5, combat math)
 
 - **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.
 - **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
 - **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.
+
+## Decisions (2026-12-05, admin panel)
+
+- **The admin session is kept in `sessionStorage`, not `localStorage`.** The panel runs on a shared booth laptop; closing the tab should log out, and the token expires anyway.
+- **Every settings tab loads the whole `Config` fresh and saves all of it.** `PUT /api/admin/config` replaces every setting, so a tab that kept an old copy would undo another tab's changes.
+- **Settings are shown in seconds, minutes and hours, and stored in milliseconds.** `configFields.ts` lists every number setting with its unit and minimum, and a test fails if the contract gains a setting the form does not show.
+- **The panel checks a question pool file before uploading it, with the rules of the Go model.** Staff see every broken rule at once, before a round trip; the server still checks.
+- **The game state comes from `GET /api/display`.** The admin API has no endpoint for it, and the display snapshot already carries `game`.
+
+## Gotchas (2026-12-05, admin panel)
+
+- **FE1's mock does not serve admin endpoints, so the panel has its own.** Open `/admin?mock=1` and log in with `admin`; see `mockAdmin.ts`.
+- **A new contract setting needs a line in `CONFIG_FIELDS`.** The test in `configFields.test.ts` lists what is missing.
 
 ## Decisions (2026-12-05, quiz engine)
 
@@ -259,6 +289,17 @@ What to write down for each: what the phone showed, how long until it settled, a
 - **Measure in a clean worktree of `origin/main`, not in the main checkout.** Another task's uncommitted test file raised the frontend count from 353 to 356 (at the time of `8906c89`) in the main checkout.
 - **The boss id of IntelliJ IDEA is `intellij-idea`, but the mock and `frontend/src/lib/bosses.ts` still say `intellij`.** The sprite fix (`38021a0`) renamed only the sprite folder, and its test compares only sprites with the contract. The QA agents did not catch it either: a test comparing the mock's boss ids with `backend/data/questions/README.md` would.
 - **Two sessions that append to the end of the same shared note file leave stash conflict markers behind** (`<<<<<<< Updated upstream`). Check `git grep -n '^<<<<<<<'` after a `git stash pop`, before committing.
+
+
+## Decisions and gotchas (2026-12-05, FE-E2E)
+
+- **The browser tests are named `*.e2e.ts`, not `*.spec.ts` or `*.test.ts`.** Vitest picks up the last two by default, and this way `vite.config.ts` needed no `test.exclude`. `playwright.config.ts` has `testMatch: '*.e2e.ts'`.
+- **The mock lives in the page, so each test has its own mock and the tests can run in parallel.** There is no shared server state to reset. The cost: a page reload forgets the rounds (the player stays signed in through local storage), which the `x-*` tests use.
+- **The mock's join window and bots are set from the link (`?mockJoinMs`, `?mockBots=0`) and not from an environment variable,** so one test can still run the real 15 s window while the others use 3 s. The window has a floor of 1 s.
+- **Gotcha: the `x-*` scan codes are refusals only for a registered player.** An unregistered one is told `go_to_booth` first (`scanOutcome` in the mock), although `src/api/mock/README.md` says "whatever the state". The tests register first.
+- **Gotcha: `x-fighting` shows nothing special.** `pickScreen` never shows `already_fighting` as a scan screen (a player in a round sees the round), so for a player in no round the scan lands on the home page. That state cannot happen against the real server.
+- **Gotcha: "Add my email" on the profile is not reachable in the mock.** The profile shows the form itself while `needsEmail` is true (first fight done, no email), and `needsEmail` only goes false once an email is saved, which replaces the form with "Saved". Harmless, but the button is dead until the server can clear `needsEmail` another way.
+- **Gotcha: four tests failed once in 93 runs on 2 workers (the long, time-bound ones: the 15 s window, a won fight, the dropped connection, the pause),** and never again in about 250 more runs, so the cause was not found; machine load is the guess. The expect timeout is 15 s, and CI retries a failed test once.
 
 ## Decisions (2026-12-05, I3-DA: display on a big screen)
 

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { createBackend } from './api/index.ts'
 import App from './App.tsx'
+import { AdminPage } from './features/admin/index.ts'
 import { DisplayPage } from './features/display/index.ts'
 import { TabletPage } from './features/tablet/index.ts'
 import { browserStorage, createGameStore, GameProvider } from './store/index.ts'
@@ -24,6 +25,7 @@ function playerApp(): ReactNode {
 function pageFor(path: string): ReactNode {
   if (path === '/tablet') return <TabletPage />
   if (path === '/display') return <DisplayPage />
+  if (path === '/admin') return <AdminPage />
   return playerApp()
 }
 

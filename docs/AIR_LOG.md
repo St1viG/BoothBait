@@ -85,6 +85,12 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
 - **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
 
+### 2026-12-05, BE1, Claude (Sonnet 5.5) in Air, with one planning sub-agent
+
+- **Task:** implement BE1 (HTTP router, WebSocket hub, token middleware and config) in a new git worktree, asking the questions needed, with tests, and open a pull request.
+- **Result:** `backend/internal/api/` and the new server entry point, with tests, on branch `feat/be1-api` in worktree `.claude/worktrees/be1-api`.
+- **Review:** the team chose handlers on service interfaces, the WebSocket library and configuration from environment variables, and approved the plan after a planning agent had reviewed the design. The pull request is not reviewed yet.
+
 ### 2026-12-05, BE5, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement BE5 (combat math) in a new git worktree, with tests, and open a pull request.
@@ -126,6 +132,24 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the venue display: leaderboard, venue map with flag holders, message feed, a live view of a fight, and the game status.
 - **Result:** `frontend/src/features/display/`, `leaderboard/` and `map/`, served at `/display`, on branch `feat/da2-display` (stacked on DA1 for `main.tsx`). Includes a seeded simulation of the venue for `?mock=1` and tests for every part.
 - **Review:** not reviewed by the team yet. The layout was checked only through tests, not yet on a real screen.
+
+### 2026-12-05, DA3, Claude (Opus 5.5) in Air
+
+- **Task:** build the DungeonMaster admin panel: login, game controls, POIs and tablet pairing, every setting, schedule, prizes, live stats and question pools.
+- **Result:** `frontend/src/features/admin/`, served at `/admin`, on branch `feat/da3-admin` (stacked on DA2). Includes an in-memory admin server for `?mock=1`, a client-side question pool check, and tests.
+- **Review:** not reviewed by the team yet. The panels were checked through tests and type checks, not yet by clicking through them in a browser.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** FE-E2E: turn the manual browser check of the player app into Playwright tests that run in CI against the mock.
+- **Result:** `frontend/e2e/` with 31 tests (scan, fight, profile) and its README, `npm run e2e`, a separate `e2e` CI job, and `?mockJoinMs=` / `?mockBots=0` for the mock. All pass locally in about 20 s, and 124 of 124 in a repeated run with 2 workers.
+- **Review:** not reviewed yet. The job has not run on GitHub yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** make BE1 meet the backend checklist of `docs/DEPLOY.md`: unknown `/api/` paths, the rate limit behind a proxy, and where logs go.
+- **Result:** the three fixes with tests, on branch `fix/be1-deploy-checklist` in worktree `.claude/worktrees/be1-api`.
+- **Review:** St1viG asked for the fixes. The pull request is not reviewed yet.
 
 ### 2026-12-05, I3-DA, Claude (Opus 5.5) in Air
 

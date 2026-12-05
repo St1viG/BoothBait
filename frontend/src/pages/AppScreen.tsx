@@ -1,17 +1,42 @@
-import { BattleScreen } from '../features/battle/index.ts'
-import { EmailScreen, ProfileScreen } from '../features/profile/index.ts'
+import { Suspense } from 'react'
 import { RegisterScreen } from '../features/register/index.ts'
-import { ResultScreen } from '../features/result/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
+import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen } from './lazyScreens.ts'
 import { LoadingScreen } from './LoadingScreen.tsx'
 import { FinishingScreen } from './FinishingScreen.tsx'
 import { OfflineScreen } from './OfflineScreen.tsx'
 import { ScanEntry } from './ScanEntry.tsx'
+import { ScreenBoundary, ScreenPending } from './ScreenBoundary.tsx'
 import type { Screen } from './screens.ts'
 import { WelcomeScreen } from './WelcomeScreen.tsx'
 
-/** Draws one screen of the player app. */
-export function AppScreen({ screen, onSkipEmail }: { screen: Screen; onSkipEmail: () => void }) {
+const ignore = () => {}
+
+/**
+ * Draws one screen of the player app. The fight, the result, the email prompt and the profile
+ * are loaded when they are first needed (`onPending` says when the player waits for that), and
+ * the fight's files are fetched ahead of time, during the join countdown.
+ */
+export function AppScreen({
+  screen,
+  onSkipEmail,
+  onPending = ignore,
+}: {
+  screen: Screen
+  onSkipEmail: () => void
+  onPending?: (pending: boolean) => void
+}) {
+  return (
+    // A new screen starts with a fresh boundary, so one failure does not block the next screen.
+    <ScreenBoundary key={screen.name}>
+      <Suspense fallback={<ScreenPending onPending={onPending} />}>
+        <ScreenOf screen={screen} onSkipEmail={onSkipEmail} />
+      </Suspense>
+    </ScreenBoundary>
+  )
+}
+
+function ScreenOf({ screen, onSkipEmail }: { screen: Screen; onSkipEmail: () => void }) {
   switch (screen.name) {
     case 'loading':
       return <LoadingScreen />

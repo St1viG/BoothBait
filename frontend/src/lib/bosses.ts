@@ -2,6 +2,7 @@ const BOSS_NAMES: Record<string, string> = {
   clion: 'CLion',
   rustrover: 'RustRover',
   pycharm: 'PyCharm',
+  'intellij-idea': 'IntelliJ IDEA',
   intellij: 'IntelliJ IDEA',
   webstorm: 'WebStorm',
 }

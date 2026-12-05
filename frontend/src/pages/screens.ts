@@ -54,3 +54,11 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
   if (state.profile.needsEmail && !options.emailSkipped) return { name: 'email' }
   return { name: 'profile' }
 }
+
+/**
+ * What `useScreenFocus` watches. A screen whose code is still downloading counts as a screen
+ * of its own, so focus is moved again to the real one when it arrives.
+ */
+export function focusKey(screen: Screen, pending: boolean): string {
+  return pending ? `${screen.name}:pending` : screen.name
+}

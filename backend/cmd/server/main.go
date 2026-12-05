@@ -2,9 +2,7 @@
 package main
 
 import (
-	"cmp"
 	"context"
-	"io"
 	"log"
 	"net"
 	"net/http"
@@ -12,39 +10,47 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
+
+	"BoothBait/internal/api"
 )
 
 const (
-	defaultAddr       = ":8080"
 	readHeaderTimeout = 5 * time.Second
 	shutdownTimeout   = 5 * time.Second
 )
 
 func main() {
+	// The deployment collects the logs from stdout.
+	log.SetOutput(os.Stdout)
+
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	listener, err := net.Listen("tcp", listenAddr())
+	config, err := api.LoadConfig(os.Getenv)
+	if err != nil {
+		log.Fatal(err)
+	}
+	listener, err := net.Listen("tcp", config.Addr)
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Printf("listening on %s", listener.Addr())
 
-	if err := run(ctx, listener); err != nil {
+	// The services of the game join Deps as their tasks are built.
+	hub := api.NewHub()
+	server := api.New(config, api.Deps{Hub: hub})
+
+	if err := run(ctx, listener, server.Handler(), hub); err != nil {
 		log.Fatal(err)
 	}
 }
 
-// listenAddr is the address in ADDR, or defaultAddr if it is not set.
-func listenAddr() string {
-	return cmp.Or(os.Getenv("ADDR"), defaultAddr)
-}
-
-// run serves HTTP on listener until ctx is cancelled, then shuts down, giving
-// requests in flight time to finish. It closes the listener before returning.
-func run(ctx context.Context, listener net.Listener) error {
+// run serves handler on listener until ctx is cancelled, then shuts down, giving
+// requests in flight time to finish and closing the WebSockets of the hub. It
+// closes the listener before returning.
+func run(ctx context.Context, listener net.Listener, handler http.Handler, hub *api.Hub) error {
 	server := &http.Server{
-		Handler:           newHandler(),
+		Handler:           handler,
 		ReadHeaderTimeout: readHeaderTimeout,
 	}
 
@@ -60,18 +66,8 @@ func run(ctx context.Context, listener net.Listener) error {
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
 	defer cancel()
 	err := server.Shutdown(shutdownCtx)
+	// Shutdown leaves WebSockets alone, because their connections are hijacked.
+	hub.Close(shutdownCtx)
 	<-serveErr
 	return err
-}
-
-func newHandler() http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /health", handleHealth)
-	return mux
-}
-
-func handleHealth(w http.ResponseWriter, _ *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("Cache-Control", "no-store")
-	_, _ = io.WriteString(w, `{"status":"ok"}`+"\n")
 }

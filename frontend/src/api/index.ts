@@ -1,11 +1,14 @@
 import { createApiClient } from './client.ts'
-import { createMockBackend, type MockControl } from './mock/server.ts'
+import { lazyBackend } from './lazyBackend.ts'
+import type { MockControl, MockOptions } from './mock/server.ts'
 import { createLiveTransport } from './socket.ts'
 import type { Backend } from './types.ts'
 
 export { createApiClient } from './client.ts'
 export { ApiError, describeError, isApiError, type ClientErrorCode } from './errors.ts'
-export { createMockBackend, MOCK_SCAN_SCENARIOS, type MockControl } from './mock/server.ts'
+// The mock itself is not exported from here: a static import would put it into every download.
+// Tests import it from './mock/server.ts'; the app loads it with `createBackend` when asked to.
+export type { MockControl } from './mock/server.ts'
 export { createLiveTransport } from './socket.ts'
 export type {
   AdminApi,
@@ -49,6 +52,20 @@ export function shouldUseMock({ search, storage, env }: MockSwitch): boolean {
   return asked === null && env === '1'
 }
 
+/**
+ * Mock settings a link can carry, for a browser test that cannot wait out the real
+ * timings: `mockJoinMs=2000` shortens the join window and `mockBots=0` keeps the
+ * bots away, so that a fight has the one player it is told about.
+ */
+export function mockOptionsFromSearch(search: string): Pick<MockOptions, 'joinWindowMs' | 'bots'> {
+  const params = new URLSearchParams(search)
+  const options: Pick<MockOptions, 'joinWindowMs' | 'bots'> = {}
+  const joinMs = Number(params.get('mockJoinMs'))
+  if (params.get('mockJoinMs') !== null && Number.isFinite(joinMs) && joinMs >= 1_000) options.joinWindowMs = joinMs
+  if (params.get('mockBots') === '0') options.bots = false
+  return options
+}
+
 declare global {
   interface Window {
     /** Switches for trying the app against the mock by hand. Only set while the mock is used. */
@@ -60,9 +77,13 @@ declare global {
 export function createBackend(options: { getToken: () => string | null }): Backend {
   const storage = safeStorage()
   if (shouldUseMock({ search: location.search, storage, env: import.meta.env.VITE_MOCK })) {
-    const mock = createMockBackend({ getToken: options.getToken, storage })
-    window.bbMock = mock.control
-    return mock
+    const mockOptions = mockOptionsFromSearch(location.search)
+    return lazyBackend(
+      () => import('./mock/server.ts').then(({ createMockBackend }) => createMockBackend({ getToken: options.getToken, storage, ...mockOptions })),
+      (mock) => {
+        window.bbMock = mock.control
+      },
+    )
   }
   return {
     api: createApiClient({ getToken: options.getToken }),

@@ -65,7 +65,8 @@
     transform: none;
   }
   to {
-    opacity: 0.6;
+    /* Stays fully opaque: faded to 0.6 the green and red text fall under the 4.5:1 contrast of WCAG AA. */
+    opacity: 1;
   }
 }
 
@@ -73,6 +74,14 @@
   .battle__feedback {
     animation: none;
   }
+}
+
+/*
+ * The question comes and goes between answers. Its place keeps the height of a typical question, so the
+ * rivals and the leave button below do not jump (and are not under a thumb that has just moved) each time.
+ */
+.battle__slot {
+  min-height: 304px;
 }
 
 /* A short phone: the answers have to fit under the arena without scrolling. */
@@ -88,6 +97,9 @@
 
   .battle__meta {
     min-height: 24px;
+  }
+  .battle__slot {
+    min-height: 272px;
   }
 }
 
@@ -164,6 +176,11 @@
   text-align: left;
   font-family: var(--bb-font-body);
   font-size: 1rem;
+}
+
+/* The answer the player tapped stays readable while the others wait: dimmed to half, its text is under 2:1. */
+.battle-question__choices .bb-button[aria-pressed='true']:disabled {
+  opacity: 1;
 }
 
 .battle-question__letter {

@@ -5,10 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#14161d" />
+    <meta name="description" content="BoothBait: scan a QR code at a spot around the venue, beat its JetBrains boss in a quiz and capture the flag." />
     <title>BoothBait</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!--
+        Painted before any script runs, then replaced by the app, so the first paint does not wait for the download.
+        It uses a system font on purpose: the app's fonts (50 kB) would otherwise start downloading now and slow the script down.
+      -->
+      <main class="bb-root app"><p class="app__lead" role="status" style="font-family: ui-monospace, monospace">Loading…</p></main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

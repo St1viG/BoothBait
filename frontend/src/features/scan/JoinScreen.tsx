@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { describeError } from '../../api/index.ts'
 import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
 import '../../lib/app-ui.css'
-import { bossName } from '../../lib/bosses.ts'
+import { bossName, playerColor } from '../../lib/bosses.ts'
 import { formatClock } from '../../lib/format.ts'
 import { selectActiveRound, selectSpotName, useGame, useGameActions } from '../../store/index.ts'
+import { warmBattle } from '../battle/preload.ts'
 
 /** The join window: a countdown while others can still scan, and who is in the round so far. */
 export function JoinScreen() {
@@ -16,6 +17,13 @@ export function JoinScreen() {
   const remaining = useCountdown(round?.startsAt ?? null, 200)
   const [leaving, setLeaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  // The countdown is the time to fetch the fight: its code, the boss and the player sprites.
+  const bossId = round?.bossId
+  const myIndex = round ? Math.max(0, round.fighters.findIndex((fighter) => fighter.playerId === me)) : 0
+  useEffect(() => {
+    if (bossId) warmBattle(bossId, playerColor(myIndex))
+  }, [bossId, myIndex])
 
   if (!round) return null
 
