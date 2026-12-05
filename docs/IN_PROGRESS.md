@@ -183,8 +183,8 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 
 Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
 
-- [ ] Server config from environment variables
-- [ ] Router with the player and tablet endpoints on service interfaces
-- [ ] Player and tablet token middleware, and the pairing rate limit
+- [x] Server config from environment variables
+- [x] Router with the player and tablet endpoints on service interfaces
+- [x] Player and tablet token middleware, and the pairing rate limit
 - [ ] WebSocket hub: hello, snapshots, publishing, revocation, ping, shutdown
 - [ ] Server entry point uses the new package, and CI runs the backend tests uncached

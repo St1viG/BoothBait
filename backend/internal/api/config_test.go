@@ -1,0 +1,74 @@
+package api
+
+import (
+	"strings"
+	"testing"
+)
+
+func env(values map[string]string) func(string) string {
+	return func(name string) string { return values[name] }
+}
+
+func TestLoadConfigDefaults(t *testing.T) {
+	config, err := LoadConfig(env(nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if config.Addr != ":8080" {
+		t.Errorf("Addr = %q, want :8080", config.Addr)
+	}
+	if got := config.PublicURL.String(); got != "http://localhost:5173" {
+		t.Errorf("PublicURL = %q, want http://localhost:5173", got)
+	}
+	if config.AdminPassword != "" {
+		t.Errorf("AdminPassword = %q, want none", config.AdminPassword)
+	}
+}
+
+func TestLoadConfigFromEnvironment(t *testing.T) {
+	config, err := LoadConfig(env(map[string]string{
+		"ADDR":           "127.0.0.1:9000",
+		"PUBLIC_URL":     "https://game.example/play/",
+		"ADMIN_PASSWORD": "secret",
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if config.Addr != "127.0.0.1:9000" {
+		t.Errorf("Addr = %q", config.Addr)
+	}
+	if got := config.PublicURL.String(); got != "https://game.example/play" {
+		t.Errorf("PublicURL = %q, want it without the trailing slash", got)
+	}
+	if config.AdminPassword != "secret" {
+		t.Errorf("AdminPassword = %q", config.AdminPassword)
+	}
+}
+
+func TestLoadConfigRejectsPublicURL(t *testing.T) {
+	for _, raw := range []string{
+		"localhost:5173",
+		"game.example",
+		"ftp://game.example",
+		"https://",
+		"https://:443",
+		"https://user:hunter2@game.example",
+		"https://game.example?x=1",
+		"https://game.example?",
+		"https://game.example#top",
+		"https://bad host",
+	} {
+		t.Run(raw, func(t *testing.T) {
+			_, err := LoadConfig(env(map[string]string{"PUBLIC_URL": raw}))
+			if err == nil {
+				t.Fatal("LoadConfig accepted it")
+			}
+			if !strings.HasPrefix(err.Error(), "PUBLIC_URL: ") {
+				t.Errorf("error %q does not name PUBLIC_URL", err)
+			}
+			if strings.Contains(err.Error(), "hunter2") {
+				t.Errorf("error %q shows the password", err)
+			}
+		})
+	}
+}
