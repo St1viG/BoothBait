@@ -589,3 +589,14 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **Art:** the wizard GIF has 24 frames and a sheet takes 16 at most, so every second frame is packed (12 at 6 fps, about the same speed). The packer now lets an animation without art borrow the first 4 idle frames, or a hit would turn the wizard into the placeholder cloud on the phone and on the venue display. On the phone a hit also flashes and shakes the boss in CSS.
 - **Weight:** the WebStorm sheet is now about 1.2 MB and the cave GIF 217 KB. Both are fetched during the join countdown; on weak venue Wi-Fi, measure this.
 - **Gotcha: `npm run e2e` uses the fixed port 5198 and, locally, reuses a server that is already there.** Two worktrees testing at once share one, so a run may test the other branch's code, then fail with `ERR_CONNECTION_REFUSED` when its owner finishes. If another session may be testing, run with your own port.
+
+## Decisions (2026-12-05, TITLE-MENU)
+
+- **The title menu is the home screen (`/`) for everyone** (St1viG). It replaced the welcome page, and a registered player no longer lands on the profile after a fight: the profile is at `/profile`, behind a button that the menu shows to registered players only (not in the mockup). Saving an email on the prompt after the first fight goes to the profile, which confirms it; "Later" goes to the menu.
+- **START opens a placeholder map** (`features/menu/MapScreen.tsx`); St1viG makes the real page later. How to play and Leaderboard are simple screens. The leaderboard asks `GET /api/display` every 10 s through a new store action, `leaderboard()`, and keeps nothing in the state.
+- **The sign reads "DUNGEON MASTER"** as in the mockup, not "BoothBait" (St1viG).
+- **The picture and the sign's text share one 9:16 box** that covers the menu, so the text stays on the sign at any size. What does not fit is cut mostly from the bottom. Below 30rem of height (a phone held sideways) the page scrolls.
+- **Container height units need a box with a definite size.** A `container-type: size` box that only got its height by flex stretching counted as 0 for `cqh`, which pushed the sign off the screen. `.title-menu__frame` is pinned with `inset: 0` for that reason, and `e2e/menu.e2e.ts` checks that the sign is on screen and the picture covers the menu.
+- **With "reduce motion" on, a still first frame** (`title-still.png`) replaces the animated GIF (270x480, 272 kB). Its cost on a slow network was not measured.
+- **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts. It is a third family, for the menu's small print only (the scanner had left it out; its hint still uses Pixelify Sans).
+- **The scanner's button is on the map screen** since the welcome page is gone. START still opens the map.

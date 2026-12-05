@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { readyState, renderWithState } from '../store/testing.tsx'
 import { AppScreen } from './AppScreen.tsx'
 import { ScreenBoundary, ScreenFailed, ScreenPending } from './ScreenBoundary.tsx'
 
@@ -27,8 +28,8 @@ describe('AppScreen', () => {
   })
 
   it('draws the first screens without waiting', () => {
-    const html = renderToStaticMarkup(<AppScreen screen={{ name: 'welcome' }} onSkipEmail={() => {}} />)
-    expect(html).toContain('BoothBait')
+    const html = renderWithState(<AppScreen screen={{ name: 'menu' }} onSkipEmail={() => {}} />, readyState())
+    expect(html).toContain('DUNGEON')
     expect(html).not.toContain('One moment')
   })
 })

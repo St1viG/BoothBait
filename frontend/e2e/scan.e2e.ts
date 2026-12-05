@@ -1,15 +1,15 @@
 import { expect, type Page, test } from '@playwright/test'
-import { register, scanLink } from './support.ts'
+import { register, scanLink, titleMenu } from './support.ts'
 
 test.describe('a scan from someone who has not registered', () => {
   test('of a far spot sends them to the booth', async ({ page }) => {
     await page.goto(scanLink('pycharm-hall'))
     await expect(page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
     await expect(page.getByText('Go to the BoothBait booth, scan its QR code')).toBeVisible()
-    // There is no way to register from here: only the way back to the welcome page.
+    // There is no way to register from here: only the way back to the title menu.
     await expect(page.getByLabel('Your name')).toHaveCount(0)
     await page.getByRole('button', { name: 'OK' }).click()
-    await expect(page.getByRole('heading', { name: 'BoothBait' })).toBeVisible()
+    await expect(titleMenu(page)).toBeVisible()
   })
 
   test('of an expired code says to scan again', async ({ page }) => {
@@ -22,7 +22,7 @@ test.describe('a scan from someone who has not registered', () => {
     await page.goto(scanLink('no-such-spot'))
     await expect(page.getByRole('heading', { name: 'Could not use this code' })).toBeVisible()
     await page.getByRole('button', { name: 'Back' }).click()
-    await expect(page.getByRole('heading', { name: 'BoothBait' })).toBeVisible()
+    await expect(titleMenu(page)).toBeVisible()
   })
 
   test('of a link without a code is explained', async ({ page }) => {
@@ -73,7 +73,7 @@ test.describe('every refusal of a scan', () => {
     await expect(timer).toContainText(/\d+:\d\d/)
   })
 
-  test('x-fighting leaves a player who is in no round on the home page', async ({ page }) => {
+  test('x-fighting leaves a player who is in no round on the title menu', async ({ page }) => {
     // The scan screen never shows "already fighting": the app shows the fight itself, and with no round to show it goes home.
     await scanAsPlayer(page, 'x-fighting')
     await expect(page.getByRole('heading', { name: 'Could not use this code' })).toHaveCount(0)

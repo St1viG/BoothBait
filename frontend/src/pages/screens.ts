@@ -12,8 +12,11 @@ export type Screen =
   | { name: 'battle' }
   | { name: 'register' }
   | { name: 'scan' }
+  | { name: 'menu' }
+  | { name: 'map' }
+  | { name: 'how-to-play' }
+  | { name: 'leaderboard' }
   | { name: 'scanner' }
-  | { name: 'welcome' }
   | { name: 'email' }
   | { name: 'profile' }
 
@@ -23,8 +26,8 @@ export interface ScreenOptions {
 }
 
 /**
- * Chooses the screen from the game state, with the URL only deciding whether a
- * scanned link is still to be handled. The first that applies wins:
+ * Chooses the screen from the game state, with the URL deciding whether a scanned link
+ * is still to be handled and which page of the title menu is open. The first that applies wins:
  *
  * 1. waiting for the server, or unable to reach it
  * 2. a scanned link that has not been sent to the server yet: the player has moved
@@ -33,9 +36,10 @@ export interface ScreenOptions {
  * 4. a round the player is in: the join countdown, or the fight
  * 5. the scanner, if the player opened it: they are looking for their next code
  * 6. the answer to a scan: the booth's registration, or a refusal
- * 7. the welcome page for someone who has not registered
- * 8. the email prompt after the first fight
- * 9. the profile
+ * 7. the email prompt after the first fight
+ * 8. the page the path names: the map, the rules, the leaderboard or, for a registered
+ *    player, the profile
+ * 9. the title menu
  */
 export function pickScreen(state: GameState, route: Route, options: ScreenOptions): Screen {
   if (state.boot === 'loading') return { name: 'loading' }
@@ -54,9 +58,10 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
   if (outcome === 'register') return { name: 'register' }
   if (outcome && outcome !== 'joined' && outcome !== 'already_fighting') return { name: 'scan' }
 
-  if (!state.profile) return { name: 'welcome' }
-  if (state.profile.needsEmail && !options.emailSkipped) return { name: 'email' }
-  return { name: 'profile' }
+  if (state.profile?.needsEmail && !options.emailSkipped) return { name: 'email' }
+  if (route.name === 'profile') return { name: state.profile ? 'profile' : 'menu' }
+  if (route.name === 'home') return { name: 'menu' }
+  return { name: route.name }
 }
 
 /**

@@ -1,4 +1,5 @@
 import { type ReactNode, Suspense } from 'react'
+import { HowToPlayScreen, LeaderboardScreen, MapScreen, MenuButton, TitleMenu } from '../features/menu/index.ts'
 import { RegisterScreen } from '../features/register/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
 import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen, ScannerScreen } from './lazyScreens.ts'
@@ -8,7 +9,6 @@ import { OfflineScreen } from './OfflineScreen.tsx'
 import { ScanEntry } from './ScanEntry.tsx'
 import { ScreenBoundary, ScreenPending } from './ScreenBoundary.tsx'
 import type { Screen } from './screens.ts'
-import { WelcomeScreen } from './WelcomeScreen.tsx'
 
 const ignore = () => {}
 
@@ -24,7 +24,7 @@ export function AppScreen({
   onPending = ignore,
 }: {
   screen: Screen
-  /** Shown instead of the profile screen. */
+  /** Shown instead of the title menu. */
   home?: ReactNode
   onSkipEmail: () => void
   onPending?: (pending: boolean) => void
@@ -49,8 +49,14 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return <OfflineScreen />
     case 'scan-entry':
       return <ScanEntry code={screen.code} />
-    case 'welcome':
-      return <WelcomeScreen />
+    case 'menu':
+      return home ?? <TitleMenu />
+    case 'map':
+      return <MapScreen />
+    case 'how-to-play':
+      return <HowToPlayScreen />
+    case 'leaderboard':
+      return <LeaderboardScreen />
     case 'scanner':
       return <ScannerScreen />
     case 'register':
@@ -66,6 +72,11 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
     case 'email':
       return <EmailScreen onSkip={onSkipEmail} />
     case 'profile':
-      return home ?? <ProfileScreen />
+      return (
+        <>
+          <ProfileScreen />
+          <MenuButton />
+        </>
+      )
   }
 }

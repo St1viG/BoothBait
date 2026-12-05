@@ -383,3 +383,12 @@
 - Checked in headless Chromium at 375x600, 375x667, 390x844, 540x960 and 1280x800. Not seen on a real phone or in Safari: the boss is sized with container query units (iOS 16 or newer).
 - Art still missing: attack, hurt and death of the Storm Wizard (they borrow idle frames), and real art and character names of the other four bosses (`BOSS_TITLES` in `src/lib/bosses.ts`). The mockup also links a victory screen that was not in the export.
 - The restart test of `npm run e2e:real` fails on `main` without this task too: it still expects the email prompt after a reload, which POLISH-1 changed. The title menu pull request (#26) rewrites that step; this task only changed the health check of the offline test. With the stale step replaced by opening `/profile`, all 12 tests passed here.
+
+## 2026-12-05 (TITLE-MENU)
+
+- Done on branch `feat/title-menu`: the title menu is the home screen of the player app, with a placeholder map behind START (`frontend/src/features/menu/`). Next for the map: replace `MapScreen.tsx`.
+- The QR scanner (#25) landed first and is merged into this branch: its button moved from the deleted welcome page to the map behind START, and `/scanner` is one of the menu's routes. START could open the scanner directly instead; nobody has decided that.
+- It shares Silkscreen with UI-FIGHT (the boss fight screen, #27), which landed first and is merged into this branch.
+- Two sessions running `npm run e2e` at once share port 5198, and the second one silently tests the first one's code (`reuseExistingServer`). Run yours on another port when someone else is testing.
+- A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.
+- Not tried on a real phone: safe areas on a notched screen, the GIF on mobile data, the browser bars changing the height.

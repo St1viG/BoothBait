@@ -19,10 +19,10 @@ function render(token: string | null = null) {
 }
 
 describe('App', () => {
-  it('welcomes a visitor who has not registered', () => {
+  it('shows the title menu to a visitor who has not registered', () => {
     const html = render()
-    expect(html).toContain('BoothBait')
-    expect(html).toContain('booth')
+    expect(html).toContain('DUNGEON')
+    expect(html).toContain('app--menu')
     expect(html).toContain('bb-root')
   })
 

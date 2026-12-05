@@ -21,5 +21,5 @@ test('fights from the menu, again and again, and leaves', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Test mode' })).toBeVisible()
 
   await page.getByRole('button', { name: 'Leave test mode' }).click()
-  await expect(page.getByRole('heading', { name: 'BoothBait' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'DUNGEON MASTER' })).toBeVisible()
 })

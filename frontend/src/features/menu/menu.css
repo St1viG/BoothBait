@@ -1,0 +1,227 @@
+/*
+ * The title menu, with the colours and sizes of its design mockup (drawn at 540 by 960).
+ * It has a look of its own, so these values are not taken from the kit's theme.
+ */
+.title-menu {
+  position: relative;
+  flex: 1;
+  /* Shorter than this (a phone held sideways), the page scrolls. */
+  min-height: 30rem;
+  background: #05060c;
+  color: #e9ecf5;
+  font-family: var(--bb-font-display);
+}
+
+/*
+ * What the sizes below are measured against. It is pinned to the menu's edges because a box
+ * that only gets its height by stretching counts as 0 high for `cqh`.
+ */
+.title-menu__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+/*
+ * A 9 by 16 box that covers the menu, like `object-fit: cover`. What does not fit is cut
+ * mostly from the bottom, which is dark ground behind the buttons.
+ */
+.title-menu__stage {
+  position: absolute;
+  top: min(0px, (100cqh - 177.78cqw) * 0.3);
+  left: 50%;
+  width: max(100cqw, 56.25cqh);
+  aspect-ratio: 9 / 16;
+  transform: translateX(-50%);
+  container-type: inline-size;
+}
+
+.title-menu__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* The blank sign of the picture. */
+.title-menu__sign {
+  position: absolute;
+  top: 25%;
+  left: 30.37%;
+  display: flex;
+  width: 39.63%;
+  height: 8.333%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title-menu__sign h1 {
+  margin: 0;
+  color: #241c26;
+  font-size: 5.74cqi;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  text-shadow:
+    0 2px 0 #a89584,
+    0 -1px 0 #120c12;
+}
+
+/* Shading behind the top row and the buttons, so both read against the picture. */
+.title-menu__top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  min-height: 120px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(22px, env(safe-area-inset-top)) 24px 0;
+  background: linear-gradient(#05060ccc, #05060c00);
+  pointer-events: none;
+}
+
+.title-menu__label {
+  margin: 0;
+  color: #c8cfe0;
+  font-family: Silkscreen, var(--bb-font-body);
+  font-size: 13px;
+  line-height: 44px;
+}
+
+.title-menu__tools {
+  display: flex;
+  gap: 16px;
+}
+
+.title-menu__square {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: #121629;
+  box-shadow:
+    0 0 0 2px #05060c,
+    0 0 0 4px #39405e;
+  color: #e9ecf5;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.title-menu__bottom {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 64px clamp(24px, 7.4cqw, 40px) max(36px, env(safe-area-inset-bottom));
+  background: linear-gradient(#05060c00, #05060cf2 38%);
+}
+
+.title-menu__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.title-menu__button {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #1a2038;
+  box-shadow:
+    0 0 0 3px #05060c,
+    inset 0 -4px 0 #0d1122,
+    inset 0 3px 0 #39405e;
+  color: #e9ecf5;
+  font-size: clamp(1rem, 5cqw, 1.25rem);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.title-menu__button--start {
+  min-height: 76px;
+  background: #fccd67;
+  box-shadow:
+    0 0 0 4px #1a0d06,
+    inset 0 -6px 0 #d9822b,
+    inset 0 4px 0 #fff1b8,
+    0 10px 0 4px #05060c;
+  color: #1a0d06;
+  font-size: 2.125rem;
+  font-weight: 700;
+}
+
+.title-menu__button:hover {
+  filter: brightness(1.12);
+}
+
+.title-menu__button:active,
+.title-menu__square:active {
+  transform: translateY(2px);
+}
+
+.title-menu__button:focus-visible,
+.title-menu__square:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 6px;
+}
+
+.title-menu__hint {
+  margin: 2px 0 0;
+  color: #aab3c8;
+  font-family: Silkscreen, var(--bb-font-body);
+  font-size: clamp(0.6875rem, 2.9cqw, 0.8125rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A short screen (a small phone with the browser's bars) keeps the door in view. */
+@container (max-height: 620px) {
+  .title-menu__bottom {
+    gap: 16px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .title-menu__button--start {
+    min-height: 64px;
+  }
+
+  .title-menu__button {
+    min-height: 48px;
+  }
+}
+
+/* The placeholder for the venue map. */
+.menu-map {
+  display: grid;
+  min-height: 16rem;
+  place-items: center;
+  border: 2px dashed var(--bb-color-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-track);
+  color: var(--bb-color-text-muted);
+  text-align: center;
+}
+
+.menu-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+  margin: 0;
+  padding-left: 1.5rem;
+  color: var(--bb-color-text-muted);
+  line-height: 1.5;
+}

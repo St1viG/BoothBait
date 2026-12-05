@@ -1,14 +1,18 @@
 import { useSyncExternalStore } from 'react'
 
-export type Route = { name: 'scan'; code: string | null } | { name: 'scanner' } | { name: 'profile' } | { name: 'home' }
+/** The pages a player opens from the title menu and its pages. Each has its own path, so the phone's back button works. */
+const PAGES = ['profile', 'map', 'how-to-play', 'leaderboard', 'scanner'] as const
+
+export type PageName = (typeof PAGES)[number]
+
+export type Route = { name: 'scan'; code: string | null } | { name: PageName } | { name: 'home' }
 
 /** Reads a path and query string, for example `/scan?code=abc`. Unknown paths are home. */
 export function parseRoute(path: string): Route {
   const url = new URL(path, 'http://app.local')
   if (url.pathname === '/scan') return { name: 'scan', code: url.searchParams.get('code') || null }
-  if (url.pathname === '/scanner') return { name: 'scanner' }
-  if (url.pathname === '/profile') return { name: 'profile' }
-  return { name: 'home' }
+  const page = PAGES.find((name) => url.pathname === `/${name}`)
+  return page ? { name: page } : { name: 'home' }
 }
 
 const NAVIGATE_EVENT = 'bb:navigate'

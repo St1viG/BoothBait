@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 import { encode } from 'uqr'
-import { scanLink } from './support.ts'
+import { scanLink, titleMenu } from './support.ts'
 
 /** Stands a canvas showing a QR code of `text` in for the phone's camera. */
 async function pointCameraAt(page: Page, text: string): Promise<void> {
@@ -28,9 +28,13 @@ async function pointCameraAt(page: Page, text: string): Promise<void> {
   )
 }
 
-const openScanner = (page: Page) => page.getByRole('button', { name: 'Scan a rune stone' }).click()
+/** From the title menu: START leads to the map, which has the scanner's button. */
+async function openScanner(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'START' }).click()
+  await page.getByRole('button', { name: 'Scan a rune stone' }).click()
+}
 
-test('scanning the booth code from the welcome page leads to registration', async ({ page, baseURL }) => {
+test('scanning the booth code from the map leads to registration', async ({ page, baseURL }) => {
   await pointCameraAt(page, new URL(scanLink('booth'), baseURL).href)
   await page.goto('/')
   await openScanner(page)
@@ -43,7 +47,7 @@ test('a code that is not of the game is ignored, and the player can go back', as
   await openScanner(page)
   await expect(page.getByText('That is not a BoothBait code')).toBeVisible()
   await page.getByRole('button', { name: 'Back' }).click()
-  await expect(page.getByRole('heading', { name: 'Capture the flags' })).toBeVisible()
+  await expect(titleMenu(page)).toBeVisible()
 })
 
 test('a blocked camera is explained, with the way around it', async ({ page }) => {

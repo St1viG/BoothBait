@@ -1,6 +1,6 @@
 import { ApiError, isApiError } from '../api/errors.ts'
 import type { Backend, LiveConnection, LiveStatus } from '../api/types.ts'
-import type { AnswerResult, ScanResult } from '../types/index.ts'
+import type { AnswerResult, ScanResult, LeaderboardEntry } from '../types/index.ts'
 import { type KeyValueStorage, loadPersisted, savePersisted } from './persist.ts'
 import { selectAwaitingResult } from './selectors.ts'
 import { type Action, type Connection, type GameState, initialState, reduce } from './state.ts'
@@ -34,6 +34,8 @@ export interface GameActions {
   /** The browser says the network is back: connects again and asks the server where things stand. */
   networkBack(): void
   signOut(): void
+  /** The current ranking, as the venue display gets it. It is not kept in the state. */
+  leaderboard(): Promise<LeaderboardEntry[]>
 }
 
 export interface GameStore {
@@ -231,6 +233,8 @@ export function createGameStore(options: GameStoreOptions): GameStore {
       return () => void listeners.delete(listener)
     },
     actions: {
+      leaderboard: () => api.display().then((display) => display.leaderboard),
+
       scan,
       register,
       answer,

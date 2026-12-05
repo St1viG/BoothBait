@@ -2,7 +2,7 @@ import { type Browser, type BrowserContext, expect, type Page, test } from '@pla
 import { encode } from 'uqr'
 import { qrPath } from '../src/features/tablet/qrPath.ts'
 import { Admin, PairedTablet } from './api.ts'
-import { continueButton, loseFight, question, winFight } from './fight.ts'
+import { continueButton, loseFight, openProfile, question, winFight } from './fight.ts'
 import { ADMIN_PASSWORD, Stack } from './stack.ts'
 
 // One game from the admin's first click to the second player's death, with the display and a
@@ -210,6 +210,7 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
   await expect(display.getByText('No fight right now. Find a boss and scan its QR code!')).toBeVisible({ timeout: 15_000 })
 
   await continueButton(page).click()
+  await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(profileStat(page, 'Score')).toHaveText(/^2\d\d$/)
   await expect(profileStat(page, 'Flags')).toHaveText('2')
@@ -233,6 +234,7 @@ test('a second player loses on purpose and sees the death result', async ({ brow
 
   await continueButton(page).click()
   await page.getByRole('button', { name: 'Later' }).click()
+  await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Bea' })).toBeVisible()
   await expect(profileStat(page, 'Flags')).toHaveText('0')
   await expect(profileStat(page, 'Rank')).toHaveText('#2')
@@ -343,7 +345,8 @@ test('scans the server refuses: a stranger at a spot, a made-up code, an old cod
   await cy.page.goto(old)
   await expect(cy.page.getByRole('heading', { name: 'Could not use this code' })).toBeVisible()
   await expect(cy.page.getByText(/QR code changed/)).toBeVisible()
-  // Going back, the phone is on the profile as before.
+  // Going back, the phone is on the menu, signed in as before.
   await cy.page.getByRole('button', { name: 'Back' }).click()
+  await openProfile(cy.page)
   await expect(cy.page.getByRole('heading', { name: 'Cy' })).toBeVisible()
 })

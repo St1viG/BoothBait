@@ -264,3 +264,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** add the team's boss fight design mockup to the player app.
 - **Result:** the fight screen rebuilt after it, the Storm Wizard packed as the WebStorm boss, the cave backdrop and the Silkscreen font added; branch `feat/boss-fight-layout`.
 - **Review:** St1viG chose five hearts for the player's health, no player sprite, and the same screen for every boss. Pull request review is still open.
+
+### 2026-12-05, TITLE-MENU, Claude (Sonnet 5.5) in Air
+
+- **Task:** put the exported title menu mockup into the player app for mobile phones, in its own git worktree.
+- **Result:** the menu as the home screen, a placeholder map, How to play and Leaderboard screens, a profile button, unit and browser tests, on branch `feat/title-menu`. Frontend build, lint, 568 unit tests, 47 browser tests on the mock and 12 against the real server passed. Screenshots showed the sign pushed off the screen although the first tests passed; the layout and the test were fixed. After merging the QR scanner: 591 unit tests and 50 browser tests passed; on the real server the group fight test failed once and passed in three reruns.
+- **Review:** St1viG chose who sees the menu, a placeholder map behind START, both extra screens and the title. The profile button, the texts and the fit to other screen sizes are the agent's own; not yet reviewed.

@@ -26,12 +26,23 @@ describe('pickScreen', () => {
     expect(name(reduce(loading, { type: 'offline' }))).toBe('offline')
   })
 
-  it('welcomes someone who has not registered', () => {
-    expect(name(initialState({ token: null, ackedRoundId: null, hint: null }))).toBe('welcome')
+  it('opens on the title menu, registered or not', () => {
+    expect(name(initialState({ token: null, ackedRoundId: null, hint: null }))).toBe('menu')
+    expect(name(ready())).toBe('menu')
   })
 
-  it('shows the profile to a registered player with nothing going on', () => {
-    expect(name(ready())).toBe('profile')
+  it('opens the pages of the menu by their paths, and the profile only for a registered player', () => {
+    const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
+    for (const page of ['map', 'how-to-play', 'leaderboard'] as const) {
+      expect(name(visitor, { name: page })).toBe(page)
+      expect(name(ready(), { name: page })).toBe(page)
+    }
+    expect(name(ready(), { name: 'profile' })).toBe('profile')
+    expect(name(visitor, { name: 'profile' })).toBe('menu')
+  })
+
+  it('puts a fight before a page of the menu', () => {
+    expect(name(ready({ round: round() }), { name: 'map' })).toBe('battle')
   })
 
   it('handles a scanned link before everything but the connection', () => {
@@ -69,7 +80,7 @@ describe('pickScreen', () => {
   })
 
   it('does not wait for a result of a round the player was never in', () => {
-    expect(name(ready({ round: round({ fighters: [] }) }))).toBe('profile')
+    expect(name(ready({ round: round({ fighters: [] }) }))).toBe('menu')
   })
 
   it('registers a new player at the booth, and explains a refusal', () => {
@@ -90,7 +101,7 @@ describe('pickScreen', () => {
   it('asks for an email after the first fight, until the player says later', () => {
     const needs = ready({ profile: { ...profile, needsEmail: true } })
     expect(name(needs)).toBe('email')
-    expect(name(needs, home, true)).toBe('profile')
+    expect(name(needs, home, true)).toBe('menu')
   })
 
   it('never shows the email prompt over a fight or a result', () => {
