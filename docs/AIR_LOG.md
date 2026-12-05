@@ -29,6 +29,12 @@ For each entry, write:
 - **Result:** added `docs/IN_PROGRESS.md`, added the rule to `CLAUDE.md` and marked the four tasks in `ROADMAP.md` on `main`.
 - **Review:** not reviewed yet.
 
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement C1 (dev setup) in a new git worktree, with tests, and open a pull request.
+- **Result:** a Go server with `/health` and its tests, a Vite proxy with Vitest tests, and a CI workflow, on branch `feat/c1-dev-setup` in worktree `.claude/worktrees/c1-dev-setup`.
+- **Review:** the team chose the proxy paths and Vitest and left CI to the agent. The pull request is not reviewed yet.
+
 ### 2026-12-05, Claude (Opus 5.5) in Air
 
 - **Task:** split the roadmap tracks between the three team members, given the tasks St1viG had already claimed.
