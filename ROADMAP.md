@@ -6,7 +6,7 @@ Planned work, split so the three team members, and several Air agents for each o
 
 - **Done:** C1; BE1 and BE3 to BE10; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
 - **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Ready to start, unclaimed:** BE11 and BE12. The tasks they need are done.
+- **Ready to start, unclaimed:** BE11. BE12 is in progress (dejooo23). The tasks they need are done.
 - **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
@@ -68,7 +68,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing (done) | C0 | `internal/qr/` |
 | BE10 | Leaderboard and prizes: ranking, time spent at each place, prize winners (done) | BE7 | `internal/game/leaderboard*.go` |
 | BE11 | Admin API and auth: every setting from C0, start, pause, reset, bosses per POI, question pools, live stats | BE1 | `internal/api/admin*.go` |
-| BE12 | Display API: feed events, live fight stream, map state | BE1 | `internal/api/display*.go` |
+| BE12 | Display API: feed events, live fight stream, map state (in progress, dejooo23) | BE1 | `internal/api/display*.go` |
 
 BE11 and BE12 can start now. C0 still waits for its review, so tasks use the contract as written.
 
