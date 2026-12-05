@@ -35,6 +35,16 @@ function reds(sheet, row, count) {
   return Array.from({ length: count }, (_, column) => pixelAt(cell(sheet, row, column), 4, 4)[0])
 }
 
+test('an animation without art borrows the first idle frames, and stays marked as a placeholder', (t) => {
+  const dir = tempDir(t)
+  for (let i = 0; i < 6; i++) writeFrame(dir, `clion/idle-${i}.png`, frame(8, 8, [i * 10, 0, 0]))
+
+  const sheet = build(dir)
+
+  assert.deepEqual(sheet.data.animations.attack, { row: 1, frames: 4, fps: 10, loop: false, placeholder: true })
+  assert.deepEqual(reds(sheet, 1, 4), [0, 10, 20, 30])
+})
+
 test('packs one row per animation, with frames in numeric order', (t) => {
   const dir = tempDir(t)
   for (let i = 0; i <= 10; i++) writeFrame(dir, `clion/idle-${i}.png`, frame(8, 8, [i * 10, 0, 0]))
@@ -70,16 +80,16 @@ test('accepts numbering from 1, zero padding and an upper case extension', (t) =
   assert.deepEqual(reds(sheet, 0, 2), [10, 20])
 })
 
-test('draws a placeholder for an animation without frames', (t) => {
+test('draws a placeholder for an animation without frames or idle art', (t) => {
   const dir = tempDir(t)
-  writeFrame(dir, 'clion/idle-0.png', frame(8, 8))
+  writeFrame(dir, 'clion/attack-0.png', frame(8, 8))
 
   const sheet = build(dir)
 
-  assert.equal(sheet.data.animations.idle.placeholder, false)
-  assert.equal(sheet.data.animations.attack.placeholder, true)
-  assert.equal(sheet.data.animations.attack.frames, 2)
-  assert.deepEqual(pixelAt(cell(sheet, 1, 1), 4, 4), [...GREY, 255])
+  assert.equal(sheet.data.animations.attack.placeholder, false)
+  assert.equal(sheet.data.animations.idle.placeholder, true)
+  assert.equal(sheet.data.animations.idle.frames, 2)
+  assert.deepEqual(pixelAt(cell(sheet, 0, 1), 4, 4), [...GREY, 255])
 })
 
 test('builds a sprite that has no folder out of placeholders', (t) => {

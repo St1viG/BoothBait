@@ -252,3 +252,10 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** a test mode for playing without logging in or typing a name, as often as wanted, in its own git worktree, with tests and a pull request.
 - **Result:** `?test=1` on the dev server (`frontend/src/features/test/`): a ready player, a menu of spots, the real question pools, no cooldown, holder block or email prompt; three new options of the mock. Unit tests and a browser test. The production build leaves it out. On the way, the mock's IntelliJ IDEA id was fixed to `intellij-idea`.
 - **Review:** St1viG chose browser only over a server switch; the rest of the choices in `docs/FINDINGS.md` (TEST-MODE) are the agent's own. The code is not reviewed yet.
+
+### 2026-12-05, UI-FIGHT, Claude (Sonnet 5.5) in Air
+
+- **Task:** add the team's boss fight design mockup to the player app.
+- **Result:** the fight screen rebuilt after it, the Storm Wizard packed as the WebStorm boss, the cave backdrop and the Silkscreen font added; branch `feat/boss-fight-layout`.
+- **Review:** St1viG chose five hearts for the player's health, no player sprite, and the same screen for every boss. Pull request review is still open.
+

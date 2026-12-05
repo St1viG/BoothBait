@@ -140,8 +140,9 @@ test('a phone that loses its network in a fight sees the banner, and the fight w
   // The questions are not waiting for him: the ones that ran out cost health, and the new snapshot says so.
   await context.setOffline(false)
   await expect(offlineBanner(dan)).toHaveCount(0, { timeout: 30_000 })
-  await expect(dan.getByText('300 / 300')).toHaveCount(0)
-  await expect(dan.getByText(/^\d+ \/ 300$/)).toBeVisible()
+  const health = dan.getByRole('meter', { name: 'Dan health' })
+  await expect(health).toHaveAttribute('aria-valuemax', '300')
+  await expect(health).not.toHaveAttribute('aria-valuenow', '300')
 
   // Back in the fight, or already out of it: either way a lost one ends with the death result.
   await loseFight(dan, answers)

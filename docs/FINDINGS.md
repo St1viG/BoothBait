@@ -565,3 +565,17 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **It exists on the dev server only,** because it reads `backend/data/questions/`, which holds the answers. `main.tsx` imports it only under `import.meta.env.DEV`, and `src/api/lazyBackend.test.ts` fails if anything else imports it statically, which would bring the mock and the pools into a player's download.
 - **What it removes** is waiting and signing up: a ready player, a menu in place of QR codes, a 3 s join window, no bots, no cooldown, no holder block, no email prompt. Death and leaving still cost points. Nothing is saved: a reload starts over. The choice is kept per tab, in session storage, and the normal app's token is never touched.
 - **The mock called IntelliJ IDEA `intellij`,** so its boss had no sprite sheet. It is `intellij-idea` now, as in the contract, the sprites and the pools.
+
+## UI-FIGHT: the fight screen after the design mockup (2026-12-05)
+
+The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the game does not have. What was done instead:
+
+- **Hearts:** the mockup has 3 lives, the game has 100 health. Five hearts, each a fifth, emptied a pixel column at a time (St1viG chose this).
+- **"Question 3 of 5":** a round has no fixed length, so only "Question 3".
+- **Right and wrong colouring of the answers, and a "Next" button:** the server opens the next question as soon as one is answered, with its timer running, and never says which choice was right. The tapped answer turns gold while it is on its way; how it went is the line at the bottom, where "Next" was.
+- **Answer font:** the mockup uses Pixelify Sans, in which `println!` reads as `printIn!` and `<vec>` as `<veo>`. Answers and code use JetBrains Mono; titles and prompts stay in the pixel font.
+- **Not in the mockup:** the leave and sound buttons sit at the bottom right, the leave warning rises from the bottom, and rivals of a group fight are chips over the top of the boss area. The player's own sprite is gone (St1viG chose this); the player sheets stay in `public/assets/sprites/` but the app no longer loads them.
+- **The screen keeps its own colours** (in `battle.css`), not the theme's: they belong to the dark cave.
+- **Art:** the wizard GIF has 24 frames and a sheet takes 16 at most, so every second frame is packed (12 at 6 fps, about the same speed). The packer now lets an animation without art borrow the first 4 idle frames, or a hit would turn the wizard into the placeholder cloud on the phone and on the venue display. On the phone a hit also flashes and shakes the boss in CSS.
+- **Weight:** the WebStorm sheet is now about 1.2 MB and the cave GIF 217 KB. Both are fetched during the join countdown; on weak venue Wi-Fi, measure this.
+

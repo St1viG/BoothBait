@@ -24,10 +24,15 @@ export function listEntries(dir) {
     .sort((a, b) => (a.name < b.name ? -1 : 1))
 }
 
+/** How many idle frames stand in for an animation that has no art yet. */
+const STAND_IN_FRAMES = 4
+
 /**
- * Builds every sheet in memory. An animation without frames gets the frames
- * that `placeholder(sprite, animation)` draws for it. Throws a FrameError that
- * lists every problem, so nothing gets written unless all frames are good.
+ * Builds every sheet in memory. An animation without frames borrows the first
+ * idle frames of its sprite, so a character never turns into its stand-in in
+ * the middle of a fight. Without idle art it gets the frames that
+ * `placeholder(sprite, animation)` draws. Throws a FrameError that lists every
+ * problem, so nothing gets written unless all frames are good.
  */
 export function buildSprites({ framesDir, config, placeholder }) {
   const problems = []
@@ -171,7 +176,10 @@ function buildSheet(sprite, kind, found, placeholder) {
   const { frameSize } = kind
   const rows = Object.entries(kind.animations).map(([name, settings]) => {
     const real = found.get(name)
-    const frames = real ?? placeholder(sprite, name).map((image) => fitToFrame(image, frameSize, frameSize))
+    const frames =
+      real ??
+      found.get('idle')?.slice(0, STAND_IN_FRAMES) ??
+      placeholder(sprite, name).map((image) => fitToFrame(image, frameSize, frameSize))
     return { name, settings, frames, isPlaceholder: !real }
   })
 

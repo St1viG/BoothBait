@@ -369,3 +369,10 @@
 - To try the fights alone: `cd frontend && npm run dev`, then open `http://localhost:5173/?test=1`. No backend needed. "Leave test mode" or `?test=0` goes back. `window.bbMock.correctChoice()` in the console tells the right answer.
 - It is in `frontend/src/features/test/`; the mock options behind it (`player`, `unlimited`, `questions`) are described in `src/api/mock/README.md`.
 - It does not exist in a production build. Playing against the real Go server without limits would need a server switch; nobody has that task.
+
+## 2026-12-05 (UI-FIGHT, the fight screen)
+
+- The fight screen follows the design mockup (see `docs/FINDINGS.md`, UI-FIGHT). To see it: `cd frontend && npm run dev`, open `http://localhost:5173/?test=1` and pick the WebStorm spot.
+- Checked in headless Chromium at 375x600, 375x667, 390x844, 540x960 and 1280x800. Not seen on a real phone or in Safari: the boss is sized with container query units (iOS 16 or newer).
+- Art still missing: attack, hurt and death of the Storm Wizard (they borrow idle frames), and real art and character names of the other four bosses (`BOSS_TITLES` in `src/lib/bosses.ts`). The mockup also links a victory screen that was not in the export.
+- The restart test of `npm run e2e:real` fails on `main` without this task too: it still expects the email prompt after a reload, which POLISH-1 changed. The title menu pull request (#26) rewrites that step; this task only changed the health check of the offline test. With the stale step replaced by opening `/profile`, all 12 tests passed here.

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { answerResult, fighter, question, round } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
 import { BattleScreen } from './BattleScreen.tsx'
+import { centerWithin } from './feel.ts'
 import { answerFeedback, timeFraction } from './feedback.ts'
+import { cellFills } from './meters.ts'
 import { frameStyle, type SpriteSheet } from './sprites.ts'
 
 describe('answerFeedback', () => {
@@ -58,6 +60,52 @@ describe('frameStyle', () => {
   })
 })
 
+describe('frameStyle without a size', () => {
+  const sheet: SpriteSheet = {
+    image: 'sheet.png',
+    frameWidth: 256,
+    frameHeight: 256,
+    columns: 5,
+    rows: 3,
+    animations: { idle: { row: 0, frames: 5, fps: 6, loop: true }, hurt: { row: 2, frames: 3, fps: 10, loop: false } },
+  }
+
+  it('fills the container, and places the frame in percentages', () => {
+    expect(frameStyle(sheet, '/s/sheet.json', 'hurt', 1)).toMatchObject({
+      width: '100%',
+      aspectRatio: '256 / 256',
+      backgroundSize: '500% 300%',
+      backgroundPosition: '25% 100%',
+    })
+    expect(frameStyle({ ...sheet, columns: 1, rows: 1 }, '/s/sheet.json', 'idle', 0).backgroundPosition).toBe('0% 0%')
+  })
+})
+
+describe('cellFills', () => {
+  it('fills the cells from the left', () => {
+    expect(cellFills(130, 130, 10)).toEqual(Array(10).fill(1))
+    expect(cellFills(0, 130, 4)).toEqual([0, 0, 0, 0])
+    expect(cellFills(50, 100, 5)).toEqual([1, 1, 0.5, 0, 0])
+  })
+
+  it('with steps, shows any health that is left', () => {
+    expect(cellFills(1, 100, 5, 8)).toEqual([0.125, 0, 0, 0, 0])
+    expect(cellFills(70, 100, 5, 8)).toEqual([1, 1, 1, 0.5, 0])
+  })
+
+  it('stays within the bar', () => {
+    expect(cellFills(-5, 100, 2)).toEqual([0, 0])
+    expect(cellFills(500, 100, 2)).toEqual([1, 1])
+    expect(cellFills(10, 0, 2)).toEqual([0, 0])
+  })
+})
+
+describe('centerWithin', () => {
+  it('is the middle of the target, measured from the corner of the scene', () => {
+    expect(centerWithin({ left: 60, top: 100, width: 200, height: 100 }, { left: 10, top: 20, width: 390, height: 800 })).toEqual({ x: 150, y: 130 })
+  })
+})
+
 describe('BattleScreen', () => {
   const fighting = readyState({ round: round(), question: question(3) })
 
@@ -68,6 +116,26 @@ describe('BattleScreen', () => {
     expect(html).toContain('PyCharm')
     expect(html).toContain('role="meter"')
     expect(html).toContain('Leave fight')
+  })
+
+  it('stands the boss in its dungeon, with its health in ten segments and the player in five hearts', () => {
+    const state = readyState({ round: round({ bossId: 'webstorm', fighters: [fighter({ health: 60, bossHealth: 91 })] }), question: question() })
+    const html = renderWithState(<BattleScreen />, state)
+    expect(html).toContain('WebStorm dungeon')
+    expect(html).toContain('>Storm Wizard</h1>')
+    expect(html).toContain('/assets/backgrounds/cave.gif')
+    expect(html).toContain('/assets/backgrounds/cave.png')
+    expect(html).toContain('91 HP')
+    expect(html.match(/battle-boss-health__segment/g)).toHaveLength(10)
+    expect(html.match(/data-fill="1"/g)).toHaveLength(3)
+    expect(html.match(/data-fill="0"/g)).toHaveLength(2)
+    expect(html).toContain('aria-valuenow="60"')
+  })
+
+  it('titles a boss without a character name by its product', () => {
+    const html = renderWithState(<BattleScreen />, fighting)
+    expect(html).toContain('PyCharm dungeon')
+    expect(html).toContain('>PyCharm</h1>')
   })
 
   it('waits for the next question between questions', () => {
