@@ -108,7 +108,7 @@ Starts when a track's tasks are done, and switches the frontend from the mock to
 
 - [ ] **E1. Hosting**: public HTTPS address (phone cameras need HTTPS), backups of the game state. Files are in `deploy/` and `docs/DEPLOY.md`; nothing is deployed or built yet. (dejooo23)
 - [ ] **E2. Venue setup**: tablets paired to POIs, booth code printed, display cast.
-- [ ] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. (in progress, dejooo23)
+- [x] **E3. Demo**: walkthrough of the game and of how Air agents built it, from `docs/AIR_LOG.md`. Script, slides, numbers and Q&A are in `docs/DEMO.md`; re-measure the numbers before presenting.
 
 ## Open questions that block tasks
 

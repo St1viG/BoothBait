@@ -9,107 +9,114 @@ For each entry, write:
 - **Result:** what it produced, and the branch, worktree or commit.
 - **Review:** what the team checked, changed or rejected, and why.
 
+Each heading reads `date, task, agent`. Entries follow the order in which the agents finished.
+
 ## Entries
 
-### 2026-12-05, Claude (Opus 5.5) in Air
+### 2026-12-05, docs review, Claude (Opus 5.5) in Air
 
 - **Task:** review the rules in `docs/features/` for gaps, then write down the decisions on group fights, solo losses, pause and reset.
 - **Result:** listed uncovered scenarios and contradictions; updated `docs/features/`, `docs/FEATURES.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` on branch `docs/group-fight-rules`.
 - **Review:** the team chose the group fight, solo loss and pause rules; the remaining open questions are listed in the feature files.
 
-### 2026-12-05, Claude (Opus 5.5) in Air
+### 2026-12-05, docs review (2), Claude (Opus 5.5) in Air
 
 - **Task:** review the docs again after a teammate's changes, fix the mismatches, and write down the team's answers on refused scans, leaving a fight, pause, prizes and round escalation.
 - **Result:** updated `docs/features/`, `docs/FEATURES.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` on `main`.
 - **Review:** the team answered each open scenario; the remaining open questions are listed in the feature files.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, claims tracking, Claude (Sonnet 5.5) in Air
 
 - **Task:** track which files are being worked on, claim C0, C1, DA5 and DA6, and make updating that state a rule.
 - **Result:** added `docs/IN_PROGRESS.md`, added the rule to `CLAUDE.md` and marked the four tasks in `ROADMAP.md` on `main`.
 - **Review:** not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, C1, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement C1 (dev setup) in a new git worktree, with tests, and open a pull request.
 - **Result:** a Go server with `/health` and its tests, a Vite proxy with Vitest tests, and a CI workflow, on branch `feat/c1-dev-setup` in worktree `.claude/worktrees/c1-dev-setup`.
 - **Review:** the team chose the proxy paths and Vitest and left CI to the agent. The pull request is not reviewed yet.
 
-### 2026-12-05, Claude (Opus 5.5) in Air
+### 2026-12-05, roadmap tracks, Claude (Opus 5.5) in Air
 
 - **Task:** split the roadmap tracks between the three team members, given the tasks St1viG had already claimed.
 - **Result:** added track owners and the reasons for the split to `docs/IN_PROGRESS.md`, named the owners in `ROADMAP.md` and added a handoff note, on `main`.
 - **Review:** not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, DA6, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement DA6 (particles, UI elements, fonts, optional sound) in a new git worktree, with tests, and open a pull request.
 - **Result:** fonts, a placeholder theme and icons, four UI components, particle effects with a canvas player, a preview page and Vitest tests, on branch `feat/da6-assets` in worktree `.claude/worktrees/da6-assets`. Checking the preview in a headless browser showed broken font ligatures, which the agent fixed.
 - **Review:** the team chose the fonts, asked for a small kit besides the assets, skipped sound and kept the art style for later. The pull request is not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, DA5, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement DA5 (boss, player and flag sprites with frame data) in a new worktree, with tests, a passing build and a pull request.
 - **Result:** a packer that turns single frame PNGs into sprite sheets, placeholder sheets, tests and a sprite workflow on branch `feat/da5-sprites` (worktree `.claude/worktrees/da5-sprites`). A planning subagent reviewed the design first and found that the open C1 pull request already adds CI.
 - **Review:** St1viG asked for placeholders while generating the real art in parallel, chose single frame PNGs as input, the boss style, five player colors and CI, and approved the plan. The code is not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, C0, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement C0 (API contract and shared types) in a new git worktree, asking the questions needed, with tests, and open a pull request.
 - **Result:** `docs/API.md`, the `backend/internal/model/` package (settings, question file format, wire types, saved state), TypeScript types generated from it and checked by tests, and a sample question file, on branch `feat/c0-api-contract` in worktree `.claude/worktrees/c0-contract`. One planning sub-agent reviewed the design.
 - **Review:** the team decided on a cutoff before a time of peace or the game end, cancelling running fights, two resets, a shared admin password, stacks resetting on wrong or missed answers, one fight at a time and own-pace questions, and approved the plan. The pull request is not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, FE1, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement FE1 (API client, WebSocket client, mock server and store for the player app), with tests, in its own git worktree so another agent can work in the main checkout at the same time.
 - **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
 - **Review:** not reviewed yet.
 
-### 2026-12-05, Claude (Opus 5.5) in Air, five subagents for DA4
+### 2026-12-05, DA4, Claude (Opus 5.5) in Air, five subagents
 
 - **Task:** write one question pool per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), 30 questions per difficulty, about 80% on the language and 20% on IDE features.
 - **Result:** five files in `backend/data/questions/`, 90 questions each, on branch `feat/da4-questions`. The agents ran the snippets they could (Python, JavaScript with Node, TypeScript with `tsc --strict`, C and C++ with clang, Java on JDK 25); Rust and Kotlin snippets were checked by hand.
 - **Review:** the lead agent read every question. It replaced `intellij-idea-073`, whose answer depended on a JDK optimisation that the spec allows but does not require. Still to do: run the Go pool check, and have a teammate play a few rounds of each.
 
-### 2026-12-05, Claude (Opus 5.5) in Air, DA1
+### 2026-12-05, DA1, Claude (Opus 5.5) in Air
 
 - **Task:** build the POI tablet page: pairing, rotating QR code, round forming with countdown and player count, fight in progress, paused and closed states.
 - **Result:** `frontend/src/features/tablet/` and the `/tablet` route on branch `feat/da1-tablet`, using FE1's API client and WebSocket transport, with fake data (`?mock=1`) and 26 tests. Adds the `uqr` dependency for drawing QR codes.
 - **Review:** not reviewed by the team yet.
 
-
-### 2026-12-05, Claude (Sonnet 5.5) in Air, with three sub-agents
+### 2026-12-05, FE2 to FE7 and FE-QA, Claude (Sonnet 5.5) in Air, with three sub-agents
 
 - **Task:** build the rest of the player app (FE2 to FE7: shell, registration, scan results, battle, result, email and profile), then check it in parallel with three agents, each in its own worktree: one drives it in a headless browser and polishes it for phones, one reviews the client and store for races and bugs, one tests that the mock and the client follow the API contract.
 - **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
 - **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, BE5, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement BE5 (combat math) in a new git worktree, with tests, and open a pull request.
 - **Result:** the `backend/internal/boss/` package with table and fuzz tests, on branch `feat/be5-combat-math` in worktree `.claude/worktrees/be5-combat`. Also restored the lost heading of the C0 entry above.
 - **Review:** St1viG chose BE5 as the next task. The rules came from the C0 contract; the agent chose to round grown damage down and to report the health actually taken. The pull request is not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, BE4, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement BE4 (quiz engine) in a new git worktree, with tests, and open a pull request.
 - **Result:** `backend/internal/quiz/` on branch `feat/be4-quiz-engine` (worktree `.claude/worktrees/be4-quiz`). On the way it found that the IntelliJ IDEA sprite used another boss id than the contract, and fixed that on branch `fix/sprite-boss-id` (pull request #5).
 - **Review:** St1viG chose to start BE4 before the contract review is done, decided that the correct answer is never shown, and asked for the sprite fix as its own pull request. The code is not reviewed yet.
 
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+### 2026-12-05, BE7, Claude (Sonnet 5.5) in Air
 
 - **Task:** implement BE7 (flags and scoring) in a new git worktree, with tests, and open a pull request.
 - **Result:** `game.Ledger` in `backend/internal/game/` (flags, passive points, fight settlement, cooldowns) with tests, on branch `feat/be7-flags-scoring` in worktree `.claude/worktrees/be7-scoring`.
 - **Review:** St1viG chose BE7 and decided that leaving during the join window costs nothing. The pull request is not reviewed yet.
 
-<<<<<<< Updated upstream
+### 2026-12-05, I4-FE, Claude in Air (agent and model not recorded: the heading was lost in a merge)
+
 - **Task:** prepare roadmap task I4 (restart and reconnect) on the player-app side with the mock: a switchable restart in the mock, a check that the store and screens recover in each case, tests with fake timers, and a test plan for real phones.
 - **Result:** `bbMock.restart()` and `bbMock.goOffline()` in the mock, 36 new tests, one fix in the store (first snapshot of a connection wins, clock samples reset on a clock jump), and the plan in `docs/FINDINGS.md`. Worked in its own worktree (`.claude/worktrees/i4`) because another agent was changing `frontend/package.json` in the main checkout.
 - **Review:** not reviewed yet. The agent chose `cancelReason: null` for a cancelled restart, since the contract has no reason for it, and sends the cancelled result by the snapshot only.
-=======
-### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+### 2026-12-05, E1, Claude (Sonnet 5.5) in Air
 
 - **Task:** E1, hosting and backups as files only: a Caddyfile, compose file, Dockerfiles, backup and smoke scripts in `deploy/`, and `docs/DEPLOY.md`. No backend code.
 - **Result:** the files above. Checked: `docker compose config`, shell syntax, `backup.sh` against a stand-in `sqlite3`, `smoke.sh` against a local fake server. Not checked: image builds, `caddy validate`, `shellcheck`, the real `sqlite3` (no Docker engine running, and the sandbox refused to run downloaded binaries).
 - **Review:** not reviewed yet.
->>>>>>> Stashed changes
+
+### 2026-12-05, E3, Claude (Sonnet 5.5) in Air
+
+- **Task:** write the demo material from the repo (a 5 minute script, a slide outline, measured facts, questions and answers, known gaps) and tidy this log.
+- **Result:** `docs/DEMO.md`, measured at `fb2fb00` in a clean worktree so other tasks' uncommitted work did not skew the counts. The agent ran the frontend (415 tests) and art (63 tests) suites; there was no Go toolchain on the machine, so the Go tests are counted, not run. In this log it named the task in every heading and resolved leftover merge conflict markers (the I4 entry had lost its heading, which it could only restore without agent and model). While writing the Q&A it found that the mock and `frontend/src/lib/bosses.ts` still use the boss id `intellij`, not `intellij-idea`.
+- **Review:** not reviewed yet.

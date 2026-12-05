@@ -194,7 +194,6 @@ These replace the 1 minute round above.
 - **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
 - **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.
 
-<<<<<<< Updated upstream
 ## Decisions (2026-12-05, I4: restart and reconnect, player app)
 
 Written against the mock (`bbMock.restart()`, `bbMock.goOffline()`, tests in `frontend/src/store/gameStore.restart.test.ts`); the real backend is still to be tried (test plan below).
@@ -228,7 +227,7 @@ To run once the real backend and I1 exist. Two or more phones on the venue wifi,
 10. **Reload.** Reload the page (pull to refresh) in a running fight: it must come back into the same fight, with the open question, in under 2 s.
 
 What to write down for each: what the phone showed, how long until it settled, any error text, and the server log lines around it.
-=======
+
 ## Decisions (2026-12-05, E1, hosting and backups)
 
 - **Caddy serves the frontend, the Go server only the API.** Static files come from a volume that a one-shot container fills, so the backend image needs no Node and a frontend change is a rebuild of one small job. The Go server then never needs a static file handler.
@@ -238,4 +237,16 @@ What to write down for each: what the phone showed, how long until it settled, a
 - **Behind a tunnel Caddy serves plain HTTP (`DOMAIN=:80`).** The tunnel does the HTTPS, and a certificate cannot be ordered for a tunnel's name.
 - **Rate limits per IP do not work at the venue.** Many phones share one Wi-Fi address, and behind a tunnel the server sees one address for everybody. BE1 and BE11 should limit per token or username as well; see "What the backend has to honour" in `docs/DEPLOY.md`.
 - **A tunnel's address is the QR codes' address.** `PUBLIC_URL` goes into every code, so a quick tunnel (new address on each start) cannot be used for printed codes. Fix `PUBLIC_URL` before printing the booth's code.
->>>>>>> Stashed changes
+
+## Decisions (2026-12-05, E3: demo material)
+
+- **The demo says up front that the player app runs on a mock server.** The Go server serves `/health` only, and a judge who finds that out alone would doubt everything else. `docs/DEMO.md` has a "Known gaps" table for it.
+- **Every number in `docs/DEMO.md` is measured and names the commit.** Counts quoted from memory or from an agent's report drift within minutes on a repo with this many committers. Go tests are listed as counted, not run, when no Go toolchain is there to run them.
+- **Commits per author mix people and agents.** An agent commits under the git name of whoever started it, so the demo does not claim a human/agent split; `docs/AIR_LOG.md` is the record of agent work.
+
+## Gotchas (2026-12-05, E3)
+
+- **Measure in a clean worktree of `origin/main`, not in the main checkout.** Another task's uncommitted test file raised the frontend count from 353 to 356 (at the time of `8906c89`) in the main checkout.
+- **The boss id of IntelliJ IDEA is `intellij-idea`, but the mock and `frontend/src/lib/bosses.ts` still say `intellij`.** The sprite fix (`38021a0`) renamed only the sprite folder, and its test compares only sprites with the contract. The QA agents did not catch it either: a test comparing the mock's boss ids with `backend/data/questions/README.md` would.
+- **Two sessions that append to the end of the same shared note file leave stash conflict markers behind** (`<<<<<<< Updated upstream`). Check `git grep -n '^<<<<<<<'` after a `git stash pop`, before committing.
+
