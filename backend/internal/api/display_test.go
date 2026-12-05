@@ -489,7 +489,7 @@ func TestDisplayGetsWhatTheGameAnnounces(t *testing.T) {
 	for _, e := range shown.Feed {
 		texts = append(texts, e.Message)
 	}
-	want := []string{"All flags were reset", "The game has started", "Ana captured the CLion flag"}
+	want := []string{"All flags were reset", "The game has started", "Ana captured the CLion flag at Library"}
 	if len(texts) != 4 || !slices.Equal(texts[:3], want) {
 		t.Errorf("the snapshot after the reset has the feed %q, want it to start with %q and end with the round", texts, want)
 	}
