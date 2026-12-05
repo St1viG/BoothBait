@@ -370,10 +370,17 @@
 - It is in `frontend/src/features/test/`; the mock options behind it (`player`, `unlimited`, `questions`) are described in `src/api/mock/README.md`.
 - It does not exist in a production build. Playing against the real Go server without limits would need a server switch; nobody has that task.
 
+## 2026-12-05 (SCANNER, in-app scanner)
+
+- Done on branch `feat/qr-scanner`: `frontend/src/features/scanner/` and the "Scan a rune stone" button (`src/lib/ScanButton.tsx`). Reasons in `docs/FINDINGS.md` (SCANNER).
+- Not tried on a real phone. To try over HTTPS (tunnel or deployment, see `docs/DEPLOY.md`), on an iPhone and an Android phone: allow and refuse the camera, scan a tablet's code from the venue distance, switch to another app and back, press the back arrow.
+- A phone's camera app opens a scanned link in the default browser, so a player who registered in another browser is a stranger there. The in-app scanner stays in the same browser.
+- The browser tests run slowly on a busy machine: after a restart (load over 150), 9 of 45 failed with the default workers; with `--workers=1`, 44 passed and the one click timeout passed on a rerun; later all 45 passed with `--workers=2`.
+
 ## 2026-12-05 (TITLE-MENU)
 
 - Done on branch `feat/title-menu`: the title menu is the home screen of the player app, with a placeholder map behind START (`frontend/src/features/menu/`). Next for the map: replace `MapScreen.tsx`.
-- **It collides with the QR scanner (pull request #25).** Both edit `pages/router.ts`, `screens.ts`, `AppScreen.tsx` and their tests, and the scanner adds its button to `WelcomeScreen.tsx`, which this branch deletes. Whoever merges second moves `ScanButton` to the menu or the map screen and adds `scanner` to the routes (in `pickScreen` it stays before the scan refusals). The scanner's browser tests may expect the welcome page.
+- The QR scanner (#25) landed first and is merged into this branch: its button moved from the deleted welcome page to the map behind START, and `/scanner` is one of the menu's routes. START could open the scanner directly instead; nobody has decided that.
 - **It shares Silkscreen with UI-FIGHT** (the boss fight screen). `fonts.css`, the font files and the font tests were made the same on both; expect a one-line conflict in `public/assets/fonts/README.md`.
 - Two sessions running `npm run e2e` at once share port 5198, and the second one silently tests the first one's code (`reuseExistingServer`). Run yours on another port when someone else is testing.
 - A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.

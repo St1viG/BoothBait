@@ -54,6 +54,14 @@ describe('pickScreen', () => {
     expect(name(initialState({ token: 'tok', ackedRoundId: null, hint: null }), route)).toBe('loading')
   })
 
+  it('opens the scanner over a refused scan, but never over a fight', () => {
+    const route = { name: 'scanner' } as const
+    expect(name(initialState({ token: null, ackedRoundId: null, hint: null }), route)).toBe('scanner')
+    expect(name(ready({ scan: { result: scanResult({ outcome: 'cooldown' }) } as GameState['scan'] }), route)).toBe('scanner')
+    expect(name(ready({ round: round() }), route)).toBe('battle')
+    expect(name(ready({ result: fightResult() }), route)).toBe('result')
+  })
+
   it('shows the join countdown, then the fight', () => {
     const forming = round({ status: 'forming', fighters: [fighter({ status: 'waiting' })] })
     expect(name(ready({ round: forming }))).toBe('join')

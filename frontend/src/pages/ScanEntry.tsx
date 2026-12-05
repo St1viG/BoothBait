@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button, Panel } from '../components/ui/index.ts'
 import { describeScanError } from '../features/scan/index.ts'
+import { ScanButton } from '../lib/ScanButton.tsx'
 import { useGameActions } from '../store/index.ts'
 import { navigate } from './router.ts'
 
@@ -39,6 +40,7 @@ export function ScanEntry({ code }: { code: string | null }) {
         <p className="app__error" role="alert">
           {error}
         </p>
+        <ScanButton />
         <Button variant="secondary" block onClick={() => navigate('/', { replace: true })}>
           Back
         </Button>

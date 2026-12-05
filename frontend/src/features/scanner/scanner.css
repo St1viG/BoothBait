@@ -1,0 +1,228 @@
+/*
+ * The scanner page, with the values of its design mockup. It has its own colours and
+ * fills the screen, so the app's padding is taken off while it is open.
+ */
+.app:has(> .scanner) {
+  gap: 0;
+  padding: 0;
+}
+
+.app:has(> .scanner) > .app__banner:not([data-floating='true']) {
+  margin: 0;
+}
+
+.scanner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 42%, #2b3040 0%, #151824 55%, #07080e 100%);
+  color: #e9ecf5;
+  font-family: var(--bb-font-display);
+}
+
+.scanner__video {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.scanner__video[data-live='true'] {
+  opacity: 1;
+}
+
+.scanner__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.scanner__back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 4px;
+  padding: 0;
+  border: 0;
+  background: #121629;
+  box-shadow:
+    0 0 0 2px #05060c,
+    0 0 0 4px #39405e;
+  color: #e9ecf5;
+  cursor: pointer;
+}
+
+.scanner__title {
+  margin: 0;
+  font-size: clamp(1.375rem, 6.5vw, 1.75rem);
+  text-shadow: 0 2px 0 #05060c;
+}
+
+.scanner__middle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* The four corners of the frame the code goes into. */
+.scanner__frame {
+  position: relative;
+  width: min(360px, 72vw, 44dvh);
+  aspect-ratio: 1;
+}
+
+.scanner__frame span {
+  position: absolute;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  border: 0 solid #fccd67;
+}
+
+.scanner__frame span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 8px 0 0 8px;
+}
+
+.scanner__frame span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 8px 8px 0 0;
+}
+
+.scanner__frame span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 8px 8px;
+}
+
+.scanner__frame span:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 8px 8px 0;
+}
+
+.scanner__beam {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  left: 20px;
+  height: 4px;
+  background: #f58c3f;
+  box-shadow:
+    0 0 0 2px #7a3512,
+    0 0 18px 4px #f58c3f88;
+  animation: scanner-sweep 2.4s steps(24) infinite;
+}
+
+@keyframes scanner-sweep {
+  0% {
+    top: 6%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner__beam {
+    animation: none;
+  }
+}
+
+.scanner__hint {
+  margin: 0;
+  color: #c8cfe0;
+  font-size: 0.875rem;
+  text-align: center;
+  text-shadow: 0 2px 0 #05060c;
+}
+
+.scanner__card {
+  margin: 0 4px;
+  padding: 16px 18px;
+  background: #121629;
+  box-shadow:
+    0 0 0 2px #05060c,
+    0 0 0 4px #39405e;
+}
+
+.scanner__about {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.scanner__rune {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: #2a1d3a;
+  box-shadow: inset 0 -4px 0 #1a1226;
+}
+
+.scanner__card-title {
+  margin: 0 0 4px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.scanner__text {
+  margin: 0;
+  color: #aab3c8;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.scanner__problem {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scanner__retry {
+  height: 60px;
+  border: 0;
+  background: #1a2038;
+  box-shadow:
+    0 0 0 3px #05060c,
+    inset 0 -4px 0 #0d1122,
+    inset 0 3px 0 #39405e;
+  color: #e9ecf5;
+  font-family: var(--bb-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scanner__back:hover,
+.scanner__retry:hover {
+  filter: brightness(1.12);
+}
+
+.scanner__back:focus-visible,
+.scanner__retry:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}

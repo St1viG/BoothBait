@@ -253,8 +253,14 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** `?test=1` on the dev server (`frontend/src/features/test/`): a ready player, a menu of spots, the real question pools, no cooldown, holder block or email prompt; three new options of the mock. Unit tests and a browser test. The production build leaves it out. On the way, the mock's IntelliJ IDEA id was fixed to `intellij-idea`.
 - **Review:** St1viG chose browser only over a server switch; the rest of the choices in `docs/FINDINGS.md` (TEST-MODE) are the agent's own. The code is not reviewed yet.
 
+### 2026-12-05, SCANNER, Claude (Sonnet 5.5) in Air
+
+- **Task:** add the QR scanner page of a design mockup to the player app for phones, in its own git worktree, with tests and a pull request.
+- **Result:** `/scanner` in the player app (`frontend/src/features/scanner/`, decoding with `jsqr`), a button to it on the welcome page, profile, refused scan and failed link, unit tests and `e2e/scanner.e2e.ts` with a canvas for a camera. Branch `feat/qr-scanner`.
+- **Review:** St1viG chose to leave out the mockup's "Enter code manually". Leaving out its Silkscreen font and the places of the button are the agent's choices. Seen in headless Chromium only, not on a phone.
+
 ### 2026-12-05, TITLE-MENU, Claude (Sonnet 5.5) in Air
 
 - **Task:** put the exported title menu mockup into the player app for mobile phones, in its own git worktree.
-- **Result:** the menu as the home screen, a placeholder map, How to play and Leaderboard screens, a profile button, unit and browser tests, on branch `feat/title-menu`. Frontend build, lint, 568 unit tests, 47 browser tests on the mock and 12 against the real server passed. Screenshots showed the sign pushed off the screen although the first tests passed; the layout and the test were fixed.
+- **Result:** the menu as the home screen, a placeholder map, How to play and Leaderboard screens, a profile button, unit and browser tests, on branch `feat/title-menu`. Frontend build, lint, 568 unit tests, 47 browser tests on the mock and 12 against the real server passed. Screenshots showed the sign pushed off the screen although the first tests passed; the layout and the test were fixed. After merging the QR scanner: 591 unit tests and 50 browser tests passed; on the real server the group fight test failed once and passed in three reruns.
 - **Review:** St1viG chose who sees the menu, a placeholder map behind START, both extra screens and the title. The profile button, the texts and the fit to other screen sizes are the agent's own; not yet reviewed.

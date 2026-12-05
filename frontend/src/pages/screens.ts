@@ -16,6 +16,7 @@ export type Screen =
   | { name: 'map' }
   | { name: 'how-to-play' }
   | { name: 'leaderboard' }
+  | { name: 'scanner' }
   | { name: 'email' }
   | { name: 'profile' }
 
@@ -33,11 +34,12 @@ export interface ScreenOptions {
  *    on, so it comes before a result they left on their screen
  * 3. a fight result the player has not seen, or one that is on its way
  * 4. a round the player is in: the join countdown, or the fight
- * 5. the answer to a scan: the booth's registration, or a refusal
- * 6. the email prompt after the first fight
- * 7. the page the path names: the map, the rules, the leaderboard or, for a registered
+ * 5. the scanner, if the player opened it: they are looking for their next code
+ * 6. the answer to a scan: the booth's registration, or a refusal
+ * 7. the email prompt after the first fight
+ * 8. the page the path names: the map, the rules, the leaderboard or, for a registered
  *    player, the profile
- * 8. the title menu
+ * 9. the title menu
  */
 export function pickScreen(state: GameState, route: Route, options: ScreenOptions): Screen {
   if (state.boot === 'loading') return { name: 'loading' }
@@ -49,6 +51,8 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
 
   const round = selectActiveRound(state)
   if (round) return { name: round.status === 'forming' ? 'join' : 'battle' }
+
+  if (route.name === 'scanner') return { name: 'scanner' }
 
   const outcome = state.scan?.result.outcome
   if (outcome === 'register') return { name: 'register' }

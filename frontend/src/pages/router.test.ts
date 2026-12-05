@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { parseRoute } from './router.ts'
 
+describe('the scanner path', () => {
+  it('is not the path of a scanned link', () => {
+    expect(parseRoute('/scanner')).toEqual({ name: 'scanner' })
+  })
+})
+
 describe('parseRoute', () => {
   it('reads the code of a scanned link', () => {
     expect(parseRoute('/scan?code=abc123')).toEqual({ name: 'scan', code: 'abc123' })

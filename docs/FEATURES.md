@@ -12,6 +12,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [x] POIs around the venue, in addition to our booth (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [x] Tablet at each POI with a QR code that refreshes every few seconds (the tablet pairs, draws the QR and the QR rotates, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 - [x] Scanning the code starts a fight at that POI, or joins the one forming there (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
+- [x] Scanner inside the player app, as an alternative to the phone's camera app: opened from the map behind START, the profile, a refused scan or a failed link (proved in a browser against the mock with a canvas for a camera; not yet tried on a phone)
 - [x] Game state kept on the server, with a local copy on the phone to recover from short connection drops (the server restarts on the same database and the player stays signed in with score and flag, and a dropped connection recovers, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 
 ## Boss fight ([details](features/boss-fight.md))

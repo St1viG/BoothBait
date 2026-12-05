@@ -1,4 +1,5 @@
 import { Panel } from '../../components/ui/index.ts'
+import { ScanButton } from '../../lib/ScanButton.tsx'
 import { useGame } from '../../store/index.ts'
 import { MenuButton } from './MenuButton.tsx'
 import './menu.css'
@@ -19,6 +20,7 @@ export function MapScreen() {
             : 'New here? Come to the JetBrains booth, scan its QR code with your phone camera, pick a name and fight your first boss.'}
         </p>
       </Panel>
+      <ScanButton />
       <MenuButton />
     </>
   )

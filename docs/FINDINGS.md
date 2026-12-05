@@ -566,6 +566,15 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **What it removes** is waiting and signing up: a ready player, a menu in place of QR codes, a 3 s join window, no bots, no cooldown, no holder block, no email prompt. Death and leaving still cost points. Nothing is saved: a reload starts over. The choice is kept per tab, in session storage, and the normal app's token is never touched.
 - **The mock called IntelliJ IDEA `intellij`,** so its boss had no sprite sheet. It is `intellij-idea` now, as in the contract, the sprites and the pools.
 
+## Decisions (2026-12-05, SCANNER: the in-app scanner)
+
+- **No manual code entry** (decided by St1viG), although the design mockup has the button: a code is a long signed string and a spot's changes every few seconds, so nobody could type it.
+- **Decoding is done by `jsqr` on every phone.** The browser's `BarcodeDetector` is missing on iPhones, and one path is less to test. It is about 50 kB compressed, in the scanner's own chunk.
+- **Only the code is taken from a scanned link, and the host is not checked.** The scanned address is never opened: the code goes to the app's own server, which checks its signature. A tunnel or a second host name keeps working.
+- **The scanner is its own path, `/scanner`,** and a found code goes to `/scan?code=...`, so everything after the scan is the same as with the phone's camera app. A fight or its result takes the screen over the scanner; a refused scan does not.
+- **The camera needs HTTPS** (or `localhost`). On a phone that opens the dev server by IP address over HTTP the page only says the camera cannot be opened.
+- **The mockup's second font, Silkscreen, was left out:** it styles one hint line, and the app ships two families on purpose (`tests/assets/fonts.test.ts`). The hint uses Pixelify Sans. The page keeps the mockup's own colours, apart from the app's theme.
+
 ## Decisions (2026-12-05, TITLE-MENU)
 
 - **The title menu is the home screen (`/`) for everyone** (St1viG). It replaced the welcome page, and a registered player no longer lands on the profile after a fight: the profile is at `/profile`, behind a button that the menu shows to registered players only (not in the mockup). Saving an email on the prompt after the first fight goes to the profile, which confirms it; "Later" goes to the menu.
@@ -574,4 +583,5 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **The picture and the sign's text share one 9:16 box** that covers the menu, so the text stays on the sign at any size. What does not fit is cut mostly from the bottom. Below 30rem of height (a phone held sideways) the page scrolls.
 - **Container height units need a box with a definite size.** A `container-type: size` box that only got its height by flex stretching counted as 0 for `cqh`, which pushed the sign off the screen. `.title-menu__frame` is pinned with `inset: 0` for that reason, and `e2e/menu.e2e.ts` checks that the sign is on screen and the picture covers the menu.
 - **With "reduce motion" on, a still first frame** (`title-still.png`) replaces the animated GIF (270x480, 272 kB). Its cost on a slow network was not measured.
-- **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts.
+- **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts. It is a third family, for the menu's small print only (the scanner had left it out; its hint still uses Pixelify Sans).
+- **The scanner's button is on the map screen** since the welcome page is gone. START still opens the map.

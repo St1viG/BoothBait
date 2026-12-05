@@ -17,7 +17,7 @@ function sourceFiles(dir: string): string[] {
  * (even a type-only helper through `index.ts`) pulls it back in, and the bundler only warns.
  */
 describe('code splitting', () => {
-  const lazyFeatures = ['battle', 'result', 'profile']
+  const lazyFeatures = ['battle', 'result', 'profile', 'scanner']
 
   it.each(lazyFeatures)('nothing outside features/%s imports it statically, apart from the chunk loaders', (feature) => {
     const folder = join(src, 'features', feature)
