@@ -1,0 +1,37 @@
+/*
+ * Placeholder look: the real art style is made later (see README.md here).
+ * Kit components read only these values, so restyle by changing them.
+ */
+@import './fonts.css';
+
+:root {
+  --bb-color-bg: #14161d;
+  --bb-color-surface: #20232e;
+  --bb-color-track: #0b0c11;
+  --bb-color-border: #5a6075;
+  --bb-color-text: #f2f3f7;
+  --bb-color-text-muted: #aab0c0;
+  --bb-color-primary: #8ab4ff;
+  --bb-color-success: #5fd394;
+  --bb-color-warning: #ffcb5c;
+  --bb-color-danger: #ff7a7a;
+  --bb-color-on-fill: #0b0c11;
+
+  --bb-font-display: 'Pixelify Sans', 'JetBrains Mono', ui-monospace, monospace;
+  --bb-font-body: 'JetBrains Mono', ui-monospace, monospace;
+
+  --bb-space-1: 4px;
+  --bb-space-2: 8px;
+  --bb-space-3: 16px;
+  --bb-space-4: 24px;
+
+  --bb-radius: 4px;
+  --bb-border: 2px solid var(--bb-color-border);
+}
+
+/* Put this on a game screen to get its background, text colour and font. */
+.bb-root {
+  background: var(--bb-color-bg);
+  color: var(--bb-color-text);
+  font-family: var(--bb-font-body);
+}
