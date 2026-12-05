@@ -34,3 +34,9 @@ For each entry, write:
 - **Task:** split the roadmap tracks between the three team members, given the tasks St1viG had already claimed.
 - **Result:** added track owners and the reasons for the split to `docs/IN_PROGRESS.md`, named the owners in `ROADMAP.md` and added a handoff note, on `main`.
 - **Review:** not reviewed yet.
+
+### 2026-12-05, Claude (Sonnet 5.5) in Air
+
+- **Task:** implement DA6 (particles, UI elements, fonts, optional sound) in a new git worktree, with tests, and open a pull request.
+- **Result:** fonts, a placeholder theme and icons, four UI components, particle effects with a canvas player, a preview page and Vitest tests, on branch `feat/da6-assets` in worktree `.claude/worktrees/da6-assets`. Checking the preview in a headless browser showed broken font ligatures, which the agent fixed.
+- **Review:** the team chose the fonts, asked for a small kit besides the assets, skipped sound and kept the art style for later. The pull request is not reviewed yet.
