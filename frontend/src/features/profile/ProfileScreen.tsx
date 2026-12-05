@@ -4,6 +4,7 @@ import { useCountdown } from '../../hooks/useCountdown.ts'
 import '../../lib/app-ui.css'
 import { bossName } from '../../lib/bosses.ts'
 import { formatClock } from '../../lib/format.ts'
+import { ScanButton } from '../../lib/ScanButton.tsx'
 import { useGame, useServerNow } from '../../store/index.ts'
 import type { Cooldown } from '../../types/index.ts'
 import { EmailForm } from './EmailForm.tsx'
@@ -50,6 +51,8 @@ export function ProfileScreen() {
           </div>
         </dl>
       </Panel>
+
+      <ScanButton />
 
       <Panel
         heading={

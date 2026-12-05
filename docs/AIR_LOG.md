@@ -253,9 +253,14 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** `?test=1` on the dev server (`frontend/src/features/test/`): a ready player, a menu of spots, the real question pools, no cooldown, holder block or email prompt; three new options of the mock. Unit tests and a browser test. The production build leaves it out. On the way, the mock's IntelliJ IDEA id was fixed to `intellij-idea`.
 - **Review:** St1viG chose browser only over a server switch; the rest of the choices in `docs/FINDINGS.md` (TEST-MODE) are the agent's own. The code is not reviewed yet.
 
+### 2026-12-05, SCANNER, Claude (Sonnet 5.5) in Air
+
+- **Task:** add the QR scanner page of a design mockup to the player app for phones, in its own git worktree, with tests and a pull request.
+- **Result:** `/scanner` in the player app (`frontend/src/features/scanner/`, decoding with `jsqr`), a button to it on the welcome page, profile, refused scan and failed link, unit tests and `e2e/scanner.e2e.ts` with a canvas for a camera. Branch `feat/qr-scanner`.
+- **Review:** St1viG chose to leave out the mockup's "Enter code manually". Leaving out its Silkscreen font and the places of the button are the agent's choices. Seen in headless Chromium only, not on a phone.
+
 ### 2026-12-05, UI-FIGHT, Claude (Sonnet 5.5) in Air
 
 - **Task:** add the team's boss fight design mockup to the player app.
 - **Result:** the fight screen rebuilt after it, the Storm Wizard packed as the WebStorm boss, the cave backdrop and the Silkscreen font added; branch `feat/boss-fight-layout`.
 - **Review:** St1viG chose five hearts for the player's health, no player sprite, and the same screen for every boss. Pull request review is still open.
-

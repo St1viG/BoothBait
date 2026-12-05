@@ -370,6 +370,13 @@
 - It is in `frontend/src/features/test/`; the mock options behind it (`player`, `unlimited`, `questions`) are described in `src/api/mock/README.md`.
 - It does not exist in a production build. Playing against the real Go server without limits would need a server switch; nobody has that task.
 
+## 2026-12-05 (SCANNER, in-app scanner)
+
+- Done on branch `feat/qr-scanner`: `frontend/src/features/scanner/` and the "Scan a rune stone" button (`src/lib/ScanButton.tsx`). Reasons in `docs/FINDINGS.md` (SCANNER).
+- Not tried on a real phone. To try over HTTPS (tunnel or deployment, see `docs/DEPLOY.md`), on an iPhone and an Android phone: allow and refuse the camera, scan a tablet's code from the venue distance, switch to another app and back, press the back arrow.
+- A phone's camera app opens a scanned link in the default browser, so a player who registered in another browser is a stranger there. The in-app scanner stays in the same browser.
+- The browser tests run slowly on a busy machine: after a restart (load over 150), 9 of 45 failed with the default workers; with `--workers=1`, 44 passed and the one click timeout passed on a rerun; later all 45 passed with `--workers=2`.
+
 ## 2026-12-05 (UI-FIGHT, the fight screen)
 
 - The fight screen follows the design mockup (see `docs/FINDINGS.md`, UI-FIGHT). To see it: `cd frontend && npm run dev`, open `http://localhost:5173/?test=1` and pick the WebStorm spot.

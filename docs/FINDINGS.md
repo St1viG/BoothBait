@@ -566,6 +566,15 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **What it removes** is waiting and signing up: a ready player, a menu in place of QR codes, a 3 s join window, no bots, no cooldown, no holder block, no email prompt. Death and leaving still cost points. Nothing is saved: a reload starts over. The choice is kept per tab, in session storage, and the normal app's token is never touched.
 - **The mock called IntelliJ IDEA `intellij`,** so its boss had no sprite sheet. It is `intellij-idea` now, as in the contract, the sprites and the pools.
 
+## Decisions (2026-12-05, SCANNER: the in-app scanner)
+
+- **No manual code entry** (decided by St1viG), although the design mockup has the button: a code is a long signed string and a spot's changes every few seconds, so nobody could type it.
+- **Decoding is done by `jsqr` on every phone.** The browser's `BarcodeDetector` is missing on iPhones, and one path is less to test. It is about 50 kB compressed, in the scanner's own chunk.
+- **Only the code is taken from a scanned link, and the host is not checked.** The scanned address is never opened: the code goes to the app's own server, which checks its signature. A tunnel or a second host name keeps working.
+- **The scanner is its own path, `/scanner`,** and a found code goes to `/scan?code=...`, so everything after the scan is the same as with the phone's camera app. A fight or its result takes the screen over the scanner; a refused scan does not.
+- **The camera needs HTTPS** (or `localhost`). On a phone that opens the dev server by IP address over HTTP the page only says the camera cannot be opened.
+- **The mockup's second font, Silkscreen, was left out:** it styles one hint line, and the app ships two families on purpose (`tests/assets/fonts.test.ts`). The hint uses Pixelify Sans. The page keeps the mockup's own colours, apart from the app's theme.
+
 ## UI-FIGHT: the fight screen after the design mockup (2026-12-05)
 
 The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the game does not have. What was done instead:
@@ -575,7 +584,7 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **Right and wrong colouring of the answers, and a "Next" button:** the server opens the next question as soon as one is answered, with its timer running, and never says which choice was right. The tapped answer turns gold while it is on its way; how it went is the line at the bottom, where "Next" was.
 - **Answer font:** the mockup uses Pixelify Sans, in which `println!` reads as `printIn!` and `<vec>` as `<veo>`. Answers and code use JetBrains Mono; titles and prompts stay in the pixel font.
 - **Not in the mockup:** the leave and sound buttons sit at the bottom right, the leave warning rises from the bottom, and rivals of a group fight are chips over the top of the boss area. The player's own sprite is gone (St1viG chose this); the player sheets stay in `public/assets/sprites/` but the app no longer loads them.
+- **Silkscreen is shipped after all.** The scanner left it out for one hint line; the fight screen uses it for every small label. The scanner was not changed.
 - **The screen keeps its own colours** (in `battle.css`), not the theme's: they belong to the dark cave.
 - **Art:** the wizard GIF has 24 frames and a sheet takes 16 at most, so every second frame is packed (12 at 6 fps, about the same speed). The packer now lets an animation without art borrow the first 4 idle frames, or a hit would turn the wizard into the placeholder cloud on the phone and on the venue display. On the phone a hit also flashes and shakes the boss in CSS.
 - **Weight:** the WebStorm sheet is now about 1.2 MB and the cave GIF 217 KB. Both are fetched during the join countdown; on weak venue Wi-Fi, measure this.
-
