@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest'
+import { answerResult, fighter, fightResult, profile, round, scanResult, snapshot } from '../store/fixtures.ts'
+import type { ScanOutcome } from '../types/index.ts'
+import { type GameState, initialState, reduce } from '../store/index.ts'
+import { pickScreen } from './screens.ts'
+
+const home = { name: 'home' } as const
+const options = { emailSkipped: false }
+
+function ready(overrides: Partial<GameState> = {}): GameState {
+  const state = reduce(initialState({ token: 'tok', ackedRoundId: null, hint: null }), {
+    type: 'snapshot',
+    snapshot: snapshot(),
+    receivedAt: 0,
+  })
+  return { ...state, ...overrides }
+}
+
+const name = (state: GameState, route = home as Parameters<typeof pickScreen>[1], skipped = false) =>
+  pickScreen(state, route, { emailSkipped: skipped }).name
+
+describe('pickScreen', () => {
+  it('waits for the server, and says when it cannot be reached', () => {
+    const loading = initialState({ token: 'tok', ackedRoundId: null, hint: null })
+    expect(name(loading)).toBe('loading')
+    expect(name(reduce(loading, { type: 'offline' }))).toBe('offline')
+  })
+
+  it('welcomes someone who has not registered', () => {
+    expect(name(initialState({ token: null, ackedRoundId: null, hint: null }))).toBe('welcome')
+  })
+
+  it('shows the profile to a registered player with nothing going on', () => {
+    expect(name(ready())).toBe('profile')
+  })
+
+  it('handles a scanned link before anything but a result', () => {
+    const route = { name: 'scan', code: 'abc' } as const
+    expect(pickScreen(ready(), route, options)).toEqual({ name: 'scan-entry', code: 'abc' })
+    expect(name(ready({ result: fightResult() }), route)).toBe('result')
+    expect(name(initialState({ token: 'tok', ackedRoundId: null, hint: null }), route)).toBe('loading')
+  })
+
+  it('shows the join countdown, then the fight', () => {
+    const forming = round({ status: 'forming', fighters: [fighter({ status: 'waiting' })] })
+    expect(name(ready({ round: forming }))).toBe('join')
+    expect(name(ready({ round: round() }))).toBe('battle')
+  })
+
+  it('shows a result over a fight that is still going for others', () => {
+    expect(name(ready({ round: round(), result: fightResult() }))).toBe('result')
+  })
+
+  it('does not show a round the player is out of', () => {
+    expect(name(ready({ round: round({ fighters: [fighter({ status: 'died' })] }) }))).toBe('profile')
+  })
+
+  it('registers a new player at the booth, and explains a refusal', () => {
+    const scanned = (outcome: ScanOutcome) =>
+      reduce(ready(), { type: 'scanned', code: 'x', result: scanResult({ outcome, round: null }), receivedAt: 0 })
+
+    expect(name(scanned('register'))).toBe('register')
+    for (const outcome of ['go_to_booth', 'round_running', 'round_full', 'cooldown', 'holder', 'paused', 'closing_soon'] as const) {
+      expect(name(scanned(outcome)), outcome).toBe('scan')
+    }
+  })
+
+  it('goes straight to the fight after joining, without a scan screen', () => {
+    const state = reduce(ready(), { type: 'scanned', code: 'x', result: scanResult(), receivedAt: 0 })
+    expect(name(state)).toBe('join')
+  })
+
+  it('asks for an email after the first fight, until the player says later', () => {
+    const needs = ready({ profile: { ...profile, needsEmail: true } })
+    expect(name(needs)).toBe('email')
+    expect(name(needs, home, true)).toBe('profile')
+  })
+
+  it('never shows the email prompt over a fight or a result', () => {
+    const needs = { profile: { ...profile, needsEmail: true } }
+    expect(name(ready({ ...needs, round: round() }))).toBe('battle')
+    expect(name(ready({ ...needs, result: fightResult() }))).toBe('result')
+  })
+
+  it('moves on from the result and its scan once the result is seen', () => {
+    let state = reduce(ready(), { type: 'scanned', code: 'x', result: scanResult(), receivedAt: 0 })
+    state = reduce(state, { type: 'answered', result: answerResult() })
+    state = reduce(state, { type: 'fightEnded', result: fightResult() })
+    expect(name(state)).toBe('result')
+    state = reduce(state, { type: 'acknowledge' })
+    expect(name(state)).toBe('email')
+  })
+})

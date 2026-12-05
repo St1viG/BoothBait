@@ -289,6 +289,8 @@ export function reduce(state: GameState, action: Action): GameState {
         result: null,
         question: null,
         round: state.round?.id === roundId ? null : state.round,
+        // A scan that led to the fight is over with it.
+        scan: null,
         hint: null,
       }
     }
