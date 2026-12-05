@@ -73,7 +73,7 @@ export class ParticleSystem {
       y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      rotation: radians(between(effect.angleDeg)),
+      rotation: radians(this.#random() * 360),
       spin: radians(between(effect.spinDeg)),
       size: between(effect.size),
       gravity: effect.gravity,

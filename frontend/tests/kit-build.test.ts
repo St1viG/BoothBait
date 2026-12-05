@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const outDir = mkdtempSync(join(tmpdir(), 'boothbait-kit-'))
 
 // The game does not import the kit yet, so `npm run build` alone would not notice it breaking.
-describe('production build of the kit preview', () => {
+describe('build of the kit preview', () => {
   let css = ''
 
   beforeAll(async () => {
