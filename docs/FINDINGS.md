@@ -149,6 +149,17 @@ These replace the 1 minute round above.
 
 - **About 80% of boss questions are about the language and 20% about IDE features (`topic: ide`).** The booth is JetBrains', so some questions should show off the IDE, but most players know the language better than the shortcuts.
 
+## Decisions (2026-12-05, POI tablet)
+
+- **The tablet draws its QR code with `uqr` as an SVG path.** `uqr` is small, has no dependencies and ships types, and an SVG stays sharp on any tablet without injecting HTML.
+- **The tablet reads only the WebSocket, not `GET /api/tablet`.** The server sends a full `tablet.snapshot` after the hello and on every QR, game or round change, so polling adds nothing.
+- **`/tablet` is picked in `main.tsx`, before the player app's store is made.** The tablet has its own token (`bb.tabletToken`) and must never act as a player.
+
+## Gotchas (2026-12-05, POI tablet)
+
+- **Tablets do not get `round.updated`.** Per `docs/API.md` they get a new `tablet.snapshot` instead, so the forming and running views only change when the server sends one.
+- **FE1's mock does not serve tablets, so the tablet has its own.** Open `/tablet?mock=1` for a looping round, or `?mock=paused`, `peace`, `ended`, `no_boss`, `closing_soon` or `full` for a fixed state; see `mockTablet.ts`.
+
 ## Decisions (2026-12-05, FE-QA: review of the player app)
 
 - **The reducer ignores a snapshot or a scan answer older than the newest fight event it has applied (`eventAt`).** The HTTP snapshot and the WebSocket messages race, and an old snapshot could bring back an ended round or a question already answered. The first snapshot is always accepted so that boot finishes.

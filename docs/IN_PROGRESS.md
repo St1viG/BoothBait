@@ -42,7 +42,7 @@ Why this split:
 | FE5. Battle screen | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/store/testing.tsx` |
 | FE6. Round result | dejooo23 | done | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | done | `frontend/src/features/profile/` |
-| DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
+| DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
 | DA4. Question pools | Mihailo Mitrovic | done | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | in progress | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
@@ -137,12 +137,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### DA1
 
-- [ ] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
-- [ ] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
-- [ ] Round forming: countdown and player count
-- [ ] Round in progress, paused and not started states
-- [ ] Route `/tablet`
-- [ ] Tests
+- [x] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
+- [x] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
+- [x] Round forming: countdown and player count
+- [x] Round in progress, paused and not started states
+- [x] Route `/tablet`
+- [x] Tests
 
 ### DA4
 

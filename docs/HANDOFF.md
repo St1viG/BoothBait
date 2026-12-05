@@ -94,6 +94,14 @@
 - Branch `feat/da4-questions` has the five pools, 90 questions each (30 per difficulty, 72 on the language, 18 `topic: ide`). IntelliJ IDEA has 10 Kotlin questions; WebStorm has 20 TypeScript ones.
 - Not yet run: `cd backend && go test -count=1 ./internal/model -run ShippedQuestionPools`. Go was not installed; a Node script that mirrors `QuestionPool.Validate` passed. Run the Go check before merging.
 
+## 2026-12-05 (DA1, POI tablet)
+
+- Branch `feat/da1-tablet` has the tablet page in `frontend/src/features/tablet/`, served at `/tablet`. Without the backend, run `npm run dev` and open `/tablet?mock=1`.
+- For dejooo23: `main.tsx` now picks the tablet page for `/tablet` before making the player store; the player app is unchanged.
+- For the backend: the tablet needs `POST /api/tablet/pair` and the `tablet` role on the WebSocket; it never calls `GET /api/tablet`.
+- Next for the DA track: DA2 (venue display), then DA3 (admin panel).
+
+
 ## 2026-12-05 (FE2 to FE7, player app screens)
 
 - FE2 to FE7 are done against the mock: shell and routing (`src/pages/`), registration, scan results and join countdown, battle, result, email and profile (`src/features/`). Open the app with `?mock=1`, then `/scan?code=booth` registers and starts a fight; the scan codes and the `window.bbMock` switches are in `frontend/src/api/mock/README.md`.

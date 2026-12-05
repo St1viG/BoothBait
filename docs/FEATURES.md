@@ -10,7 +10,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Unregistered players who scan a POI away from our booth are sent to our booth
 - [ ] Email registration after the first fight, whatever the score, with consent to store it
 - [ ] POIs around the venue, in addition to our booth
-- [ ] Tablet at each POI with a QR code that refreshes every few seconds
+- [ ] Tablet at each POI with a QR code that refreshes every few seconds (in progress): page at `/tablet`, built against fake data, waiting for the backend
 - [ ] Scanning the code starts a fight at that POI, or joins the one forming there
 - [ ] Game state kept on the server, with a local copy on the phone to recover from short connection drops
 
