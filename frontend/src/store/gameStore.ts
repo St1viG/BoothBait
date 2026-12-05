@@ -9,8 +9,11 @@ export interface GameActions {
   scan(code: string): Promise<ScanResult>
   /** Registers with the code of the last scan, which must have been the booth's. */
   register(username: string): Promise<void>
-  /** Answers the open question. Null if there is none or its time was up. */
-  answer(choice: number): Promise<AnswerResult | null>
+  /**
+   * Answers the open question. Null if there is none or its time was up. With `seq`, only
+   * that question is answered: a tap on question 1 must not land on question 2 that arrived meanwhile.
+   */
+  answer(choice: number, seq?: number): Promise<AnswerResult | null>
   leave(): Promise<void>
   submitEmail(email: string, consent: boolean): Promise<void>
   /** The player has seen the fight result. */
@@ -107,6 +110,16 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     dispatch({ type: 'signedOut' })
   }
 
+  /** Runs a request that needs the token. A token the server refuses is dropped, whichever request met it. */
+  async function authorized<T>(request: Promise<T>): Promise<T> {
+    try {
+      return await request
+    } catch (error) {
+      if (isApiError(error, 'unauthorized')) signOut()
+      throw error
+    }
+  }
+
   async function scan(code: string): Promise<ScanResult> {
     let result: ScanResult
     try {
@@ -129,11 +142,12 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     connect()
   }
 
-  async function answer(choice: number): Promise<AnswerResult | null> {
+  async function answer(choice: number, seq?: number): Promise<AnswerResult | null> {
     const { round, question } = state
     if (!round || !question) return null
+    if (seq !== undefined && seq !== question.seq) return null
     try {
-      const result = await api.answer(round.id, { seq: question.seq, choice })
+      const result = await authorized(api.answer(round.id, { seq: question.seq, choice }))
       dispatch({ type: 'answered', result })
       return result
     } catch (error) {
@@ -150,12 +164,18 @@ export function createGameStore(options: GameStoreOptions): GameStore {
   async function leave() {
     const round = state.round
     if (!round) return
-    const result = await api.leave(round.id)
-    dispatch({ type: 'fightEnded', result })
+    try {
+      const result = await authorized(api.leave(round.id))
+      dispatch({ type: 'fightEnded', result })
+    } catch (error) {
+      // The round ended before the request got there: the result is waiting on the server.
+      if (isApiError(error, 'not_in_round') || isApiError(error, 'round_not_found')) return refresh()
+      throw error
+    }
   }
 
   async function submitEmail(email: string, consent: boolean) {
-    const profile = await api.setEmail({ email: email.trim(), consent })
+    const profile = await authorized(api.setEmail({ email: email.trim(), consent }))
     dispatch({ type: 'profile', profile })
   }
 

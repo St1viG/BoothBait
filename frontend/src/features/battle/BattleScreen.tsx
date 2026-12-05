@@ -67,7 +67,7 @@ export function BattleScreen() {
     setChosen({ seq: question.seq, index })
     setError(null)
     try {
-      await actions.answer(index)
+      await actions.answer(index, question.seq)
     } catch (failure) {
       // The tap did not reach the server: let the player try again while there is time.
       setChosen(null)
