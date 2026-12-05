@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
-export type Route = { name: 'scan'; code: string | null } | { name: 'profile' } | { name: 'home' }
+export type Route = { name: 'scan'; code: string | null } | { name: 'scanner' } | { name: 'profile' } | { name: 'home' }
 
 /** Reads a path and query string, for example `/scan?code=abc`. Unknown paths are home. */
 export function parseRoute(path: string): Route {
   const url = new URL(path, 'http://app.local')
   if (url.pathname === '/scan') return { name: 'scan', code: url.searchParams.get('code') || null }
+  if (url.pathname === '/scanner') return { name: 'scanner' }
   if (url.pathname === '/profile') return { name: 'profile' }
   return { name: 'home' }
 }

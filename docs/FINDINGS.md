@@ -565,3 +565,12 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **It exists on the dev server only,** because it reads `backend/data/questions/`, which holds the answers. `main.tsx` imports it only under `import.meta.env.DEV`, and `src/api/lazyBackend.test.ts` fails if anything else imports it statically, which would bring the mock and the pools into a player's download.
 - **What it removes** is waiting and signing up: a ready player, a menu in place of QR codes, a 3 s join window, no bots, no cooldown, no holder block, no email prompt. Death and leaving still cost points. Nothing is saved: a reload starts over. The choice is kept per tab, in session storage, and the normal app's token is never touched.
 - **The mock called IntelliJ IDEA `intellij`,** so its boss had no sprite sheet. It is `intellij-idea` now, as in the contract, the sprites and the pools.
+
+## Decisions (2026-12-05, SCANNER: the in-app scanner)
+
+- **No manual code entry** (decided by St1viG), although the design mockup has the button: a code is a long signed string and a spot's changes every few seconds, so nobody could type it.
+- **Decoding is done by `jsqr` on every phone.** The browser's `BarcodeDetector` is missing on iPhones, and one path is less to test. It is about 50 kB compressed, in the scanner's own chunk.
+- **Only the code is taken from a scanned link, and the host is not checked.** The scanned address is never opened: the code goes to the app's own server, which checks its signature. A tunnel or a second host name keeps working.
+- **The scanner is its own path, `/scanner`,** and a found code goes to `/scan?code=...`, so everything after the scan is the same as with the phone's camera app. A fight or its result takes the screen over the scanner; a refused scan does not.
+- **The camera needs HTTPS** (or `localhost`). On a phone that opens the dev server by IP address over HTTP the page only says the camera cannot be opened.
+- **The mockup's second font, Silkscreen, was left out:** it styles one hint line, and the app ships two families on purpose (`tests/assets/fonts.test.ts`). The hint uses Pixelify Sans. The page keeps the mockup's own colours, apart from the app's theme.
