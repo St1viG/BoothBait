@@ -198,7 +198,6 @@
 - Found, not fixed (the task was docs only): the mock (`frontend/src/api/mock/content.ts`) and `frontend/src/lib/bosses.ts` use the boss id `intellij`, while the contract, the questions and the sprite folder use `intellij-idea`. With the real server the app would show "Intellij-idea", and the mock's `idea-lab` boss points at a sprite folder that no longer exists. Owner: the player app (dejooo23).
 - `docs/AIR_LOG.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md` had stash conflict markers committed on `main` (from two sessions that both appended at the end); both sides were kept. `docs/AIR_LOG.md` has no entries for DA2, DA3 or for tasks after E1, so the demo's agent counts are a floor.
 
-
 ## 2026-12-05 (FE-E2E, browser tests of the player app)
 
 - The browser check of FE-QA is now repeatable: `cd frontend && npx playwright install chromium && npm run e2e` (31 tests, about 20 s). How it works and how to add a test: `frontend/e2e/README.md`. CI has its own `e2e` job (limit 5 minutes; it uploads the traces when it fails).
@@ -227,3 +226,32 @@
 - Branch `feat/i3-display`: the display now fits any landscape or portrait screen without scrolling, and runs as a kiosk (awake, cursor hidden, full screen on a click). Look at it with `npm run dev` and `/display?mock=1`.
 - The rest of I3 waits for BE1 (#12), BE6 and BE12; the steps are in `docs/NOTES.md` ("I3: venue display test plan").
 - For St1viG: see the I3-DA gotchas in `docs/FINDINGS.md` about the kit's health bar font and BE1's hub.
+
+## 2026-12-05 (BE3, players)
+
+- BE3 is done on branch `feat/be3-players`, which goes into `main` through a pull request. The code is `backend/internal/player/`.
+- It is not in `cmd/server` yet. To wire it: `players := player.NewRegistry(saved)`, then `player.NewService(players, player.Parts{...})` as `api.Deps.Players`. `Codes` is BE9's, `Venue` the same one BE6 needs, `Fights` is `*game.Rounds`, and `players` itself is BE6's `Names`.
+- Whoever wires it writes `player.Game`: `Scores` from the ledger (`Rounds.WithLedger`), `Flags` from the POIs the player holds, and `Fought` if `Rounds.History()` has a fight of theirs. History includes cancelled fights, but not leaving or a cancellation during the join window, which is no fight yet. `Standing` is called without the registry's lock.
+- For the player snapshot (`PlayerViews`, still nobody's): `Service.Profile` gives its profile.
+- For BE2: save `Registry.Records()`, filling in each `Score` from the ledger, and restore with `NewRegistry` and `game.NewLedger` from the same records.
+- For BE11: a wipe is `Registry.Wipe()` besides what BE6 lists; revoke the players on the hub after it.
+- For dejooo23: the server refuses usernames with invisible characters as `invalid_username`.
+- BE3 recorded the team's answers in `docs/API.md` and corrected two comments in `backend/internal/model/player.go`.
+
+## 2026-12-05 (I2-DA, admin panel before BE8 and BE11)
+
+- Branch `feat/i2-admin`: `npm run e2e` now also clicks through the admin panel (`e2e/admin.e2e.ts`). Two bugs it found are fixed.
+- The rest of I2 waits for BE8 and BE11, and for BE12's `GET /api/display` (the Game tab reads the game state there). The steps are in `docs/NOTES.md` ("I2: admin and clock test plan").
+
+## 2026-12-05 (BE6, round lifecycle)
+
+- BE6 is done on branch `feat/be6-round-lifecycle`, which goes into `main` through a pull request. `game.Rounds` in `backend/internal/game/round*.go` is BE1's `api.Rounds` and publishes through `api.Hub`.
+- It is not in `cmd/server` yet. `game.NewRounds` needs `Codes` (BE9), `Names` (BE3), `Gate` (BE8), `Settings` and `Venue` (the POIs; no task clearly owns keeping them, BE11 or BE2), a `quiz.Library`, the hub, a ledger and the saved fight history. Whoever has the last of them wires it up.
+- `Rounds` calls those parts while holding its lock: they must not call back, and nobody may call `Rounds` while holding a lock they take.
+- For BE3: after creating a player at the booth, call `Rounds.Join(player, booth)`. `Rounds.Player` gives the snapshot's round, question and `lastResult`; `History` tells whether someone has fought.
+- For BE8: change what `Gate` answers first, then call `Rounds.Cancel(reason, then)`. `then` runs before anyone can start another fight: on a flag reset in a running game, `PayPassive` and `Clear` there. Pay passive points regularly through `WithLedger`.
+- For BE2: save `History()`, and through `WithLedger` the scores, `Flags()` and `Cooldowns(now)`. Open rounds are not saved, and neither is `lastResult`.
+- For BE11: `RoundAt` answers `poi_busy`. Wipe is `Rounds.Wipe()`, then `Hub.Reset` and `Hub.RevokePlayers`; "reset map" is `Cancel(model.CancelMapReset, ...)`.
+- For BE12: `Open` and `POI` give a display its rounds, questions and flags. `Rounds` sends no feed events, so BE12 needs to add a hook for them in `round*.go`.
+- Nobody owns building the player and tablet snapshots (`PlayerViews`, `TabletViews`) yet.
+- For dejooo23 (I4): a restart forgets open rounds, so the first snapshot after it has no round and `lastResult` is null.

@@ -7,8 +7,8 @@ const (
 	MaxUsernameLength = 20
 )
 
-// EmailStatus says what the server knows about a player's email. Whether emails
-// are verified is still open; without verification they stay unverified.
+// EmailStatus says what the server knows about a player's email. Emails are not
+// verified, so a stored one is unverified.
 type EmailStatus string
 
 const (
@@ -25,7 +25,8 @@ type Profile struct {
 	// Rank is the place on the leaderboard, from 1. Equal scores share a rank.
 	Rank        int         `json:"rank"`
 	EmailStatus EmailStatus `json:"emailStatus"`
-	// NeedsEmail is true once the first fight is over and no email is registered.
+	// NeedsEmail is true once the first fight is over, even a cancelled one, and no
+	// email is registered.
 	NeedsEmail bool `json:"needsEmail"`
 	// Flags are the POIs whose flag the player holds.
 	Flags []POI `json:"flags"`

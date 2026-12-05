@@ -2,13 +2,12 @@
 
 Planned work, split so the three team members, and several Air agents for each of them, can work at the same time. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
-## Where things stand (2026-12-05, `main` at `3f0c82c`)
+## Where things stand (2026-12-05, `main` at `436dfe1`)
 
-- **Done:** C1; BE1, BE4, BE5, BE7; FE1 to FE7; DA1 to DA4 and DA6; I3-DA; E3.
-- **In pull requests:** BE6 (#18, St1viG) and I2-DA (#17, Mihailo Mitrovic).
-- **In progress:** C0 (waits for review), BE3 and DA5 (St1viG).
+- **Done:** C1; BE1 and BE3 to BE7; FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
+- **In progress:** C0 (waits for review) and DA5 (St1viG).
 - **Ready to start, unclaimed:** BE2 and BE8 to BE12. The tasks they need are done.
-- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for BE3, BE6, BE8, BE9, the unowned work listed under the BE tasks and an HTTPS address for the phones.
+- **Not connected yet:** the screens are built against mocks. The server has the API router and the WebSocket hub, but no game service is plugged into it, so I1 waits for BE8, BE9, the unowned work listed under the BE tasks and an HTTPS address for the phones.
 
 ## How to work in parallel
 
@@ -60,10 +59,10 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 |---|---|---|---|
 | BE1 | HTTP router, WebSocket hub, player token middleware, config loading (done) | C0, C1 | `internal/api/` |
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
-| BE3 | Players: register with a username at the booth, email with consent, lookup by token (in progress, St1viG) | C0 | `internal/player/` |
+| BE3 | Players: register with a username at the booth, email with consent, lookup by token (done) | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check (done) | C0 | `internal/quiz/` |
 | BE5 | Combat math: boss and player health, damage growing with round time, stacks, crits, wrong and missed answer damage (done) | C0 | `internal/boss/` |
-| BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
+| BE6 | Round lifecycle: 15 s join window, max 5 players, solo or group, refused scans (running, full, cooldown, holder, paused, closing soon, already fighting, not registered), cancelling fights, questions that never pause, death, leaving, first kill ends the round, fight time from round start (done) | BE4, BE5 (stubs are fine) | `internal/game/round*.go` |
 | BE7 | Flags and scoring: capture only if faster than the holder, capture points, passive points with decay and floor, death and leave penalty, holder block, per-POI cooldown from the moment a player is out (done) | C0 | `internal/game/scoring*.go`, `internal/game/flags*.go` |
 | BE8 | Game clock: 2 hour flag reset, pause and resume (clear flags and cooldowns, keep points), scheduled time of peace, no passive points while paused | BE7 | `internal/game/clock*.go` |
 | BE9 | QR tokens: rotating signed token per POI, accept the current and previous token, booth code that also registers; tablet pairing | C0 | `internal/qr/` |
@@ -75,9 +74,9 @@ BE2 and BE8 to BE12 can start now. C0 still waits for its review, so tasks use t
 
 No task owns these yet:
 
-- Building the player and tablet snapshots (`PlayerViews`, `TabletViews`). BE6 (#18) leaves them out.
-- Keeping the settings and the POIs, which the rounds of #18 read. BE2 or BE11 would fit.
-- Plugging the services into `backend/cmd/server`, including loading the question pools at startup. #18 leaves it to whoever finishes the last part the rounds need.
+- Building the player and tablet snapshots (`PlayerViews`, `TabletViews`). BE6 leaves them out.
+- Keeping the settings and the POIs, which the rounds of BE6 read. BE2 or BE11 would fit.
+- Plugging the services into `backend/cmd/server`, including loading the question pools at startup. BE6 leaves it to whoever finishes the last part the rounds need.
 - The player app's mock still calls IntelliJ IDEA `intellij` (`frontend/src/api/mock/content.ts`), but the contract and the sprite folder use `intellij-idea`.
 
 ### FE: player app
@@ -114,7 +113,7 @@ The art style is not made yet; St1viG makes it later. DA6 shipped placeholders t
 Starts when a track's tasks are done, and switches the frontend from the mock to the real backend.
 
 - [ ] **I1. Full round end to end** (all): booth registration, scan at a POI, solo and group fights, capture, cooldown, on real phones.
-- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (in progress, Mihailo Mitrovic: I2-DA, the admin side before BE8 and BE11)
+- [ ] **I2. Admin and clock end to end** (BE, DA): pause, resume, flag reset, time of peace, every setting taking effect. (I2-DA, the admin side, is done; the rest waits for BE8, BE11 and BE12)
 - [ ] **I3. Display end to end** (DA): feed, leaderboard and live fight on a big screen during real fights. (I3-DA, the part without the backend, is done; the rest waits for BE1, BE6 and BE12)
 - [ ] **I4. Restart and reconnect** (BE, FE): restart the server mid-game, drop a phone's connection mid-fight. (The player-app side is done against the mock, dejooo23; the real server and real phones are still to try.)
 - [ ] **I5. Balance** (all): health, damage, escalation and points, so a round takes about a minute and a fast player can still beat a holder.
@@ -126,7 +125,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 
 - [x] **FE-QA.** Browser smoke test, logic review and contract conformance of the player app. (dejooo23)
 - [x] **FE-E2E.** Playwright tests of the player app, with a CI job. (dejooo23)
-- [x] **I4-FE.** The player-app side of I4, against the mock. The rest of I4 needs BE2 and BE6, then the phone test plan in `docs/FINDINGS.md`. (dejooo23)
+- [x] **I4-FE.** The player-app side of I4, against the mock. The rest of I4 needs BE2 and the rounds plugged into the server, then the phone test plan in `docs/FINDINGS.md`. (dejooo23)
 - [x] **FE-PERF.** Performance and accessibility audit of the player app; the numbers are in `docs/FINDINGS.md`. (dejooo23)
 
 ## Phase 3: event and demo
@@ -140,15 +139,11 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 | Question | Blocks |
 |---|---|
 | Final health, damage, crit and escalation values (C0 sets placeholders) | I5 |
-| Who wins when two players in a round have equal fight times? (answered in #18, not merged yet: the kill the server handles first) | BE6 |
-| What happens to a running fight when the server restarts? (answered in #18, not merged yet: it is forgotten, with no points or cooldown) | BE2, BE6, I4 |
 | Do flags earn passive points for the time the server was down? | BE2, BE8 |
 | Does the reset clock restart after a pause or "reset map"? | BE8 |
 | What does resuming by hand do during a scheduled time of peace? | BE8 |
 | Can an admin end the game by hand? | BE8, BE10, BE11 |
 | Prizes: ties, one player winning two places, and whether leaderboard time counts during a pause | BE10 |
-| Is the email verified? | BE3 |
-| What happens to the points and flags of a player who never gives an email? | BE3, BE10 |
+| What happens to the points and flags of a player who never gives an email? | BE10 |
 | Does our booth have a capturable flag, and is its code fixed or refreshing? | BE9, E2 |
-| Can players register before the game starts? | BE3, BE6 |
 | Which fight is streamed when several are active? (until the server sets `featuredRoundId`, the display picks one) | BE12 |

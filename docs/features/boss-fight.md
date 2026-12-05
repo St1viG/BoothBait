@@ -53,6 +53,7 @@
 ### Group fight
 
 - The first player to kill their boss wins the round. The round ends for everyone at that moment.
+- If two players kill their boss with the same time, the one whose answer the server handles first wins.
 - A player the boss kills before that loses points, as in a solo fight.
 - Every other player who is still in the round when the first boss falls loses automatically and gets 0 points. They do not lose points.
 - Whether the winner captures the flag and earns points is described in [flags and scoring](flags-and-scoring.md).
@@ -62,6 +63,7 @@
 
 - A fight that is still running when the game is paused (by hand or by a time of peace), when the flags reset, or when the game ends, is cancelled at once.
 - Nobody in a cancelled fight gains or loses points, and no cooldown starts.
+- A fight that is forming or running when the server restarts is forgotten: nobody in it gains or loses points, and no cooldown starts.
 
 ## After a fight
 
@@ -73,5 +75,3 @@
 ## Open questions
 
 - The health, damage, crit and escalation defaults in `backend/internal/model/config.go` are placeholders. What are the final values?
-- What if two players kill their boss in the same time?
-- What happens to a running fight when the server restarts?

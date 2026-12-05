@@ -1,0 +1,147 @@
+package player
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"BoothBait/internal/model"
+)
+
+var (
+	errInvalidCode  = model.APIError{Code: model.ErrInvalidCode, Message: "this code is not of this game"}
+	errNotBoothCode = model.APIError{Code: model.ErrNotBoothCode, Message: "register by scanning the code at our booth"}
+)
+
+// Codes reads the codes of scanned QR links, as task BE9 does.
+type Codes interface {
+	// POI returns the POI a code is of, if the code is valid at the instant at. A
+	// code that is not of this game, or no longer valid, is a model.APIError.
+	POI(code string, at time.Time) (model.POIID, error)
+}
+
+// Venue knows the points of interest as the admin set them up.
+type Venue interface {
+	// POI returns a POI, of which the Service reads the kind.
+	POI(id model.POIID) (model.POI, bool)
+}
+
+// Fights puts players into rounds, as game.Rounds of task BE6 does.
+type Fights interface {
+	// Join handles a player's scan of a POI.
+	Join(player model.PlayerID, poi model.POIID) (model.ScanResult, error)
+}
+
+// Game says what the fights have given a player. It may ask the Registry while
+// it answers.
+type Game interface {
+	// Standing returns what the game holds for a player, all as of one moment.
+	Standing(player model.PlayerID) Standing
+}
+
+// Standing is what the game holds for one player.
+type Standing struct {
+	// Scores are the points of the players. One without an entry has none.
+	Scores map[model.PlayerID]int
+	// Flags are the POIs whose flag the player holds.
+	Flags []model.POI
+	// Fought is true once a fight of the player has ended, however it did: a
+	// cancelled fight counts too.
+	Fought bool
+}
+
+// Parts are what registration and profiles need from the rest of the game. All
+// are required.
+type Parts struct {
+	Codes  Codes
+	Venue  Venue
+	Fights Fights
+	Game   Game
+}
+
+// Service registers players and answers with their profiles. It is the server's
+// api.Players.
+type Service struct {
+	players *Registry
+	parts   Parts
+	now     func() time.Time
+}
+
+// NewService returns a service for the players of a registry.
+func NewService(players *Registry, parts Parts) *Service {
+	return &Service{players: players, parts: parts, now: time.Now}
+}
+
+// Register creates a player from the booth's code and puts them in their first
+// fight there. It is open at any time: before the game starts or during a pause
+// the first fight only says so.
+func (s *Service) Register(_ context.Context, request model.RegisterRequest) (model.RegisterResponse, error) {
+	booth, err := s.booth(request.Code)
+	if err != nil {
+		return model.RegisterResponse{}, err
+	}
+	record, token, err := s.players.Create(request.Username)
+	if err != nil {
+		return model.RegisterResponse{}, err
+	}
+	scan, err := s.parts.Fights.Join(record.ID, booth)
+	if err != nil {
+		// The token would be lost with this answer, and the name with it.
+		s.players.Remove(record.ID)
+		return model.RegisterResponse{}, fmt.Errorf("player: joining the first fight: %w", err)
+	}
+	profile, err := s.Profile(record.ID)
+	if err != nil {
+		return model.RegisterResponse{}, err
+	}
+	return model.RegisterResponse{Token: token, Profile: profile, Scan: scan}, nil
+}
+
+// Authenticate returns the player a token belongs to.
+func (s *Service) Authenticate(ctx context.Context, token string) (model.PlayerID, error) {
+	return s.players.Authenticate(ctx, token)
+}
+
+// SetEmail stores a player's email and returns their profile.
+func (s *Service) SetEmail(_ context.Context, player model.PlayerID, request model.EmailRequest) (model.Profile, error) {
+	if err := s.players.SetEmail(player, request); err != nil {
+		return model.Profile{}, err
+	}
+	return s.Profile(player)
+}
+
+// Profile is what a player sees about themselves. The snapshot of the player app
+// holds it too.
+func (s *Service) Profile(player model.PlayerID) (model.Profile, error) {
+	// The game is asked without the registry's lock, which it may need.
+	standing := s.parts.Game.Standing(player)
+	record, rank, ok := s.players.ranked(player, standing.Scores)
+	if !ok {
+		return model.Profile{}, errUnknownPlayer
+	}
+	return model.Profile{
+		ID:          record.ID,
+		Username:    record.Username,
+		Score:       standing.Scores[player],
+		Rank:        rank,
+		EmailStatus: record.EmailStatus,
+		NeedsEmail:  standing.Fought && record.Email == nil,
+		Flags:       standing.Flags,
+	}, nil
+}
+
+// booth returns the POI of a code, which has to be the booth's.
+func (s *Service) booth(code string) (model.POIID, error) {
+	id, err := s.parts.Codes.POI(code, s.now())
+	if err != nil {
+		return "", err
+	}
+	poi, ok := s.parts.Venue.POI(id)
+	if !ok {
+		return "", errInvalidCode
+	}
+	if poi.Kind != model.POIBooth {
+		return "", errNotBoothCode
+	}
+	return id, nil
+}
