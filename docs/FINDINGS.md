@@ -171,3 +171,8 @@ These replace the 1 minute round above.
 
 - **The clock offset takes the largest of the last 8 samples, so a phone clock that is corrected stays wrong for up to 8 messages (about 80 s).** Left as is.
 
+## Decisions (2026-12-05, BE5, combat math)
+
+- **Grown damage drops fractions, and does not compound.** 10 damage after one escalation step is 12, and after two it is 15. Health is a whole number, and the percent is of the base damage.
+- **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
+- **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.

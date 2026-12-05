@@ -16,20 +16,20 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 ## Boss fight ([details](features/boss-fight.md))
 
-- [ ] Bosses with their own health
+- [ ] Bosses with their own health (in progress)
 - [ ] Rounds with no time limit, lasting until a boss is killed or every player is dead or gone
-- [ ] Questions get harder and deal more damage to both sides the longer a round runs
+- [ ] Questions get harder and deal more damage to both sides the longer a round runs (in progress)
 - [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins
 - [ ] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop
 - [ ] Large question pool per boss, about 80% on the language and 20% on IDE features (in progress)
 - [ ] Server-side answer checking
-- [ ] Correct answers damage the boss
-- [ ] Answer chains build stacks that cause critical hits
-- [ ] Wrong and missed answers cost the player health, not points
+- [ ] Correct answers damage the boss (in progress)
+- [ ] Answer chains build stacks that cause critical hits (in progress)
+- [ ] Wrong and missed answers cost the player health, not points (in progress)
 - [ ] Death, which takes the player out of the round and costs points (the score can go below zero)
 - [ ] Same questions in the same order for every player in a round
 - [ ] Each player moves through the questions at their own pace
-- [ ] A wrong or missed answer resets the stacks
+- [ ] A wrong or missed answer resets the stacks (in progress)
 - [ ] One fight at a time per player
 - [ ] No new fights in the last minutes before a scheduled time of peace or game end
 - [ ] Fights running at a pause, flag reset or game end are cancelled, with no points or cooldown

@@ -115,3 +115,15 @@
 - Known and left alone: the clock offset after a device clock jump, a failed-answer error staying until the next tap, and `ScanEntry` not retrying by itself after a network failure.
 - For St1viG (BE1, BE6, C0), please settle: (1) `fight.result` follows `round.updated` (ended) and the last `answer.result` within moments, and is also sent for a cancelled fight: the `finishing` screen relies on it. (2) `Envelope.at`, `PlayerSnapshot.serverTime` and `ScanResult.serverTime` come from one clock that never goes back, even after a server restart: the stale snapshot guard relies on it. (3) Wipe should close the socket with 4401 (now the app copes through the 401 on its refresh). (4) Does a cancelled fight count as the first fight for `needsEmail`? The app sets it after any fight result and the next snapshot corrects it.
 
+## 2026-12-05 (FE-QA: browser check and mobile polish)
+
+- The app was played through in headless Edge against the mock at 390x800, 360x640, 320x568 and landscape: registration, a won, a lost and a left fight, every refusal code, a dropped connection, a pause during a fight and reduced motion. No console errors and no horizontal overflow. Fixes: a scan was ignored while an old result was on screen, focus moves to the heading on a screen change, the "connection lost" banner floats, the fight fits phones 640 px tall, tap targets are at least 44 px, safe-area padding and reduced motion. Commits `e85c774`, `4c8ab2e`, `ca6669f`, `a0d052d`.
+- Still open: restoring a fight after a reload can only be tried against the real backend (the mock keeps rounds in memory); `env(safe-area-inset-*)` only works if `frontend/index.html` has `viewport-fit=cover` (add it with the art style work, it is not an FE file); the fourth answer needs a scroll on a 320x568 phone; nothing has been tried on a real phone (I1).
+- Next for dejooo23: I1 and I4 once St1viG's BE1 to BE6 land: switch off the mock (it is on only with `?mock=1` or `VITE_MOCK=1`), play real rounds on phones, then restart the server and drop a phone mid-fight.
+
+## 2026-12-05 (BE5, combat math)
+
+- BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.
+- For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
+- `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
+- The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
