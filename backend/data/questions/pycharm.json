@@ -157,6 +157,160 @@
       ]
     },
     {
+      "id": "pycharm-013",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "d = {\"a\": 1}\nprint(d.get(\"b\"))",
+      "answer": "None",
+      "wrong": [
+        "KeyError",
+        "0",
+        "\"b\""
+      ]
+    },
+    {
+      "id": "pycharm-014",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "int(\"abc\")",
+      "answer": "ValueError",
+      "wrong": [
+        "TypeError",
+        "SyntaxError",
+        "NameError"
+      ]
+    },
+    {
+      "id": "pycharm-015",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "[1, 2][5]",
+      "answer": "IndexError",
+      "wrong": [
+        "KeyError",
+        "ValueError",
+        "LookupWarning"
+      ]
+    },
+    {
+      "id": "pycharm-016",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "{\"a\": 1}[\"b\"]",
+      "answer": "KeyError",
+      "wrong": [
+        "IndexError",
+        "ValueError",
+        "AttributeError"
+      ]
+    },
+    {
+      "id": "pycharm-017",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(list(range(1, 4)))",
+      "answer": "[1, 2, 3]",
+      "wrong": [
+        "[1, 2, 3, 4]",
+        "[0, 1, 2, 3]",
+        "[0, 1, 2]"
+      ]
+    },
+    {
+      "id": "pycharm-018",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(3 == 3.0)",
+      "answer": "True",
+      "wrong": [
+        "False",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-019",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which of these built-in types is immutable?",
+      "answer": "tuple",
+      "wrong": [
+        "list",
+        "dict",
+        "set"
+      ]
+    },
+    {
+      "id": "pycharm-020",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(len({1, 1, 2}))",
+      "answer": "2",
+      "wrong": [
+        "3",
+        "1",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-021",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(max([3, 7, 1]))",
+      "answer": "7",
+      "wrong": [
+        "3",
+        "1",
+        "[7]"
+      ]
+    },
+    {
+      "id": "pycharm-022",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "\"1\" + 1",
+      "answer": "TypeError",
+      "wrong": [
+        "ValueError",
+        "SyntaxError",
+        "No error, it gives \"11\""
+      ]
+    },
+    {
+      "id": "pycharm-023",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(type(3 / 1))",
+      "answer": "<class 'float'>",
+      "wrong": [
+        "<class 'int'>",
+        "<class 'number'>",
+        "<class 'double'>"
+      ]
+    },
+    {
+      "id": "pycharm-024",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which keyword catches exceptions after a try block?",
+      "answer": "except",
+      "wrong": [
+        "catch",
+        "rescue",
+        "handle"
+      ]
+    },
+    {
       "id": "pycharm-031",
       "difficulty": 2,
       "topic": "language",
@@ -306,6 +460,160 @@
         "[1, 2, 3]",
         "-1-2-3-",
         "1 2 3"
+      ]
+    },
+    {
+      "id": "pycharm-043",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a, *b = [1, 2, 3]\nprint(b)",
+      "answer": "[2, 3]",
+      "wrong": [
+        "2",
+        "(2, 3)",
+        "[3]"
+      ]
+    },
+    {
+      "id": "pycharm-044",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "t = (1)\nprint(type(t))",
+      "answer": "<class 'int'>",
+      "wrong": [
+        "<class 'tuple'>",
+        "<class 'list'>",
+        "<class 'NoneType'>"
+      ]
+    },
+    {
+      "id": "pycharm-045",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(\"abcdef\"[::2])",
+      "answer": "ace",
+      "wrong": [
+        "bdf",
+        "ab",
+        "abc"
+      ]
+    },
+    {
+      "id": "pycharm-046",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(any([0, \"\", None]))",
+      "answer": "False",
+      "wrong": [
+        "True",
+        "None",
+        "0"
+      ]
+    },
+    {
+      "id": "pycharm-047",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "g = (x for x in range(3))\nprint(sum(g), sum(g))",
+      "answer": "3 0",
+      "wrong": [
+        "3 3",
+        "0 0",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-048",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which keyword turns a function into a generator?",
+      "answer": "yield",
+      "wrong": [
+        "return",
+        "async",
+        "lambda"
+      ]
+    },
+    {
+      "id": "pycharm-049",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print({1, 2, 3} & {2, 3, 4})",
+      "answer": "{2, 3}",
+      "wrong": [
+        "{1, 2, 3, 4}",
+        "{1, 4}",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-050",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Inside a function, which statement lets you assign to a module-level variable?",
+      "answer": "global",
+      "wrong": [
+        "nonlocal",
+        "static",
+        "extern"
+      ]
+    },
+    {
+      "id": "pycharm-051",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "next(iter([]))",
+      "answer": "StopIteration",
+      "wrong": [
+        "IndexError",
+        "ValueError",
+        "No error, returns None"
+      ]
+    },
+    {
+      "id": "pycharm-052",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def d(f):\n    return lambda: f() * 2\n@d\ndef f(): return 5\nprint(f())",
+      "answer": "10",
+      "wrong": [
+        "5",
+        "25",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "pycharm-053",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(isinstance(True, int))",
+      "answer": "True",
+      "wrong": [
+        "False",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-054",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "d = {}\nd.setdefault(\"k\", []).append(1)\nprint(d)",
+      "answer": "{'k': [1]}",
+      "wrong": [
+        "{}",
+        "{'k': []}",
+        "KeyError"
       ]
     },
     {
@@ -462,6 +770,162 @@
         "{1: 'a'}",
         "{True: 'c'}",
         "{1: 'a', 1.0: 'b', True: 'c'}"
+      ]
+    },
+    {
+      "id": "pycharm-073",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "class A: f = lambda s: \"A\"\nclass B(A): pass\nclass C(A): f = lambda s: \"C\"\nclass D(B, C): pass\nprint(D().f())",
+      "answer": "C",
+      "wrong": [
+        "A",
+        "TypeError",
+        "None"
+      ]
+    },
+    {
+      "id": "pycharm-074",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "a = [1, 2, 3]\nfor x in a:\n    a.remove(x)\nprint(a)",
+      "answer": "[2]",
+      "wrong": [
+        "[]",
+        "[3]",
+        "RuntimeError"
+      ]
+    },
+    {
+      "id": "pycharm-075",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(list(range(10))[::-3])",
+      "answer": "[9, 6, 3, 0]",
+      "wrong": [
+        "[9, 6, 3]",
+        "[0, 3, 6, 9]",
+        "[7, 4, 1]"
+      ]
+    },
+    {
+      "id": "pycharm-076",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "x = (1, 2)\ny = x\nx += (3,)\nprint(y)",
+      "answer": "(1, 2)",
+      "wrong": [
+        "(1, 2, 3)",
+        "TypeError",
+        "(3,)"
+      ]
+    },
+    {
+      "id": "pycharm-077",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def g():\n    print(\"A\")\n    yield 1\nx = g()\nprint(\"B\")",
+      "answer": "B",
+      "wrong": [
+        "A then B",
+        "B then A",
+        "A"
+      ]
+    },
+    {
+      "id": "pycharm-078",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "def a(f): return lambda: f() + 1\ndef b(f): return lambda: f() * 2\n@a\n@b\ndef f(): return 3\nprint(f())",
+      "answer": "7",
+      "wrong": [
+        "8",
+        "6",
+        "4"
+      ]
+    },
+    {
+      "id": "pycharm-079",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "class A:\n    def __eq__(s, o): return True\nhash(A())",
+      "answer": "TypeError",
+      "wrong": [
+        "AttributeError",
+        "No error, returns an int",
+        "NotImplementedError"
+      ]
+    },
+    {
+      "id": "pycharm-080",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(int(\"1_000\"))",
+      "answer": "1000",
+      "wrong": [
+        "ValueError",
+        "1",
+        "1_000"
+      ]
+    },
+    {
+      "id": "pycharm-081",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "Which exception does this raise?",
+      "code": "d = {1: 1}\nfor k in d:\n    d[k + 1] = 1",
+      "answer": "RuntimeError",
+      "wrong": [
+        "KeyError",
+        "No error, loops forever",
+        "StopIteration"
+      ]
+    },
+    {
+      "id": "pycharm-082",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print([y for x in range(4)\n       if (y := x * 2) > 2])",
+      "answer": "[4, 6]",
+      "wrong": [
+        "[2, 4, 6]",
+        "[6]",
+        "SyntaxError"
+      ]
+    },
+    {
+      "id": "pycharm-083",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "print(all([]))",
+      "answer": "True",
+      "wrong": [
+        "False",
+        "None",
+        "ValueError"
+      ]
+    },
+    {
+      "id": "pycharm-084",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this print?",
+      "code": "class A:\n    items = []\na, b = A(), A()\na.items.append(1)\nprint(b.items)",
+      "answer": "[1]",
+      "wrong": [
+        "[]",
+        "AttributeError",
+        "None"
       ]
     }
   ]
