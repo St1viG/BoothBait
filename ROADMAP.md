@@ -82,10 +82,10 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 
 | ID | Task | Needs | Touches |
 |---|---|---|---|
-| DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress | C0 | `src/features/tablet/` |
+| DA1 | POI tablet page: rotating QR, round forming with countdown and player count, round in progress (in progress, Mihailo Mitrovic) | C0 | `src/features/tablet/` |
 | DA2 | Venue display: leaderboard, map with flag holders, message feed, live view of an active fight | C0 | `src/features/display/`, `src/features/leaderboard/`, `src/features/map/` |
 | DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools | C0 | `src/features/admin/` |
-| DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions | C0 question format | `backend/data/questions/<boss>.json` |
+| DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions (in progress, Mihailo Mitrovic) | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
 | DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
 

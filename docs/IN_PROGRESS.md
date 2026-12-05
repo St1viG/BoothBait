@@ -42,6 +42,8 @@ Why this split:
 | FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
 | FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
+| DA1. POI tablet page | Mihailo Mitrovic | in progress | `frontend/src/features/tablet/` |
+| DA4. Question pools | Mihailo Mitrovic | in progress | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 
 ## Points
 
@@ -122,3 +124,23 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Email and consent form after the first fight
 - [ ] Profile with score, rank, held flags and cooldowns
 
+### DA1
+
+- [ ] Tablet data: pairing, WebSocket snapshot and updates, with fake data for working without the backend
+- [ ] Rotating QR code for `<PUBLIC_URL>/scan?code=<code>`
+- [ ] Round forming: countdown and player count
+- [ ] Round in progress, paused and not started states
+- [ ] Route `/tablet`
+- [ ] Tests
+
+### DA4
+
+About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
+
+- [ ] CLion (`clion`)
+- [ ] RustRover (`rustrover`)
+- [ ] PyCharm (`pycharm`)
+- [ ] IntelliJ IDEA (`intellij-idea`)
+- [ ] WebStorm (`webstorm`)
+- [ ] Every pool reviewed
+- [ ] Checked with `go test -count=1 ./internal/model -run ShippedQuestionPools`
