@@ -68,8 +68,10 @@ Why this split:
 | BE12. Display API | dejooo23 | done | `backend/internal/api/display*.go`, `backend/internal/game/feed*.go` |
 | BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
-| I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
-| I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | in progress | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
+| I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
+| I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
+| FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
+| BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | in progress | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
 | TEST-MODE. Browser-only test mode: no sign-up, no limits, dev server only | St1viG | done | `frontend/src/features/test/`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AppScreen.tsx`, `frontend/src/api/mock/`, `frontend/src/api/lazyBackend.test.ts`, `frontend/src/features/result/`, `frontend/e2e/testmode.e2e.ts`, `frontend/e2e/README.md`, `docs/` notes |
 
 ## Points
@@ -412,11 +414,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### I6
 
-- [ ] Load tool `backend/cmd/loadtest/` and its library of steps, with a test
-- [ ] Run against a freshly built server, numbers in `docs/LOAD.md`
-- [ ] Rate limiter, hub slow consumers, saver and memory checked
-- [ ] Bugs found fixed with regression tests
-- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+- [x] Load tool `backend/cmd/loadtest/` and its library of steps, with a test
+- [x] One run against a freshly built server (150 players, 10 POIs, 6 waves of 5 full rounds), numbers in `docs/LOAD.md`; no longer or bigger run yet
+- [ ] Rate limiter (checked, fixed), hub slow consumers (checked), memory and handles (one short run) done; saver cost at scale and goroutines of the real process not measured
+- [x] Bugs found fixed with regression tests (rate limiter)
+- [ ] Session notes: `HANDOFF` written; `AIR_LOG` and `FINDINGS` not yet
 
 ### I1-E2E
 
@@ -426,10 +428,25 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Second player loses, death result
 - [x] Display: leaderboard, feed, live fight
 - [x] Tablet: QR and round state
-- [ ] Restart on the same DB, dropped server mid-fight, offline banner and recovery
-- [ ] Bugs found, fixed with tests
+- [x] Restart on the same DB, dropped server mid-fight, offline banner and recovery
+- [x] Bugs found, fixed with tests (none found)
 - [ ] CI job (only if headless without extra setup)
-- [ ] Session notes (`AIR_LOG`, `FINDINGS`, `HANDOFF`, `FEATURES`)
+- [ ] Session notes: `AIR_LOG`, `FINDINGS`, `HANDOFF` done; `FEATURES` not ticked
+
+### FE8
+
+- [x] Particles placed on the boss and on the player: hit, crit, stack, damage, death, capture; no particles with reduced motion, one canvas, capped, paused in a hidden tab
+- [x] Sound: Web Audio effects in `frontend/src/lib/sound.ts`, made after the first gesture, silent without AudioContext
+- [x] Mute toggle (Icon kit) saved as `bb.sound`, on the battle and result screens
+- [x] Haptics on a wrong answer and on death
+- [x] Shared HealthBar checked, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
+
+### BUG-START
+
+- [ ] Reproduced (group-fight test of `e2e-real/journey.e2e.ts`, repeated)
+- [ ] Root cause found
+- [ ] Fixed in the owning code
+- [ ] Stable over repeated runs, notes in `FINDINGS` and `HANDOFF`
 
 ### TEST-MODE
 

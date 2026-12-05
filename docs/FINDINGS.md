@@ -533,6 +533,25 @@ Code in `backend/internal/store/`. The first two settle "Not decided yet" items 
 - **Graceful shutdown order, as BE2 asks:** HTTP server and WebSockets, then the goroutines and the clock, then `Saver.Close` (the last save), then the database. `go test -race` could not run here (no 64-bit C compiler).
 - **Checked by killing the process:** a game with a captured flag came back after the server was killed without a clean shutdown (Windows has no SIGTERM to send from the shell), with the player's token, score, flag, email, the feed and the config. The graceful path is the one `wired_test.go` takes.
 
+## I1-E2E: browser tests against the real server (2026-12-05)
+
+- **Layout:** `frontend/e2e-real/`. `global-setup.ts` builds the server once; `stack.ts` starts a server and a Vite per test file, so files run side by side; `api.ts` is the admin and tablet helper over HTTP; `fight.ts` plays a fight. The server never says which choice is right (`correctChoice` is null), so the tests read the right answers from `GET /api/admin/pools/{boss}` and match by prompt and code.
+- **Vite 8 refuses a second dev server for one project** ("another Vite dev process"); the stack passes `--bypass-lock`.
+- **A tablet's link is read with the tablet's own token** (taken from the paired page's local storage), because pairing a POI again revokes the first tablet. The QR drawn by the tablet page is compared with the SVG path built from the link the server holds.
+- **Reading the phone screen has to be one `page.evaluate`:** asking for the question, then its text, in separate calls races the screen change and waits on a vanished element.
+- **Admin sessions do not survive a restart** (in memory by design): the test helper logs in again on a 401.
+- **Saves are waited for by the database file's modification time**, since the server logs nothing on a save.
+- **Behaviour that matches the contract and was checked:** a restart forgets running rounds and the phone settles on the profile with no cooldown; the display keeps an ended fight on screen 8 s; the booth is capturable and registration fights it.
+
+## FE8: game feel (2026-12-05)
+
+- **The particle kit was already used.** FE5 and FE6 already fired `hit`, `crit`, `stack`, `damage`, `death` and `capture` (in the middle of the arena), and the screens already used the shared `HealthBar`; FE8 only moved the bursts onto the boss and the player. Reduced motion, the cap of 400 particles, one canvas per screen, and the loop that stops when nothing is left were already in `components/particles/player.ts`. A hidden tab is covered by the browser stopping `requestAnimationFrame`; FE8 also drops bursts while `document.hidden`, so none pile up.
+- **Lazy loading:** the particle code and textures are in the battle chunk and load with the fight (the build shows them there, not in the main bundle). The sound code (about 3 kB) is in the main bundle because the join screen ticks.
+- **Sound is made, not shipped:** no audio files, so no download and no licence question. The audio context is made inside the first tap, key or click (every later one also tries to wake it, because a phone may suspend it), nothing plays before that, and without `AudioContext` the button is not shown. Volume is low on purpose (`MASTER_VOLUME` 0.18). Sound is not tied to reduced motion: it is a separate choice, on by default, with a button on the join, battle and result screens.
+- **Death:** the fight ends the moment the player dies, so the `death` burst, sound and vibration play on the result screen, not on the battle screen.
+- **Vibration** is skipped with reduced motion, and where `navigator.vibrate` is missing (iOS Safari).
+- **Not checked by eye or ear:** the app was only built, type checked, linted, tested and served; the look of the bursts and the sound were not seen or heard.
+
 ## Decisions (2026-12-05, TEST-MODE)
 
 - **Test mode runs in the browser, on the mock** (St1viG chose this over a switch in the Go server): it needs only `npm run dev` and cannot touch a real game. Its rules are the mock's simplified copy, so it is no tool for balancing (I5).

@@ -25,20 +25,35 @@ export interface ConfigPatch {
 
 export class Admin {
   private readonly stack: Stack
-  private readonly token: string
+  private token: string
 
   private constructor(stack: Stack, token: string) {
     this.stack = stack
     this.token = token
   }
 
-  static async login(stack: Stack): Promise<Admin> {
+  private static async token(stack: Stack): Promise<string> {
     const { token } = await call<{ token: string }>(stack, 'POST', '/api/admin/login', { body: { password: ADMIN_PASSWORD } })
-    return new Admin(stack, token)
+    return token
+  }
+
+  static async login(stack: Stack): Promise<Admin> {
+    return new Admin(stack, await Admin.token(stack))
+  }
+
+  /** A request as the admin; after a restart of the server the token is gone (it is kept in memory only), so the admin logs in again. */
+  private async send<T>(method: string, path: string, body?: unknown): Promise<T> {
+    try {
+      return await call<T>(this.stack, method, path, { token: this.token, body })
+    } catch (failure) {
+      if (!String(failure).includes(': 401 ')) throw failure
+      this.token = await Admin.token(this.stack)
+      return await call<T>(this.stack, method, path, { token: this.token, body })
+    }
   }
 
   config(): Promise<Config> {
-    return call(this.stack, 'GET', '/api/admin/config', { token: this.token })
+    return this.send('GET', '/api/admin/config')
   }
 
   async patchConfig(patch: ConfigPatch): Promise<Config> {
@@ -49,27 +64,27 @@ export class Admin {
       combat: { ...current.combat, ...patch.combat },
       scoring: { ...current.scoring, ...patch.scoring },
     }
-    return call(this.stack, 'PUT', '/api/admin/config', { token: this.token, body: next })
+    return this.send('PUT', '/api/admin/config', next)
   }
 
   startGame(): Promise<Game> {
-    return call(this.stack, 'POST', '/api/admin/game/start', { token: this.token })
+    return this.send('POST', '/api/admin/game/start')
   }
 
   pois(): Promise<AdminPOIList> {
-    return call(this.stack, 'GET', '/api/admin/pois', { token: this.token })
+    return this.send('GET', '/api/admin/pois')
   }
 
   putPoi(id: string, request: POIRequest): Promise<unknown> {
-    return call(this.stack, 'PUT', `/api/admin/pois/${id}`, { token: this.token, body: request })
+    return this.send('PUT', `/api/admin/pois/${id}`, request)
   }
 
   pairingCode(poiId: string): Promise<PairingCodeResponse> {
-    return call(this.stack, 'POST', `/api/admin/pois/${poiId}/pairing-code`, { token: this.token })
+    return this.send('POST', `/api/admin/pois/${poiId}/pairing-code`)
   }
 
   pool(bossId: string): Promise<QuestionPool> {
-    return call(this.stack, 'GET', `/api/admin/pools/${bossId}`, { token: this.token })
+    return this.send('GET', `/api/admin/pools/${bossId}`)
   }
 
   /** The booth link, to print: `<PUBLIC_URL>/scan?code=...`. */

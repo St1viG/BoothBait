@@ -193,3 +193,12 @@
 .battle-question__choice {
   overflow-wrap: anywhere;
 }
+
+/* The sound button sits in the empty middle of the arena, so nothing around it moves. */
+.battle__arena .app-sound {
+  position: absolute;
+  top: var(--bb-space-1);
+  left: calc(50% - 22px);
+  z-index: 1;
+  opacity: 0.85;
+}

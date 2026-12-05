@@ -55,7 +55,8 @@ export class Stack {
   readonly serverUrl: string
   private server: ChildProcess | null = null
   private vite: ChildProcess | null = null
-  private readonly dir: string
+  /** The folder of this stack: the database and the logs. */
+  readonly dir: string
   private readonly serverLog: WriteStream
   private readonly viteLog: WriteStream
   private logTail = ''
@@ -131,7 +132,7 @@ export class Stack {
   }
 
   private async startVite(): Promise<void> {
-    const child = spawn(process.execPath, [join(frontendDir, 'node_modules/vite/bin/vite.js'), '--port', String(this.vitePort), '--strictPort', '--host', '127.0.0.1'], {
+    const child = spawn(process.execPath, [join(frontendDir, 'node_modules/vite/bin/vite.js'), '--port', String(this.vitePort), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], {
       cwd: frontendDir,
       // Not VITE_MOCK: these tests are about the real server.
       env: { ...process.env, BACKEND_URL: this.serverUrl, VITE_MOCK: '' },

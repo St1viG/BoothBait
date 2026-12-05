@@ -4,6 +4,9 @@ import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
 import '../../lib/app-ui.css'
 import { formatClock, formatPoints } from '../../lib/format.ts'
+import { BUZZ_DEATH, vibrate } from '../../lib/haptics.ts'
+import { playSound } from '../../lib/sound.ts'
+import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectSpotName, useGame, useGameActions } from '../../store/index.ts'
 import { describeResult } from './describeResult.ts'
 import './result.css'
@@ -24,6 +27,19 @@ export function ResultScreen() {
     const timer = setTimeout(() => particles.current?.burst(effect), 400)
     return () => clearTimeout(timer)
   }, [effect])
+
+  // The sound and the buzz come at once; only the particles wait for their textures.
+  const tone = message?.tone ?? null
+  const roundId = result?.roundId
+  useEffect(() => {
+    if (roundId === undefined) return
+    if (effect === 'death') {
+      playSound('death')
+      vibrate(BUZZ_DEATH)
+    } else if (tone === 'win') {
+      playSound('victory')
+    }
+  }, [roundId, effect, tone])
 
   if (!result || !message) return null
   return (
@@ -56,6 +72,9 @@ export function ResultScreen() {
               </>
             )}
           </dl>
+          <div className="app-sound-row">
+            <SoundToggle />
+          </div>
         </div>
         <ParticleCanvas ref={particles} />
       </Panel>

@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { describeError } from '../../api/index.ts'
 import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
+import { useTickSound } from '../../hooks/useSound.ts'
 import '../../lib/app-ui.css'
 import { bossName, playerColor } from '../../lib/bosses.ts'
 import { formatClock } from '../../lib/format.ts'
+import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectActiveRound, selectSpotName, useGame, useGameActions } from '../../store/index.ts'
 import { warmBattle } from '../battle/preload.ts'
 
@@ -17,6 +19,8 @@ export function JoinScreen() {
   const remaining = useCountdown(round?.startsAt ?? null, 200)
   const [leaving, setLeaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // A tick a second for the last five seconds before the fight starts. The countdown says the same.
+  useTickSound(remaining === null ? null : Math.ceil(remaining / 1000), 5, true, round?.id ?? 0)
 
   // The countdown is the time to fetch the fight: its code, the boss and the player sprites.
   const bossId = round?.bossId
@@ -61,6 +65,9 @@ export function JoinScreen() {
               ? 'Anyone who scans this code before the timer ends joins you. If nobody does, you fight alone.'
               : 'It is a group fight: everyone fights their own boss, and the first to kill it wins.'}
           </p>
+          <div className="app-sound-row">
+            <SoundToggle />
+          </div>
         </div>
       </Panel>
 

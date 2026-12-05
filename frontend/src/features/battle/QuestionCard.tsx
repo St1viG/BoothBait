@@ -1,4 +1,5 @@
 import { Button } from '../../components/ui/index.ts'
+import { useTickSound } from '../../hooks/useSound.ts'
 import type { Question } from '../../types/index.ts'
 import { timeFraction } from './feedback.ts'
 
@@ -18,6 +19,8 @@ export function QuestionCard({ question, now, chosen, onChoose }: QuestionCardPr
   const fraction = timeFraction(question, now)
   const seconds = Math.ceil(Math.max(0, question.deadlineAt - now) / 1000)
   const urgent = fraction < 0.3
+  // A tick a second for the last three, while the player has not answered. The timer bar says the same.
+  useTickSound(seconds, 3, chosen === null, question.seq)
 
   return (
     <section className="battle-question" aria-label={`Question ${question.seq}`}>

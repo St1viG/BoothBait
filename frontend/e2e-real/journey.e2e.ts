@@ -48,6 +48,7 @@ test.beforeAll(async ({ browser }) => {
 
 test.afterAll(async () => {
   await ada?.context.close()
+  await cy?.context.close()
   await displayContext?.close()
   await tabletContext?.close()
   await stack?.dispose()
@@ -140,6 +141,7 @@ test('the tablet shows the QR code of the server, and it changes', async () => {
 })
 
 let ada: { context: BrowserContext; page: Page }
+let cy: { context: BrowserContext; page: Page }
 
 test('a player scans the booth link, registers and wins the first fight', async ({ browser }) => {
   ada = await newPlayerPage(browser)
@@ -241,4 +243,107 @@ test('a second player loses on purpose and sees the death result', async ({ brow
   const rows = display.locator('.bb-leaderboard__row')
   await expect(rows.nth(0)).toContainText(/Ada.*2\d\d/)
   await expect(rows.nth(1)).toContainText('Bea')
+})
+
+test('the admin pauses the game in a fight: cancelled on the phone, paused everywhere, and a resume clears the flags', async ({ browser }) => {
+  cy = await newPlayerPage(browser)
+  const phone = cy.page
+  const booth = new URL(await admin.boothUrl())
+  await phone.goto(`${booth.pathname}${booth.search}`)
+  await phone.getByLabel('Your name').fill('Cy')
+  await phone.getByRole('button', { name: 'Start fighting' }).click()
+  await expect(question(phone, 1)).toBeVisible()
+
+  const context = await browser.newContext({ viewport: LAPTOP, baseURL: stack.url })
+  const panel = await context.newPage()
+  await panel.goto('/admin')
+  await panel.getByLabel('Admin password').fill(ADMIN_PASSWORD)
+  await panel.getByRole('button', { name: 'Log in' }).click()
+  await panel.getByRole('button', { name: 'Pause', exact: true }).click()
+  await expect(panel.locator('.bb-admin__state')).toHaveText('Paused')
+
+  // The fight is cancelled: no points, no cooldown.
+  await expect(phone.getByRole('heading', { name: 'The fight was cancelled' })).toBeVisible()
+  await expect(phone.getByText(/The game was paused\. Nothing changes/)).toBeVisible()
+  await expect(phone.getByText('Fight here again in')).toHaveCount(0)
+  await expect(tablet.getByText('Game paused')).toBeVisible()
+  await expect(display.locator('.bb-display__status')).toContainText('The game is paused')
+
+  // A scan during the pause says so.
+  await continueButton(phone).click()
+  await phone.getByRole('button', { name: 'Later' }).click()
+  await phone.goto(`${booth.pathname}${booth.search}`)
+  await expect(phone.getByRole('heading', { name: 'The game is paused' })).toBeVisible()
+
+  // Resuming clears every flag and every cooldown, and the phones and the screens follow without a reload.
+  await expect(profileStat(ada.page, 'Flags')).toHaveText('2')
+  await panel.getByRole('button', { name: 'Resume', exact: true }).click()
+  await expect(panel.locator('.bb-admin__state')).toHaveText('Running')
+  await expect(profileStat(ada.page, 'Flags')).toHaveText('0')
+  await expect(tablet.getByText('Waiting for a challenger')).toBeVisible()
+  await expect(display.locator('.bb-display__status')).toContainText('Flags reset in')
+  await expect(display.locator('.bb-feed__event', { hasText: 'The game is on again' })).toBeVisible()
+  await context.close()
+})
+
+test('two players scan the same tablet in its join window and fight as a group, and the slower one is beaten', async () => {
+  await admin.patchConfig({ rounds: { joinWindowMs: 6000 } })
+  const link = await tabletApi.scanPath()
+
+  await ada.page.goto(link)
+  await expect(ada.page.getByRole('heading', { name: /In this round \(1\/5\)/ })).toBeVisible()
+  await expect(ada.page.getByText('Anyone who scans this code before the timer ends joins you.')).toBeVisible()
+  await expect(tablet.getByText('Round starts in')).toBeVisible()
+
+  await cy.page.goto(link)
+  await expect(cy.page.getByRole('heading', { name: /In this round \(2\/5\)/ })).toBeVisible()
+  await expect(cy.page.getByText('It is a group fight')).toBeVisible()
+  await expect(ada.page.getByRole('heading', { name: /In this round \(2\/5\)/ })).toBeVisible()
+  await expect(tablet.getByText('2 / 5 players')).toBeVisible()
+  await expect(tablet.locator('.bb-tablet__forming')).toContainText('Cy')
+
+  await expect(question(ada.page, 1)).toBeVisible({ timeout: 20_000 })
+  await expect(question(cy.page, 1)).toBeVisible()
+  await expect(display.locator('.bb-fight__fighter')).toHaveCount(2)
+
+  await winFight(ada.page, answers)
+  await expect(ada.page.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
+  await expect(cy.page.getByRole('heading', { name: 'Ada was faster' })).toBeVisible()
+  await expect(cy.page.getByText('You keep your points')).toBeVisible()
+  await expect(tablet.getByText('Held by')).toContainText('Ada')
+})
+
+test('scans the server refuses: a stranger at a spot, a made-up code, an old code, the holder of the flag, a taken name', async ({ browser }) => {
+  const link = await tabletApi.scanPath()
+
+  // Someone who has not registered is sent to the booth.
+  const stranger = await newPlayerPage(browser)
+  await stranger.page.goto(link)
+  await expect(stranger.page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
+  // A name that is taken, whatever its case, is refused by the server with its message.
+  const booth = new URL(await admin.boothUrl())
+  await stranger.page.goto(`${booth.pathname}${booth.search}`)
+  await stranger.page.getByLabel('Your name').fill('aDa')
+  await stranger.page.getByRole('button', { name: 'Start fighting' }).click()
+  await expect(stranger.page.getByRole('alert')).toContainText(/taken/i)
+  await stranger.context.close()
+
+  // The holder cannot fight for the flag, and a code that is not the game's gets an answer, not a blank page.
+  await ada.page.goto(link)
+  await expect(ada.page.getByRole('heading', { name: 'This flag is already yours' })).toBeVisible()
+  await cy.page.goto('/scan?code=not-a-code-of-this-game')
+  await expect(cy.page.getByRole('heading', { name: 'Could not use this code' })).toBeVisible()
+  await expect(cy.page.getByText('This QR code does not belong to the game.')).toBeVisible()
+
+  // A code from before the last refresh but one has expired: the server says so and asks for a new scan.
+  const old = await tabletApi.scanPath()
+  await expect.poll(async () => (await tabletApi.scanPath()) !== old, { timeout: 12_000 }).toBe(true)
+  const previous = await tabletApi.scanPath()
+  await expect.poll(async () => (await tabletApi.scanPath()) !== previous, { timeout: 12_000 }).toBe(true)
+  await cy.page.goto(old)
+  await expect(cy.page.getByRole('heading', { name: 'Could not use this code' })).toBeVisible()
+  await expect(cy.page.getByText(/QR code changed/)).toBeVisible()
+  // Going back, the phone is on the profile as before.
+  await cy.page.getByRole('button', { name: 'Back' }).click()
+  await expect(cy.page.getByRole('heading', { name: 'Cy' })).toBeVisible()
 })

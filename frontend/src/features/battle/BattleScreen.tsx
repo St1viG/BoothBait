@@ -5,6 +5,9 @@ import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/part
 import { SHORT_SCREEN, useMediaQuery } from '../../hooks/useMediaQuery.ts'
 import '../../lib/app-ui.css'
 import { bossName, playerColor } from '../../lib/bosses.ts'
+import { vibrate } from '../../lib/haptics.ts'
+import { playSound } from '../../lib/sound.ts'
+import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import {
   selectActiveRound,
   selectMyFighter,
@@ -13,6 +16,7 @@ import {
   useServerNow,
 } from '../../store/index.ts'
 import './battle.css'
+import { answerFeel, targetPoint } from './feel.ts'
 import { answerFeedback, LEAVE_WARNING } from './feedback.ts'
 import { warmAfterBattle } from './preload.ts'
 import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
@@ -40,6 +44,7 @@ export function BattleScreen() {
   const lastAnswer = useGame((state) => state.lastAnswer)
   const short = useMediaQuery(SHORT_SCREEN)
   const particles = useRef<ParticleCanvasHandle>(null)
+  const arenaRef = useRef<HTMLDivElement>(null)
   const played = useRef<string | null>(null)
 
   const [chosen, setChosen] = useState<{ seq: number; index: number } | null>(null)
@@ -52,16 +57,24 @@ export function BattleScreen() {
 
   // One burst per answer, whichever route it arrived by.
   const answerKey = lastAnswer ? `${lastAnswer.roundId}:${lastAnswer.seq}` : null
+  const playerSize = short ? 72 : 112
+  const bossSize = short ? 96 : 144
   useEffect(() => {
     if (!lastAnswer || answerKey === played.current || lastAnswer.roundId !== round?.id) return
     played.current = answerKey
-    if (lastAnswer.outcome === 'correct') {
-      particles.current?.burst(lastAnswer.crit ? 'crit' : 'hit')
-      if (lastAnswer.fighter.stacks > 1) particles.current?.burst('stack')
-    } else {
-      particles.current?.burst('damage')
+    const feel = answerFeel(lastAnswer)
+    const arena = arenaRef.current
+    // No particles for a tab nobody is looking at: its frames would only pile up.
+    if (arena && !document.hidden) {
+      const size = { width: arena.clientWidth, height: arena.clientHeight }
+      for (const { effect, target } of feel.bursts) {
+        const point = targetPoint(target, size, { player: playerSize, boss: bossSize })
+        particles.current?.burst(effect, point.x, point.y)
+      }
     }
-  }, [lastAnswer, answerKey, round?.id])
+    for (const name of feel.sounds) playSound(name)
+    if (feel.buzz !== null) vibrate(feel.buzz)
+  }, [lastAnswer, answerKey, round?.id, playerSize, bossSize])
 
   if (!round || !me) return null
 
@@ -109,10 +122,11 @@ export function BattleScreen() {
         <HealthBar label={me.username} value={me.health} max={me.maxHealth} />
       </div>
 
-      <div className="battle__arena">
-        <Sprite sheetUrl={playerSheetUrl(color)} animation={playerAnimation} playKey={answerKey ?? undefined} size={short ? 72 : 112} label="You" />
-        <Sprite sheetUrl={bossSheetUrl(round.bossId)} animation={bossAnimation} playKey={answerKey ?? undefined} size={short ? 96 : 144} flip label={boss} />
+      <div className="battle__arena" ref={arenaRef}>
+        <Sprite sheetUrl={playerSheetUrl(color)} animation={playerAnimation} playKey={answerKey ?? undefined} size={playerSize} label="You" />
+        <Sprite sheetUrl={bossSheetUrl(round.bossId)} animation={bossAnimation} playKey={answerKey ?? undefined} size={bossSize} flip label={boss} />
         <ParticleCanvas ref={particles} />
+        <SoundToggle />
       </div>
 
       <div className="battle__meta" aria-live="polite">
