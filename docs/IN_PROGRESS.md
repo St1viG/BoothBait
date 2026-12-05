@@ -65,6 +65,6 @@ Why this split:
 - [x] Particles: effect definitions, textures and a canvas player
 - [x] UI elements: theme, icons, button, panel and health bar
 - [x] Fonts: Pixelify Sans and JetBrains Mono
-- [ ] Preview page for the kit
+- [x] Preview page for the kit
 
 Sound is optional and was skipped; see `docs/FINDINGS.md`.

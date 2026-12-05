@@ -1,0 +1,58 @@
+/* Layout of the kit preview page only. */
+body {
+  margin: 0;
+  background: var(--bb-color-bg);
+}
+
+.kit {
+  display: grid;
+  gap: var(--bb-space-4);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--bb-space-3);
+}
+
+.kit h1,
+.kit-display {
+  font-family: var(--bb-font-display);
+}
+
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-2);
+  margin-bottom: var(--bb-space-3);
+}
+
+.kit-stage {
+  position: relative;
+  display: grid;
+  gap: var(--bb-space-3);
+  margin-bottom: var(--bb-space-3);
+  padding: var(--bb-space-3) 0;
+}
+
+.kit-stage--tall {
+  place-content: center;
+  height: 280px;
+  border: 2px dashed var(--bb-color-border);
+  color: var(--bb-color-text-muted);
+  cursor: crosshair;
+  user-select: none;
+}
+
+.kit-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--bb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-icons li {
+  display: grid;
+  justify-items: center;
+  gap: var(--bb-space-1);
+  font-size: 0.75rem;
+}
