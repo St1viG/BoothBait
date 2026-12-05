@@ -50,6 +50,7 @@ Why this split:
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 | FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
+| I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 
 ## Points
 
@@ -206,3 +207,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Tests: dropped connection, pause during a fight, email form, profile
 - [ ] CI job, under 5 minutes
 - [ ] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
+
+### I4-FE
+
+- [ ] `bbMock.restart({ cancelFights })` in the mock (`MockControl`, README): connections drop, running and forming rounds are forgotten, players and scores survive
+- [ ] Store and UI recover in both cases: snapshot wins over local state, no stuck battle screen, open question gone, countdowns on the new clock, token stays valid
+- [ ] Tests with fake timers: restart with and without cancelled fights, 5 s offline mid-question, 60 s offline, `visibilitychange` wake, 401 after a wipe
+- [ ] "I4 test plan for real phones" in `docs/FINDINGS.md` or `docs/HANDOFF.md`
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
