@@ -21,3 +21,10 @@
 - Rules for solo and group fights, the 15 second join window, pause and reset are in `docs/features/boss-fight.md` and `docs/features/flags-and-scoring.md`, with reasons in `docs/FINDINGS.md`. The squad questions in the first entry above are settled.
 - Still open: whether players who die in a group fight before the win lose points, what a group fight without a kill gives, what happens to running rounds on pause, and whether boss questions also cover IDE features.
 - Next: answer those, then fill in `ROADMAP.md`.
+
+## 2026-12-05 (rounds without a time limit)
+
+- Rounds no longer last 1 minute: they end when the boss or every player is dead. Wrong and missed answers cost health only; points are lost only when the boss kills the player, in a solo or a group fight, and a score can go below zero. Admin "round length" setting is gone.
+- "Killing the boss is the only way to earn points" now says "in a fight", since held flags also earn passive points.
+- Still open: what happens to running rounds on pause or reset, how "first" is measured, and whether boss questions also cover IDE features. Email registration says "once they have points", which may need rewording now that scores can be negative.
+- Next: answer those, then fill in `ROADMAP.md`.

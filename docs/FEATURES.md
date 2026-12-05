@@ -16,16 +16,15 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 ## Boss fight ([details](features/boss-fight.md))
 
 - [ ] Bosses with their own health
-- [ ] Fight rounds of 1 minute
+- [ ] Rounds with no time limit, lasting until the boss or every player is dead
 - [ ] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins
 - [ ] Stream of timed multiple-choice questions, a few seconds each
 - [ ] Large question pool per boss
 - [ ] Server-side answer checking
 - [ ] Correct answers damage the boss
 - [ ] Answer chains build stacks that cause critical hits
-- [ ] Wrong and missed answers damage the player
-- [ ] Death, which takes the player out of the round
-- [ ] Negative points for losing a solo fight
+- [ ] Wrong and missed answers cost the player health, not points
+- [ ] Death, which takes the player out of the round and costs points (the score can go below zero)
 - [ ] Group fight ends at the first kill; players still alive get 0 points
 - [ ] 15 minute cooldown per POI after a fight, while other POIs stay open
 - [ ] Rounds of up to 5 players, each fighting the boss 1 on 1 and racing to kill it first
@@ -34,7 +33,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 ## Flags and scoring ([details](features/flags-and-scoring.md))
 
 - [ ] The player who kills the boss (first, in a group fight) captures the flag, if also faster than the current holder
-- [ ] No points and no capture if nobody kills the boss
+- [ ] No capture if nobody kills the boss
 - [ ] Capturing a flag awards fixed points
 - [ ] Owned flags earn passive points that decay to a floor
 - [ ] Flag holder cannot fight for their own flag

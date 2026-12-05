@@ -10,7 +10,7 @@
 
 ## Fighting
 
-- A round lasts 1 minute.
+- A round has no time limit. It lasts until the boss is killed or every player in it has died.
 - Each player fights the boss 1 on 1, with their own copy of the boss. In a group fight the round is a race to kill it first.
 - Each boss has a set amount of health.
 - The player gets a rapid stream of questions, each with candidate answers.
@@ -19,23 +19,25 @@
 - The server checks every answer. This is a hard requirement.
 - A correct answer damages the boss.
 - Chained correct answers add stacks, which cause critical hits of set values.
-- A wrong answer damages the player heavily.
-- Not answering also damages the player, but less.
-- A player whose health runs out dies and is out of the round.
+- A wrong answer costs the player health, heavily.
+- Not answering also costs the player health, but less.
+- Losing health never costs points by itself.
+- A player whose health runs out is killed by the boss, is out of the round and loses points. Dying is the only way to lose points.
 
 ## Outcome
 
 ### Solo fight
 
 - Killing the boss wins the fight. Whether the player captures the flag and earns points is described in [flags and scoring](flags-and-scoring.md).
-- A solo player who does not kill the boss loses the fight and gets negative points. That covers both dying and running out of time.
+- If the boss kills the player, the player loses the fight and loses points. The score can go below zero.
 
 ### Group fight
 
 - The first player to kill the boss wins the round. The round ends for everyone at that moment.
+- A player the boss kills before that loses points, as in a solo fight.
 - Every other player who is still alive when the boss falls loses automatically and gets 0 points. They do not lose points.
 - Whether the winner captures the flag and earns points is described in [flags and scoring](flags-and-scoring.md).
-- If nobody kills the boss within the minute, nobody earns points and the flag does not change hands.
+- If the boss kills every player, they all lose points and the flag does not change hands.
 
 ## After a fight
 
@@ -45,10 +47,8 @@
 
 ## Open questions
 
-- In a group fight, does a player who dies before anyone kills the boss lose points, as in a solo fight, or get 0 like the others?
-- In a group fight where nobody kills the boss in time, do the players get 0 points, or negative points as in a solo fight?
 - Do all players in a round get the same questions in the same order? Different questions could make the race unfair.
 - How much health do players have, and what are the damage and crit values?
-- Does a wrong answer or a timeout reset the stacks?
+- Does a wrong answer or an unanswered question reset the stacks?
 - How is "first" measured: server time from round start to the killing answer? What if two kills arrive at the same moment?
 - Can a player be in rounds at two POIs at the same time?
