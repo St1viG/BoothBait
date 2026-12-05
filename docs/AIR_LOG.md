@@ -63,3 +63,8 @@ For each entry, write:
 - **Result:** REST and WebSocket clients, a mock server that plays whole fights, a reducer-based store with React hooks, and 91 tests, in `.claude/worktrees/fe-player` (detached, pushed to `main`).
 - **Review:** not reviewed yet.
 
+### 2026-12-05, Claude (Opus 5.5) in Air, DA1
+
+- **Task:** build the POI tablet page: pairing, rotating QR code, round forming with countdown and player count, fight in progress, paused and closed states.
+- **Result:** `frontend/src/features/tablet/` and the `/tablet` route on branch `feat/da1-tablet`, using FE1's API client and WebSocket transport, with fake data (`?mock=1`) and 26 tests. Adds the `uqr` dependency for drawing QR codes.
+- **Review:** not reviewed by the team yet.
