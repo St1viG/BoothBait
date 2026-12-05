@@ -1,9 +1,10 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { describeError, isApiError } from '../../api/index.ts'
 import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import '../../lib/app-ui.css'
-import { bossName } from '../../lib/bosses.ts'
+import { bossName, playerColor } from '../../lib/bosses.ts'
 import { useGame, useGameActions } from '../../store/index.ts'
+import { warmBattle } from '../battle/preload.ts'
 import { checkUsername, MAX_USERNAME_LENGTH } from './username.ts'
 
 /**
@@ -17,6 +18,12 @@ export function RegisterScreen() {
   const [error, setError] = useState<string | null>(null)
   const [expired, setExpired] = useState(false)
   const [busy, setBusy] = useState(false)
+
+  // Registering leads straight into a fight at this booth, so fetch it while the name is typed.
+  const bossId = boss?.id
+  useEffect(() => {
+    if (bossId) warmBattle(bossId, playerColor(0))
+  }, [bossId])
 
   async function submit(event: FormEvent) {
     event.preventDefault()

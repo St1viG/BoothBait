@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import { REDUCED_MOTION, useMediaQuery } from '../../hooks/useMediaQuery.ts'
-import { frameStyle, loadSheet, type SpriteSheet } from './sprites.ts'
+import { frameStyle, loadSheet, peekSheet } from './sprites.ts'
 
 export interface SpriteProps {
   /** URL of the sheet's `sheet.json`. */
@@ -26,7 +26,9 @@ interface Playback {
 
 /** Plays a sprite sheet. While the sheet loads, or if it cannot, only empty space is drawn: the fight does not depend on it. */
 export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label }: SpriteProps) {
-  const [sheet, setSheet] = useState<SpriteSheet | null>(null)
+  // A sheet that was warmed up in advance is there on the first render: no empty frame, no jump.
+  const sheet = peekSheet(sheetUrl)
+  const [, sheetArrived] = useReducer((count: number) => count + 1, 0)
   const still = useMediaQuery(REDUCED_MOTION)
   const [playback, setPlayback] = useState<Playback>({ animation, playKey, current: animation, frame: 0 })
 
@@ -36,9 +38,10 @@ export function Sprite({ sheetUrl, animation, playKey, size, flip = false, label
   }
 
   useEffect(() => {
+    if (peekSheet(sheetUrl)) return
     let wanted = true
     loadSheet(sheetUrl).then(
-      (loaded) => wanted && setSheet(loaded),
+      () => wanted && sheetArrived(),
       (error: unknown) => console.warn(error),
     )
     return () => {

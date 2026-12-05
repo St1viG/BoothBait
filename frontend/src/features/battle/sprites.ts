@@ -20,6 +20,7 @@ export const bossSheetUrl = (bossId: string) => `/assets/sprites/bosses/${bossId
 export const playerSheetUrl = (color: string) => `/assets/sprites/player/${color}/sheet.json`
 
 const cache = new Map<string, Promise<SpriteSheet>>()
+const loaded = new Map<string, SpriteSheet>()
 
 /** Loads a sheet's frame data once. Rows and frame counts change when real art arrives, so they are read, not hard-coded. */
 export function loadSheet(url: string): Promise<SpriteSheet> {
@@ -27,13 +28,25 @@ export function loadSheet(url: string): Promise<SpriteSheet> {
   if (!sheet) {
     sheet = fetch(url).then(async (response) => {
       if (!response.ok) throw new Error(`${url}: ${response.status}`)
-      return (await response.json()) as SpriteSheet
+      const data = (await response.json()) as SpriteSheet
+      loaded.set(url, data)
+      return data
     })
     // A failed load is tried again the next time.
     sheet.catch(() => cache.delete(url))
     cache.set(url, sheet)
   }
   return sheet
+}
+
+/** A sheet's frame data if it has been loaded already, so a sprite can draw on its first render instead of after one. */
+export function peekSheet(url: string): SpriteSheet | null {
+  return loaded.get(url) ?? null
+}
+
+/** Where a sheet's picture is: next to its `sheet.json`. */
+export function sheetImageUrl(sheet: SpriteSheet, sheetUrl: string): string {
+  return sheetUrl.slice(0, sheetUrl.lastIndexOf('/') + 1) + sheet.image
 }
 
 /** The CSS that shows one frame of an animation, scaled so a frame is `size` pixels wide. */
@@ -48,11 +61,10 @@ export function frameStyle(
   const scale = size / sheet.frameWidth
   const row = clip?.row ?? 0
   const index = Math.min(Math.max(0, frame), Math.max(0, (clip?.frames ?? 1) - 1))
-  const folder = sheetUrl.slice(0, sheetUrl.lastIndexOf('/') + 1)
   return {
     width: size,
     height: sheet.frameHeight * scale,
-    backgroundImage: `url("${folder}${sheet.image}")`,
+    backgroundImage: `url("${sheetImageUrl(sheet, sheetUrl)}")`,
     backgroundSize: `${sheet.columns * sheet.frameWidth * scale}px ${sheet.rows * sheet.frameHeight * scale}px`,
     backgroundPosition: `${-index * sheet.frameWidth * scale}px ${-row * sheet.frameHeight * scale}px`,
     imageRendering: 'pixelated',

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { answerResult, fighter, fightResult, profile, round, scanResult, snapshot } from '../store/fixtures.ts'
 import type { ScanOutcome } from '../types/index.ts'
 import { type GameState, initialState, reduce } from '../store/index.ts'
-import { pickScreen } from './screens.ts'
+import { focusKey, pickScreen } from './screens.ts'
 
 const home = { name: 'home' } as const
 const options = { emailSkipped: false }
@@ -98,5 +98,13 @@ describe('pickScreen', () => {
     expect(name(state)).toBe('result')
     state = reduce(state, { type: 'acknowledge' })
     expect(name(state)).toBe('email')
+  })
+})
+
+describe('focusKey', () => {
+  it('is the screen name, and a different key while the screen downloads, so focus moves again when it arrives', () => {
+    expect(focusKey({ name: 'battle' }, false)).toBe('battle')
+    expect(focusKey({ name: 'battle' }, true)).not.toBe(focusKey({ name: 'battle' }, false))
+    expect(focusKey({ name: 'battle' }, true)).not.toBe(focusKey({ name: 'result' }, true))
   })
 })

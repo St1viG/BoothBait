@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import './pages/app.css'
 import './assets/ui/theme.css'
 import { useScreenFocus } from './hooks/useScreenFocus.ts'
-import { AppScreen, pickScreen, useRoute } from './pages/index.ts'
+import { AppScreen, focusKey, pickScreen, useRoute } from './pages/index.ts'
 import { StatusBanner } from './pages/StatusBanner.tsx'
 import { useGameState } from './store/index.ts'
 
@@ -12,13 +12,15 @@ function App() {
   const route = useRoute()
   const [emailSkipped, setEmailSkipped] = useState(false)
   const screen = pickScreen(state, route, { emailSkipped })
+  // While a screen's code downloads, the placeholder is the screen; focus moves again once the real one is there.
+  const [pending, setPending] = useState(false)
   const root = useRef<HTMLElement>(null)
-  useScreenFocus(root, screen.name, screen.name !== 'battle')
+  useScreenFocus(root, focusKey(screen, pending), screen.name !== 'battle')
 
   return (
     <main className="bb-root app" ref={root}>
       <StatusBanner />
-      <AppScreen screen={screen} onSkipEmail={() => setEmailSkipped(true)} />
+      <AppScreen screen={screen} onSkipEmail={() => setEmailSkipped(true)} onPending={setPending} />
     </main>
   )
 }

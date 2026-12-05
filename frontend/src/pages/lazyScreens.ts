@@ -1,0 +1,8 @@
+import { lazy } from 'react'
+import { loadBattleChunk, loadProfileChunk, loadResultChunk } from '../lib/screenChunks.ts'
+
+// The screens that are not part of the first download; see `lib/screenChunks.ts`.
+export const BattleScreen = lazy(() => loadBattleChunk().then((module) => ({ default: module.BattleScreen })))
+export const ResultScreen = lazy(() => loadResultChunk().then((module) => ({ default: module.ResultScreen })))
+export const EmailScreen = lazy(() => loadProfileChunk().then((module) => ({ default: module.EmailScreen })))
+export const ProfileScreen = lazy(() => loadProfileChunk().then((module) => ({ default: module.ProfileScreen })))
