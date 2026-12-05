@@ -48,6 +48,7 @@ Why this split:
 | DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
+| FE-E2E. Browser end-to-end test of the player app (Playwright) | dejooo23 | in progress | `frontend/e2e/`, `frontend/package.json` with its lockfile, `.github/workflows/ci.yml`, `frontend/vite.config.ts` (only to keep Vitest off `e2e/`), `frontend/src/api/index.ts` (mock switches for tests) |
 | E3. Demo material | dejooo23 | in progress | `docs/DEMO.md`, `docs/AIR_LOG.md` (formatting only, entries kept) |
 
 ## Points
@@ -196,3 +197,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Table of measured facts
 - [ ] Q&A and known gaps
 - [ ] `docs/AIR_LOG.md` formatting tidied
+
+### FE-E2E
+
+- [ ] Playwright (chromium) added to `frontend/`, config with the mock dev server on port 5198, `npm run e2e`, Vitest left off `e2e/`
+- [ ] Mock options for tests: short join window and no bots, from the query string
+- [ ] Tests: go to booth, registration, join countdown, won and captured, lost, leaving, every `x-*` refusal
+- [ ] Tests: dropped connection, pause during a fight, email form, profile
+- [ ] CI job, under 5 minutes
+- [ ] `frontend/e2e/README.md`, session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
