@@ -25,7 +25,7 @@
 - Each owned flag earns its holder passive points.
 - The passive rate falls over time until it reaches a floor.
 - A player the boss kills loses points, in a solo or a group fight.
-- A player who leaves a fight loses the same points as one who dies.
+- A player who leaves a running fight loses the same points as one who dies. Leaving during the join window costs nothing.
 - Dying and leaving are the only ways to lose points; losing health on wrong or missed answers costs no points.
 - A score can go below zero.
 - In a group fight, players who are still in the round when someone else kills their boss get 0 points.

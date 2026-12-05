@@ -128,3 +128,11 @@
 - For the server startup: nothing in `cmd/server` loads questions yet. Use `quiz.LoadPools(os.DirFS(...))` and `quiz.NewLibrary`. For BE11 and BE2: admin changes go through `Library.Put`, and `Library.Pools` is what to save.
 - For dejooo23 (FE1, FE5): the correct answer is now never shown, and `AnswerResult.correctChoice` is always null. The mock in `src/api/mock/server.ts` still sends the index of the right answer and a test there expects it, so the mock needs that change, and no screen may rely on the field.
 - Still open: C0 waits for its review, and there are no question files besides `_sample.json` (DA4).
+
+## 2026-12-05 (BE7, flags and scoring)
+
+- BE7 is done on branch `feat/be7-flags-scoring`, which goes into `main` through a pull request. The code is `game.Ledger` in `backend/internal/game/`, which holds flags, scores and cooldowns. It has no lock and reads no clock.
+- For BE6: ask `Refusal` on a scan (holder and cooldown only), and call `Finish` once for every player the moment they are out, with the settings the round started with and the current scoring settings. Set `BeforeStart` for a leave during the join window. `Settlement.PreviousFlag` gives the holder time and holder for `FightResult`.
+- For BE8: call `PayPassive` regularly while the game runs, and before changing the passive settings. At a pause or the game end, pay up to the instant it began and then stop. On resume only `Clear`; on a flag reset or "reset map" in a running game, `PayPassive` then `Clear`.
+- For BE2: restore with `NewLedger`; save `Flags()`, `Cooldowns(now)` and each player's `Score`. `PayPassive` after a restart pays for the downtime too, which is not decided.
+- For BE3, BE10 and BE12: scores live in the ledger. `PassiveRate` gives `FlagHolder.passivePointsPerMinute`.

@@ -8,6 +8,7 @@
 - A round has at most 5 players. If more than one player is in it, it is a group fight.
 - There is no queue. A player who scans while a round is running, or while a forming round is already full, is told that a round is in progress and must wait for it to end.
 - A player can be in only one fight at a time.
+- A player who leaves during the 15 seconds, before the round starts, loses nothing and starts no cooldown.
 
 ## When a scan is refused
 
@@ -39,7 +40,7 @@
 - Questions never pause. If a player's connection drops, the questions keep coming and every one they miss costs health, so a long drop can kill them.
 - Losing health never costs points by itself.
 - A player whose health runs out is killed by the boss, is out of the round and loses points.
-- A player can leave the fight at any time, but leaving costs the same points as dying. Otherwise a player could leave whenever their health got low and never lose points.
+- A player can leave the fight at any time, but leaving a running round costs the same points as dying. Otherwise a player could leave whenever their health got low and never lose points.
 - Dying and leaving are the only ways to lose points.
 
 ## Outcome
@@ -73,5 +74,4 @@
 
 - The health, damage, crit and escalation defaults in `backend/internal/model/config.go` are placeholders. What are the final values?
 - What if two players kill their boss in the same time?
-- Does leaving during the join window cost points and start a cooldown?
 - What happens to a running fight when the server restarts?

@@ -54,6 +54,7 @@ Why this split:
 | I4-FE. Restart and reconnect, player-app side with the mock | dejooo23 | in progress | `frontend/src/api/mock/` (`server.ts`, `README.md`, new tests), `frontend/src/store/`, `frontend/src/pages/` (only where a recovery fix is needed), `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | FE-PERF. Performance and accessibility audit of the player app on a mid-range phone profile | dejooo23 | in progress | `frontend/src/App.tsx`, `frontend/index.html`, `frontend/src/index.css`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/`, `docs/FINDINGS.md`, `docs/HANDOFF.md`, `docs/AIR_LOG.md` (one entry appended) |
 | BE4. Quiz engine | St1viG | done | `backend/internal/quiz/` |
+| BE7. Flags and scoring | St1viG | done | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 
 ## Points
 
@@ -247,3 +248,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] The same seeded order of questions and choices for everyone in a round, with difficulty rising with the question number
 - [x] Each fighter at their own pace, with a timeout per question
 - [x] Answers checked on the server
+
+### BE7
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [x] Flags: capture only when faster than the holder
+- [x] Passive points with decay and floor
+- [x] Capture points, and the penalty for dying or leaving
+- [x] Holder block and per-POI cooldown

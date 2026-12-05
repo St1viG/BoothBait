@@ -174,3 +174,11 @@ These replace the 1 minute round above.
 - **A running round keeps the questions and settings it started with**, even if an admin replaces the pool.
 - **An answer that arrives at or after the deadline is refused and the question counts as missed.** The contract gives no allowance for network delay. If real phones lose answers sent in the last moment (I1), an allowance has to be decided.
 - **The quiz engine keeps no timers.** The caller passes in the time, so tests need no waiting and the round logic (BE6) decides when to look.
+
+## Decisions (2026-12-05, BE7, flags and scoring)
+
+- **Leaving during the join window costs nothing and starts no cooldown.** No fight has started yet.
+- **A time equal to the holder's does not take the flag.** The winner has to be faster.
+- **A flag's passive rate is counted from its capture, so a new holder starts at the full rate again.**
+- **Passive points are the difference between two totals since the capture.** Fractions are carried over, so how often the server pays them makes no difference to what a flag earns.
+- **A fight's capture points, penalty and cooldown come from the settings its round started with; a previous holder's unpaid passive points are paid at the current ones.** Running rounds keep their settings, but a held flag is not part of a round.
