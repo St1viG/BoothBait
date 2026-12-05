@@ -1,0 +1,56 @@
+// Which sprites exist, their frame sizes and their animations. Change fps or
+// loop here, then run `npm run build`.
+
+/** Longest animation. At the largest frame size this keeps a sheet 4096 px wide, which phones can load. */
+export const MAX_FRAMES = 16
+
+// The order of the animations is the order of the rows in a sheet.
+export const KINDS = {
+  boss: {
+    frameSize: 256,
+    animations: {
+      idle: { fps: 6, loop: true },
+      attack: { fps: 10, loop: false },
+      hurt: { fps: 10, loop: false },
+      death: { fps: 8, loop: false },
+    },
+  },
+  player: {
+    frameSize: 192,
+    animations: {
+      idle: { fps: 6, loop: true },
+      attack: { fps: 10, loop: false },
+      hurt: { fps: 10, loop: false },
+      death: { fps: 8, loop: false },
+      victory: { fps: 8, loop: true },
+    },
+  },
+  flag: {
+    frameSize: 128,
+    animations: {
+      neutral: { fps: 6, loop: true },
+      capture: { fps: 8, loop: false },
+      held: { fps: 6, loop: true },
+      own: { fps: 6, loop: true },
+    },
+  },
+}
+
+// `name` is the folder under `frames/`, `output` the folder under
+// `frontend/public/assets/sprites/`. `color`, `label` and `feature` are only
+// used to draw placeholders.
+export const SPRITES = [
+  { name: 'clion', kind: 'boss', output: 'bosses/clion', color: '#12b5a6', label: 'CL', feature: 'mane' },
+  { name: 'rustrover', kind: 'boss', output: 'bosses/rustrover', color: '#f26522', label: 'RR', feature: 'claws' },
+  { name: 'pycharm', kind: 'boss', output: 'bosses/pycharm', color: '#2fbf62', label: 'PC', feature: 'tail' },
+  { name: 'intellij', kind: 'boss', output: 'bosses/intellij', color: '#fe2857', label: 'IJ', feature: 'bulb' },
+  { name: 'webstorm', kind: 'boss', output: 'bosses/webstorm', color: '#087cfa', label: 'WS', feature: 'cloud' },
+  { name: 'red', kind: 'player', output: 'player/red', color: '#e5484d' },
+  { name: 'blue', kind: 'player', output: 'player/blue', color: '#3e63dd' },
+  { name: 'green', kind: 'player', output: 'player/green', color: '#30a46c' },
+  { name: 'yellow', kind: 'player', output: 'player/yellow', color: '#f5c518' },
+  { name: 'purple', kind: 'player', output: 'player/purple', color: '#8e4ec6' },
+  { name: 'flags', kind: 'flag', output: 'flags' },
+]
+
+export default { maxFrames: MAX_FRAMES, kinds: KINDS, sprites: SPRITES }

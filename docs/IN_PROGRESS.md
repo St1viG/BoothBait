@@ -56,7 +56,7 @@ Why this split:
 
 ### DA5
 
-- [ ] Frame data format and a packer for single frame PNGs
+- [x] Frame data format and a packer for single frame PNGs
 - [ ] Placeholder boss, player and flag sheets with frame data
 - [ ] Workflow that runs the sprite tests
 - [ ] Real boss art packed
