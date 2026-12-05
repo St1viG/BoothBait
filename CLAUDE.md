@@ -1,0 +1,23 @@
+# BoothBait
+
+2D capture-the-flag booth game for a JetBrains hackathon. Players go to flags and fight JetBrains product bosses (CLion, RustRover, PyCharm, ...). Each boss fight is an interactive quiz.
+
+## Rules
+
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, for example `feat(frontend): add boss health bar`.
+- Never add `Co-Authored-By: Claude`, "Generated with Claude Code", or any other AI attribution to commits or pull requests.
+
+## Layout
+
+- `backend/`: Go server. Entry point is `backend/cmd/server`, packages live in `backend/internal`.
+- `frontend/`: React + TypeScript app built with Vite.
+- `frontend/public/assets/`: assets the game loads by path (sprites, tilesets, maps, particles, audio, fonts). Keep each sprite sheet next to its frame data.
+- `frontend/src/assets/`: assets imported by React components.
+- `art/`: source art files, not shipped.
+- `docs/`: documentation.
+
+## Commands
+
+- Backend: `cd backend && go run ./cmd/server`
+- Frontend: `cd frontend && npm install && npm run dev`
+- Frontend checks: `cd frontend && npm run build && npm run lint`

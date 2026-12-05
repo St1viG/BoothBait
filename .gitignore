@@ -1,0 +1,11 @@
+.DS_Store
+
+# Go build output
+/backend/bin/
+/backend/server
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
