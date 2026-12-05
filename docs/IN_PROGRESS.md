@@ -34,7 +34,7 @@ Why this split:
 | C0. API contract and shared types | St1viG | in progress | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`, `backend/data/questions/README.md` and the sample question file |
 | C1. Dev setup | St1viG | in progress | `backend/cmd/server/`, `frontend/vite.config.ts` |
 | DA5. Sprites | St1viG | in progress | `art/`, `frontend/public/assets/sprites/` |
-| DA6. Particles, UI, fonts, sound | St1viG | in progress | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/` |
+| DA6. Particles, UI, fonts, sound | St1viG | in progress | `frontend/public/assets/` except `sprites/`, `frontend/src/assets/`, `frontend/src/components/ui/`, `frontend/src/components/particles/`, `frontend/src/components/preview/`, `frontend/kit.html`, `frontend/tests/`, `frontend/tsconfig.json`, `frontend/tsconfig.app.json`, `frontend/tsconfig.test.json`, and `frontend/package.json` with its lockfile (copied unchanged from C1's pull request) |
 
 ## Points
 
@@ -62,7 +62,9 @@ Why this split:
 
 ### DA6
 
-- [ ] Particles
-- [ ] UI elements
-- [ ] Fonts
-- [ ] Sound (optional)
+- [ ] Particles: effect definitions, textures and a canvas player
+- [ ] UI elements: theme, icons, button, panel and health bar
+- [ ] Fonts: Pixelify Sans and JetBrains Mono
+- [ ] Preview page for the kit
+
+Sound is optional and was skipped; see `docs/FINDINGS.md`.
