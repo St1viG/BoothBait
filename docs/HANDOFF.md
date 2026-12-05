@@ -114,3 +114,12 @@
 - Still open: restoring a fight after a reload can only be tried against the real backend (the mock keeps rounds in memory); `env(safe-area-inset-*)` only works if `frontend/index.html` has `viewport-fit=cover` (add it with the art style work, it is not an FE file); the fourth answer needs a scroll on a 320x568 phone; nothing has been tried on a real phone (I1).
 - Next for dejooo23: I1 and I4 once St1viG's BE1 to BE6 land: switch off the mock (it is on only with `?mock=1` or `VITE_MOCK=1`), play real rounds on phones, then restart the server and drop a phone mid-fight.
 
+## 2026-12-05 (BE1, router and WebSocket hub)
+
+- BE1 is done on branch `feat/be1-api`, which goes into `main` through a pull request.
+- For BE3, BE6 and BE9: implement the interfaces in `backend/internal/api/services.go` and add them to `api.Deps` in `backend/cmd/server/main.go`. Until then their endpoints answer `internal`, "this is not available yet". Return `model.APIError` values for expected failures, and `unauthorized` only for a token that is not valid.
+- No roadmap task owns building the snapshots (`PlayerViews`, `TabletViews`). BE6, which holds the game state, is the natural place.
+- Publishing: call the hub after applying a change, in the order of the changes. `ToPlayer`, `ToTablet`, `ToDisplays` and `ToAll` send messages; `Reset` after flags or cooldowns are cleared; `RefreshTablet` when a POI's QR code or round changes; `RevokeTablet` when a POI is unpaired or deleted; `RevokePlayers` after a wipe. Game code can declare its own interface for the methods it needs.
+- For BE11 and BE12: edit only `admin*.go` and `display*.go`. Dependencies go in `AdminDeps` and `DisplayDeps`. `withToken`, `readJSON` (give pool uploads a larger limit), `respond` and `newRateLimiter` (for the login) are there to use. The admin password is `server.config.AdminPassword`; without one the admin API answers `admin_disabled`.
+- On the player app's questions above: the hub keeps each client's messages in publish order, so (1) is up to BE6. For (2), `Envelope.at` is the server's wall clock (`time.Now`), and services should use it for `serverTime`; nothing stops it going back if the machine's clock is set back. For (3), `RevokePlayers` closes with 4401; whoever builds the wipe must call it. (4) is still open.
+

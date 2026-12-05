@@ -49,7 +49,7 @@ Tasks in one track can run at the same time unless "needs" says otherwise. A tas
 
 | ID | Task | Needs | Touches |
 |---|---|---|---|
-| BE1 | HTTP router, WebSocket hub, player token middleware, config loading (in progress, St1viG) | C0, C1 | `internal/api/` |
+| BE1 | HTTP router, WebSocket hub, player token middleware, config loading (done) | C0, C1 | `internal/api/` |
 | BE2 | Persistence: save and load all game state, survive a restart | C0 | `internal/store/` |
 | BE3 | Players: register with a username at the booth, email with consent, lookup by token | C0 | `internal/player/` |
 | BE4 | Quiz engine: load pools, same seeded question order for everyone in a round, each player at their own pace, difficulty rising with question number, per-question timeout, server-side answer check | C0 | `internal/quiz/` |

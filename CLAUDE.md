@@ -33,5 +33,5 @@ Read these before starting work, and update them when you learn something a late
 
 - Backend: `cd backend && go run ./cmd/server`
 - Frontend: `cd frontend && npm install && npm run dev`
-- Backend checks: `cd backend && gofmt -l . && go vet ./... && go test ./...`
+- Backend checks: `cd backend && gofmt -l . && go vet ./... && go test -count=1 ./...`
 - Frontend checks: `cd frontend && npm run build && npm run lint && npm test`

@@ -69,3 +69,9 @@ For each entry, write:
 - **Result:** FE2 to FE7 on `main`, with 268 tests; the agents' commits follow on `main`.
 - **Review:** not reviewed yet; the agents' reports are summarized in `docs/HANDOFF.md` when they finish.
 
+### 2026-12-05, Claude (Sonnet 5.5) in Air, with one planning sub-agent
+
+- **Task:** implement BE1 (HTTP router, WebSocket hub, token middleware and config) in a new git worktree, asking the questions needed, with tests, and open a pull request.
+- **Result:** `backend/internal/api/` and the new server entry point, with tests, on branch `feat/be1-api` in worktree `.claude/worktrees/be1-api`.
+- **Review:** the team chose handlers on service interfaces, the WebSocket library and configuration from environment variables, and approved the plan after a planning agent had reviewed the design. The pull request is not reviewed yet.
+
