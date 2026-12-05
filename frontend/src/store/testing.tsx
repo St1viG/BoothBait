@@ -26,6 +26,8 @@ const noActions: GameActions = {
   refresh: () => Promise.resolve(),
   skipEmail: () => {},
   wake: () => {},
+  networkLost: () => {},
+  networkBack: () => {},
   signOut: () => {},
 }
 

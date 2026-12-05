@@ -26,6 +26,13 @@ export interface GameActions {
   refresh(): Promise<void>
   /** Call when the page becomes visible or the network returns: checks the connection. */
   wake(): void
+  /**
+   * The browser says the network is gone. The connection shows as lost at once, without
+   * waiting for the socket to notice by itself, which can take half a minute.
+   */
+  networkLost(): void
+  /** The browser says the network is back: connects again and asks the server where things stand. */
+  networkBack(): void
   signOut(): void
 }
 
@@ -115,6 +122,8 @@ export function createGameStore(options: GameStoreOptions): GameStore {
         onMessage(message) {
           const fresh = freshConnection && message.type === 'player.snapshot'
           if (fresh) freshConnection = false
+          // A message proves the socket is open, whatever a browser's `offline` event said.
+          if (state.connection === 'reconnecting') dispatch({ type: 'connection', connection: 'open' })
           dispatch({ type: 'message', message, receivedAt: now(), fresh })
           // A fight that ends also moves the score, rank and cooldowns; the server's word on them is better than ours.
           if (message.type === 'fight.result' || message.type === 'game.reset') void refresh()
@@ -234,6 +243,18 @@ export function createGameStore(options: GameStoreOptions): GameStore {
       wake() {
         connection?.wake()
         if (state.token && state.connection !== 'open') void refresh()
+      },
+      networkLost() {
+        if (halted || !state.token) return
+        if (state.connection === 'open' || state.connection === 'connecting') {
+          dispatch({ type: 'connection', connection: 'reconnecting' })
+        }
+      },
+      networkBack() {
+        if (halted || !state.token) return
+        // The old socket may be dead without knowing it: a new one costs a snapshot at most.
+        connect()
+        void refresh()
       },
       signOut,
     },

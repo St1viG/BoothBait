@@ -390,7 +390,7 @@ describe('the phone wakes up', () => {
     const { store } = { store: open(createMemoryStorage(), createMemoryStorage()) }
     const { doc, win, count } = page()
     const stop = watchWake(store, doc, win)
-    expect(count()).toBe(2)
+    expect(count()).toBe(3)
     stop()
     expect(count()).toBe(0)
   })
