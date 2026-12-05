@@ -61,6 +61,7 @@ Why this split:
 | BE6. Round lifecycle | St1viG | done | `backend/internal/game/round*.go` |
 | BE3. Players | St1viG | done | `backend/internal/player/` |
 | BE9. QR codes and tablet pairing | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
+| BE10. Leaderboard and prizes | dejooo23 | in progress | `backend/internal/game/leaderboard*.go` |
 
 ## Points
 
@@ -327,3 +328,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Tablet pairing and tablet tokens
 - [x] What a tablet shows, sent again each time the codes change
 - [x] `QR_SECRET` in the server config and the deployment
+
+### BE10
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [ ] Ranking from the ledger, with shared ranks, as `LeaderboardEntry`s
+- [ ] Time held at each place, only while the game runs, saved and restored
+- [ ] Prize standings and winners, with ties and double winners decided
+- [ ] Stats from fight history and flags
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`)
