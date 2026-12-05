@@ -61,6 +61,10 @@ describe('fonts', () => {
     }
   })
 
+  it('keeps ligatures off, on buttons too', () => {
+    expect(readText(join(uiDir, 'theme.css'))).toMatch(/:root,\s*\.bb-button\s*{\s*font-variant-ligatures: none;/)
+  })
+
   it.each(['pixelify-sans', 'jetbrains-mono'])('ships the licence next to %s', (folder) => {
     expect(readText(join(fontsDir, folder, 'OFL.txt'))).toContain('SIL OPEN FONT LICENSE Version 1.1')
   })

@@ -29,6 +29,16 @@
   --bb-border: 2px solid var(--bb-color-border);
 }
 
+/*
+ * No ligatures: Pixelify Sans draws "fi" and "fl" as unreadable shapes, and quiz
+ * code must show characters such as "!=" as typed. Buttons reset the inherited
+ * value, so they need it again.
+ */
+:root,
+.bb-button {
+  font-variant-ligatures: none;
+}
+
 /* Put this on a game screen to get its background, text colour and font. */
 .bb-root {
   background: var(--bb-color-bg);
