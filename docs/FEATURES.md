@@ -57,14 +57,14 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 - [ ] Leaderboard, map, live stats and event messages on JetBrains screens (in progress): page at `/display`, built against a simulation, waiting for the backend
 - [ ] Live view of an active fight (in progress): on the same page
-- [ ] DungeonMaster admin panel that configures the whole game
-- [ ] One-click start, pause and reset
-- [ ] Admin panel protected by a shared password
-- [ ] Two resets: reset map (keeps points) and wipe game
+- [ ] DungeonMaster admin panel that configures the whole game (in progress): page at `/admin`, built against a mock, waiting for the backend
+- [ ] One-click start, pause and reset (in progress): buttons in the admin panel
+- [ ] Admin panel protected by a shared password (in progress): login form, session kept per browser tab
+- [ ] Two resets: reset map (keeps points) and wipe game (in progress): wipe needs the word WIPE typed
 - [ ] No fights and no passive points during a pause
 - [ ] Resuming after a pause removes all flags and clears cooldowns, keeping points
 - [ ] Time of peace, scheduled in advance, which works the same as a pause
-- [ ] Live stats in the admin panel: players, fights and captures per POI
+- [ ] Live stats in the admin panel: players, fights and captures per POI (in progress): refreshed every 5 s
 - [ ] Prizes for the players who held each leaderboard place the longest
 
 ## Bosses

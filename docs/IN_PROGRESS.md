@@ -45,7 +45,7 @@ Why this split:
 | DA1. POI tablet page | Mihailo Mitrovic | done | `frontend/src/features/tablet/`, `frontend/src/main.tsx` (FE2 is done) for the `/tablet` route, and `frontend/package.json` with its lockfile for the `uqr` dependency |
 | DA4. Question pools | Mihailo Mitrovic | done | `backend/data/questions/clion.json`, `rustrover.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` |
 | DA2. Venue display | Mihailo Mitrovic | done | `frontend/src/features/display/`, `frontend/src/features/leaderboard/`, `frontend/src/features/map/`, and `frontend/src/main.tsx` (held by DA1) for the `/display` route |
-| DA3. Admin panel | Mihailo Mitrovic | in progress | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
+| DA3. Admin panel | Mihailo Mitrovic | done | `frontend/src/features/admin/`, and `frontend/src/main.tsx` (held by DA1 and DA2) for the `/admin` route |
 | FE-QA. Checks of the player app: browser smoke test and mobile polish, logic review, contract conformance (three agents) | dejooo23 | done | `frontend/src/api/`, `frontend/src/store/`, `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/features/{register,scan,battle,result,profile}/` (the FE1 to FE7 folders, taken back while the agents work) |
 | BE5. Combat math | St1viG | done | `backend/internal/boss/` |
 | E1. Hosting and backups (files only, no backend code) | dejooo23 | done | `deploy/`, `docs/DEPLOY.md` |
@@ -174,7 +174,7 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
 - [ ] Game status: paused, time of peace, next flag reset, live stats
 - [ ] Route `/display`
-- [ ] Tests
+- [x] Tests
 
 ### FE-QA
 
@@ -184,16 +184,16 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 
 ### DA3
 
-- [ ] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
-- [ ] Game controls: start, pause, resume, reset map, wipe with confirmation
-- [ ] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
-- [ ] Settings: every value of `Config`
-- [ ] Schedule: times of peace and the game end
-- [ ] Prizes: configure places, show winners
-- [ ] Live stats per POI
-- [ ] Question pools: list, view and replace a pool
-- [ ] Route `/admin`
-- [ ] Tests
+- [x] Admin data: login, admin token, a client for every admin endpoint, with fake data for working without the backend
+- [x] Game controls: start, pause, resume, reset map, wipe with confirmation
+- [x] POIs: create, edit, delete, boss per POI, map position, tablet pairing codes
+- [x] Settings: every value of `Config`
+- [x] Schedule: times of peace and the game end
+- [x] Prizes: configure places, show winners
+- [x] Live stats per POI
+- [x] Question pools: list, view and replace a pool
+- [x] Route `/admin`
+- [x] Tests
 
 ### E1
 

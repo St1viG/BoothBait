@@ -187,6 +187,19 @@ These replace the 1 minute round above.
 - **The damage reported for a question is the health actually taken.** A 20 damage blow on 5 remaining health reports 5, so damage numbers always match the health bars.
 - **A question resolved after a fighter or their boss is out of health is refused (`boss.ErrOver`).** A deadline that passes just after the killing answer then changes nothing.
 
+## Decisions (2026-12-05, admin panel)
+
+- **The admin session is kept in `sessionStorage`, not `localStorage`.** The panel runs on a shared booth laptop; closing the tab should log out, and the token expires anyway.
+- **Every settings tab loads the whole `Config` fresh and saves all of it.** `PUT /api/admin/config` replaces every setting, so a tab that kept an old copy would undo another tab's changes.
+- **Settings are shown in seconds, minutes and hours, and stored in milliseconds.** `configFields.ts` lists every number setting with its unit and minimum, and a test fails if the contract gains a setting the form does not show.
+- **The panel checks a question pool file before uploading it, with the rules of the Go model.** Staff see every broken rule at once, before a round trip; the server still checks.
+- **The game state comes from `GET /api/display`.** The admin API has no endpoint for it, and the display snapshot already carries `game`.
+
+## Gotchas (2026-12-05, admin panel)
+
+- **FE1's mock does not serve admin endpoints, so the panel has its own.** Open `/admin?mock=1` and log in with `admin`; see `mockAdmin.ts`.
+- **A new contract setting needs a line in `CONFIG_FIELDS`.** The test in `configFields.test.ts` lists what is missing.
+
 ## Decisions (2026-12-05, quiz engine)
 
 - **The server never says which choice was right; `AnswerResult.correctChoice` is always null.** In a group fight everyone gets the same questions at their own pace, so a faster player could pass answers to a slower one standing next to them.
