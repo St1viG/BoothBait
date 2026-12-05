@@ -42,6 +42,7 @@ Why this split:
 | FE5. Battle screen | dejooo23 | in progress | `frontend/src/features/battle/` |
 | FE6. Round result | dejooo23 | in progress | `frontend/src/features/result/` |
 | FE7. Email, consent and profile | dejooo23 | in progress | `frontend/src/features/profile/` |
+| BE7. Flags and scoring | St1viG | in progress | `backend/internal/game/flags*.go`, `backend/internal/game/scoring*.go` |
 
 ## Points
 
@@ -122,3 +123,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Email and consent form after the first fight
 - [ ] Profile with score, rank, held flags and cooldowns
 
+### BE7
+
+Started while C0 waits for its review: every C0 point is done, so the contract is used as written.
+
+- [ ] Flags: capture only when faster than the holder
+- [ ] Passive points with decay and floor
+- [ ] Capture points, and the penalty for dying or leaving
+- [ ] Holder block and per-POI cooldown
