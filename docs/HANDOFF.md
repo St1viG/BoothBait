@@ -69,7 +69,7 @@
 
 - Branch `feat/da5-sprites` adds a sprite packer in `art/`, placeholder sheets for five bosses, five player colors and the flag, tests and a `Sprites` workflow. `art/README.md` explains how to add art and how to read `sheet.json`.
 - Next for DA5: St1viG puts the generated frames in `art/frames/<name>/`, runs `npm run build` and `npm test` in `art/`, and checks off the real art points in `docs/IN_PROGRESS.md`. DA5 stays unchecked in `ROADMAP.md` until then.
-- For C0: sprite paths use the boss ids `clion`, `rustrover`, `pycharm`, `intellij` and `webstorm`, and the player colors `red`, `blue`, `green`, `yellow` and `purple`.
+- Boss sprites are at `bosses/<bossId>/`, with the contract's boss ids (IntelliJ IDEA is `intellij-idea`; it was first shipped as `intellij`, so frames saved in `art/frames/intellij/` move to `art/frames/intellij-idea/`). Player colors are `red`, `blue`, `green`, `yellow` and `purple`.
 - For FE5, DA1 and DA2: load `/assets/sprites/<sprite>/sheet.json` and read rows and frame counts from it, because they change when real art arrives.
 
 ## 2026-12-05 (C0, API contract)
