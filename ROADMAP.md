@@ -87,9 +87,11 @@ FE3 to FE7 only need FE1's mock, so they run at the same time.
 | DA3 | Admin panel: start, pause, reset, bosses per POI, all settings, time of peace schedule, prizes, live stats, question pools | C0 | `src/features/admin/` |
 | DA4 | Question pools, one agent per boss (CLion, RustRover, PyCharm, IntelliJ IDEA, WebStorm), each with easy to hard questions | C0 question format | `backend/data/questions/<boss>.json` |
 | DA5 | Boss, player and flag sprites with frame data (in progress, St1viG) | none | `art/`, `public/assets/sprites/` |
-| DA6 | Particles, UI elements, fonts, optional sound (in progress, St1viG) | none | `public/assets/`, `src/assets/` |
+| DA6 | Particles, UI elements, fonts, optional sound (done) | none | `public/assets/`, `src/assets/`, `src/components/ui/`, `src/components/particles/` |
 
 DA4 splits into one agent per boss, so five question pools can be written at once. DA5 and DA6 need nothing and can start before C0 is done.
+
+The art style is not made yet; St1viG makes it later. DA6 shipped placeholders that can be restyled without code changes (see `frontend/src/assets/ui/README.md`), and skipped sound.
 
 ## Phase 2: integrate
 
