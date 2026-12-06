@@ -3,7 +3,21 @@ import { pickIndex } from './bosses.ts'
 /** The moments a boss speaks at. */
 export type TauntKind = 'start' | 'miss' | 'playerLow' | 'bossLow'
 
-type Pool = Record<TauntKind, string[]>
+/** A boss with two heads has them speak in turn: which side of the boss area the bubble stands on. */
+export type Side = 'left' | 'right'
+
+/** What a boss says, and for the twin dragons also which of them says it. */
+export interface Line {
+  text: string
+  side?: Side
+}
+
+type Pool = Record<TauntKind, (string | Line)[]>
+
+/** The left dragon of the twins, the orange one that breathes fire. */
+const fire = (text: string): Line => ({ text, side: 'left' })
+/** The right dragon of the twins, the purple one that throws lightning. */
+const storm = (text: string): Line => ({ text, side: 'right' })
 
 /**
  * What each boss says, in its own voice and its own language. A line has to fit the medium
@@ -103,35 +117,36 @@ const POOLS: Record<string, Pool> = {
       'You shall not pass a code review so easily!',
     ],
   },
-  // The twin dragons: Java, verbosity, refactoring, the IDE itself. They say "we".
+  // The twin dragons: Java, verbosity, refactoring, the IDE itself. They say "we", and each speaks
+  // from its own side: the fire dragon on the left, the storm dragon on the right.
   'intellij-idea': {
     start: [
-      'We are two dragons, one IDE. We refactor mortals!',
-      'Fire from me, lightning from my twin!',
-      'Prepare to be indexed. It will take a while.',
-      'We never throw errors. We only catch you.',
+      fire('We are two dragons, one IDE. We refactor mortals!'),
+      storm('Prepare to be indexed. It will take a while.'),
+      fire('Fire from me, lightning from my twin!'),
+      storm('We never throw errors. We only catch you.'),
     ],
     miss: [
-      'NullPointerException! Your answer was null.',
-      'Wrong! Our AbstractSingletonProxyFactoryBean disapproves.',
-      'Not compiled. Not even close. Roar!',
-      'ClassCastException: you cast a wrong answer.',
-      'Two dragons, zero mercy, one missed answer.',
-      'Missed! Do you need a quick fix? Alt+Enter!',
-      'Unreachable code: your brain after that answer.',
-      'That answer needs a refactor.',
+      fire('NullPointerException! Your answer was null.'),
+      storm('Wrong! Our AbstractSingletonProxyFactoryBean disapproves.'),
+      fire('Not compiled. Not even close. Roar!'),
+      storm('ClassCastException: you cast a wrong answer.'),
+      fire('Two dragons, zero mercy, one missed answer.'),
+      storm('Missed! Do you need a quick fix? Alt+Enter!'),
+      fire('Unreachable code: your brain after that answer.'),
+      storm('That answer needs a refactor.'),
     ],
     playerLow: [
-      'One more hit and your build FAILS.',
-      'Your hearts are almost out of heap space.',
-      'We smell a finally block. Your last.',
-      'Soon, only a stack trace will remain of you.',
+      fire('One more hit and your build FAILS.'),
+      storm('Your hearts are almost out of heap space.'),
+      fire('We smell a finally block. Your last.'),
+      storm('Soon, only a stack trace will remain of you.'),
     ],
     bossLow: [
-      'Our indexes... they are being invalidated!',
-      'Together we fall? No! Invalidate caches and restart!',
-      'You dare cast us out of scope?!',
-      'Fire fades. Lightning flickers. We shall return!',
+      fire('Our indexes... they are being invalidated!'),
+      storm('Together we fall? No! Invalidate caches and restart!'),
+      fire('You dare cast us out of scope?!'),
+      storm('Fire fades. Lightning flickers. We shall return!'),
     ],
   },
 }
@@ -144,15 +159,31 @@ const GENERIC: Pool = {
   bossLow: ['I am weakening... but I am not beaten yet!', 'Impressive. But I am still standing!'],
 }
 
+const asLine = (line: string | Line): Line => (typeof line === 'string' ? { text: line } : line)
+
 /** The lines a boss has for one moment. */
 export function taunts(bossId: string, kind: TauntKind): readonly string[] {
-  return (POOLS[bossId] ?? GENERIC)[kind]
+  return (POOLS[bossId] ?? GENERIC)[kind].map((line) => asLine(line).text)
 }
 
-/** One of them, picked by `key` so that it stays the same however often the screen redraws. */
-export function tauntFor(bossId: string, kind: TauntKind, key: string): string {
-  const lines = taunts(bossId, kind)
+/**
+ * One of them, picked by `key` so that it stays the same however often the screen redraws. With a
+ * `speaker`, only the lines said from that side are kept, if the boss has any.
+ */
+export function lineFor(bossId: string, kind: TauntKind, key: string, speaker?: Side): Line {
+  const all = (POOLS[bossId] ?? GENERIC)[kind].map(asLine)
+  const own = speaker ? all.filter((line) => line.side === speaker) : []
+  const lines = own.length > 0 ? own : all
   return lines[pickIndex(`${key}:${kind}`, lines.length)]!
+}
+
+export function tauntFor(bossId: string, kind: TauntKind, key: string): string {
+  return lineFor(bossId, kind, key).text
+}
+
+/** Which side each line of a boss is said from, `null` for a boss that speaks from either. */
+export function speakers(bossId: string, kind: TauntKind): readonly (Side | null)[] {
+  return (POOLS[bossId] ?? GENERIC)[kind].map((line) => asLine(line).side ?? null)
 }
 
 /** The bosses with a voice of their own. */

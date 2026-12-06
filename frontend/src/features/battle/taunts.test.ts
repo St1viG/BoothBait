@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { AnswerResult } from '../../types/index.ts'
 import { bubbleFor } from './bubble.ts'
+import { attackSide } from './sprites.ts'
 import { tauntCue } from './taunts.ts'
 
 function answer(over: Partial<AnswerResult> & { health?: number; bossHealth?: number } = {}): AnswerResult {
@@ -52,6 +53,12 @@ describe('tauntCue', () => {
 })
 
 describe('bubbleFor', () => {
+  it('stands on the speakers side, its tail pointing in at the boss', () => {
+    expect(bubbleFor('miss', 'Missed it!', 'k', 'left').src).toContain('bottom-right')
+    expect(bubbleFor('miss', 'Missed it!', 'k', 'right').src).toContain('bottom-left')
+    expect(bubbleFor('miss', 'Missed it!', 'k', 'right').side).toBe('right')
+  })
+
   it('takes the smallest bubble that holds the words, tail towards the boss', () => {
     const short = bubbleFor('miss', 'Missed it!', 'r1:2')
     const long = bubbleFor('miss', 'Wrong! Our AbstractSingletonProxyFactoryBean disapproves.', 'r1:2')
@@ -64,5 +71,12 @@ describe('bubbleFor', () => {
     expect(bubbleFor('bossLow', 'Impossible!', 'k').src).toContain('bubble-shout-')
     expect(bubbleFor('playerLow', 'Careful now!', 'k').src).toContain('bubble-cloud-')
     expect(bubbleFor('start', 'Hi', 'k').ms).toBeLessThan(bubbleFor('start', 'Hi, a much longer line of words', 'k').ms)
+  })
+})
+
+describe('attackSide', () => {
+  it('is the fire dragon on the left and the special attack on the right', () => {
+    expect(attackSide('attack')).toBe('left')
+    expect(attackSide('special')).toBe('right')
   })
 })
