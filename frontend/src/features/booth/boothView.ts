@@ -1,5 +1,5 @@
 /** What the booth's screen shows, worked out from the venue's snapshot. */
-import type { POI, POIRoundStatus, Round } from '../../types/index.ts'
+import type { POI, POIRoundStatus, Round, ServerMessage } from '../../types/index.ts'
 
 /**
  * Whether a fight is on at the spot, read from the snapshot's rounds: they follow every live
@@ -63,3 +63,12 @@ export const EMBERS = [
   { x: 86, time: 9, delay: -10 },
   { x: 94, time: 12, delay: -4 },
 ]
+
+/**
+ * Whether a live message changes the leaderboard without the server sending a new snapshot. The
+ * server refreshes the screens when a fight ends, not when someone registers, so a newcomer would
+ * wait for the next fight to show on the board; the screen fetches the snapshot itself instead.
+ */
+export function needsFreshBoard(message: ServerMessage): boolean {
+  return message.type === 'feed.event' && message.data.kind === 'player_registered'
+}

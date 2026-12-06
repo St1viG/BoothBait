@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { createLiveTransport, type LiveStatus } from '../../api/index.ts'
+import { createApiClient, createLiveTransport, type LiveStatus } from '../../api/index.ts'
+import type { ServerMessage } from '../../types/index.ts'
 import { applyDisplayMessage, type DisplayState } from '../display/displayState.ts'
 import { browserKioskHost, startKiosk } from '../display/kiosk.ts'
 import { mockDisplayTransport, wantsMock } from '../display/mockDisplay.ts'
 import { joinUrl } from './boothLink.ts'
 import { applyLogMessage, logFromSnapshot, type LogLine } from './boothLog.ts'
 import { BoothView } from './BoothView.tsx'
+import { needsFreshBoard } from './boothView.ts'
 import './booth.css'
 
 /** The time on the server, ticking four times a second. The same as the display's. */
@@ -35,16 +37,48 @@ export function BoothPage() {
   useEffect(() => startKiosk(browserKioskHost(), setIdle), [])
 
   useEffect(() => {
+    const mock = wantsMock(location.search)
+    const api = createApiClient()
+    let fetching = false
+    let again = false
+    let closed = false
+
+    const apply = (message: ServerMessage) =>
+      setScreen((current) => {
+        const next = applyDisplayMessage(current.state, message, Date.now())
+        // The first snapshot fills the log with the feed it carries; later lines come one message at a time.
+        const log = current.state === null && next !== null ? logFromSnapshot(next.snapshot) : applyLogMessage(current.log, message, current.state?.snapshot ?? null)
+        return { state: next, log }
+      })
+
+    // Fetches the snapshot for a change the server does not push one for, one request at a time.
+    const refetch = async () => {
+      if (fetching) {
+        again = true
+        return
+      }
+      fetching = true
+      try {
+        const data = await api.display()
+        if (!closed) apply({ type: 'display.snapshot', at: data.serverTime, data })
+      } catch {
+        // The next snapshot the server pushes brings the board up to date anyway.
+      } finally {
+        fetching = false
+        if (again && !closed) {
+          again = false
+          void refetch()
+        }
+      }
+    }
+
     const connection = live.connect(
       { type: 'hello', role: 'display', token: null },
       {
-        onMessage: (message) =>
-          setScreen((current) => {
-            const next = applyDisplayMessage(current.state, message, Date.now())
-            // The first snapshot fills the log with the feed it carries; later lines come one message at a time.
-            const log = current.state === null && next !== null ? logFromSnapshot(next.snapshot) : applyLogMessage(current.log, message, current.state?.snapshot ?? null)
-            return { state: next, log }
-          }),
+        onMessage: (message) => {
+          apply(message)
+          if (!mock && needsFreshBoard(message)) void refetch()
+        },
         onStatus: setStatus,
         // The screen has no token, so the server has nothing to refuse.
         onRejected: () => {},
@@ -53,6 +87,7 @@ export function BoothPage() {
     const wake = () => connection.wake()
     window.addEventListener('online', wake)
     return () => {
+      closed = true
       window.removeEventListener('online', wake)
       connection.close()
     }
