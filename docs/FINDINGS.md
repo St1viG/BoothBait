@@ -690,7 +690,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 ## Decisions (2026-12-06, HUB: the screen behind the doors)
 
 - **The Hub stands in front of the venue map** (St1viG): the doors and "To the hub" lead to `/hub`, and its "Dungeons" button opens `/map`, which keeps the hints and the compass. The map, the leaderboard and the profile have "Back to the hub", and the scanner's back arrow returns there.
-- **The drawn map is the mockup's stand-in** (St1viG will make the demo's own). Each boss has a fixed room (`features/hub/hubMap.ts`); the admin's map positions are for the venue picture and are not used here.
+- **The drawn map is the demo's own** (`hub.webp`, 1200 x 896 so it stays about 220 KB; the picture is smooth art, so it is drawn without `pixelated`). Each boss has a fixed room (`features/hub/hubMap.ts`); the admin's map positions are for the venue picture and are not used here.
 - **Every fight starts with a scan,** so the mockup's "Steal" button, which went straight into a fight, is "Scan to steal" or "Scan to claim" and opens the scanner. A spot on cooldown shows the time left instead.
 - **"Camp" and "All ranks" both open the leaderboard,** as the export links them; the export has no Camp page. The player card opens the profile. The title menu is reached through "Dungeons" or the phone's back button, since the Hub has no button for it.
 - **The Hub reads the public display snapshot every 10 s** (store action `venue()`), so it needed no new endpoint. "LIVE n players" counts registered players, not who is online, and the news line cannot say that a flag was taken from you: the feed names only who captured it.

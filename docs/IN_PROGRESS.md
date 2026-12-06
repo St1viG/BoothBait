@@ -573,7 +573,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] The doors and "To the hub" lead to it; the venue map is behind "Dungeons"
 - [x] Unit and browser tests, and checked with screenshots in headless Chromium at phone sizes
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
-- [ ] The map made for the demo in place of the mockup's (St1viG, planned for 2026-12-07)
+- [x] The map made for the demo in place of the mockup's: `hub.webp`, 1200 x 896, four realms and a lake, with the rooms set in `hubMap.ts`
 
 ### SAVER-PILEUP
 
