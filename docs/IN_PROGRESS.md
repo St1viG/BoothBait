@@ -93,6 +93,7 @@ Why this split:
 | HUB. The Hub screen behind the title menu's doors, after the design export | St1viG | done | `frontend/src/features/hub/` (new), `frontend/src/features/menu/`, `frontend/src/features/result/OutcomePage.tsx`, `frontend/src/features/scanner/ScannerScreen.tsx`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/hooks/usePolled.ts`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a venue request), `frontend/public/assets/maps/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | WOOD. The player app in the wood and parchment look of the seven "wood" design mockups, with player stats on the server for the Camp | St1viG | done | `frontend/src/assets/ui/` (`wood.css`, `fonts.css`, `theme.css`), `frontend/src/components/ui/`, `frontend/public/assets/ui/wood/` (new), `frontend/public/assets/fonts/`, `frontend/tests/`, `frontend/src/features/{menu,hub,dungeons,map,scanner,battle,result,camp,profile}/` (`dungeons/` and `camp/` new), `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/e2e/`, `frontend/e2e-real/`; the stats: `backend/internal/model/` and `frontend/src/types/` (C0, St1viG's own), `docs/API.md`, `backend/internal/{player,game,store}/`; `docs/` notes and `ROADMAP.md` |
 | SAVER-PILEUP. Slow saves queue up behind each other, which fails the backend load test in CI | St1viG | done | `backend/internal/store/saver.go` and `saver_test.go` (BE2 is done; `backend/cmd/server/load_test.go` is I6's and is left alone), `docs/` notes and `ROADMAP.md` |
+| SCANNER-SHADE. The scanner dims the camera outside the ring, so its text reads in a bright room | St1viG | done | `frontend/src/features/scanner/scanner.css` |
 
 ## Points
 
@@ -599,3 +600,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Camp: ranks, stats with the profile's flags, cooldowns and email, trophies, and the Flex card
 - [x] Unit and browser tests, and checked with screenshots at phone size
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
+
+### SCANNER-SHADE
+
+- [x] Shade outside the ring, with the header, hint and note above it, checked with a screenshot at phone size
