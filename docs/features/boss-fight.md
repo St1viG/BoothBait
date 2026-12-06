@@ -12,7 +12,7 @@
 
 ## When a scan is refused
 
-- A player who is not registered and scans a POI away from our booth is told to go to our booth and scan there, to create an account and play their first fight. See [flags and scoring](flags-and-scoring.md).
+- A player who is not registered is asked to register first. See [flags and scoring](flags-and-scoring.md).
 - A player on cooldown for that POI sees a clock counting down the time left on their cooldown for that boss.
 - The current flag holder is told that the flag is already theirs and that they cannot join the fight.
 - While the game is paused, nobody can start or join a fight.

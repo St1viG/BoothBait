@@ -132,18 +132,25 @@ func (e APIError) Error() string {
 	return string(e.Code) + ": " + e.Message
 }
 
-// RegisterRequest creates a player. Code is the scanned booth code.
+// RegisterRequest creates a player. It holds either the scanned booth code, which
+// puts the player in their first fight there, or the player's email and consent.
 type RegisterRequest struct {
 	Username string `json:"username"`
-	Code     string `json:"code"`
+	// Code is empty to register without a fight.
+	Code string `json:"code"`
+	// Email is required without a code, and may be empty with one.
+	Email string `json:"email"`
+	// Consent must be true if there is an email: the player agrees to it being stored.
+	Consent bool `json:"consent"`
 }
 
-// RegisterResponse logs the new player in and puts them in their first fight.
+// RegisterResponse logs the new player in. Scan is the first fight, and null after
+// a registration without a booth code.
 type RegisterResponse struct {
 	// Token authenticates the player from now on. It is shown only here.
-	Token   string     `json:"token"`
-	Profile Profile    `json:"profile"`
-	Scan    ScanResult `json:"scan"`
+	Token   string      `json:"token"`
+	Profile Profile     `json:"profile"`
+	Scan    *ScanResult `json:"scan"`
 }
 
 // ScanRequest holds the code of a scanned QR link.

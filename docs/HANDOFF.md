@@ -473,6 +473,16 @@
 - Art still missing: death of CLion and PyCharm, players, flags.
 - Next: the wizard's screen effects and the cobra's overlays in `features/battle/`, after #37. The exports are in St1viG's downloads, not in the repo.
 - Rename the mock spot "Rust corner" once `frontend/e2e/` is free.
+## 2026-12-06 (BARE-CODES)
+
+- Branch `feat/bare-codes`: the scanner reads fixed codes printed without a web address (`docs/DEPLOY.md`, "Codes without a web address").
+- The values to print for `booth` and `spot-1` to `spot-5` were made from the `QR_SECRET` in `backend/data/.env.demo` on St1viG's Mac. The server for the event must use that secret, `STATIC_QR=1` and those POI ids.
+- No print has been scanned with a real phone yet.
+
+## 2026-12-06 (REGISTER-QR)
+
+- Branch `feat/bare-codes`, with BARE-CODES: registration moved to `<address>/register`. The booth stone is now only the CLion boss.
+- Not tried on a real phone.
 
 ## 2026-12-06 (DA5, screen effects)
 

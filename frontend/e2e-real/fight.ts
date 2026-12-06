@@ -77,3 +77,20 @@ export const winFight = (page: Page, answers: Map<string, string>): Promise<numb
 
 /** A hopeless fight: every answer wrong, until the boss wins. Ends on the result screen. */
 export const loseFight = (page: Page, answers: Map<string, string>): Promise<number> => answerUntilResult(page, answers, (right, count) => (right + 1) % count)
+
+/** Fills in the registration form that is on the screen and sends it. */
+export async function fillRegistration(page: Page, name: string): Promise<void> {
+  await page.getByLabel('Your name').fill(name)
+  await page.getByLabel('Email', { exact: true }).fill(`${name.trim().toLowerCase() || 'nobody'}@example.com`)
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Play' }).click()
+}
+
+/** Registers, then scans the booth's link, which starts a fight there. */
+export async function registerAndScan(page: Page, boothLink: string, name: string): Promise<void> {
+  await page.goto('/register')
+  await fillRegistration(page, name)
+  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+  const url = new URL(boothLink)
+  await page.goto(`${url.pathname}${url.search}`)
+}

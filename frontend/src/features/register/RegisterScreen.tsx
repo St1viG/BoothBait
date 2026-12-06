@@ -1,57 +1,69 @@
-import { type FormEvent, useEffect, useState } from 'react'
+import { type FormEvent, useState } from 'react'
 import { describeError, isApiError } from '../../api/index.ts'
 import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import '../../lib/app-ui.css'
-import { bossName } from '../../lib/bosses.ts'
-import { useGame, useGameActions } from '../../store/index.ts'
-import { warmBattle } from '../battle/preload.ts'
+import { checkEmail } from '../../lib/email.ts'
+import { navigate } from '../../pages/router.ts'
+import { useGameActions } from '../../store/index.ts'
 import { checkUsername, MAX_USERNAME_LENGTH } from './username.ts'
 
+type Field = 'username' | 'email' | 'consent'
+
+/** The field a refusal of the server is about, if it is about one. */
+function fieldOf(failure: unknown): Field | null {
+  if (isApiError(failure, 'invalid_username') || isApiError(failure, 'username_taken')) return 'username'
+  if (isApiError(failure, 'invalid_email')) return 'email'
+  return isApiError(failure, 'consent_required') ? 'consent' : null
+}
+
 /**
- * Where a new player creates an account: they scanned the booth's code, now they
- * pick a name and go straight into their first fight there.
+ * Where a new player creates an account, with a name and an email. It starts no fight:
+ * from here they go to the map and scan a boss.
  */
 export function RegisterScreen() {
   const actions = useGameActions()
-  const boss = useGame((state) => state.scan?.result.poi.boss)
   const [name, setName] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [expired, setExpired] = useState(false)
+  const [email, setEmail] = useState('')
+  const [consent, setConsent] = useState(false)
+  const [error, setError] = useState<{ message: string; field: Field | null } | null>(null)
   const [busy, setBusy] = useState(false)
 
-  // Registering leads straight into a fight at this booth, so fetch it while the name is typed.
-  const bossId = boss?.id
-  useEffect(() => {
-    if (bossId) warmBattle(bossId)
-  }, [bossId])
-
-  async function submit(event: FormEvent) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy) return
-    const checked = checkUsername(name)
-    if (!checked.ok) {
-      setError(checked.message)
-      return
+    const form = event.currentTarget
+    // Keyboard and screen reader users land on what needs fixing.
+    const fail = (message: string, field: Field | null) => {
+      setError({ message, field })
+      if (field) form.querySelector<HTMLInputElement>(`[name="${field}"]`)?.focus()
     }
+    const username = checkUsername(name)
+    if (!username.ok) return fail(username.message, 'username')
+    const address = checkEmail(email, consent)
+    if (!address.ok) return fail(address.message, address.field)
     setBusy(true)
     setError(null)
     try {
-      await actions.register(checked.username)
+      await actions.register(username.username, address.email, consent)
+      navigate('/map', { replace: true })
     } catch (failure) {
-      setExpired(isApiError(failure, 'code_expired'))
-      setError(describeError(failure))
+      fail(describeError(failure), fieldOf(failure))
       setBusy(false)
     }
   }
 
+  /** Marks the field the message is about, and ties the message to it. */
+  const marks = (field: Field, hint?: string) => ({
+    'aria-invalid': error?.field === field,
+    'aria-describedby': [error?.field === field ? 'register-error' : null, hint].filter(Boolean).join(' ') || undefined,
+  })
+
   return (
     <>
       <h1 className="app__title">Welcome to BoothBait</h1>
-      <Panel heading="Pick your name">
+      <Panel heading="Join the game">
         <form className="app__stack" onSubmit={submit} noValidate>
-          <p className="app__lead">
-            {boss ? `Your first fight is against ${bossName(boss.id)}, right here at our booth.` : 'Your first fight starts right away.'}
-          </p>
+          <p className="app__lead">Register, then walk to a boss and scan its rune stone to fight.</p>
           <div className="app-field">
             <label className="app-field__label" htmlFor="username">
               Your name
@@ -67,8 +79,7 @@ export function RegisterScreen() {
               autoCorrect="off"
               spellCheck={false}
               maxLength={MAX_USERNAME_LENGTH * 2}
-              aria-invalid={error !== null}
-              aria-describedby={error ? 'username-error username-hint' : 'username-hint'}
+              {...marks('username', 'username-hint')}
               // Read-only rather than disabled: a disabled field drops focus and closes the phone's keyboard.
               readOnly={busy}
             />
@@ -76,16 +87,43 @@ export function RegisterScreen() {
               Everyone sees it on the leaderboard. Up to {MAX_USERNAME_LENGTH} characters, and no two players share a name.
             </p>
           </div>
+          <div className="app-field">
+            <label className="app-field__label" htmlFor="email">
+              Email
+            </label>
+            <input
+              id="email"
+              className="app-input"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              {...marks('email')}
+              readOnly={busy}
+            />
+          </div>
+          <label className="app-check">
+            <input
+              type="checkbox"
+              name="consent"
+              checked={consent}
+              onChange={(event) => setConsent(event.target.checked)}
+              {...marks('consent')}
+              disabled={busy}
+            />
+            <span>I agree that BoothBait stores my email address so the organizers can contact me about the game and prizes.</span>
+          </label>
           {error && (
-            <p className="app__error" id="username-error" role="alert">
-              {error}
+            <p className="app__error" id="register-error" role="alert">
+              {error.message}
             </p>
           )}
-          {expired && (
-            <p className="app-note">The booth code refreshes every few seconds. Point your camera at the booth screen again.</p>
-          )}
           <Button type="submit" block disabled={busy}>
-            <Icon name="sword" /> {busy ? 'Registering…' : 'Start fighting'}
+            <Icon name="sword" /> {busy ? 'Registering…' : 'Play'}
           </Button>
         </form>
       </Panel>

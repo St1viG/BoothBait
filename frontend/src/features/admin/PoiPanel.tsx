@@ -113,7 +113,7 @@ export function PoiPanel({ api, onUnauthorized }: PanelProps) {
         {booth?.boothUrl && (
           <div>
             <h3>Booth code</h3>
-            <p className="bb-admin__muted">Print this at the booth. Scanning it registers new players.</p>
+            <p className="bb-admin__muted">The fight at the booth. Players register from a QR code of this address with the path /register.</p>
             <QrCode value={booth.boothUrl} label="Booth registration code" className="bb-admin__booth-qr" />
             <p>
               <code>{booth.boothUrl}</code>

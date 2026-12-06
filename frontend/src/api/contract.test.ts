@@ -157,11 +157,11 @@ function expectScanRules(scan: ScanResult) {
 /** Calls an endpoint and checks the answer against its documented type. */
 const ok = {
   register: async (username: string, code = 'booth') => {
-    const response = await pump(mock.api.register({ username, code }))
+    const response = await pump(mock.api.register({ username, code, email: '', consent: false }))
     expectConforms(response, 'RegisterResponse')
-    expectScanRules(response.scan)
+    if (response.scan) expectScanRules(response.scan)
     viewTokens.set(username, response.token)
-    return response
+    return { ...response, scan: response.scan! }
   },
   scan: async (code: string) => {
     const scan = await pump(mock.api.scan({ code }))
@@ -281,13 +281,13 @@ describe('a game seen from the outside', () => {
   it('refuses codes and names with the documented errors', async () => {
     await fails(mock.api.scan({ code: 'nonsense' }), 'invalid_code')
     await fails(mock.api.scan({ code: 'expired' }), 'code_expired')
-    await fails(mock.api.register({ username: '   ', code: 'booth' }), 'invalid_username')
-    await fails(mock.api.register({ username: 'x'.repeat(21), code: 'booth' }), 'invalid_username')
-    await fails(mock.api.register({ username: 'ana', code: 'nonsense' }), 'invalid_code')
-    await fails(mock.api.register({ username: 'ana', code: 'expired' }), 'code_expired')
-    await fails(mock.api.register({ username: 'ana', code: 'pycharm-hall' }), 'not_booth_code')
+    await fails(mock.api.register({ username: '   ', code: 'booth', email: '', consent: false }), 'invalid_username')
+    await fails(mock.api.register({ username: 'x'.repeat(21), code: 'booth', email: '', consent: false }), 'invalid_username')
+    await fails(mock.api.register({ username: 'ana', code: 'nonsense', email: '', consent: false }), 'invalid_code')
+    await fails(mock.api.register({ username: 'ana', code: 'expired', email: '', consent: false }), 'code_expired')
+    await fails(mock.api.register({ username: 'ana', code: 'pycharm-hall', email: '', consent: false }), 'not_booth_code')
     await registerAndListen('Ana')
-    await fails(mock.api.register({ username: 'ANA', code: 'booth' }), 'username_taken')
+    await fails(mock.api.register({ username: 'ANA', code: 'booth', email: '', consent: false }), 'username_taken')
   })
 
   it('answers a token that is not valid with unauthorized, on every endpoint that needs one', async () => {
@@ -487,12 +487,12 @@ describe('the scan table', () => {
     expect((await ok.scan('pycharm-hall')).outcome).toBe('go_to_booth')
 
     // Five players fill the forming round, and the sixth finds it full.
-    for (const name of ['p1', 'p2', 'p3', 'p4', 'p5']) expect((await ok.register(name)).scan.outcome).toBe('joined')
+    for (const name of ['p1', 'p2', 'p3', 'p4', 'p5']) expect((await ok.register(name)).scan?.outcome).toBe('joined')
     expect((await ok.register('p6')).scan).toMatchObject({ outcome: 'round_full', round: null })
 
     // Once it runs, a newcomer finds it running.
     await settle(5_000)
-    expect((await ok.register('p7')).scan.outcome).toBe('round_running')
+    expect((await ok.register('p7')).scan?.outcome).toBe('round_running')
 
     // The first one has the round at the booth, so any other spot is already_fighting.
     token = viewTokens.get('p1')!
@@ -542,7 +542,7 @@ describe('numbers that must agree', () => {
   it('count characters of a username after trimming, as people see them', async () => {
     const twenty = '😀'.repeat(20) // 20 characters, 40 UTF-16 units
     expect((await ok.register(`  ${twenty}  `)).profile.username).toBe(twenty)
-    await fails(mock.api.register({ username: '😀'.repeat(21), code: 'booth' }), 'invalid_username')
+    await fails(mock.api.register({ username: '😀'.repeat(21), code: 'booth', email: '', consent: false }), 'invalid_username')
   })
 })
 

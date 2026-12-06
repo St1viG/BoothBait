@@ -23,7 +23,7 @@ describe('checkUsername', () => {
 })
 
 describe('RegisterScreen', () => {
-  it('asks for a name', () => {
+  it('asks for a name, an email and consent', () => {
     const store = createGameStore({
       storage: createMemoryStorage(),
       backend: (getToken) => createMockBackend({ getToken, latencyMs: 0 }),
@@ -34,6 +34,8 @@ describe('RegisterScreen', () => {
       </GameProvider>,
     )
     expect(html).toContain('for="username"')
-    expect(html).toContain('Start fighting')
+    expect(html).toContain('for="email"')
+    expect(html).toContain('name="consent"')
+    expect(html).toContain('Play')
   })
 })

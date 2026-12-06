@@ -25,7 +25,7 @@ describe('requests', () => {
   it('leaves the token out where the API takes none', async () => {
     const fetchMock = vi.fn(async () => jsonResponse(201, {}))
     const client = clientWith(fetchMock)
-    await client.register({ username: 'ana', code: 'abc' })
+    await client.register({ username: 'ana', code: 'abc', email: '', consent: false })
     await client.display()
 
     for (const [, init] of fetchMock.mock.calls as unknown as [string, RequestInit][]) {
@@ -57,7 +57,7 @@ describe('requests', () => {
 describe('errors', () => {
   it('turns an APIError body into an ApiError', async () => {
     const fetchMock = vi.fn(async () => jsonResponse(409, { code: 'username_taken', message: 'taken' }))
-    const error = await clientWith(fetchMock).register({ username: 'ana', code: 'x' }).catch((e: unknown) => e)
+    const error = await clientWith(fetchMock).register({ username: 'ana', code: 'x', email: '', consent: false }).catch((e: unknown) => e)
     expect(error).toBeInstanceOf(ApiError)
     expect(error).toMatchObject({ code: 'username_taken', status: 409, message: 'taken' })
   })

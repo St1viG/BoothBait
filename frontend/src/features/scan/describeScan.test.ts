@@ -26,7 +26,7 @@ describe('describeScan', () => {
   })
 
   it('sends a stranger to the booth', () => {
-    expect(scan('go_to_booth')).toMatchObject({ title: 'Register at our booth first', icon: 'qr' })
+    expect(scan('go_to_booth')).toMatchObject({ title: 'Register first', icon: 'qr' })
   })
 
   it('tells a player to wait when a round is running or full, naming the boss and the spot', () => {

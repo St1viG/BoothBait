@@ -46,11 +46,20 @@ export const question = (page: Page, seq: number): Locator => page.getByRole('re
 /** The button that moves on from a fight result. After a capture it is "To the hub". */
 export const continueButton = (page: Page): Locator => page.getByRole('button', { name: /^(Continue|To the hub)$/ })
 
-/** Scans the booth code, picks a name and waits in the join window of the first fight. */
-export async function register(page: Page, name: string, options: Parameters<typeof scanLink>[1] = {}): Promise<void> {
-  await page.goto(scanLink('booth', options))
+/** Fills in the registration form that is on the screen and sends it. */
+export async function fillRegistration(page: Page, name: string): Promise<void> {
   await page.getByLabel('Your name').fill(name)
-  await page.getByRole('button', { name: 'Start fighting' }).click()
+  await page.getByLabel('Email', { exact: true }).fill(`${name.toLowerCase()}@example.com`)
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Play' }).click()
+}
+
+/** Registers, then scans the booth code and waits in the join window of that fight. */
+export async function register(page: Page, name: string, options: Parameters<typeof scanLink>[1] = {}): Promise<void> {
+  await page.goto('/register?mock=1')
+  await fillRegistration(page, name)
+  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+  await page.goto(scanLink('booth', options))
   await expect(page.getByRole('timer', { name: 'The fight starts in' })).toBeVisible()
 }
 
