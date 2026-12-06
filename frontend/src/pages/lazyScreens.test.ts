@@ -32,8 +32,8 @@ describe('code splitting', () => {
         const from = relative(src, file).split(sep).join('/')
         // The Camp loads late too, and holds the profile's email form.
         if (from.startsWith('features/camp/') && feature === 'profile') return false
-        // The result screen, the hub and the Camp show a boss with the fight's sprite player, which is small and holds no screen code.
-        const showsBosses = /^features\/(result|hub|camp)\//.test(from)
+        // The result screen, the hub, the Camp and the booth's screen show a boss with the fight's sprite player, which is small and holds no screen code.
+        const showsBosses = /^features\/(result|hub|camp|booth)\//.test(from)
         if (showsBosses && ['Sprite.tsx', 'sprites.ts'].some((name) => resolved === join(folder, name))) return false
         return resolved === folder || resolved.startsWith(folder + sep)
       })

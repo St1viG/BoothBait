@@ -4,6 +4,7 @@ import './index.css'
 import { createBackend } from './api/index.ts'
 import App from './App.tsx'
 import { AdminPage } from './features/admin/index.ts'
+import { BoothPage } from './features/booth/index.ts'
 import { DisplayPage } from './features/display/index.ts'
 import { TabletPage } from './features/tablet/index.ts'
 import { asksForTestMode } from './features/test/testMode.ts'
@@ -31,6 +32,7 @@ function pageFor(path: string): ReactNode {
   if (path === '/tablet') return <TabletPage />
   if (path === '/display') return <DisplayPage />
   if (path === '/admin') return <AdminPage />
+  if (path === '/booth') return <BoothPage />
   if (TestApp && asksForTestMode(location.search, () => window.sessionStorage)) {
     return (
       <Suspense>
