@@ -2,6 +2,7 @@
 
 ## Decisions (2026-12-05)
 
+- **PyCharm's right answer is always "A" (demo aid, 2026-12-06).** Asked for by the team so the presentation can show a win against the snake without hunting for answers. `quiz.AnswerFirstBosses` in `backend/internal/quiz/answer_first.go` lists the bosses whose choices are not shuffled, and the mock server does the same for `pycharm`. The other bosses still shuffle. Remove the boss from that map (and the one `pycharm` check in `frontend/src/api/mock/server.ts`) to play fairly again. Players can notice the pattern, so this is not for the event itself.
 - **POI QR codes are shown on tablets and update dynamically.** A static code could be shared and used remotely.
 - **Players register with a username first, and an email after their first fight once they have points.** Replaced: the email is asked for after the first fight whatever the score, since scores can be negative (see below).
 - **The live view needs no special protection against leaking questions.** The question pool is planned to be large.
