@@ -210,6 +210,7 @@
 }
 
 .outcome__row dd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   min-width: 0;
   margin: 0;
   font-weight: 700;

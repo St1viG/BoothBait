@@ -57,6 +57,8 @@ const INK_SOFT = '#5e4024'
 const RED = '#9e2b25'
 const HEAD_FONT = '"Jacquard 24", serif'
 const FONT = '"Pixelify Sans", monospace'
+/** Numbers: Jacquard's old-style figures hang below the line, and Pixelify's 5 reads as an S. */
+const NUMBER_FONT = '"JetBrains Mono", monospace'
 
 function nail(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.fillStyle = '#1a0f07'
@@ -101,7 +103,7 @@ export async function drawFlexCard(canvas: HTMLCanvasElement, data: FlexCardData
   canvas.height = CARD_HEIGHT
   const ctx = canvas.getContext('2d')
   if (!ctx) return
-  await Promise.all([document.fonts?.load(`80px ${HEAD_FONT}`), document.fonts?.load(`700 30px ${FONT}`)]).catch(() => {})
+  await Promise.all([document.fonts?.load(`80px ${HEAD_FONT}`), document.fonts?.load(`700 30px ${FONT}`), document.fonts?.load(`700 30px ${NUMBER_FONT}`)]).catch(() => {})
   const [paper, ...heads] = await Promise.all([
     loadImage('/assets/ui/wood/parchment.png'),
     ...data.trophies.filter((trophy) => trophy.slain > 0).map((trophy) => bossFrame(trophy.bossId)),
@@ -206,8 +208,8 @@ export async function drawFlexCard(canvas: HTMLCanvasElement, data: FlexCardData
   numbers.forEach(([value, label], index) => {
     const x = 48 + third * index + third / 2
     ctx.fillStyle = INK
-    ctx.font = `92px ${HEAD_FONT}`
-    ctx.fillText(value!, x, 666)
+    ctx.font = `700 76px ${NUMBER_FONT}`
+    ctx.fillText(value!, x, 660)
     ctx.fillStyle = INK_SOFT
     ctx.font = `700 26px ${FONT}`
     ctx.fillText(label!, x, 726)

@@ -271,6 +271,7 @@
 }
 
 .camp-ranks__score {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 1.125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -382,6 +383,7 @@
 }
 
 .camp-list__value {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   flex: none;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
