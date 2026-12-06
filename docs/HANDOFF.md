@@ -425,3 +425,17 @@
 - Browser tests that leave a result use `continueButton`, which matches "Continue" and "To the hub"; after the latter the title menu is one "Main menu" tap away.
 - `npm run e2e:real` is flaky: runs fail in different tests, also on `main` without this change. The last scan test of `journey.e2e.ts` failed in the one run that reached it, and its cause is not known.
 - Not tried on a real phone.
+
+## 2026-12-06 (UI-FIGHT-2, the updated fight mockup)
+
+- Branch `feat/fight-layout-v2` follows the second export of the fight design; `bossTitle` calls IntelliJ IDEA the Twin Dragons.
+- No browser test was added: `frontend/e2e/` is held by MAP-ARROW. The timer's new place is covered by a unit test.
+- Still missing: the victory screen the mockup links to is not in the export, PyCharm and RustRover have no art, and the layout was not tried on a real phone or Safari.
+
+## 2026-12-06 (MAP-ARROW, the compass arrow)
+
+- Done on branch `feat/map-arrow`; MAP-HERE is merged (#30).
+- Not tried on a real phone. Over HTTPS, on an iPhone and an Android phone: open `/map?calibrate`, allow the compass, check that the reading follows the phone (about 0 facing north, 90 facing east), then that the arrow points at a POI; refuse the permission once.
+- To do at the venue: `venue.png` and `venue.json` (see `frontend/public/assets/maps/README.md`).
+- Not built: counting steps to move a character on the map. It was discussed and put off; a small test page on real phones should come before it.
+- This branch also fixes a map browser test of #30 that depended on timing.

@@ -641,3 +641,25 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 ## Merging the notes files (2026-12-06)
 
 - **`.gitattributes` merges the append-only logs by keeping both sides** (`merge=union`), because every branch appends to them and each merged pull request made the other open ones conflict. It works when git merges locally: if GitHub still calls a pull request conflicting, merge `origin/main` into the branch and push. Read the result when both sides edited the same line, as union keeps both versions.
+## The updated fight mockup (UI-FIGHT-2)
+
+The second export of the design (St1viG) changes the layout and shows both drawn bosses. Its art was already in the repo: the cave, every second frame of the Storm Wizard and all 16 dragon frames match the export pixel for pixel.
+
+- **The boss's name is written on its health bar,** and the "WebStorm dungeon" line is gone. Where the boss has a character name, the product name no longer shows on the screen; screen readers still hear it in the meter's label.
+- **The timer moved out of the question card** into the row of the hearts. Between questions the empty bar stays, so nothing in the row moves.
+- **Kept from the first version, against the mockup:** five hearts for 100 HP (not three lives), "Q3" without a total (the server sends none), no "Next" button, and the answers in JetBrains Mono (the pixel font makes `println` read as `printIn`).
+- **A long question makes the boss smaller** and moves the hearts row down, since the boss takes the height that is left over.
+- **At 320 px wide the answers use less padding and smaller type,** so "TypeError" no longer breaks in the middle.
+
+## Decisions (2026-12-06, MAP-ARROW: the compass arrow)
+
+- **The arrow is a straight line from the last scanned POI, and says so.** It ignores walls and floors, and gets less true as the player walks away.
+- **The compass starts only on a tap,** because iPhones, and some other browsers, ask for permission and only from a tap. Refused or silent compasses leave the arrow pointing as the map is drawn.
+- **The map's heading is a committed file, `public/assets/maps/venue.json` (`topHeading`),** beside the picture it belongs to, so the contract did not change. Without it players get no compass button.
+- **`/map?calibrate` shows the compass reading,** so the person setting up the venue can find `topHeading` with the same kind of reading the arrow uses.
+
+## Gotchas (2026-12-06, MAP-ARROW)
+
+- **Only `webkitCompassHeading` (iPhones) or an event with `absolute: true` knows north;** a relative `alpha` starts wherever the phone pointed.
+- **The headless test phone reports a screen turned by 90 degrees and refuses the compass.** `e2e/map.e2e.ts` sets both.
+- **A browser test that leaves a fight must pass the result and the email prompt** before it opens another page. The first version of the map test did not and passed only by timing.
