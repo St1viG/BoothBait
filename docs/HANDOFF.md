@@ -392,3 +392,10 @@
 - Two sessions running `npm run e2e` at once share port 5198, and the second one silently tests the first one's code (`reuseExistingServer`). Run yours on another port when someone else is testing.
 - A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.
 - Not tried on a real phone: safe areas on a notched screen, the GIF on mobile data, the browser bars changing the height.
+
+## 2026-12-06 (DA5, IntelliJ IDEA art)
+
+- Branch `feat/intellij-sprites` packs the twin dragons: idle, hurt, the orange fire attack and the purple laser (`special`). The phone fight screen now plays attacks.
+- Still missing: IntelliJ IDEA's death (borrows idle frames) and a character name (`BOSS_TITLES`), the Storm Wizard's attack, hurt and death, and all art of CLion, PyCharm and RustRover.
+- The venue display (`features/display/BossSprite.tsx`) shows idle, hurt and death only.
+- Not tried on a real phone; checked in headless Chromium at 390x800.

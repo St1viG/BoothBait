@@ -23,7 +23,7 @@ import { Hearts } from './Hearts.tsx'
 import { warmAfterBattle } from './preload.ts'
 import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
 import { Sprite } from './Sprite.tsx'
-import { BACKDROP_STILL_URL, BACKDROP_URL, bossSheetUrl } from './sprites.ts'
+import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
 /**
  * The question with its running timer. The clock ticks here and nowhere else: if the whole
@@ -79,6 +79,11 @@ export function BattleScreen() {
     if (feel.buzz !== null) vibrate(feel.buzz)
   }, [lastAnswer, answerKey, round?.id])
 
+  // Every wrong or missed answer is one attack of the boss, counted so that two attacks can take turns.
+  const missKey = lastAnswer && lastAnswer.roundId === round?.id && lastAnswer.outcome !== 'correct' ? answerKey : null
+  const [attacks, setAttacks] = useState<{ key: string | null; count: number }>({ key: null, count: 0 })
+  if (missKey !== null && missKey !== attacks.key) setAttacks({ key: missKey, count: attacks.count + 1 })
+
   if (!round || !me) return null
 
   const feedbackFor = lastAnswer && lastAnswer.roundId === round.id ? lastAnswer : null
@@ -86,9 +91,10 @@ export function BattleScreen() {
   const rivals = round.fighters.filter((fighter) => fighter.playerId !== me.playerId)
   const boss = bossName(round.bossId)
 
-  // The boss flinches when it is hit; the hearts shake when the player is.
+  // The boss flinches when it is hit; when the player is, it attacks and the hearts shake.
   const bossHit = feedbackFor?.outcome === 'correct'
   const playerHit = feedbackFor !== null && !bossHit
+  const attack = bossAttack(peekSheet(bossSheetUrl(round.bossId)), attacks.count)
 
   async function choose(index: number) {
     if (!question || chosen?.seq === question.seq) return
@@ -151,7 +157,7 @@ export function BattleScreen() {
           <div className="battle__bob">
             <Sprite
               sheetUrl={bossSheetUrl(round.bossId)}
-              animation={bossHit ? 'hurt' : 'idle'}
+              animation={bossHit ? 'hurt' : playerHit ? attack : 'idle'}
               playKey={answerKey ?? undefined}
               label={bossTitle(round.bossId)}
             />
