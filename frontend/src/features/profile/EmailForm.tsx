@@ -3,7 +3,7 @@ import { describeError, isApiError } from '../../api/index.ts'
 import { Button } from '../../components/ui/index.ts'
 import '../../lib/app-ui.css'
 import { useGameActions } from '../../store/index.ts'
-import { checkEmail, type EmailField } from './email.ts'
+import { checkEmail, type EmailField } from '../../lib/email.ts'
 
 /** Email and consent. Registering the email is what lets the organizers reach a prize winner. */
 export function EmailForm({ onSaved }: { onSaved?: () => void }) {

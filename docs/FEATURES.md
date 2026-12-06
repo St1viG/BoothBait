@@ -6,9 +6,9 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 
 ## Players and POIs ([flags and scoring](features/flags-and-scoring.md))
 
-- [x] Registration at our booth with a username, followed by the first fight there (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
-- [x] Unregistered players who scan a POI away from our booth are sent to our booth (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
-- [x] Email registration after the first fight, whatever the score, with consent to store it (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
+- [x] Registration from its own QR code with a username, an email and consent, with no fight (tested against the real server by `frontend/e2e-real/`; not yet tried on a phone)
+- [x] Unregistered players who scan a spot are asked to register, and led to the form (tested against the real server by `frontend/e2e-real/`; not yet tried on a phone)
+- [x] A player without an email is asked for one after the first fight, with consent to store it (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [x] POIs around the venue, in addition to our booth (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [x] Tablet at each POI with a QR code that refreshes every few seconds (the tablet pairs, draws the QR and the QR rotates, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 - [x] The in-app scanner reads a fixed code printed without a web address (not yet scanned from a print)

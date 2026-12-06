@@ -472,3 +472,8 @@
 - Branch `feat/bare-codes`: the scanner reads fixed codes printed without a web address (`docs/DEPLOY.md`, "Codes without a web address").
 - The values to print for `booth` and `spot-1` to `spot-5` were made from the `QR_SECRET` in `backend/data/.env.demo` on St1viG's Mac. The server for the event must use that secret, `STATIC_QR=1` and those POI ids.
 - No print has been scanned with a real phone yet.
+
+## 2026-12-06 (REGISTER-QR)
+
+- Branch `feat/bare-codes`, with BARE-CODES: registration moved to `<address>/register`. The booth stone is now only the CLion boss.
+- Not tried on a real phone.

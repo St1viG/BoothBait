@@ -84,8 +84,8 @@ export function MapScreen() {
       <Panel>
         <p className="app__lead">
           {playerId
-            ? 'Walk to a spot and scan its QR code with your phone camera to fight its boss.'
-            : 'New here? Come to the JetBrains booth, scan its QR code with your phone camera, pick a name and fight your first boss.'}
+            ? 'Walk to a spot and scan its rune stone to fight its boss.'
+            : 'New here? Scan the registration code at the JetBrains booth, or the first boss you find, and pick a name.'}
         </p>
       </Panel>
       <ScanButton />

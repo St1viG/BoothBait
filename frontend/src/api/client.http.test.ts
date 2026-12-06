@@ -79,11 +79,11 @@ function expectNoBody() {
 }
 
 describe('player endpoints', () => {
-  it('register: POST /api/players with the username and the code, and no token', async () => {
+  it('register: POST /api/players with the username, email and consent, and no token', async () => {
     reply = { status: 201, body: '{"token":"t"}' }
-    await expect(client().register({ username: 'ana', code: 'abc' })).resolves.toEqual({ token: 't' })
+    await expect(client().register({ username: 'ana', code: 'abc', email: '', consent: false })).resolves.toEqual({ token: 't' })
     expect(last()).toMatchObject({ method: 'POST', url: '/api/players' })
-    expectBody({ username: 'ana', code: 'abc' })
+    expectBody({ username: 'ana', code: 'abc', email: '', consent: false })
     expect(last().headers.authorization).toBeUndefined()
   })
 
@@ -151,7 +151,7 @@ describe('every route of the Go server', () => {
 
   /** Each client call, with the ids it is given, so the paths can be turned back into patterns. */
   const calls: [(api: ApiClient) => Promise<unknown>][] = [
-    [(api) => api.register({ username: 'u', code: 'c' })],
+    [(api) => api.register({ username: 'u', code: 'c', email: '', consent: false })],
     [(api) => api.scan({ code: 'c' })],
     [(api) => api.me()],
     [(api) => api.setEmail({ email: 'a@b.c', consent: true })],
@@ -230,7 +230,7 @@ describe('answers', () => {
 
   it('turns an APIError body into an ApiError with the code, message and status', async () => {
     reply = { status: 409, body: '{"code":"username_taken","message":"Another player has the name"}' }
-    const error = await client().register({ username: 'ana', code: 'c' }).catch((caught: unknown) => caught)
+    const error = await client().register({ username: 'ana', code: 'c', email: '', consent: false }).catch((caught: unknown) => caught)
     expect(error).toBeInstanceOf(ApiError)
     expect(error).toMatchObject({ code: 'username_taken', message: 'Another player has the name', status: 409, retryable: false })
   })

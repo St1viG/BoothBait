@@ -2,17 +2,17 @@
 
 ## Players
 
-- A new player creates an account at our booth: scanning the booth's code asks for a username and starts their first fight there.
+- A new player creates an account from the registration QR code, which holds `<address>/register`: they pick a username, give an email and agree to it being stored. It starts no fight. Our booth's boss has its own code, like every other spot.
 - Usernames are unique.
 - Registration is open at any time, also before the game starts and during a pause, when the first fight cannot start yet.
-- Scanning a POI away from our booth without an account only shows a message sending the player to our booth.
-- After their first fight, whatever their score, the player registers an email and agrees to it being stored. A fight that was cancelled counts as that first fight. The email is not verified.
+- Scanning a POI without an account asks the player to register first, and leads to the form. The booth's code leads straight to it.
+- The email is not verified. A player who has none is asked for it after their first fight, a cancelled one included.
 
 ## POIs
 
 - Besides our booth, there are points of interest around the venue, each with a flag and a boss.
 - Each POI has a tablet showing a QR code that refreshes every few seconds, so a screenshot of it cannot be used to fight remotely. For a demo, the server setting `STATIC_QR` makes these codes fixed so they can be printed, which gives that protection up.
-- Our booth's code is fixed and printed, so that nobody is rushed while typing a username.
+- Our booth's code is fixed and can be printed.
 
 ## Capturing a flag
 

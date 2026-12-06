@@ -79,7 +79,6 @@ test.describe('the title menu', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await continueButton(page).click()
-    await page.getByRole('button', { name: 'Later' }).click()
     // "To the hub" led to the map; the profile is reached from the main menu.
     await page.getByRole('button', { name: 'Main menu' }).click()
 

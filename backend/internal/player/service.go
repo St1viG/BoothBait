@@ -72,29 +72,51 @@ func NewService(players *Registry, parts Parts) *Service {
 	return &Service{players: players, parts: parts, now: time.Now}
 }
 
-// Register creates a player from the booth's code and puts them in their first
-// fight there. It is open at any time: before the game starts or during a pause
-// the first fight only says so.
+// Register creates a player. With the booth's code they go into their first fight
+// there; without one they give their email and fight when they scan a boss. It is
+// open at any time: before the game starts or during a pause the first fight only
+// says so.
 func (s *Service) Register(_ context.Context, request model.RegisterRequest) (model.RegisterResponse, error) {
-	booth, err := s.booth(request.Code)
-	if err != nil {
-		return model.RegisterResponse{}, err
+	var booth model.POIID
+	if request.Code != "" {
+		var err error
+		if booth, err = s.booth(request.Code); err != nil {
+			return model.RegisterResponse{}, err
+		}
 	}
 	record, token, err := s.players.Create(request.Username)
 	if err != nil {
 		return model.RegisterResponse{}, err
 	}
-	scan, err := s.parts.Fights.Join(record.ID, booth)
+	scan, err := s.begin(record.ID, booth, request)
 	if err != nil {
 		// The token would be lost with this answer, and the name with it.
 		s.players.Remove(record.ID)
-		return model.RegisterResponse{}, fmt.Errorf("player: joining the first fight: %w", err)
+		return model.RegisterResponse{}, err
 	}
 	profile, err := s.Profile(record.ID)
 	if err != nil {
 		return model.RegisterResponse{}, err
 	}
 	return model.RegisterResponse{Token: token, Profile: profile, Scan: scan}, nil
+}
+
+// begin stores the email a new player gave, which one without a booth has to, and
+// puts one at the booth into their first fight.
+func (s *Service) begin(player model.PlayerID, booth model.POIID, request model.RegisterRequest) (*model.ScanResult, error) {
+	if booth == "" || request.Email != "" {
+		if err := s.players.SetEmail(player, model.EmailRequest{Email: request.Email, Consent: request.Consent}); err != nil {
+			return nil, err
+		}
+	}
+	if booth == "" {
+		return nil, nil
+	}
+	scan, err := s.parts.Fights.Join(player, booth)
+	if err != nil {
+		return nil, fmt.Errorf("player: joining the first fight: %w", err)
+	}
+	return &scan, nil
 }
 
 // Authenticate returns the player a token belongs to.

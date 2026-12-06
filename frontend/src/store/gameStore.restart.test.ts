@@ -60,7 +60,8 @@ async function inFight() {
   const storage = createMemoryStorage()
   const store = open(storage, createMemoryStorage())
   await run(store.actions.scan('booth'))
-  await run(store.actions.register('ana'))
+  await run(store.actions.register('ana', 'ana@example.com', true))
+  await run(store.actions.scan('booth'))
   await tick(JOIN_MS)
   expect(screen(store)).toBe('battle')
   expect(store.getState().question).toMatchObject({ seq: 1 })
@@ -123,7 +124,8 @@ describe('the server restarts, and the fight is forgotten', () => {
     const storage = createMemoryStorage()
     const store = open(storage, createMemoryStorage())
     await run(store.actions.scan('booth'))
-    await run(store.actions.register('ana'))
+    await run(store.actions.register('ana', 'ana@example.com', true))
+    await run(store.actions.scan('booth'))
     expect(screen(store)).toBe('join')
 
     mocks[0].control.restart({ downMs: 1_000 })
@@ -178,8 +180,8 @@ describe('the server restarts, and the fights are cancelled', () => {
     mock.control.restart({ cancelFights: true, downMs: 1_000 })
     await tick(2_000)
     store.actions.acknowledgeResult()
-    // The email prompt follows the first fight, cancelled or not (the next snapshot corrects it if the server says otherwise).
-    expect(screen(store)).toBe('email')
+    // The email was given at registration, so nothing is asked.
+    expect(screen(store)).toBe('menu')
     expect(storage.getItem('bb.acked')).not.toBeNull()
 
     await run(store.actions.refresh())
@@ -190,7 +192,8 @@ describe('the server restarts, and the fights are cancelled', () => {
   it('cancels a forming round the same way', async () => {
     const store = open(createMemoryStorage(), createMemoryStorage())
     await run(store.actions.scan('booth'))
-    await run(store.actions.register('ana'))
+    await run(store.actions.register('ana', 'ana@example.com', true))
+    await run(store.actions.scan('booth'))
     mocks[0].control.restart({ cancelFights: true, downMs: 1_000 })
     await tick(2_000)
     expect(store.getState().result).toMatchObject({ outcome: 'cancelled' })
@@ -448,7 +451,8 @@ describe('the server has forgotten the player', () => {
     await tick(50)
 
     await run(store.actions.scan('booth'))
-    await run(store.actions.register('ana'))
+    await run(store.actions.register('ana', 'ana@example.com', true))
+    await run(store.actions.scan('booth'))
     await tick()
     expect(store.getState()).toMatchObject({ profile: { username: 'ana', score: 0 }, connection: 'open' })
     expect(screen(store)).toBe('join')

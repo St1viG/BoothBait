@@ -1,20 +1,41 @@
 import { expect, test } from '@playwright/test'
-import { continueButton, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
+import { continueButton, fillRegistration, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
 
 test.describe('registration', () => {
-  test('at the booth asks for a name and refuses a bad one', async ({ page }) => {
-    await page.goto(scanLink('booth'))
+  test('asks for a name, an email and consent, and then shows the map', async ({ page }) => {
+    await page.goto('/register?mock=1')
     await expect(page.getByRole('heading', { name: 'Welcome to BoothBait' })).toBeVisible()
-    await expect(page.getByText('Your first fight is against CLion, right here at our booth.')).toBeVisible()
+    const play = page.getByRole('button', { name: 'Play' })
+    const email = page.getByLabel('Email', { exact: true })
 
-    await page.getByRole('button', { name: 'Start fighting' }).click()
+    await play.click()
     await expect(page.getByRole('alert')).toBeVisible()
     await expect(page.getByLabel('Your name')).toHaveAttribute('aria-invalid', 'true')
-    // Still on the form: nobody was registered.
+
+    await page.getByLabel('Your name').fill('Ada')
+    await email.fill('not-an-address')
+    await play.click()
+    await expect(page.getByRole('alert')).toHaveText('That does not look like an email address.')
+    await expect(email).toHaveAttribute('aria-invalid', 'true')
+
+    await email.fill('ada@example.com')
+    await play.click()
+    await expect(page.getByRole('alert')).toHaveText('Tick the box to let us store your email.')
+
+    await page.getByRole('checkbox').check()
+    await play.click()
+    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    // No fight yet: that takes a scan.
     await expect(page.getByRole('timer')).toHaveCount(0)
   })
 
-  test('takes a name and goes straight into a join window with the player in it', async ({ page }) => {
+  test('is also what an unregistered scan of the booth stone leads to', async ({ page }) => {
+    await page.goto(scanLink('booth'))
+    await fillRegistration(page, 'Ada')
+    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+  })
+
+  test('is followed by a fight once a boss is scanned', async ({ page }) => {
     await register(page, 'Ada')
     await expect(page.getByRole('heading', { name: /CLion at /i })).toBeVisible()
     await expect(page.getByRole('heading', { name: /In this round \(1\/5\)/ })).toBeVisible()
@@ -25,7 +46,7 @@ test.describe('registration', () => {
     await register(page, 'Ada')
     await page.goto(scanLink('pycharm-hall'))
     // Registered, so a far spot is a fight and not a trip to the booth.
-    await expect(page.getByRole('heading', { name: 'Register at our booth first' })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Register first' })).toHaveCount(0)
     await expect(page.getByRole('timer', { name: 'The fight starts in' })).toBeVisible()
   })
 })
@@ -64,10 +85,7 @@ test.describe('a fight', () => {
     // The cooldown of the spot starts at once.
     await expect(page.getByText('Fight here again in')).toBeVisible()
 
-    // The email prompt of the first fight comes first, then the map the button asked for.
     await page.getByRole('button', { name: 'To the hub' }).click()
-    await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
-    await page.getByRole('button', { name: 'Later' }).click()
     await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
   })
 
@@ -75,7 +93,6 @@ test.describe('a fight', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await page.getByRole('button', { name: 'Leaderboard' }).click()
-    await page.getByRole('button', { name: 'Later' }).click()
     await expect(page.getByRole('heading', { name: 'Leaderboard' })).toBeVisible()
   })
 
@@ -90,7 +107,9 @@ test.describe('a fight', () => {
     await expect(page.getByText(/cannot fight at .* for a while/)).toBeVisible()
     await expect(page.getByText('Fight here again in')).toBeVisible()
     await continueButton(page).click()
-    await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
+    // The email was given at registration, so nothing stands between the result and the next screen.
+    await expect(continueButton(page)).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toHaveCount(0)
   })
 
   test('shows what a wrong answer did', async ({ page }) => {
@@ -121,7 +140,9 @@ test.describe('a fight', () => {
     await expect(page.getByRole('heading', { name: 'You left the fight' })).toBeVisible()
     await expect(page.getByText('Leaving costs the same points as losing.')).toBeVisible()
     await continueButton(page).click()
-    await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
+    // The email was given at registration, so nothing stands between the result and the next screen.
+    await expect(continueButton(page)).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toHaveCount(0)
   })
 })
 

@@ -133,7 +133,9 @@ func (p *Phone) Register(ctx context.Context, boothCode string) error {
 		return err
 	}
 	p.Token, p.ID = registered.Token, registered.Profile.ID
-	p.noteScan(registered.Scan)
+	if registered.Scan != nil {
+		p.noteScan(*registered.Scan)
+	}
 	p.socket = p.World.Sockets.Connect(model.RolePlayer, p.Token, p.handle, SocketOptions{Stuck: p.Stuck})
 	return nil
 }

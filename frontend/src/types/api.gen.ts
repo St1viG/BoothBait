@@ -535,18 +535,29 @@ export interface QuestionPool {
   questions: PoolQuestion[]
 }
 
-/** RegisterRequest creates a player. Code is the scanned booth code. */
+/**
+ * RegisterRequest creates a player. It holds either the scanned booth code, which
+ * puts the player in their first fight there, or the player's email and consent.
+ */
 export interface RegisterRequest {
   username: string
+  /** Code is empty to register without a fight. */
   code: string
+  /** Email is required without a code, and may be empty with one. */
+  email: string
+  /** Consent must be true if there is an email: the player agrees to it being stored. */
+  consent: boolean
 }
 
-/** RegisterResponse logs the new player in and puts them in their first fight. */
+/**
+ * RegisterResponse logs the new player in. Scan is the first fight, and null after
+ * a registration without a booth code.
+ */
 export interface RegisterResponse {
   /** Token authenticates the player from now on. It is shown only here. */
   token: string
   profile: Profile
-  scan: ScanResult
+  scan: ScanResult | null
 }
 
 /** ResetKind says why flags or cooldowns were just cleared. */

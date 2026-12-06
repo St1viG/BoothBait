@@ -133,16 +133,14 @@ describe('scan', () => {
     expect(state.cooldowns).toEqual([{ poiId: 'pycharm-hall', poiName: 'Main hall', endsAt: 99_000 }])
   })
 
-  it('logs in after registering, with the booth scan', () => {
-    const response = { token: 'new', profile, scan: scanResult() }
+  it('logs in after registering, without a fight', () => {
+    const response = { token: 'new', profile, scan: null }
     const state = reduce(initialState({ token: null, ackedRoundId: null, hint: null }), {
       type: 'registered',
       response,
-      code: 'booth',
       receivedAt: 10_000,
     })
-    expect(state).toMatchObject({ token: 'new', boot: 'ready', profile, scan: { code: 'booth' } })
-    expect(state.round?.id).toBe('r1')
+    expect(state).toMatchObject({ token: 'new', boot: 'ready', profile, scan: null, round: null })
   })
 })
 

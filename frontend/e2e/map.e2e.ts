@@ -19,7 +19,7 @@ test.describe('the map', () => {
 
     // A refused scan still tells the app where the phone is, and it is remembered after a reload.
     await page.goto(scanLink('pycharm-hall'))
-    await expect(page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Register first' })).toBeVisible()
     await page.goto('/map')
     await expect(page.getByText(/^You were at Main hall \(scanned at .+\)\.$/)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Pin 2: Main hall, you were here' })).toBeVisible()
@@ -32,9 +32,8 @@ test.describe('the map', () => {
   test('is a way back for a registered player', async ({ page }) => {
     await register(page, 'Ada')
     await page.getByRole('button', { name: 'Leave' }).click()
-    // The result and the email prompt are seen first; either would stand in front of the map.
+    // The result is seen first; it would stand in front of the map.
     await continueButton(page).click()
-    await page.getByRole('button', { name: 'Later' }).click()
     await expect(titleMenu(page)).toBeVisible()
     await page.goto('/map')
     await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
@@ -47,7 +46,7 @@ test.describe('the map', () => {
     // The top of this venue's map faces north.
     await page.route('**/assets/maps/venue.json', (route) => route.fulfill({ json: { topHeading: 0 } }))
     await page.goto(scanLink('pycharm-hall'))
-    await expect(page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Register first' })).toBeVisible()
     await page.goto('/map')
     await expect(page.getByText('Pick another spot to see which way it is.')).toBeVisible()
 
@@ -69,7 +68,7 @@ test.describe('the map', () => {
   test('keeps the arrow as on the map for a venue without a heading or a phone without a compass', async ({ page }) => {
     await answerCompass(page, 'granted')
     await page.goto(scanLink('pycharm-hall'))
-    await expect(page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Register first' })).toBeVisible()
     await page.goto('/map')
     await page.getByRole('button', { name: 'Pin 4: Cafe' }).click()
     await expect(page.getByText('Cafe is right on the map.')).toBeVisible()

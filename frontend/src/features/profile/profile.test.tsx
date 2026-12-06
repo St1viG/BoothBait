@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { poi, profile } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
-import { checkEmail } from './email.ts'
+import { checkEmail } from '../../lib/email.ts'
 import { EmailScreen } from './EmailScreen.tsx'
 import { ProfileScreen } from './ProfileScreen.tsx'
 

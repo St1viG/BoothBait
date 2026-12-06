@@ -1,4 +1,4 @@
-import { ApiError, isApiError } from '../api/errors.ts'
+import { isApiError } from '../api/errors.ts'
 import type { Backend, LiveConnection, LiveStatus } from '../api/types.ts'
 import type { AnswerResult, LeaderboardEntry, POI, ScanResult } from '../types/index.ts'
 import { type KeyValueStorage, loadPersisted, savePersisted } from './persist.ts'
@@ -8,8 +8,8 @@ import { type Action, type Connection, type GameState, initialState, reduce } fr
 export interface GameActions {
   /** Sends a scanned code to the server and keeps the answer in `state.scan`. */
   scan(code: string): Promise<ScanResult>
-  /** Registers with the code of the last scan, which must have been the booth's. */
-  register(username: string): Promise<void>
+  /** Creates the player. It starts no fight: that takes a scan of a boss. */
+  register(username: string, email: string, consent: boolean): Promise<void>
   /**
    * Answers the open question. Null if there is none or its time was up. With `seq`, only
    * that question is answered: a tap on question 1 must not land on question 2 that arrived meanwhile.
@@ -183,11 +183,9 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     return result
   }
 
-  async function register(username: string) {
-    const code = state.scan?.code
-    if (!code) throw new ApiError('invalid_code', 'Scan the booth code first.', 400)
-    const response = await api.register({ username, code })
-    dispatch({ type: 'registered', response, code, receivedAt: now() })
+  async function register(username: string, email: string, consent: boolean) {
+    const response = await api.register({ username, code: '', email: email.trim(), consent })
+    dispatch({ type: 'registered', response, receivedAt: now() })
     connect()
   }
 

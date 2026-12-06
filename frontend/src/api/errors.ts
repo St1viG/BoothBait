@@ -56,7 +56,7 @@ const messages: Partial<Record<ClientErrorCode, string>> = {
   network: 'Cannot reach the game. Check your connection and try again.',
   internal: 'The game server had a problem. Try again in a moment.',
   too_many_requests: 'Too many tries. Wait a moment and try again.',
-  unauthorized: 'Your session is no longer valid. Scan the booth code to register again.',
+  unauthorized: 'Your session is no longer valid. Scan the registration code to register again.',
   invalid_username: 'Pick a name of 1 to 20 characters.',
   username_taken: 'That name is taken. Pick another one.',
   invalid_code: 'This QR code does not belong to the game.',

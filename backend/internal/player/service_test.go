@@ -238,3 +238,31 @@ func TestGameMayAskTheRegistry(t *testing.T) {
 
 	register(t, service, "Ana")
 }
+
+func TestRegisterWithoutACodeNeedsAnEmailAndStartsNoFight(t *testing.T) {
+	service, _ := newService(&fakeGame{})
+
+	response, err := service.Register(t.Context(), model.RegisterRequest{Username: "Ana", Email: "ana@example.com", Consent: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.Scan != nil || response.Token == "" || response.Profile.EmailStatus != model.EmailUnverified {
+		t.Errorf("registration = %+v, want a player with an email and no fight", response)
+	}
+
+	for _, test := range []struct {
+		name    string
+		request model.RegisterRequest
+		want    model.ErrorCode
+	}{
+		{"no email", model.RegisterRequest{Username: "Bo", Consent: true}, model.ErrInvalidEmail},
+		{"no consent", model.RegisterRequest{Username: "Bo", Email: "bo@example.com"}, model.ErrConsentRequired},
+	} {
+		_, err := service.Register(t.Context(), test.request)
+		wantCode(t, err, test.want)
+	}
+	// A refused registration leaves the name free.
+	if _, err := service.Register(t.Context(), model.RegisterRequest{Username: "Bo", Email: "bo@example.com", Consent: true}); err != nil {
+		t.Errorf("registering after a refusal: %v", err)
+	}
+}

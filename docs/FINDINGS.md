@@ -701,3 +701,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A fixed code may be printed on its own, without a link** (St1viG), because the prints had to be made before the game had an address. The server already ignores the address: a code is signed over the POI id and slot only. Only the scanner's reading changed.
 - **Only `booth` and `static` codes are read bare.** A rotating code is shown on a screen, which can hold the whole link.
 - **A camera app cannot open such a print,** so a separate QR code of the app's address is the way in, and players without a working camera on the page cannot use the stones.
+
+## Decisions (2026-12-06, REGISTER-QR: registration apart from the booth boss)
+
+- **Players register from their own QR code, `<address>/register`, with a name, an email and consent** (St1viG). No fight starts; the booth is a boss like any other spot. This gives up that a new player has been at our booth: anyone with the link can register from anywhere. Fights still need a spot's code.
+- **The server still takes a booth code at registration** and then behaves as before, so the load test and the Go tests did not have to change their flow. The player app never sends one.
+- **The prompt for an email after the first fight stays** for players who have none.
+- **`TestPlayersAnsweringAtOnce` in `internal/game` failed twice and then passed** on 2026-12-06, in code this task did not touch.
