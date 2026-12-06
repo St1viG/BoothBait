@@ -1,5 +1,7 @@
 # Demo
 
+> **Out of date (written at `fb2fb00`, before the backend).** The backend, display, admin, title menu and Go tests in CI now exist, and RustRover is shelved. Read `docs/PRE_DEMO_REVIEW.md` before using the script, the numbers or the Known gaps table.
+
 Material for the hackathon demo (roadmap task E3): a 5 minute script, a slide outline, the numbers, likely questions and what is not finished.
 
 Every number here was measured on a clean checkout of `main` at commit `fb2fb00` (2026-12-05, 20:00), unless a row says otherwise. Anything not measured is not in this file. Re-measure before presenting if `main` has moved: the commands are in [How the numbers were measured](#how-the-numbers-were-measured).

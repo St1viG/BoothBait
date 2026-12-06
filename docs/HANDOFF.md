@@ -484,3 +484,7 @@
 - Branch `feat/speech-bubbles`: bubbles from `speech-bubbles.zip`, lines for the four playable bosses, and a plain set for the rest (`frontend/src/lib/taunts.ts`).
 - Edit the lines freely, but keep each under 80 characters: `lib/taunts.test.ts` checks it. RustRover has no voice of its own.
 - Not tried on a real phone. Look at how long a bubble stays and whether it covers the boss's face too often.
+## 2026-12-06 (pre-demo review, issue #41)
+
+- `docs/PRE_DEMO_REVIEW.md` checks the issue's list against the repo and says what to do first and what to cut. Found: `feat/hub` and `feat/screen-effects` (CLion and PyCharm deaths) were on the remote, unmerged and unclaimed (merged since, #42 and #43); BARE-CODES and email registration are on no remote branch.
+- Next: push the local work, run the Docker stack behind a tunnel on two phones, then venue setup and the `DEMO.md` rewrite.

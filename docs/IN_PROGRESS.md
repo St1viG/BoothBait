@@ -206,15 +206,6 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] Route `/display`
 - [x] Tests
 
-- [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
-- [ ] Leaderboard
-- [ ] Venue map with POIs, bosses, flag holders and running rounds
-- [ ] Message feed
-- [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
-- [ ] Game status: paused, time of peace, next flag reset, live stats
-- [ ] Route `/display`
-- [x] Tests
-
 ### FE-QA
 
 - [x] Browser smoke test of a whole fight on a phone-sized screen, and mobile polish
