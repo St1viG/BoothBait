@@ -622,3 +622,4 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 - [x] Seven sounds play recorded CC0 clips, with the made sounds as a fallback until they load
 - [x] Test that every clip exists, is a WAV and is credited; `FINDINGS` and `FEATURES` updated
+- [x] A horn when a fight begins (`start`, once per round)
