@@ -139,6 +139,28 @@ func TestPayPassiveAfterSettingsChange(t *testing.T) {
 	}
 }
 
+func TestClearCooldowns(t *testing.T) {
+	l := NewLedger(
+		[]model.PlayerRecord{{ID: "ana", Score: 70}},
+		[]model.FlagRecord{flagOf("ana", "p1")},
+		[]model.CooldownRecord{
+			{PlayerID: "bo", POIID: "p1", EndsAt: after(time.Hour)},
+			{PlayerID: "bo", POIID: "p2", EndsAt: after(time.Hour)},
+			{PlayerID: "cy", POIID: "p1", EndsAt: after(time.Hour)},
+			{PlayerID: "di", POIID: "p1", EndsAt: start}, // already over
+		},
+	)
+	if got := l.ClearCooldowns(start); !slices.Equal(got, []model.PlayerID{"bo", "cy"}) {
+		t.Errorf("players = %v, want bo and cy", got)
+	}
+	if cooldowns := l.Cooldowns(start); len(cooldowns) != 0 {
+		t.Errorf("cooldowns after ClearCooldowns = %v", cooldowns)
+	}
+	if flags := l.Flags(); len(flags) != 1 || l.Score("ana") != 70 {
+		t.Errorf("flags = %v, score = %d", flags, l.Score("ana"))
+	}
+}
+
 func TestClear(t *testing.T) {
 	l := NewLedger(
 		[]model.PlayerRecord{{ID: "ana", Score: 70}},

@@ -137,6 +137,15 @@ describe('BoothView', () => {
     expect(withLog).toContain('data-tone="crit"')
   })
 
+  it('shows the button that clears the cooldowns only when it can', () => {
+    expect(html).not.toContain('Reset cooldowns')
+    const withReset = renderToStaticMarkup(
+      <BoothView snapshot={snapshot()} serverNow={NOW} joinUrl="https://x.example/" onResetCooldowns={() => Promise.resolve()} />,
+    )
+    expect(withReset).toContain('Reset cooldowns')
+    expect(withReset).toContain('type="button"')
+  })
+
   it('says when it is offline', () => {
     const offline = renderToStaticMarkup(<BoothView snapshot={snapshot()} serverNow={NOW} joinUrl="https://x.example/" offline />)
     expect(offline).toContain('Offline')
@@ -197,6 +206,11 @@ describe('BoothRanks', () => {
     expect(html.match(/data-place=/g)).toHaveLength(3)
     expect(html).toContain('flags held')
     expect(html).toContain('5,000')
+  })
+
+  it('crowns only the first line when several players share the first place', () => {
+    const tied = leaders.slice(0, 3).map((entry) => ({ ...entry, rank: 1, score: 0 }))
+    expect(renderToStaticMarkup(<BoothRanks entries={tied} />).match(/booth-ranks__crown/g)).toHaveLength(1)
   })
 
   it('invites players while it is empty', () => {

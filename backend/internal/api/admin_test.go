@@ -295,6 +295,21 @@ func TestAdminGameActions(t *testing.T) {
 	}
 }
 
+// The booth screen's button clears the cooldowns without a token, as the team chose for the demo.
+func TestResetCooldownsNeedsNoToken(t *testing.T) {
+	rig := newAdminRig(t)
+	rig.clock.game = model.Game{Status: model.GameRunning}
+
+	response := send(rig.handler, http.MethodPost, "/api/demo/reset-cooldowns", "", "")
+
+	if got := decode[model.Game](t, response, http.StatusOK); got.Status != model.GameRunning {
+		t.Errorf("game = %+v", got)
+	}
+	if got, want := rig.log.String(), "clock.reset-cooldowns,saved"; got != want {
+		t.Errorf("calls = %s, want %s", got, want)
+	}
+}
+
 func TestAdminGameActionsRefused(t *testing.T) {
 	for _, action := range []string{"start", "pause", "resume"} {
 		t.Run(action, func(t *testing.T) {

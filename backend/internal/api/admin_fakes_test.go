@@ -95,6 +95,11 @@ func (f *fakeAdminClock) ResetMap() model.Game {
 	return game
 }
 
+func (f *fakeAdminClock) ResetCooldowns() model.Game {
+	game, _ := f.act("reset-cooldowns")
+	return game
+}
+
 func (f *fakeAdminClock) Wipe() model.Game {
 	game, _ := f.act("wipe")
 	return game
