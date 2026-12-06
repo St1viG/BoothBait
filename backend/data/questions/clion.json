@@ -2006,11 +2006,12 @@
       "id": "clion-163",
       "difficulty": 2,
       "topic": "language",
-      "prompt": "A class declares only a copy ctor. Which is NOT implicitly declared?",
-      "answer": "Move constructor",
+      "prompt": "A class declares a copy ctor. Is a move ctor then implicitly declared?",
+      "answer": "No",
       "wrong": [
-        "Destructor",
-        "Copy assignment operator"
+        "Yes, always",
+        "Yes, as defaulted",
+        "Yes, as deleted"
       ]
     },
     {

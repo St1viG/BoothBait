@@ -1613,7 +1613,8 @@
       "answer": "true",
       "wrong": [
         "false",
-        "Compile error"
+        "Compile error",
+        "Throws an exception"
       ]
     },
     {
