@@ -438,6 +438,36 @@ export interface PlayerSnapshot {
   lastResult: FightResult | null
 }
 
+/**
+ * PlayerStats count what a player has done in the game, for the Camp page of the
+ * player app. They are kept and cleared together with the score.
+ */
+export interface PlayerStats {
+  /**
+   * BossWins counts the fights won against each boss. A boss never beaten is
+   * left out.
+   */
+  bossWins: Partial<Record<BossID, number>>
+  /**
+   * BossesFought are the bosses the player has fought at least once, won or
+   * not, in the order they were first fought. A fight that was cancelled before
+   * it started does not count.
+   */
+  bossesFought: BossID[]
+  /** FlagsCaptured counts the flags the player took. */
+  flagsCaptured: number
+  /** FlagsLost counts the flags other players took from them. */
+  flagsLost: number
+  /**
+   * AnswersRight counts right answers; AnswersTotal counts every question the
+   * player answered or missed.
+   */
+  answersRight: number
+  answersTotal: number
+  /** BestStreak is the most right answers in a row within one fight. */
+  bestStreak: number
+}
+
 /** PoolList lists the question pools. */
 export interface PoolList {
   pools: PoolSummary[]
@@ -504,6 +534,8 @@ export interface Profile {
   needsEmail: boolean
   /** Flags are the POIs whose flag the player holds. */
   flags: POI[]
+  /** Stats count what the player has done in the game. */
+  stats: PlayerStats
 }
 
 /** Question is one question as a player sees it, without the answer. */

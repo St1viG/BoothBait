@@ -35,7 +35,7 @@ describe('build of the kit preview', () => {
 
   it('ships every font and particle file its pages ask for', () => {
     const fonts = [...css.matchAll(/url\(["']?(\/assets\/fonts\/[^"')]+)/g)].map((match) => match[1])
-    expect(fonts).toHaveLength(8)
+    expect(fonts).toHaveLength(10)
     for (const url of fonts) expect(existsSync(join(outDir, url)), url).toBe(true)
     expect(existsSync(join(outDir, 'assets/particles/effects.json'))).toBe(true)
   })

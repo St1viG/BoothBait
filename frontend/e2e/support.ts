@@ -31,11 +31,17 @@ export function scanLink(code: string, options: { joinMs?: number | null; bots?:
 /** The title menu, which the app opens on. */
 export const titleMenu = (page: Page): Locator => page.getByRole('heading', { name: 'DUNGEON MASTER' })
 
-/** From the title menu to the player's own page. */
+/** To the player's own page, through the player card of the Hub. */
 export async function openProfile(page: Page): Promise<void> {
-  await expect(titleMenu(page)).toBeVisible()
-  await page.getByRole('link', { name: 'My profile' }).click()
+  await page.goto('/hub')
+  await page.getByRole('link', { name: /^My profile/ }).click()
 }
+
+/** The player's plank on the Camp, named after them. */
+export const campPlayer = (page: Page, name: string): Locator => page.getByRole('region', { name: new RegExp(`^${name}, rank`) })
+
+/** The Camp's number called `label`: Score, Rank or Flags. */
+export const campNumber = (page: Page, label: string): Locator => page.locator('.camp__numbers div', { hasText: label }).locator('dd')
 
 /** The Hub, where the doors and "To the hub" lead. */
 export const hub = (page: Page): Locator => page.getByRole('heading', { name: 'Hub' })

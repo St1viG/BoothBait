@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { describeError } from '../../api/index.ts'
-import { Button, Icon, Panel } from '../../components/ui/index.ts'
+import { Icon, PixelIcon } from '../../components/ui/index.ts'
 import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
 import { REDUCED_MOTION } from '../../hooks/useMediaQuery.ts'
 import '../../lib/app-ui.css'
@@ -155,7 +155,7 @@ export function BattleScreen() {
         {rivals.length > 0 && (
           <ul className="battle__rivals" aria-label="Racing you">
             {rivals.map((rival) => (
-              <li key={rival.playerId}>
+              <li key={rival.playerId} className="wood-paper wood-chip">
                 <span>{rival.username}</span>
                 <span>
                   {rival.status === 'fighting'
@@ -186,17 +186,17 @@ export function BattleScreen() {
         <BossBubble bossId={round.bossId} cue={cue} />
         {/* On the cave floor, so that no row of its own takes height from the boss. */}
         <div className="battle__corners">
-          <SoundToggle />
+          <SoundToggle className="battle__corner" />
           <div className="battle__verdict" aria-live="polite">
             {feedback && (
-              <p className="battle__feedback" data-tone={feedback.tone} key={answerKey}>
+              <p className="wood-outline battle__feedback" data-tone={feedback.tone} key={answerKey}>
                 {feedback.text}
               </p>
             )}
           </div>
-          <Button variant="secondary" className="battle__leave" aria-label="Leave fight" onClick={() => setConfirmLeave(true)}>
-            <Icon name="leave" />
-          </Button>
+          <button type="button" className="wood-btn wood-plank battle__corner battle__leave" aria-label="Leave fight" onClick={() => setConfirmLeave(true)}>
+            <PixelIcon name="leave" size={20} />
+          </button>
         </div>
       </div>
 
@@ -221,9 +221,14 @@ export function BattleScreen() {
       {/* Polite, so a screen reader reads each new question out: nothing else says that one has arrived. */}
       <div className="battle__slot" aria-live="polite">
         {question ? (
-          <LiveQuestionCard question={question} chosen={tapped} onChoose={(index) => void choose(index)} />
+          <LiveQuestionCard
+            question={question}
+            chosen={tapped}
+            outcome={feedbackFor && feedbackFor.seq === question.seq ? feedbackFor.outcome : null}
+            onChoose={(index) => void choose(index)}
+          />
         ) : (
-          <p className="battle__waiting" aria-hidden="true">
+          <p className="wood-paper wood-scroll battle__waiting" aria-hidden="true">
             Next question…
           </p>
         )}
@@ -238,17 +243,20 @@ export function BattleScreen() {
 
       {confirmLeave && (
         <div className="battle__confirm">
-          <Panel heading="Leave this fight?">
-            <div className="app__stack">
-              <p className="app__lead">{LEAVE_WARNING}</p>
-              <Button variant="danger" block disabled={leaving} onClick={() => void leave()}>
-                <Icon name="leave" /> Leave and lose points
-              </Button>
-              <Button variant="secondary" block disabled={leaving} onClick={() => setConfirmLeave(false)}>
-                Keep fighting
-              </Button>
-            </div>
-          </Panel>
+          <section className="wood-paper wood-dog battle__confirm-card" aria-labelledby="battle-leave">
+            <span className="wood-nail" style={{ left: 10, top: 10 }} />
+            <span className="wood-nail" style={{ right: 10, top: 10 }} />
+            <h2 className="wood-hd" id="battle-leave">
+              Leave this fight?
+            </h2>
+            <p>{LEAVE_WARNING}</p>
+            <button type="button" className="wood-btn wood-plank battle__confirm-leave" disabled={leaving} onClick={() => void leave()}>
+              <PixelIcon name="leave" size={18} /> Leave and lose points
+            </button>
+            <button type="button" className="wood-btn wood-sign" disabled={leaving} onClick={() => setConfirmLeave(false)}>
+              Keep fighting
+            </button>
+          </section>
         </div>
       )}
 

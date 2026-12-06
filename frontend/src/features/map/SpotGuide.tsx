@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Button, Panel } from '../../components/ui/index.ts'
 import type { POI } from '../../types'
 import { useCompass } from './compass.ts'
 import { aroundWords, arrowAngle, mapAngle, mapWords } from './direction.ts'
@@ -36,8 +35,9 @@ export function SpotGuide({ from, to, calibrating = false }: SpotGuideProps) {
   const offersCompass = calibrating || (target !== null && topHeading !== null)
 
   return (
-    <Panel>
-      <div className="app__stack">
+    <section className="wood-paper wood-dog bb-guide-panel" aria-label="The way there">
+      <span className="wood-tack" style={{ left: 'calc(50% - 7px)', top: 5 }} />
+      <div className="bb-guide-panel__stack">
         {from && target && angle !== null ? (
           <div className="bb-guide">
             <svg className="bb-guide__arrow" viewBox="0 0 24 24" aria-hidden="true" data-angle={Math.round(angle)} style={{ transform: `rotate(${angle}deg)` }}>
@@ -54,22 +54,22 @@ export function SpotGuide({ from, to, calibrating = false }: SpotGuideProps) {
             </div>
           </div>
         ) : (
-          <p className="app__lead">{from ? 'Pick another spot to see which way it is.' : 'After your first scan, pick a spot to see which way it is.'}</p>
+          <p className="bb-guide-panel__lead">{from ? 'Pick another spot to see which way it is.' : 'After your first scan, pick a spot to see which way it is.'}</p>
         )}
         {offersCompass && compass.status === 'off' && (
-          <Button variant="secondary" block onClick={compass.start}>
+          <button type="button" className="wood-btn wood-plank bb-guide-panel__compass" onClick={compass.start}>
             Turn the arrow with my compass
-          </Button>
+          </button>
         )}
         {offersCompass && compass.status !== 'off' && compass.status !== 'on' && (
-          <p className="app__lead" role="status">
+          <p className="bb-guide-panel__lead" role="status">
             {compass.status === 'waiting' && 'Waiting for the compass…'}
             {compass.status === 'denied' && 'The compass was not allowed, so the arrow stays as on the map.'}
             {compass.status === 'silent' && 'This phone gives no compass reading, so the arrow stays as on the map.'}
           </p>
         )}
-        {calibrating && compass.heading !== null && <p className="app__lead">Compass reading: {Math.round(compass.heading)}°</p>}
+        {calibrating && compass.heading !== null && <p className="bb-guide-panel__lead">Compass reading: {Math.round(compass.heading)}°</p>}
       </div>
-    </Panel>
+    </section>
   )
 }

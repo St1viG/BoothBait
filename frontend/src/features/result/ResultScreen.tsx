@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react'
-import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
-import { Button, Icon, Panel } from '../../components/ui/index.ts'
+import type { ParticleCanvasHandle } from '../../components/particles/index.ts'
+import { Icon } from '../../components/ui/index.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
 import '../../lib/app-ui.css'
-import { formatClock, formatPoints } from '../../lib/format.ts'
 import { BUZZ_DEATH, vibrate } from '../../lib/haptics.ts'
 import { playSound } from '../../lib/sound.ts'
-import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectSpotName, useGame, useGameActions } from '../../store/index.ts'
+import { BACKDROP_STILL_URL, BACKDROP_URL } from '../battle/sprites.ts'
 import { Defeated } from './Defeated.tsx'
 import { describeResult } from './describeResult.ts'
 import { FlagCaptured } from './FlagCaptured.tsx'
-import './result.css'
+import { spoils } from './spoils.ts'
+import { OutcomePage } from './OutcomePage.tsx'
 
 /** How the fight ended, what it did to the score, and when the player can fight here again. */
 export function ResultScreen() {
@@ -52,45 +52,24 @@ export function ResultScreen() {
   if (result.outcome === 'died') {
     return <Defeated result={result} message={message} spot={spot} cooldown={cooldown} particles={particles} />
   }
+  // Anything else: the same wood page in the cave, with "Continue" back to where the player was.
   return (
-    <>
-      <Panel
-        className="result"
-        heading={
-          <>
-            <Icon name={message.icon} /> {message.title}
-          </>
-        }
-      >
-        <div className="app__stack">
-          {message.lines.map((line) => (
-            <p className="app__lead" key={line}>
-              {line}
-            </p>
-          ))}
-          <dl className="result__stats">
-            <dt>Points</dt>
-            <dd className={result.pointsDelta > 0 ? 'app-points--gain' : result.pointsDelta < 0 ? 'app-points--loss' : undefined}>
-              {formatPoints(result.pointsDelta)}
-            </dd>
-            <dt>Your score</dt>
-            <dd>{result.score}</dd>
-            {cooldown !== null && cooldown > 0 && (
-              <>
-                <dt>Fight here again in</dt>
-                <dd>{formatClock(cooldown)}</dd>
-              </>
-            )}
-          </dl>
-          <div className="app-sound-row">
-            <SoundToggle />
-          </div>
-        </div>
-        <ParticleCanvas ref={particles} />
-      </Panel>
-      <Button block onClick={actions.acknowledgeResult}>
-        Continue
-      </Button>
-    </>
+    <OutcomePage
+      tone="plain"
+      backdrop={{ moving: BACKDROP_URL, still: BACKDROP_STILL_URL }}
+      title={message.title}
+      lines={message.lines}
+      seal={<Icon name={message.icon} size={26} />}
+      ledgerTitle="After the fight"
+      rows={spoils(result, spot, cooldown).filter((row) => row.label !== 'Your fight time' && row.label !== 'Time to beat was')}
+      totalLabel="Points"
+      points={result.pointsDelta}
+      actions={
+        <button type="button" className="wood-btn wood-sign outcome__button outcome__button--main outcome__button--wide" onClick={actions.acknowledgeResult}>
+          Continue
+        </button>
+      }
+      particles={particles}
+    />
   )
 }

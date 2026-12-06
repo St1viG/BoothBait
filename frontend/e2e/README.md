@@ -24,9 +24,10 @@ npx playwright test --config e2e/playwright.config.ts --ui    # watch it work
 | `scan.e2e.ts` | A scan from an unregistered player (a spot: asked to register, expired and unknown codes, no code); every `x-*` refusal of the mock |
 | `fight.e2e.ts` | Registration at `/register` (name, email, consent) that starts no fight, the booth stone leading to it, the real 15 s join countdown, leaving the join window, a won fight (the "Flag captured" page and both of its buttons), a lost one (the defeat page), leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
 | `scanner.e2e.ts` | The in-app scanner at `/scanner`, with a camera that is a canvas showing a QR code: a booth code leads to registration, a foreign code is ignored, a blocked camera is explained |
-| `profile.e2e.ts` | The profile after a fight, with the email given at registration |
+| `profile.e2e.ts` | The profile on the Camp's stats: the email from registration, the score, rank and flags, the address `/profile` |
+| `camp.e2e.ts` | The Camp: its tabs and their address, the arrow keys, the Flex card saved as a picture, a visitor's ranks |
 | `hub.e2e.ts` | The Hub: a visitor's view, picking a dungeon, the ways to the map and the ranking and back, a captured flag showing up, and the layout on three phone sizes |
-| `menu.e2e.ts` | The title menu: the doors that open on START (and are skipped with reduced motion), START, How to play, Leaderboard and the way back, the layout on small, large and sideways phones, the way to the profile |
+| `menu.e2e.ts` | The title menu: the doors that open on START (and are skipped with reduced motion), START, How to play, Leaderboard (the Camp's ranks) and the way back to the Hub, the layout on small, large and sideways phones, the way to the profile |
 | `admin.e2e.ts` | The admin panel at `/admin?mock=1` on a laptop screen (1366x900), against its own mock (`src/features/admin/mockAdmin.ts`, password `admin`): login, game controls, POIs and pairing, settings, schedule, prizes, live stats, question pools, a reload |
 | `testmode.e2e.ts` | Test mode at `/?test=1`: a fight from the menu with no sign-up, the same flag fought for again at once, a reload, leaving test mode |
 

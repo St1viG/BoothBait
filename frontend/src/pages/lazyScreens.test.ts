@@ -17,7 +17,7 @@ function sourceFiles(dir: string): string[] {
  * (even a type-only helper through `index.ts`) pulls it back in, and the bundler only warns.
  */
 describe('code splitting', () => {
-  const lazyFeatures = ['battle', 'result', 'profile', 'scanner']
+  const lazyFeatures = ['battle', 'result', 'profile', 'camp', 'scanner']
 
   it.each(lazyFeatures)('nothing outside features/%s imports it statically, apart from the chunk loaders', (feature) => {
     const folder = join(src, 'features', feature)
@@ -29,8 +29,11 @@ describe('code splitting', () => {
         const resolved = resolve(dirname(file), target)
         // `preload.ts` is the one file of the fight that the first screens may import: it holds no screen code.
         if (resolved === join(folder, 'preload.ts')) return false
-        // The result screen and the hub show a boss with the fight's sprite player, which is small and holds no screen code.
-        const showsBosses = /^features\/(result|hub)\//.test(relative(src, file).split(sep).join('/'))
+        const from = relative(src, file).split(sep).join('/')
+        // The Camp loads late too, and holds the profile's email form.
+        if (from.startsWith('features/camp/') && feature === 'profile') return false
+        // The result screen, the hub and the Camp show a boss with the fight's sprite player, which is small and holds no screen code.
+        const showsBosses = /^features\/(result|hub|camp)\//.test(from)
         if (showsBosses && ['Sprite.tsx', 'sprites.ts'].some((name) => resolved === join(folder, name))) return false
         return resolved === folder || resolved.startsWith(folder + sep)
       })

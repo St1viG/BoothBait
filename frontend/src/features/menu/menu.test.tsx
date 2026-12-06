@@ -3,7 +3,7 @@ import { initialState } from '../../store/index.ts'
 import { poi as fixture } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
 import { doorFrame, doorPosition, ENTER_TICK } from './doorEntry.ts'
-import { HowToPlayScreen, LeaderboardScreen, MapScreen, TitleMenu } from './index.ts'
+import { HowToPlayScreen, MapScreen, TitleMenu } from './index.ts'
 import { spotStatus } from './spots.ts'
 
 const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
@@ -11,13 +11,12 @@ const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
 describe('TitleMenu', () => {
   it('names the game and leads to the hub, the rules and the leaderboard', () => {
     const html = renderWithState(<TitleMenu />, visitor)
-    expect(html).toContain('DUNGEON')
+    expect(html).toContain('Dungeon')
     for (const path of ['/hub', '/how-to-play', '/leaderboard']) expect(html).toContain(`href="${path}"`)
   })
 
-  it('offers the profile only to a registered player', () => {
-    expect(renderWithState(<TitleMenu />, visitor)).not.toContain('href="/profile"')
-    expect(renderWithState(<TitleMenu />, readyState())).toContain('href="/profile"')
+  it('leaves the profile to the Hub and the Camp', () => {
+    expect(renderWithState(<TitleMenu />, readyState())).not.toContain('href="/profile"')
   })
 })
 
@@ -65,9 +64,5 @@ describe('the pages of the menu', () => {
 
   it('explains the game', () => {
     expect(renderWithState(<HowToPlayScreen />, visitor)).toContain('capture the flag')
-  })
-
-  it('says that the ranking is on its way', () => {
-    expect(renderWithState(<LeaderboardScreen />, visitor)).toContain('Loading the ranking')
   })
 })

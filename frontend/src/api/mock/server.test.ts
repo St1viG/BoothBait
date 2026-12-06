@@ -165,6 +165,31 @@ describe('a fight', () => {
     expect(snapshot.cooldowns.map((cooldown) => cooldown.poiId)).toEqual(['booth'])
   })
 
+  it('counts the stats of the profile: bosses, wins, flags, answers and the best streak', async () => {
+    const { profile } = await registerAndListen()
+    expect(profile.stats).toEqual({ bossWins: {}, bossesFought: [], flagsCaptured: 0, flagsLost: 0, answersRight: 0, answersTotal: 0, bestStreak: 0 })
+    await settle(5_000)
+    const round = ofType('round.updated').at(-1)!.data
+    expect((await call(mock.api.me())).profile.stats.bossesFought).toEqual([round.bossId])
+
+    await call(mock.api.answer(round.id, { seq: 1, choice: (mock.control.correctChoice()! + 1) % 4 }))
+    let seq = 2
+    for (; seq < 40 && ofType('fight.result').length === 0; seq++) {
+      await call(mock.api.answer(round.id, { seq, choice: mock.control.correctChoice()! }))
+    }
+    const right = seq - 2
+    const { stats } = (await call(mock.api.me())).profile
+    expect(stats).toEqual({
+      bossWins: { [round.bossId]: 1 },
+      bossesFought: [round.bossId],
+      flagsCaptured: 1,
+      flagsLost: 0,
+      answersRight: right,
+      answersTotal: right + 1,
+      bestStreak: right,
+    })
+  })
+
   it('dies on wrong answers and loses points', async () => {
     await registerAndListen()
     await settle(5_000)
@@ -296,7 +321,9 @@ describe('connection', () => {
     mock.control.dispose()
     start({ storage })
     token = response.token
-    expect((await call(mock.api.me())).profile.username).toBe('ana')
+    const { profile } = await call(mock.api.me())
+    expect(profile.username).toBe('ana')
+    expect(profile.stats.bossesFought).toEqual([])
   })
 })
 

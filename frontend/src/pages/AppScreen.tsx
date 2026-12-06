@@ -1,9 +1,10 @@
 import { type ReactNode, Suspense } from 'react'
+import { DungeonsScreen } from '../features/dungeons/index.ts'
 import { HubScreen } from '../features/hub/index.ts'
-import { HowToPlayScreen, HubButton, LeaderboardScreen, MapScreen, MenuButton, TitleMenu } from '../features/menu/index.ts'
+import { HowToPlayScreen, MapScreen, TitleMenu } from '../features/menu/index.ts'
 import { RegisterScreen } from '../features/register/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
-import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen, ScannerScreen } from './lazyScreens.ts'
+import { BattleScreen, CampScreen, EmailScreen, ResultScreen, ScannerScreen } from './lazyScreens.ts'
 import { LoadingScreen } from './LoadingScreen.tsx'
 import { FinishingScreen } from './FinishingScreen.tsx'
 import { OfflineScreen } from './OfflineScreen.tsx'
@@ -54,12 +55,14 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return home ?? <TitleMenu />
     case 'hub':
       return home ?? <HubScreen />
+    case 'dungeons':
+      return home ?? <DungeonsScreen />
     case 'map':
       return home ?? <MapScreen />
+    case 'camp':
+      return <CampScreen />
     case 'how-to-play':
       return <HowToPlayScreen />
-    case 'leaderboard':
-      return <LeaderboardScreen />
     case 'scanner':
       return <ScannerScreen />
     case 'register':
@@ -74,13 +77,5 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return <ResultScreen />
     case 'email':
       return <EmailScreen onSkip={onSkipEmail} />
-    case 'profile':
-      return (
-        <>
-          <ProfileScreen />
-          <HubButton />
-          <MenuButton />
-        </>
-      )
   }
 }

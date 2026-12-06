@@ -7,9 +7,9 @@
   flex: 1;
   /* Shorter than this (a phone held sideways), the page scrolls. */
   min-height: 30rem;
-  background: #05060c;
-  color: #e9ecf5;
-  font-family: var(--bb-font-display);
+  background: var(--wood-night);
+  color: var(--wood-cream);
+  font-family: var(--wood-font);
 }
 
 /*
@@ -74,14 +74,12 @@
 
 .title-menu__sign h1 {
   margin: 0;
-  color: #241c26;
-  font-size: 5.74cqi;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 0.95;
+  color: #231a1f;
+  font-size: 7.4cqi;
+  line-height: 0.86;
   text-shadow:
-    0 2px 0 #a89584,
-    0 -1px 0 #120c12;
+    0 2px 0 #b8a289,
+    0 -1px 0 #0b080a;
 }
 
 /* Shading behind the top row and the buttons, so both read against the picture. */
@@ -96,36 +94,29 @@
   justify-content: space-between;
   gap: 12px;
   padding: max(22px, env(safe-area-inset-top)) 24px 0;
-  background: linear-gradient(#05060ccc, #05060c00);
+  background: linear-gradient(#0a0910cc, #0a091000);
   pointer-events: none;
 }
 
+/* The parchment tag nailed to the top left. */
 .title-menu__label {
-  margin: 0;
-  color: #c8cfe0;
-  font-family: Silkscreen, var(--bb-font-body);
-  font-size: 13px;
-  line-height: 44px;
-}
-
-.title-menu__tools {
-  display: flex;
-  gap: 16px;
+  margin: 4px 0 0;
+  padding: 11px 18px 10px 32px;
+  background-position: calc(-120 * var(--wood-u)) calc(-40 * var(--wood-u));
+  font-family: var(--wood-font);
+  font-size: clamp(0.75rem, 2.8cqw, 0.9375rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
 }
 
 .title-menu__square {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
+  width: 50px;
+  height: 50px;
+  min-height: 0;
   padding: 0;
-  border: 0;
-  background: #121629;
-  box-shadow:
-    0 0 0 2px #05060c,
-    0 0 0 4px #39405e;
-  color: #e9ecf5;
-  cursor: pointer;
+  background-position: calc(-300 * var(--wood-u)) calc(-60 * var(--wood-u));
   pointer-events: auto;
 }
 
@@ -136,9 +127,40 @@
   left: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 64px clamp(24px, 7.4cqw, 40px) max(36px, env(safe-area-inset-bottom));
-  background: linear-gradient(#05060c00, #05060cf2 38%);
+  gap: 18px;
+  padding: 48px clamp(24px, 7.4cqw, 40px) max(36px, env(safe-area-inset-bottom));
+  background: linear-gradient(#0a091000, #0a0910f2 34%);
+}
+
+/* The beam reaches past both edges of the screen. */
+.title-menu__post {
+  position: relative;
+  margin-inline: calc(-1 * clamp(24px, 7.4cqw, 40px));
+}
+
+.title-menu__beam {
+  position: relative;
+  height: 26px;
+  margin-inline: -8px;
+  background-position: calc(-20 * var(--wood-u)) calc(-200 * var(--wood-u));
+}
+
+.title-menu__hang {
+  position: relative;
+  height: 112px;
+  margin: -2px clamp(24px, 11.5cqw, 62px) 0;
+}
+
+.title-menu__start {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  left: 0;
+  height: 84px;
+  padding: 0;
+  background-position: calc(-60 * var(--wood-u)) calc(-110 * var(--wood-u));
+  font-size: clamp(1.75rem, 7cqw, 2.375rem);
+  letter-spacing: 0.1em;
 }
 
 .title-menu__pair {
@@ -148,67 +170,22 @@
 }
 
 .title-menu__button {
-  display: flex;
-  min-height: 54px;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: #1a2038;
-  box-shadow:
-    0 0 0 3px #05060c,
-    inset 0 -4px 0 #0d1122,
-    inset 0 3px 0 #39405e;
-  color: #e9ecf5;
+  min-height: 56px;
+  color: var(--wood-cream);
   font-size: clamp(1rem, 5cqw, 1.25rem);
   font-weight: 600;
   text-align: center;
-  text-decoration: none;
 }
 
-.title-menu__button--start {
-  min-height: 76px;
-  background: #fccd67;
-  box-shadow:
-    0 0 0 4px #1a0d06,
-    inset 0 -6px 0 #d9822b,
-    inset 0 4px 0 #fff1b8,
-    0 10px 0 4px #05060c;
-  color: #1a0d06;
-  font-size: 2.125rem;
-  font-weight: 700;
-}
-
-.title-menu__button--start {
-  animation: title-menu-pulse 1.3s steps(2) infinite;
-}
-
-@keyframes title-menu-pulse {
-  50% {
-    filter: brightness(1.18);
-  }
-}
-
-.title-menu__button:hover {
-  filter: brightness(1.12);
-}
-
-.title-menu__button:active,
-.title-menu__square:active {
-  transform: translateY(2px);
-}
-
-.title-menu__button:focus-visible,
-.title-menu__square:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 6px;
-}
-
+/* The scroll under the buttons. */
 .title-menu__hint {
-  margin: 2px 0 0;
-  color: #aab3c8;
-  font-family: Silkscreen, var(--bb-font-body);
-  font-size: clamp(0.6875rem, 2.9cqw, 0.8125rem);
-  line-height: 1.5;
+  margin: 0 clamp(0px, 2cqw, 30px);
+  padding: 0 8px;
+  background-position: calc(-60 * var(--wood-u)) calc(-380 * var(--wood-u));
+  font-family: var(--wood-font);
+  font-size: clamp(0.8125rem, 3cqw, 1rem);
+  font-weight: 600;
+  line-height: 1.35;
   text-align: center;
   text-wrap: balance;
 }
@@ -257,83 +234,30 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .title-menu__button--start {
-    animation: none;
-  }
-}
-
 /* A short screen (a small phone with the browser's bars) keeps the door in view. */
 @container (max-height: 620px) {
   .title-menu__bottom {
-    gap: 16px;
-    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    gap: 12px;
+    padding-top: 24px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 
-  .title-menu__button--start {
-    min-height: 64px;
+  .title-menu__hang {
+    height: 92px;
+  }
+
+  .title-menu__start {
+    height: 64px;
   }
 
   .title-menu__button {
     min-height: 48px;
   }
-}
 
-/* The spots under the map, numbered like its pins. */
-.menu-spots {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bb-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.menu-spot {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--bb-space-3);
-  width: 100%;
-  padding: var(--bb-space-2) var(--bb-space-3);
-  border: var(--bb-border);
-  border-radius: var(--bb-radius);
-  background: var(--bb-color-surface);
-  color: var(--bb-color-text);
-  font: inherit;
-  font-variant-ligatures: none;
-  text-align: left;
-  cursor: pointer;
-}
-
-.menu-spot[aria-pressed='true'] {
-  border-color: var(--bb-color-warning);
-}
-
-.menu-spot__number {
-  min-width: 1.5rem;
-  color: var(--bb-color-primary);
-  font-weight: 700;
-}
-
-.menu-spot__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bb-space-1);
-  min-width: 0;
-  overflow-wrap: anywhere;
-  line-height: 1.4;
-}
-
-.menu-spot__here {
-  margin-left: var(--bb-space-2);
-  color: var(--bb-color-success);
-  font-size: 0.75rem;
-  font-style: normal;
-}
-
-.menu-spot__status {
-  color: var(--bb-color-text-muted);
-  font-size: 0.8125rem;
+  /* The hint gives way to the door. */
+  .title-menu__hint {
+    display: none;
+  }
 }
 
 .menu-steps {

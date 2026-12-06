@@ -23,13 +23,13 @@ describe('ScreenBoundary', () => {
 
 describe('AppScreen', () => {
   it('shows the placeholder, not a blank page, for a screen whose code has not arrived', () => {
-    const html = renderToStaticMarkup(<AppScreen screen={{ name: 'profile' }} onSkipEmail={() => {}} />)
+    const html = renderToStaticMarkup(<AppScreen screen={{ name: 'camp' }} onSkipEmail={() => {}} />)
     expect(html).toContain('One moment')
   })
 
   it('draws the first screens without waiting', () => {
     const html = renderWithState(<AppScreen screen={{ name: 'menu' }} onSkipEmail={() => {}} />, readyState())
-    expect(html).toContain('DUNGEON')
+    expect(html).toContain('Dungeon')
     expect(html).not.toContain('One moment')
   })
 })

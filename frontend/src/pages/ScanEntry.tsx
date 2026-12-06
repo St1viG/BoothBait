@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Panel } from '../components/ui/index.ts'
+import { Button } from '../components/ui/index.ts'
 import { describeScanError } from '../features/scan/index.ts'
 import { ScanButton } from '../lib/ScanButton.tsx'
 import { useGameActions } from '../store/index.ts'
@@ -27,24 +27,31 @@ export function ScanEntry({ code }: { code: string | null }) {
     )
   }, [code, actions])
 
-  if (!error) {
-    return (
-      <Panel heading="Checking the code">
-        <p className="app__lead">One moment…</p>
-      </Panel>
-    )
-  }
+  // The wood note of the scan's answers (`features/scan/scan.css`).
   return (
-    <Panel heading="Could not use this code">
-      <div className="app__stack">
-        <p className="app__error" role="alert">
-          {error}
-        </p>
-        <ScanButton />
-        <Button variant="secondary" block onClick={() => navigate('/', { replace: true })}>
-          Back
-        </Button>
-      </div>
-    </Panel>
+    <div className="scan-room">
+      <div className="wood-board scan-room__backdrop" aria-hidden="true" />
+      <section className="wood-paper wood-dog scan-card" aria-labelledby="scan-entry-heading">
+        <span className="wood-tack" style={{ left: '50%', top: 6, marginLeft: -7 }} />
+        <h2 className="wood-hd scan-card__title" id="scan-entry-heading">
+          {error ? 'Could not use this code' : 'Checking the code'}
+        </h2>
+        {error ? (
+          <p className="scan-card__text" role="alert">
+            {error}
+          </p>
+        ) : (
+          <p className="scan-card__text">One moment…</p>
+        )}
+      </section>
+      {error && (
+        <>
+          <ScanButton />
+          <Button variant="secondary" block onClick={() => navigate('/', { replace: true })}>
+            Back
+          </Button>
+        </>
+      )}
+    </div>
   )
 }

@@ -1,0 +1,171 @@
+/*
+ * The join countdown and the answers to a scan that did not start a fight. No design mockup draws
+ * them, so they borrow the wood screens' parts: the board behind, notes of parchment, plank and
+ * sign buttons (`assets/ui/wood.css`).
+ */
+.scan-room {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 8px;
+  color: var(--wood-cream);
+  font-family: var(--wood-font);
+}
+
+/* The boards fill the phone, and on a wide screen the same column as the game. */
+.scan-room__backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0 auto;
+  left: 50%;
+  width: min(100%, 30rem);
+  transform: translateX(-50%);
+  box-shadow: inset 0 0 90px 16px #000000a6;
+}
+
+.scan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 22px 20px;
+  background-position: calc(-260 * var(--wood-u)) calc(-300 * var(--wood-u));
+  transform: rotate(-0.6deg);
+  text-align: center;
+}
+
+.scan-card p {
+  margin: 0;
+}
+
+.scan-card__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  line-height: 0.95;
+}
+
+.scan-card__place {
+  color: var(--wood-ink-soft);
+  font-family: var(--wood-font);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.scan-card__label {
+  margin-top: 4px;
+}
+
+.scan-card__clock {
+  color: var(--wood-ink);
+  font-size: 3.25rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scan-card__text {
+  color: var(--wood-ink-soft);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.scan-card .app-sound-row {
+  justify-content: center;
+}
+
+/* Who is in the round, on a scroll. */
+.scan-roster {
+  margin: 0 8px;
+  padding: 0 10px 2px;
+  background-position: calc(-120 * var(--wood-u)) calc(-140 * var(--wood-u));
+}
+
+.scan-roster h2 {
+  margin: 2px 0 6px;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.scan-roster ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scan-roster li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  box-shadow: inset 0 -2px 0 #b8925a80;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.scan-roster li[data-me='true'] {
+  background: #d9a85a73;
+  box-shadow: inset 0 0 0 2px #9a5a14;
+}
+
+.scan-roster__you {
+  padding: 0 6px;
+  border-width: 2px;
+  font-size: 0.75rem;
+}
+
+/*
+ * The kit's buttons, drawn in wood here: the main one is a sign, the others planks. They come from
+ * shared components, so the wood is put on them from this screen.
+ */
+.scan-room .bb-button,
+.scan-room .scan-room__sound {
+  min-height: 56px;
+  border: 0;
+  border-radius: 0;
+  background: url('/assets/ui/wood/plank.png') calc(-50 * var(--wood-u)) calc(-150 * var(--wood-u)) / calc(600 * var(--wood-u)) calc(320 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 5px 0 3px var(--wood-dark),
+    inset 0 3px 0 #ffffff2e,
+    inset 0 -6px 0 #0000008c;
+  color: var(--wood-cream);
+  font-family: var(--wood-font);
+  font-size: 1.125rem;
+  font-weight: 700;
+  image-rendering: pixelated;
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+.scan-room .bb-button--primary {
+  background-image: url('/assets/ui/wood/sign.png');
+  background-position: calc(-10 * var(--wood-u)) calc(-180 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 6px 0 3px var(--wood-dark),
+    inset 0 4px 0 #fff1c42e,
+    inset 0 -8px 0 #5c3214b3;
+  color: #2a1305;
+  text-shadow: 0 1px 0 #f7d59acc;
+}
+
+.scan-room .scan-room__sound {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+}
+
+.scan-room .bb-button:focus-visible {
+  outline: 3px solid var(--wood-focus);
+  outline-offset: 6px;
+}

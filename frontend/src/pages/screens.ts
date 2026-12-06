@@ -14,12 +14,12 @@ export type Screen =
   | { name: 'scan' }
   | { name: 'menu' }
   | { name: 'hub' }
+  | { name: 'dungeons' }
+  | { name: 'camp' }
   | { name: 'map' }
   | { name: 'how-to-play' }
-  | { name: 'leaderboard' }
   | { name: 'scanner' }
   | { name: 'email' }
-  | { name: 'profile' }
 
 export interface ScreenOptions {
   /** The player pressed "Later" on the email prompt. */
@@ -39,8 +39,8 @@ export interface ScreenOptions {
  *    registration form, for someone without a name who opened its link
  * 6. the answer to a scan: the booth's registration, or a refusal
  * 7. the email prompt after the first fight
- * 8. the page the path names: the hub, the map, the rules, the leaderboard or, for a
- *    registered player, the profile
+ * 8. the page the path names: the hub, the dungeons, the map, the rules, or the Camp (also
+ *    behind `/leaderboard` and `/profile`)
  * 9. the title menu
  */
 export function pickScreen(state: GameState, route: Route, options: ScreenOptions): Screen {
@@ -62,7 +62,8 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
   if (outcome && outcome !== 'joined' && outcome !== 'already_fighting') return { name: 'scan' }
 
   if (state.profile?.needsEmail && !options.emailSkipped) return { name: 'email' }
-  if (route.name === 'profile') return { name: state.profile ? 'profile' : 'menu' }
+  // The leaderboard and the profile are tabs of the Camp, which reads its tab from the path.
+  if (route.name === 'profile' || route.name === 'leaderboard') return { name: 'camp' }
   if (route.name === 'home') return { name: 'menu' }
   return { name: route.name }
 }

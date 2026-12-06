@@ -31,14 +31,20 @@ describe('pickScreen', () => {
     expect(name(ready())).toBe('menu')
   })
 
-  it('opens the pages of the menu by their paths, and the profile only for a registered player', () => {
+  it('opens the pages of the menu by their paths', () => {
     const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
-    for (const page of ['hub', 'map', 'how-to-play', 'leaderboard'] as const) {
+    for (const page of ['hub', 'dungeons', 'map', 'camp', 'how-to-play'] as const) {
       expect(name(visitor, { name: page })).toBe(page)
       expect(name(ready(), { name: page })).toBe(page)
     }
-    expect(name(ready(), { name: 'profile' })).toBe('profile')
-    expect(name(visitor, { name: 'profile' })).toBe('menu')
+  })
+
+  it('opens the Camp for the leaderboard and the profile, which are tabs of it', () => {
+    const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
+    for (const page of ['leaderboard', 'profile'] as const) {
+      expect(name(ready(), { name: page })).toBe('camp')
+      expect(name(visitor, { name: page })).toBe('camp')
+    }
   })
 
   it('puts a fight before a page of the menu', () => {

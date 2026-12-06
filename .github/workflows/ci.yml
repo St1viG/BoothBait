@@ -51,7 +51,7 @@ jobs:
   # The player app in a real browser, against the mock server that runs inside the page.
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend

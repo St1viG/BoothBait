@@ -1,4 +1,4 @@
-import type { AnswerResult, Question } from '../../types/index.ts'
+import type { AnswerOutcome, AnswerResult, Question } from '../../types/index.ts'
 
 export interface Feedback {
   text: string
@@ -30,3 +30,15 @@ export function timeFraction(question: Question, now: number): number {
 /** What leaving costs, in words that do not need the number: it is set by the organizers. */
 export const LEAVE_WARNING =
   'Leaving counts as losing: you lose the same points as if the boss had killed you, and you cannot fight here again for a while.'
+
+/**
+ * How a card looks: `sent` while the tapped answer is on its way, then `right` or `wrong` once the
+ * server has said. The other cards are `spent`. The server never says which answer was right, so
+ * only the tapped card is marked.
+ */
+export function answerState(index: number, chosen: number | null, outcome: AnswerOutcome | null): 'open' | 'sent' | 'right' | 'wrong' | 'spent' {
+  if (chosen === null) return outcome === null ? 'open' : 'spent'
+  if (index !== chosen) return 'spent'
+  if (outcome === null) return 'sent'
+  return outcome === 'correct' ? 'right' : 'wrong'
+}

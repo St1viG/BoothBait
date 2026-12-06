@@ -121,8 +121,10 @@ type standings struct{ rounds *game.Rounds }
 func (s standings) Standing(id model.PlayerID) player.Standing {
 	var scores map[model.PlayerID]int
 	var held []model.POIID
+	var stats model.PlayerStats
 	s.rounds.WithLedger(func(ledger *game.Ledger) {
 		scores = ledger.Scores()
+		stats = ledger.Stats(id)
 		for _, flag := range ledger.Flags() {
 			if flag.HolderID == id {
 				held = append(held, flag.POIID)
@@ -137,7 +139,7 @@ func (s standings) Standing(id model.PlayerID) player.Standing {
 		}
 	}
 	fought := slices.ContainsFunc(s.rounds.History(), func(f model.FightRecord) bool { return f.PlayerID == id })
-	return player.Standing{Scores: scores, Flags: flags, Fought: fought}
+	return player.Standing{Scores: scores, Flags: flags, Fought: fought, Stats: stats}
 }
 
 // playerViews builds the snapshot of a player's app: the api.PlayerViews.

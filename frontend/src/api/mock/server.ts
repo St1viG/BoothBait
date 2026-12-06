@@ -17,6 +17,7 @@ import type {
   LeaderboardEntry,
   POI,
   PlayerSnapshot,
+  PlayerStats,
   Profile,
   Question,
   RegisterRequest,
@@ -29,6 +30,7 @@ import type {
   ServerPayloads,
 } from '../../types/index.ts'
 import { ApiError } from '../errors.ts'
+import { noStats } from '../../lib/stats.ts'
 import type { ApiClient, Backend, LiveConnection, LiveHandlers } from '../types.ts'
 import {
   MOCK_BOSSES,
@@ -151,6 +153,8 @@ interface MockPlayer {
   holds: Record<string, { timeMs: number; capturedAt: number }>
   cooldowns: Record<string, number>
   lastResult: FightResult | null
+  /** What the server counts in `profile.stats`. */
+  stats: PlayerStats
 }
 
 interface OpenQuestion {
@@ -251,7 +255,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       const raw = storage?.getItem(STORAGE_KEY)
       if (!raw) return
       const saved = JSON.parse(raw) as MockPlayer[]
-      players = saved.map((player) => ({ ...player, lastResult: player.lastResult ?? null }))
+      players = saved.map((player) => ({ ...player, lastResult: player.lastResult ?? null, stats: player.stats ?? noStats() }))
       for (const player of players) {
         for (const [poiId, hold] of Object.entries(player.holds)) {
           holders.set(poiId, { playerId: player.id, username: player.username, ...hold })
@@ -415,6 +419,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       emailStatus: player.emailStatus,
       needsEmail: !unlimited && player.fought && player.emailStatus === 'none',
       flags: Object.keys(player.holds).map(poiView),
+      stats: structuredClone(player.stats),
     }
   }
 
@@ -571,6 +576,10 @@ export function createMockBackend(options: MockOptions): MockBackend {
     run.round.status = 'running'
     run.startedAt = now()
     for (const fighter of run.round.fighters) fighter.status = 'fighting'
+    for (const human of run.humans.values()) {
+      const fought = requirePlayerById(human.playerId).stats.bossesFought
+      if (!fought.includes(run.round.bossId)) fought.push(run.round.bossId)
+    }
     pushFeed('round_started', `A fight against ${run.bossName} began`, run.round.poiId)
     broadcastRound(run)
     for (const human of run.humans.values()) ask(run, human, 1)
@@ -662,6 +671,12 @@ export function createMockBackend(options: MockOptions): MockBackend {
       playerDamage = Math.round(combat.wrongDamage * growth)
       human.stacks = 0
     }
+
+    // Stacks count the right answers in a row of this fight.
+    const stats = requirePlayerById(human.playerId).stats
+    stats.answersTotal++
+    if (outcome === 'correct') stats.answersRight++
+    stats.bestStreak = Math.max(stats.bestStreak, human.stacks)
 
     fighter.bossHealth = Math.max(0, fighter.bossHealth - bossDamage)
     fighter.health = Math.max(0, fighter.health - playerDamage)
@@ -783,7 +798,14 @@ export function createMockBackend(options: MockOptions): MockBackend {
     const cooldownEndsAt = unlimited || outcome === 'cancelled' || formingLeave ? null : now() + rounds.cooldownMs
     if (cooldownEndsAt !== null) player.cooldowns[poiId] = cooldownEndsAt
 
+    if (outcome === 'won') player.stats.bossWins[run.round.bossId] = (player.stats.bossWins[run.round.bossId] ?? 0) + 1
     if (outcome === 'won' && extras.capture === 'captured') {
+      player.stats.flagsCaptured++
+      const previous = holders.get(poiId)
+      if (previous && previous.playerId !== player.id) {
+        const loser = players.find((candidate) => candidate.id === previous.playerId)
+        if (loser) loser.stats.flagsLost++
+      }
       const hold = { timeMs: extras.timeMs ?? 0, capturedAt: now() }
       holders.set(poiId, { playerId: player.id, username: player.username, ...hold })
       player.holds[poiId] = hold
@@ -916,6 +938,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       holds: {},
       cooldowns: {},
       lastResult: null,
+      stats: noStats(),
     }
     players.push(player)
     save()

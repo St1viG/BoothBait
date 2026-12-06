@@ -734,6 +734,16 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The spit covers part of the question for about a second.** Taps pass through it.
 - **Not used:** the effects listed for the wizard's death (deaths show only on the venue display, which has no screen effects), and its last frame as a victory backdrop.
 
+## The wood redesign (2026-12-06, WOOD)
+
+- **The wood kit is CSS classes, not components** (`frontend/src/assets/ui/wood.css`, textures in `public/assets/ui/wood/`). The textures are drawn for the 540 px artboard and scale with `--wood-u`, one artboard pixel; each piece moves its texture with `background-position` so two pieces side by side differ, as in the mockups.
+- **Numbers stay in JetBrains Mono** on the wood screens too (`.wood-num`): the restyle had put them back in Pixelify Sans, where the Hub's "1/5" read as "1/8". Jacquard 24's figures hang below the line, so the Flex card draws its numbers in JetBrains Mono as well; the mockups' Jacquard ranks and Camp tiles stay.
+- **Design buttons with nothing behind them were left out or changed:** "Enter code manually" (a code ends in a 22 character signature, and a tablet's code changes every few seconds) became a tip about the phone's own camera app; the "+5" passive income popups (no data stream for them); the fight's "Next" button (questions follow on their own); "Correct answers", "Speed bonus" and "Lives kept" on Flag captured (the store keeps no per-fight answer count, and the scoring has no bonuses). Longest hold, passive income and time in the dungeons were left out of the stats.
+- **Kept against the mockups:** five hearts, not three (the health model); the fight's sound and leave buttons, as small planks (leaving costs points by the rules); only the tapped answer turns right or wrong, since the server never says which answer was right; the venue map with its hints and compass, behind each row of the Dungeons; the email part of the profile, in the Camp's Stats tab.
+- **Player stats are counted in the ledger beside the score**, not taken from the fight history: the history knows neither flag resets (so no lost flags) nor answers. They are kept and cleared at the same moments as the score, and saved in a `stats` column of `players` (schema version 3); an older save loads with empty stats.
+- **"A flag stolen from you" on the Hub** compares the Hub's polls, because a feed event does not name the previous holder. It only notices thefts while the Hub is open.
+- **A boss counts as fought when a round with the player starts running against it**, so a round cancelled in its join window does not reveal it; one cancelled mid-fight does.
+- **`E2E_PORT`** sets the port of the mock browser tests, so two checkouts can run them at once without one testing the other's dev server. Vite also refuses a second dev server in the same checkout: stop your own before running Playwright.
 ## Speech bubbles (2026-12-06)
 
 - **The boss speaks at four moments:** the greeting while the first question is open, each wrong or missed answer, each miss that leaves the player on their last heart (20% of health or less), and a right answer that takes the boss under 30% or 10% of its health. Not at every hit, which would be too much talk.
@@ -742,3 +752,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A bubble is the smallest of the art's sizes that holds the line.** Every line of the pools was checked to fit on a 390 px phone; the test caps a line at 80 characters. A longer line needs a size larger than the screen has room for.
 - **Bubbles are hidden from screen readers and take no tap.** They only decorate; the question stays the one thing read out.
 - **Not done:** the venue display, sound, and a line for when the player nearly runs out of time.
+
+## The browser tests' time limit in CI (2026-12-06)
+
+- **The `e2e` job had 5 minutes, and the 74 browser tests take 4.5 on their own.** With `npm ci` and the Playwright install, the job passed every test of #54 and was still cancelled at 5:01. The limit is now 10 minutes. The tests run on one worker; more workers would be the next step if they grow again.

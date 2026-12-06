@@ -2,28 +2,29 @@ import { expect, test } from '@playwright/test'
 import { continueButton, hub, startFight, winFight } from './support.ts'
 
 test.describe('the hub', () => {
-  test('shows a visitor the dungeons, the ranking and the ways on', async ({ page }) => {
+  test('shows a visitor the dungeons, sealed, the ranking and the ways on', async ({ page }) => {
     await page.goto('/hub')
     await expect(hub(page)).toBeVisible()
     await expect(page.getByRole('link', { name: /New here/ })).toBeVisible()
     await expect(page.getByRole('button', { name: /Show details$/ })).toHaveCount(5)
     await expect(page.getByRole('region', { name: 'Leaderboard' }).getByRole('listitem').first()).toContainText('Ana')
 
-    // Picking a flag on the map shows its dungeon.
-    await page.getByRole('button', { name: /^Storm Wizard/ }).click()
+    // A visitor has faced no boss: each spot goes by its own name until its boss is fought.
+    await page.getByRole('button', { name: /^Cafe, boss not yet faced/ }).click()
     const card = page.getByRole('region', { name: 'Chosen dungeon' })
-    await expect(card.getByRole('heading', { name: 'Storm Wizard' })).toBeVisible()
-    await expect(card).toContainText('WebStorm · Cafe')
+    await expect(card.getByRole('heading', { name: 'Cafe' })).toBeVisible()
+    await expect(card).toContainText('boss unrevealed · sealed')
     await expect(card.getByRole('link', { name: 'Scan to claim' })).toBeVisible()
 
     await page.getByRole('link', { name: 'Dungeons' }).click()
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
-    await page.getByRole('button', { name: 'Back to the hub' }).click()
+    await expect(page.getByRole('heading', { name: 'Dungeons' })).toBeVisible()
+    await page.getByRole('link', { name: 'Hub', exact: true }).click()
+    await expect(hub(page)).toBeVisible()
     await page.getByRole('link', { name: 'Camp' }).click()
-    await expect(page.getByRole('heading', { name: 'Leaderboard' })).toBeVisible()
-    await page.getByRole('button', { name: 'Back to the hub' }).click()
+    await expect(page).toHaveURL(/\/camp$/)
+    await page.goBack()
     await page.getByRole('link', { name: 'All ranks' }).click()
-    await expect(page.getByRole('heading', { name: 'Leaderboard' })).toBeVisible()
+    await expect(page).toHaveURL(/\/leaderboard$/)
   })
 
   test('shows a player the flag they have just captured', async ({ page }) => {
@@ -35,15 +36,14 @@ test.describe('the hub', () => {
     await expect(page.getByLabel('Flags you hold: 1 of 5')).toBeVisible()
     // The card opens on the spot that was scanned last: the booth, whose boss is CLion.
     const card = page.getByRole('region', { name: 'Chosen dungeon' })
-    await expect(card.getByRole('heading', { name: 'CLion' })).toBeVisible()
+    await expect(card.getByRole('heading', { name: 'CLion', exact: true })).toBeVisible()
     await expect(card).toContainText('You hold it')
-    await expect(page.getByRole('button', { name: /^CLion, flag held by you, you are here/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: /flag held by you, you are here/ })).toBeVisible()
     await expect(page.locator('.hub__feed')).toContainText('Ada')
+    await expect(page.locator('.hub__feed')).toHaveAttribute('data-tone', 'mine')
 
     await page.getByRole('link', { name: /^My profile/ }).click()
-    await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
-    await page.getByRole('button', { name: 'Back to the hub' }).click()
-    await expect(hub(page)).toBeVisible()
+    await expect(page).toHaveURL(/\/profile$/)
   })
 
   // The smallest phone, a common one and a large one.

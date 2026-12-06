@@ -34,7 +34,7 @@ async function drawnQr(page: Page): Promise<string> {
 }
 
 /** One figure of the profile, by its label. */
-const profileStat = (page: Page, label: string) => page.locator('.profile__stats div', { hasText: label }).locator('dd')
+const profileStat = (page: Page, label: string) => page.locator('.camp__numbers div', { hasText: label }).locator('dd')
 
 const expectedQr = (link: string): string => qrPath(encode(link, { ecc: 'M', border: 0 }).data, 4)
 
@@ -171,7 +171,7 @@ test('Ada sees her profile, with the email from registration', async () => {
   const { page } = ada
   await continueButton(page).click()
   await openProfile(page)
-  await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
+  await expect(page.getByRole('region', { name: /^Ada, rank/ })).toBeVisible()
   await expect(page.getByText('Saved. We will contact you there if you win a prize.')).toBeVisible()
   await expect(profileStat(page, 'Score')).toHaveText('100')
   await expect(profileStat(page, 'Rank')).toHaveText('#1')
@@ -205,7 +205,7 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
 
   await continueButton(page).click()
   await openProfile(page)
-  await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
+  await expect(page.getByRole('region', { name: /^Ada, rank/ })).toBeVisible()
   await expect(profileStat(page, 'Score')).toHaveText(/^2\d\d$/)
   await expect(profileStat(page, 'Flags')).toHaveText('2')
 })
@@ -224,8 +224,9 @@ test('a second player loses on purpose and sees the death result', async ({ brow
   await expect(display.locator('.bb-feed__event', { hasText: 'Bea was beaten by CLion' })).toBeVisible()
 
   await continueButton(page).click()
-  await openProfile(page)
-  await expect(page.getByRole('heading', { name: 'Bea' })).toBeVisible()
+  // "To the hub" leads to the Hub, whose player card opens the profile.
+  await page.getByRole('link', { name: /^My profile/ }).click()
+  await expect(page.getByRole('region', { name: /^Bea, rank/ })).toBeVisible()
   await expect(profileStat(page, 'Flags')).toHaveText('0')
   await expect(profileStat(page, 'Rank')).toHaveText('#2')
   await expect(page.getByRole('listitem').filter({ hasText: 'JetBrains booth' })).toBeVisible()
@@ -333,5 +334,5 @@ test('scans the server refuses: a stranger at a spot, a made-up code, an old cod
   // Going back, the phone is on the menu, signed in as before.
   await cy.page.getByRole('button', { name: 'Back' }).click()
   await openProfile(cy.page)
-  await expect(cy.page.getByRole('heading', { name: 'Cy' })).toBeVisible()
+  await expect(cy.page.getByRole('region', { name: /^Cy, rank/ })).toBeVisible()
 })

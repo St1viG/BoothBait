@@ -29,7 +29,7 @@ test.describe('the map', () => {
     await expect(spots.getByRole('button', { name: /Rust corner/ })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  test('is a way back for a registered player', async ({ page }) => {
+  test('leads a registered player back to the dungeons', async ({ page }) => {
     await register(page, 'Ada')
     await page.getByRole('button', { name: 'Leave' }).click()
     // The result is seen first; it would stand in front of the map.
@@ -37,8 +37,8 @@ test.describe('the map', () => {
     await expect(titleMenu(page)).toBeVisible()
     await page.goto('/map')
     await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
-    await page.getByRole('button', { name: 'Main menu' }).click()
-    await expect(titleMenu(page)).toBeVisible()
+    await page.getByRole('link', { name: 'Back to the dungeons' }).click()
+    await expect(page.getByRole('heading', { name: 'Dungeons' })).toBeVisible()
   })
 
   test('points from the last scanned spot to a chosen one, and turns with the compass', async ({ page }) => {

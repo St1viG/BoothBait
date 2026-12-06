@@ -14,7 +14,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [x] The in-app scanner reads a fixed code printed without a web address (not yet scanned from a print)
 - [x] Server setting `STATIC_QR`: fixed spot codes that can be printed, for a demo (tested on the server; no print scanned yet)
 - [x] Scanning the code starts a fight at that POI, or joins the one forming there (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
-- [x] Scanner inside the player app, as an alternative to the phone's camera app: opened from the map behind START, the profile, a refused scan or a failed link (proved in a browser against the mock with a canvas for a camera; not yet tried on a phone)
+- [x] Scanner inside the player app, as an alternative to the phone's camera app: opened from the Hub, the Dungeons, the Camp, a refused scan or a failed link (proved in a browser against the mock with a canvas for a camera; not yet tried on a phone)
 - [x] Game state kept on the server, with a local copy on the phone to recover from short connection drops (the server restarts on the same database and the player stays signed in with score and flag, and a dropped connection recovers, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 
 ## Boss fight ([details](features/boss-fight.md))
@@ -92,8 +92,12 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 
 ## Look and feel
 
-- [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
-- [x] Hub behind the doors, from the design export: your score, rank and flags, a drawn map with each spot's flag and holder, the chosen spot with the way to scan it, the leaders, the venue's latest news, and shortcuts to the venue map, the scanner and the ranking (checked in headless Chromium at phone sizes; not yet tried on a phone)
+- [x] Title menu as the home screen of the player app, from a design mockup: START hanging from a beam, How to play, Leaderboard and a sound button; the profile is reached from the Hub and the Camp (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [x] Hub behind the doors, from the design export: your score, rank and flags, a drawn map with each spot's flag and holder, an hourglass counting down to the next flag reset, the chosen spot with the way to scan it, the leaders, the venue's latest news (red when a flag is stolen from you), and shortcuts to the Dungeons, the scanner and the Camp (checked in headless Chromium at phone sizes; not yet tried on a phone)
+- [x] A boss the player has not fought yet is sealed: a black silhouette on the Hub and the Dungeons, under the spot's own name, until the first fight with it
+- [x] Dungeons page (`/dungeons`): every spot as a row with its boss or seal, its holder, its hint and what the player can do there ("Yours", Steal, Claim, the cooldown); a row opens the venue map at `/map?spot=` with the compass pointing there
+- [x] Camp page (`/camp`), from the design export: the player's rank, and tabs for the whole leaderboard (`/leaderboard`), their stats with their flags, cooldowns and email (`/profile`), and a trophy shelf of the bosses they slew; "Flex" draws a trophy card to save or share (checked in headless Chromium at phone sizes; sharing not yet tried on a phone)
+- [x] Player stats on the server, in every profile: wins per boss, bosses fought, flags captured and lost, answers right of all answered, best streak. Saved across restarts, kept by flag resets, cleared with the score
 - [ ] The Hub's drawn map is the mockup's stand-in; the demo's own map is still to be made
 - [x] START on the title menu opens the dungeon's doors, walks in and fades into the Hub, after the updated mockup; players who asked for reduced motion go straight there (checked in headless Chromium at phone size; not yet tried on a phone)
 - [x] "Flag captured" page after a capture, from a design mockup: the fallen boss, the fight's numbers, and buttons to the leaderboard and the Hub (checked in headless browsers at phone sizes; not yet tried on a phone)
@@ -109,7 +113,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 - [x] Sound effects in the player app, made with the Web Audio API (no files): correct, wrong, crit, boss hit, death, victory, countdown ticks; a sound button on the join, battle and result screens, saved as `bb.sound`
 - [x] A short vibration on a wrong answer and on death, where the phone allows it
 - [x] Fight screen after the team's design mockup: the boss in a cave with its name written on its ten segment health bar, a row with the player's health as five hearts, the timer and the question number, then the question with the answers two to a row. The boss is nearly as wide as the screen; the sound and leave buttons and the line about the last answer sit in the bottom of the boss area. WebStorm is the Storm Wizard and IntelliJ IDEA the Twin Dragons; the other bosses use the same screen under their product name. The player's own character is not drawn
-- [ ] Game UI (in progress): fonts, theme, icons, button, panel and health bar ready, and the fight screen has its design; the other screens still have the placeholder look
+- [x] Game UI: the wood and parchment look of the seven "wood" design exports on every screen of the player app (title, Hub, Dungeons, venue map, scanner, join and refused scans, fight, results, Camp, How to play); the tablet, display and admin keep the placeholder look
 
 ## Ideas (not decided)
 

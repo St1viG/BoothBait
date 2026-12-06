@@ -30,6 +30,30 @@ type Profile struct {
 	NeedsEmail bool `json:"needsEmail"`
 	// Flags are the POIs whose flag the player holds.
 	Flags []POI `json:"flags"`
+	// Stats count what the player has done in the game.
+	Stats PlayerStats `json:"stats"`
+}
+
+// PlayerStats count what a player has done in the game, for the Camp page of the
+// player app. They are kept and cleared together with the score.
+type PlayerStats struct {
+	// BossWins counts the fights won against each boss. A boss never beaten is
+	// left out.
+	BossWins map[BossID]int `json:"bossWins"`
+	// BossesFought are the bosses the player has fought at least once, won or
+	// not, in the order they were first fought. A fight that was cancelled before
+	// it started does not count.
+	BossesFought []BossID `json:"bossesFought"`
+	// FlagsCaptured counts the flags the player took.
+	FlagsCaptured int `json:"flagsCaptured"`
+	// FlagsLost counts the flags other players took from them.
+	FlagsLost int `json:"flagsLost"`
+	// AnswersRight counts right answers; AnswersTotal counts every question the
+	// player answered or missed.
+	AnswersRight int `json:"answersRight"`
+	AnswersTotal int `json:"answersTotal"`
+	// BestStreak is the most right answers in a row within one fight.
+	BestStreak int `json:"bestStreak"`
 }
 
 // Cooldown blocks a player from one POI for a while.

@@ -20,8 +20,8 @@ function App({ home }: { home?: ReactNode }) {
   // While a screen's code downloads, the placeholder is the screen; focus moves again once the real one is there.
   const [pending, setPending] = useState(false)
   const root = useRef<HTMLElement>(null)
-  // The title menu and the hub have layouts of their own that reach the edges of the screen; every other screen is a padded column.
-  const fullBleed = (screen.name === 'menu' || screen.name === 'hub') && !home
+  // The title menu, the hub, the dungeons and the venue map have layouts of their own that reach the edges of the screen; every other screen is a padded column.
+  const fullBleed = (screen.name === 'menu' || screen.name === 'hub' || screen.name === 'dungeons' || screen.name === 'map') && !home
   useScreenFocus(root, focusKey(screen, pending), screen.name !== 'battle')
 
   return (

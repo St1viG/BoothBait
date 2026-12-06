@@ -1,6 +1,7 @@
 /*
- * The scanner page, with the values of its design mockup. It has its own colours and
- * fills the screen, so the app's padding is taken off while it is open.
+ * The scanner page, after the "Scan rune stone" wood design mockup (a 540 x 960 artboard): the
+ * camera behind a ring of runes, a wooden frame for the code and a parchment note. It fills the
+ * screen, so the app's padding is taken off while it is open.
  */
 .app:has(> .scanner) {
   gap: 0;
@@ -17,19 +18,32 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   box-sizing: border-box;
   overflow: hidden;
-  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom))
     max(20px, env(safe-area-inset-left));
-  background: radial-gradient(ellipse at 50% 42%, #2b3040 0%, #151824 55%, #07080e 100%);
-  color: #e9ecf5;
-  font-family: var(--bb-font-display);
+  background: radial-gradient(ellipse at 50% 42%, #2c2a33 0%, #17151c 55%, #08070b 100%);
+  color: var(--wood-cream);
+  font-family: var(--wood-font);
+}
+
+/* Shade under the header, so it reads against the camera. */
+.scanner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 130px;
+  background: linear-gradient(#0a0910e6, #0a091000);
+  pointer-events: none;
 }
 
 .scanner__video {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -41,33 +55,30 @@
   opacity: 1;
 }
 
+
 .scanner__header {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 
 .scanner__back {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 52px;
   height: 52px;
-  margin: 4px;
   padding: 0;
-  border: 0;
-  background: #121629;
-  box-shadow:
-    0 0 0 2px #05060c,
-    0 0 0 4px #39405e;
-  color: #e9ecf5;
-  cursor: pointer;
+  background-position: calc(-90 * var(--wood-u)) calc(-40 * var(--wood-u));
 }
 
 .scanner__title {
-  margin: 0;
-  font-size: clamp(1.375rem, 6.5vw, 1.75rem);
-  text-shadow: 0 2px 0 #05060c;
+  flex: 1;
+  min-width: 0;
+  margin: 6px 6px 6px 0;
+  padding: 0 8px;
+  background-position: calc(-200 * var(--wood-u)) calc(-100 * var(--wood-u));
+  font-size: clamp(1.625rem, 7.4vw, 2.375rem);
+  line-height: 1;
+  text-align: center;
 }
 
 .scanner__middle {
@@ -76,58 +87,170 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 30px;
+  gap: 10px;
+  min-height: 0;
 }
 
-/* The four corners of the frame the code goes into. */
-.scanner__frame {
+/* The ring of runes, with the frame in its middle, on the design's 520 x 520 grid. */
+.scanner__ring {
   position: relative;
-  width: min(360px, 72vw, 44dvh);
+  width: min(100vw - 20px, 520px, 48dvh);
   aspect-ratio: 1;
+  flex: none;
+  container-type: inline-size;
 }
 
-.scanner__frame span {
+.rune-circle {
   position: absolute;
-  box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-  border: 0 solid #fccd67;
+  inset: 0;
+  pointer-events: none;
 }
 
-.scanner__frame span:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-width: 8px 0 0 8px;
+.rune-circle svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px #8fe3d6aa);
 }
 
-.scanner__frame span:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-width: 8px 8px 0 0;
+.rune-circle__glow {
+  position: absolute;
+  inset: 7.7%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #8fe3d600 52%, #8fe3d61f 66%, #a87be82e 76%, #8fe3d600 80%);
 }
 
-.scanner__frame span:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-width: 0 0 8px 8px;
+.rune-circle__rune {
+  fill: #2b6f6a;
+  animation: rune-flare 2.4s steps(6) infinite;
 }
 
-.scanner__frame span:nth-child(4) {
-  right: 0;
-  bottom: 0;
-  border-width: 0 8px 8px 0;
+.rune-circle__rune--violet {
+  fill: #5a3f99;
+  animation-name: rune-flare-violet;
+}
+
+@keyframes rune-flare {
+  0%,
+  100% {
+    fill: #2b6f6a;
+  }
+  10% {
+    fill: #f2fffd;
+  }
+  24% {
+    fill: #8fe3d6;
+  }
+  50% {
+    fill: #3f9f96;
+  }
+}
+
+@keyframes rune-flare-violet {
+  0%,
+  100% {
+    fill: #5a3f99;
+  }
+  10% {
+    fill: #fbf4ff;
+  }
+  24% {
+    fill: #c39bff;
+  }
+  50% {
+    fill: #7b5cc4;
+  }
+}
+
+.rune-circle__flow {
+  animation: rune-flow 3.2s steps(64) infinite;
+}
+
+.rune-circle__ley {
+  animation: rune-flow 6s steps(60) infinite;
+}
+
+.rune-circle__flow--back {
+  animation-direction: reverse;
+}
+
+@keyframes rune-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.rune-circle__pulse {
+  animation: rune-pulse 2.4s steps(4) infinite;
+}
+
+@keyframes rune-pulse {
+  50% {
+    stroke-opacity: 0.45;
+  }
+}
+
+.rune-circle__spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #d6fff8;
+  box-shadow: 0 0 6px 1px #8fe3d6;
+  opacity: 0;
+  animation: rune-rise 2.8s steps(14) infinite;
+}
+
+.rune-circle__spark--violet {
+  background: #efe2ff;
+  box-shadow: 0 0 6px 1px #c39bff;
+}
+
+@keyframes rune-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-56px);
+    opacity: 0;
+  }
+}
+
+/* The wooden frame the code goes into: two planks at each corner, nailed together. */
+.scanner__frame {
+  position: absolute;
+  inset: 17.3%;
+}
+
+.scanner__bar {
+  position: absolute;
+}
+
+.scanner__bar--h {
+  width: 21%;
+  height: 4.5%;
+}
+
+.scanner__bar--v {
+  width: 4.5%;
+  height: 21%;
 }
 
 .scanner__beam {
   position: absolute;
   top: 50%;
-  right: 20px;
-  left: 20px;
+  right: 6.7%;
+  left: 6.7%;
   height: 4px;
-  background: #f58c3f;
+  background: #8fe3d6;
   box-shadow:
-    0 0 0 2px #7a3512,
-    0 0 18px 4px #f58c3f88;
+    0 0 0 2px #1d5a55,
+    0 0 22px 6px #8fe3d666;
   animation: scanner-sweep 2.4s steps(24) infinite;
 }
 
@@ -144,85 +267,98 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scanner__beam {
+  .scanner__beam,
+  .rune-circle__rune,
+  .rune-circle__flow,
+  .rune-circle__ley,
+  .rune-circle__pulse,
+  .rune-circle__spark {
     animation: none;
+  }
+
+  .rune-circle__spark {
+    opacity: 0.8;
   }
 }
 
 .scanner__hint {
   margin: 0;
-  color: #c8cfe0;
-  font-size: 0.875rem;
+  color: #e8d6b4;
+  font-size: 1.0625rem;
   text-align: center;
-  text-shadow: 0 2px 0 #05060c;
+  text-shadow: 0 2px 0 var(--wood-dark);
 }
 
-.scanner__card {
-  margin: 0 4px;
-  padding: 16px 18px;
-  background: #121629;
-  box-shadow:
-    0 0 0 2px #05060c,
-    0 0 0 4px #39405e;
+.scanner__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .scanner__about {
   display: flex;
   align-items: center;
   gap: 16px;
+  padding: 18px 18px 16px;
+  background-position: calc(-100 * var(--wood-u)) calc(-320 * var(--wood-u));
+  transform: rotate(-0.8deg);
 }
 
 .scanner__rune {
   display: grid;
   flex: none;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  background: #2a1d3a;
-  box-shadow: inset 0 -4px 0 #1a1226;
+  width: 58px;
+  height: 58px;
+  background: #13262a;
+  box-shadow:
+    0 0 0 2px #24140a,
+    0 0 0 4px #b8925a,
+    inset 0 -4px 0 #0b1719;
 }
 
 .scanner__card-title {
   margin: 0 0 4px;
-  font-size: 1.1875rem;
-  font-weight: 700;
+  font-size: clamp(1.375rem, 6vw, 1.75rem);
+  line-height: 1;
 }
 
 .scanner__text {
   margin: 0;
-  color: #aab3c8;
-  font-size: 1rem;
+  color: var(--wood-ink-soft);
+  font-size: clamp(0.875rem, 3.8vw, 1rem);
+  font-weight: 600;
   line-height: 1.35;
 }
 
+.scanner__tip {
+  margin: 0;
+  color: var(--wood-tan);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+/* The camera could not open: a nailed note with the way around it. */
 .scanner__problem {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 26px 20px 20px;
+  background-position: calc(-220 * var(--wood-u)) calc(-180 * var(--wood-u));
+  transform: rotate(-0.4deg);
+}
+
+.scanner__problem .scanner__alert {
+  color: var(--wood-red);
+  font-weight: 700;
 }
 
 .scanner__retry {
   height: 60px;
-  border: 0;
-  background: #1a2038;
-  box-shadow:
-    0 0 0 3px #05060c,
-    inset 0 -4px 0 #0d1122,
-    inset 0 3px 0 #39405e;
-  color: #e9ecf5;
-  font-family: var(--bb-font-display);
+  margin-top: 6px;
   font-size: 1.25rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.scanner__back:hover,
-.scanner__retry:hover {
-  filter: brightness(1.12);
-}
-
-.scanner__back:focus-visible,
-.scanner__retry:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 4px;
 }
