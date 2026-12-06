@@ -605,7 +605,9 @@ export function createMockBackend(options: MockOptions): MockBackend {
     )
     const firstOfDifficulty = (difficulty - 1) * combat.questionsPerDifficulty + 1
     const source = pool[(seq - firstOfDifficulty) % pool.length]
-    const choices = shuffled([source.answer, ...source.wrong], seeded(run.seed + seq * 7919))
+    // PyCharm's answer is always "A", as on the real server (`AnswerFirstBosses` in `backend/internal/quiz`).
+    const unshuffled = [source.answer, ...source.wrong]
+    const choices = run.round.bossId === 'pycharm' ? unshuffled : shuffled(unshuffled, seeded(run.seed + seq * 7919))
     const askedAt = now()
     return {
       answerIndex: choices.indexOf(source.answer),
