@@ -1,3 +1,5 @@
+import type { Side } from '../../lib/taunts.ts'
+
 /** One animation of a sprite sheet, as `sheet.json` describes it. */
 export interface SheetAnimation {
   row: number
@@ -21,6 +23,11 @@ export const bossSheetUrl = (bossId: string) => `/assets/sprites/bosses/${bossId
 /** What a boss plays for its nth miss, counted from 1: a boss with a `special` attack takes turns. */
 export function bossAttack(sheet: SpriteSheet | null, nth: number): 'attack' | 'special' {
   return sheet?.animations.special && nth % 2 === 0 ? 'special' : 'attack'
+}
+
+/** Which side of the boss area an attack comes from: the twins' fire is the left dragon, the special the right. */
+export function attackSide(attack: 'attack' | 'special'): Side {
+  return attack === 'special' ? 'right' : 'left'
 }
 
 /** The dungeon behind every fight, and its first frame for players who asked for less motion. */

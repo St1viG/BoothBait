@@ -132,13 +132,14 @@ test.describe('a fight', () => {
     await expect(page.getByRole('region', { name: /^Question \d+$/ })).toBeVisible()
   })
 
-  test('left after the warning costs the same points as losing', async ({ page }) => {
+  test('leaving after the warning, with no points to lose, takes nothing', async ({ page }) => {
     await startFight(page, 'Ada')
     await page.getByRole('button', { name: 'Leave fight' }).click()
     await page.getByRole('button', { name: 'Leave and lose points' }).click()
 
     await expect(page.getByRole('heading', { name: 'You left the fight' })).toBeVisible()
-    await expect(page.getByText('Leaving costs the same points as losing.')).toBeVisible()
+    // A new player has no points, and a score stops at zero, so the penalty takes nothing.
+    await expect(page.getByText('Leaving costs points, but nothing was taken from you: the fight had not started, or you had none.')).toBeVisible()
     await continueButton(page).click()
     // The email was given at registration, so nothing stands between the result and the next screen.
     await expect(continueButton(page)).toHaveCount(0)

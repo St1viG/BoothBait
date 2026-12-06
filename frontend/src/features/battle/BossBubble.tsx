@@ -1,19 +1,22 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { tauntFor } from '../../lib/taunts.ts'
+import { lineFor, type Side } from '../../lib/taunts.ts'
 import { bubbleFor } from './bubble.ts'
 import type { Cue } from './taunts.ts'
 
 export interface BossBubbleProps {
   bossId: string
   cue: Cue | null
+  /** The side the boss's attack comes from, so that the head that attacks is the one that speaks. */
+  speaker?: Side
 }
 
 /** What the boss says, in a bubble that stays a moment and goes. It takes no tap and is not read out. */
-export function BossBubble({ bossId, cue }: BossBubbleProps) {
+export function BossBubble({ bossId, cue, speaker }: BossBubbleProps) {
   const [gone, setGone] = useState<string | null>(null)
   const [loaded, setLoaded] = useState<string | null>(null)
-  const text = cue ? tauntFor(bossId, cue.kind, cue.key) : null
-  const bubble = cue && text ? bubbleFor(cue.kind, text, cue.key) : null
+  const line = cue ? lineFor(bossId, cue.kind, cue.key, speaker) : null
+  const text = line?.text ?? null
+  const bubble = cue && line ? bubbleFor(cue.kind, line.text, cue.key, line.side) : null
   const key = cue?.key
   const ms = bubble?.ms
 
