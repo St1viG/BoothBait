@@ -3,7 +3,7 @@
   "frameWidth": 256,
   "frameHeight": 256,
   "columns": 16,
-  "rows": 5,
+  "rows": 7,
   "animations": {
     "idle": {
       "row": 0,
@@ -28,15 +28,29 @@
     },
     "death": {
       "row": 3,
-      "frames": 4,
-      "fps": 8,
+      "frames": 16,
+      "fps": 5,
       "loop": false,
-      "placeholder": true
+      "placeholder": false
     },
     "special": {
       "row": 4,
       "frames": 16,
       "fps": 10,
+      "loop": false,
+      "placeholder": false
+    },
+    "bitefx": {
+      "row": 5,
+      "frames": 15,
+      "fps": 12,
+      "loop": false,
+      "placeholder": false
+    },
+    "spitfx": {
+      "row": 6,
+      "frames": 16,
+      "fps": 8,
       "loop": false,
       "placeholder": false
     }

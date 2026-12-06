@@ -705,3 +705,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Long animations are thinned to at most 16 frames,** keeping the hits and flashes. The wizard's idle in the repo already was every second frame of the 24 frame export.
 - **The cobra's frames are committed fitted to 256 px and snapped to their source palette,** like the lion's.
 - **Not packed: the screen effects.** The wizard's attack expects a screen flash, shake and dimming (see its atlas), and the cobra's bite and spit come with full screen overlays (fangs and cracks, venom goo). They need work in the fight screen.
+
+## Screen effects of the attacks (2026-12-06)
+
+- **Effects are a table in `features/battle/effects.ts`, counted in packed attack frames.** A re-cut attack needs the table updated; its test reads the shipped sheets.
+- **The cobra's overlays are rows of its own sheet** (`bitefx`, `spitfx`), so they load with the boss. They cover the screen without being squashed, so a tall phone loses their sides.
+- **The spit covers part of the question for about a second.** Taps pass through it.
+- **Not used:** the effects listed for the wizard's death (deaths show only on the venue display, which has no screen effects), and its last frame as a victory backdrop.

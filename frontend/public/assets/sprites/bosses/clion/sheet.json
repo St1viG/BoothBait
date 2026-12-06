@@ -28,10 +28,10 @@
     },
     "death": {
       "row": 3,
-      "frames": 4,
-      "fps": 8,
+      "frames": 16,
+      "fps": 5,
       "loop": false,
-      "placeholder": true
+      "placeholder": false
     },
     "special": {
       "row": 4,
