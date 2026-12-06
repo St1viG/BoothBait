@@ -181,8 +181,8 @@ func (w *world) hit(player model.PlayerID, times int) {
 }
 
 // killingChain is how many correct answers in a row kill a boss, when no damage
-// has grown yet: 10, 10, 15, 15, 15, 20, 20, 20 and the last 5.
-const killingChain = 9
+// has grown yet: 15, 15, 25, 25, 25 and a last blow of 25, a 35 cut short.
+const killingChain = 6
 
 // kill answers correctly until the player has won.
 func (w *world) kill(player model.PlayerID) model.FightResult {
