@@ -413,8 +413,14 @@
 - Nobody has tried the map on a real phone.
 - C0 files changed (`docs/API.md`, `backend/internal/model/`, `frontend/src/types/`): `POI`, `AdminPOI`, `POIRequest` and `POIRecord` have `hint`.
 
+## 2026-12-06 (DA5, CLion art)
+
+- Branch `feat/clion-sprites` packs the lion: idle, stomp (`attack`), scream (`special`), and `hurt`, `hurtleft`, `hurtright`. Art and notes only.
+- Next, once UI-FIGHT-2 has merged: pick one of the animations starting with `hurt` at random on each hit, in `features/battle/` (and `features/display/BossSprite.tsx` if wanted). Frame 0 of each lion hit is a baked white flash, so the screen's own hit flash should be skipped for CLion.
+- Still missing: death of both CLion and IntelliJ IDEA, and character names.
+
 ## 2026-12-06 (UI-FIGHT-2, the updated fight mockup)
 
 - Branch `feat/fight-layout-v2` follows the second export of the fight design; `bossTitle` calls IntelliJ IDEA the Twin Dragons.
 - No browser test was added: `frontend/e2e/` is held by MAP-ARROW. The timer's new place is covered by a unit test.
-- Still missing: the victory screen the mockup links to is not in the export, CLion, PyCharm and RustRover have no art, and the layout was not tried on a real phone or Safari.
+- Still missing: the victory screen the mockup links to is not in the export, PyCharm and RustRover have no art, and the layout was not tried on a real phone or Safari.
