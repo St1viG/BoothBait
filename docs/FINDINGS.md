@@ -764,3 +764,6 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Bits of what stands next to a head are dropped** (clouds and bolts around the wizard, sparks between the dragons): any piece smaller than 10% of the biggest is cleared. The wizard's bust also ends in a curve (`round`), because a straight cut through the shoulders looked like a box.
 - **CLion and IntelliJ IDEA are wide heads in a square icon:** three lion heads side by side and two dragons facing each other, so the head fills the width and about half the height. A single centre head for CLion would be larger; say if that is wanted.
 - **Not wired into a screen:** the Hub, Dungeons and Trophy shelf still draw the whole sprite or a cut of it. `bossIconUrl(bossId, dark)` in `lib/bosses.ts` gives the URL. RustRover has no icon until it has art.
+## Parchment empty on iPhone (2026-12-06)
+
+- **On Safari the parchment panels showed only their torn rim, and the text inside was cut away.** The paper's mask (`paper-mask.png`, a nine-slice) had no `fill`, and WebKit paints the middle slice of a mask border only with it. The desktop tests run in Chromium, which fills it anyway, so nothing caught it. Both mask declarations in `wood.css` now say `14 fill`. Checked in Playwright's WebKit (`npx playwright install webkit`) and in Chromium.
