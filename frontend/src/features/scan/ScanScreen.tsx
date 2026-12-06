@@ -3,6 +3,7 @@ import { useCountdown } from '../../hooks/useCountdown.ts'
 import '../../lib/app-ui.css'
 import { formatClock } from '../../lib/format.ts'
 import { ScanButton } from '../../lib/ScanButton.tsx'
+import { navigate } from '../../pages/router.ts'
 import { useGame, useGameActions } from '../../store/index.ts'
 import { describeScan } from './describeScan.ts'
 
@@ -33,6 +34,17 @@ export function ScanScreen() {
           )}
         </div>
       </Panel>
+      {result?.outcome === 'go_to_booth' && (
+        <Button
+          block
+          onClick={() => {
+            actions.dismissScan()
+            navigate('/register')
+          }}
+        >
+          Register
+        </Button>
+      )}
       <ScanButton />
       <Button variant="secondary" block onClick={actions.dismissScan}>
         OK

@@ -138,7 +138,7 @@ The `-wal` and `-shm` files belong to the old database and must go, or SQLite wo
 
 ## The booth's QR code
 
-Players register by scanning the booth's code, so the booth needs a printed QR code. It holds the booth's link: `<PUBLIC_URL>/scan?code=<booth code>`.
+Players register from a QR code of `<PUBLIC_URL>/register`, which holds no secret. The booth's boss has its own code. As a link it is: `<PUBLIC_URL>/scan?code=<booth code>`.
 
 1. Settle `PUBLIC_URL` and `QR_SECRET` first: the code depends on both. Change either later and every printed code is wrong.
 2. Create the booth POI in the admin panel (`kind` `booth`). Its `boothUrl` is the link to print.
@@ -166,6 +166,14 @@ Spot codes normally rotate, so a photo of one cannot be used to fight from somew
 5. Make and print the pictures as for the booth, and scan each print once.
 
 Setting `STATIC_QR` back to `0` and restarting turns every printed spot code off; the booth's keeps working.
+
+### Codes without a web address
+
+A print can hold the code alone, the part of the link after `code=`, for example `spot-1.static.Xy...`. The in-app scanner reads it; a phone's camera app only shows the text. Such a print can be made before the game has an address, and stays good if the address changes. It depends on `QR_SECRET`, the POI's id and, for a spot, `STATIC_QR=1`.
+
+- Print `PUBLIC_URL=http://unused QR_SECRET='...' go run ./cmd/spotcodes spot-1 spot-2` and keep what follows `code=`. The booth's code is the same part of its `boothUrl`.
+- Players need a way into the app: a QR code of `<PUBLIC_URL>/register`, shown on a screen or printed once the address is settled. They register there, open the scanner from the map and scan a boss.
+- The scanner needs HTTPS and camera permission. There is no other way to enter such a code.
 
 ## Event day checklist
 

@@ -2,7 +2,7 @@ import { type Browser, type BrowserContext, expect, type Page, test } from '@pla
 import { encode } from 'uqr'
 import { qrPath } from '../src/features/tablet/qrPath.ts'
 import { Admin, PairedTablet } from './api.ts'
-import { continueButton, loseFight, openProfile, question, winFight } from './fight.ts'
+import { continueButton, fillRegistration, loseFight, openProfile, question, registerAndScan, winFight } from './fight.ts'
 import { ADMIN_PASSWORD, Stack } from './stack.ts'
 
 // One game from the admin's first click to the second player's death, with the display and a
@@ -143,20 +143,17 @@ test('the tablet shows the QR code of the server, and it changes', async () => {
 let ada: { context: BrowserContext; page: Page }
 let cy: { context: BrowserContext; page: Page }
 
-test('a player scans the booth link, registers and wins the first fight', async ({ browser }) => {
+test('a player registers, scans the booth link and wins the first fight', async ({ browser }) => {
   ada = await newPlayerPage(browser)
   const { page } = ada
-  const booth = new URL(await admin.boothUrl())
-  await page.goto(`${booth.pathname}${booth.search}`)
+  await page.goto('/register')
   await expect(page.getByRole('heading', { name: 'Welcome to BoothBait' })).toBeVisible()
 
   // A name of spaces is refused.
-  await page.getByLabel('Your name').fill('   ')
-  await page.getByRole('button', { name: 'Start fighting' }).click()
+  await fillRegistration(page, '   ')
   await expect(page.getByRole('alert')).toBeVisible()
 
-  await page.getByLabel('Your name').fill('Ada')
-  await page.getByRole('button', { name: 'Start fighting' }).click()
+  await registerAndScan(page, await admin.boothUrl(), 'Ada')
   await expect(question(page, 1)).toBeVisible()
   await expect(display.locator('.bb-leaderboard__name', { hasText: 'Ada' })).toBeVisible()
 
@@ -170,13 +167,10 @@ test('a player scans the booth link, registers and wins the first fight', async 
   await expect(display.locator('.bb-feed__event', { hasText: 'Ada captured the CLion flag' })).toHaveCount(1)
 })
 
-test('Ada leaves her email and sees her profile', async () => {
+test('Ada sees her profile, with the email from registration', async () => {
   const { page } = ada
   await continueButton(page).click()
-  await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
-  await page.getByRole('textbox', { name: 'Email' }).fill('ada@example.com')
-  await page.getByRole('checkbox').check()
-  await page.getByRole('button', { name: 'Save my email' }).click()
+  await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(page.getByText('Saved. We will contact you there if you win a prize.')).toBeVisible()
   await expect(profileStat(page, 'Score')).toHaveText('100')
@@ -219,10 +213,7 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
 test('a second player loses on purpose and sees the death result', async ({ browser }) => {
   const bea = await newPlayerPage(browser)
   const { page } = bea
-  const booth = new URL(await admin.boothUrl())
-  await page.goto(`${booth.pathname}${booth.search}`)
-  await page.getByLabel('Your name').fill('Bea')
-  await page.getByRole('button', { name: 'Start fighting' }).click()
+  await registerAndScan(page, await admin.boothUrl(), 'Bea')
   await expect(question(page, 1)).toBeVisible()
 
   // The booth's flag is Ada's, so this fight is against a holder; losing it is losing it.
@@ -233,7 +224,6 @@ test('a second player loses on purpose and sees the death result', async ({ brow
   await expect(display.locator('.bb-feed__event', { hasText: 'Bea was beaten by CLion' })).toBeVisible()
 
   await continueButton(page).click()
-  await page.getByRole('button', { name: 'Later' }).click()
   await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Bea' })).toBeVisible()
   await expect(profileStat(page, 'Flags')).toHaveText('0')
@@ -251,9 +241,7 @@ test('the admin pauses the game in a fight: cancelled on the phone, paused every
   cy = await newPlayerPage(browser)
   const phone = cy.page
   const booth = new URL(await admin.boothUrl())
-  await phone.goto(`${booth.pathname}${booth.search}`)
-  await phone.getByLabel('Your name').fill('Cy')
-  await phone.getByRole('button', { name: 'Start fighting' }).click()
+  await registerAndScan(phone, booth.href, 'Cy')
   await expect(question(phone, 1)).toBeVisible()
 
   const context = await browser.newContext({ viewport: LAPTOP, baseURL: stack.url })
@@ -273,7 +261,6 @@ test('the admin pauses the game in a fight: cancelled on the phone, paused every
 
   // A scan during the pause says so.
   await continueButton(phone).click()
-  await phone.getByRole('button', { name: 'Later' }).click()
   await phone.goto(`${booth.pathname}${booth.search}`)
   await expect(phone.getByRole('heading', { name: 'The game is paused' })).toBeVisible()
 
@@ -318,15 +305,13 @@ test('two players scan the same tablet in its join window and fight as a group, 
 test('scans the server refuses: a stranger at a spot, a made-up code, an old code, the holder of the flag, a taken name', async ({ browser }) => {
   const link = await tabletApi.scanPath()
 
-  // Someone who has not registered is sent to the booth.
+  // Someone who has not registered is asked to.
   const stranger = await newPlayerPage(browser)
   await stranger.page.goto(link)
-  await expect(stranger.page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
+  await expect(stranger.page.getByRole('heading', { name: 'Register first' })).toBeVisible()
   // A name that is taken, whatever its case, is refused by the server with its message.
-  const booth = new URL(await admin.boothUrl())
-  await stranger.page.goto(`${booth.pathname}${booth.search}`)
-  await stranger.page.getByLabel('Your name').fill('aDa')
-  await stranger.page.getByRole('button', { name: 'Start fighting' }).click()
+  await stranger.page.goto('/register')
+  await fillRegistration(stranger.page, 'aDa')
   await expect(stranger.page.getByRole('alert')).toContainText(/taken/i)
   await stranger.context.close()
 

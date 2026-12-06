@@ -29,7 +29,7 @@ function usePageVisible(): boolean {
 
 /**
  * Scans a spot's QR code from inside the app. A code of the game is handed to the scan
- * page, which does the same as when the phone's camera app opens the link.
+ * page, which does the same as when the phone's camera app opens a link.
  */
 export function ScannerScreen() {
   const video = useRef<HTMLVideoElement>(null)
@@ -89,7 +89,7 @@ export function ScannerScreen() {
             <p className="scanner__text" role="alert">
               {PROBLEMS[problem]}
             </p>
-            <p className="scanner__text">You can also scan the code with your phone&apos;s camera app: it opens the game.</p>
+            <p className="scanner__text">A code on a screen can also be scanned with your phone&apos;s camera app. Printed rune stones only work here.</p>
             <button className="scanner__retry" type="button" onClick={() => setAttempt((count) => count + 1)}>
               Try again
             </button>

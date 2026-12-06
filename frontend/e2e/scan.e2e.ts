@@ -2,14 +2,12 @@ import { expect, type Page, test } from '@playwright/test'
 import { register, scanLink, titleMenu } from './support.ts'
 
 test.describe('a scan from someone who has not registered', () => {
-  test('of a far spot sends them to the booth', async ({ page }) => {
+  test('of a spot asks them to register, and leads to the form', async ({ page }) => {
     await page.goto(scanLink('pycharm-hall'))
-    await expect(page.getByRole('heading', { name: 'Register at our booth first' })).toBeVisible()
-    await expect(page.getByText('Go to the BoothBait booth, scan its QR code')).toBeVisible()
-    // There is no way to register from here: only the way back to the title menu.
-    await expect(page.getByLabel('Your name')).toHaveCount(0)
-    await page.getByRole('button', { name: 'OK' }).click()
-    await expect(titleMenu(page)).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Register first' })).toBeVisible()
+    await expect(page.getByText('You need a name before you can fight.')).toBeVisible()
+    await page.getByRole('button', { name: 'Register', exact: true }).click()
+    await expect(page.getByLabel('Your name')).toBeVisible()
   })
 
   test('of an expired code says to scan again', async ({ page }) => {

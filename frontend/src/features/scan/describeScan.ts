@@ -31,8 +31,8 @@ export function describeScan(result: ScanResult): ScanMessage {
   switch (result.outcome) {
     case 'go_to_booth':
       return message(
-        'Register at our booth first',
-        'You need a name before you can fight. Go to the BoothBait booth, scan its QR code and pick one: your first fight happens there.',
+        'Register first',
+        'You need a name before you can fight. Register, then scan this code again.',
         'qr',
       )
     case 'round_running':

@@ -1,7 +1,7 @@
 import { type Browser, type BrowserContext, expect, type Page, test } from '@playwright/test'
 import { readdirSync, statSync } from 'node:fs'
 import { Admin } from './api.ts'
-import { continueButton, loseFight, openProfile, question, winFight } from './fight.ts'
+import { continueButton, loseFight, openProfile, question, registerAndScan, winFight } from './fight.ts'
 import { Stack } from './stack.ts'
 
 // The server is stopped and started again on the same database while players are signed in and
@@ -25,10 +25,7 @@ const profileStat = (page: Page, label: string) => page.locator('.profile__stats
 const offlineBanner = (page: Page) => page.getByRole('status').filter({ hasText: 'Connection lost' })
 
 async function registerAt(page: Page, link: string, name: string): Promise<void> {
-  const url = new URL(link)
-  await page.goto(`${url.pathname}${url.search}`)
-  await page.getByLabel('Your name').fill(name)
-  await page.getByRole('button', { name: 'Start fighting' }).click()
+  await registerAndScan(page, link, name)
   await expect(question(page, 1)).toBeVisible()
 }
 
@@ -61,7 +58,6 @@ test('a signed-in player keeps the score and the flag through a restart of the s
   await winFight(ada, answers)
   await expect(ada.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
   await continueButton(ada).click()
-  await ada.getByRole('button', { name: 'Later' }).click()
   await openProfile(ada)
   await expect(profileStat(ada, 'Score')).toHaveText('100')
   await expect(profileStat(ada, 'Flags')).toHaveText('1')
@@ -79,7 +75,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
 
   // A fresh load of the page: still signed in, with the score, the rank and the flag.
   await ada.reload()
-  // Signed in, and "Later" is remembered. A reload keeps the path, so this is still the profile.
+  // Signed in. A reload keeps the path, so this is still the profile.
   await expect(ada.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(profileStat(ada, 'Score')).toHaveText(/^1\d\d$/)
   await expect(profileStat(ada, 'Rank')).toHaveText('#1')

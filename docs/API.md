@@ -28,7 +28,7 @@ Tokens are sent as `Authorization: Bearer <token>`, and on the WebSocket in the 
 
 | Role | How it gets a token |
 |---|---|
-| Player | `POST /api/players` at the booth. The phone keeps it in local storage. It does not expire; wiping the game revokes it |
+| Player | `POST /api/players`. The phone keeps it in local storage. It does not expire; wiping the game revokes it |
 | Tablet | `POST /api/tablet/pair` with a pairing code from the admin panel: 6 characters that work once, for 10 minutes. Pairing a POI again revokes its previous tablet |
 | Admin | `POST /api/admin/login` with the password in the server's `ADMIN_PASSWORD` environment variable. The token expires. Without the variable, the admin API is off |
 | Display | None. It is public and never receives emails |
@@ -83,12 +83,12 @@ Any endpoint can answer `bad_request` or `internal`, and any endpoint that needs
 
 ### `POST /api/players`
 
-Registers a player at the booth. No token.
+Registers a player. No token.
 
-- Body: `RegisterRequest` with the username and the scanned booth code.
-- Answer: `201` with `RegisterResponse`: the token, the profile, and the result of scanning the booth as the new player, normally `joined`.
-- Errors: `invalid_username`, `username_taken`, `invalid_code`, `code_expired`, `not_booth_code`.
-- Registration is open at any time. Before the game starts or during a pause, the scan in the answer says so.
+- Body: `RegisterRequest`. The player app sends the username, the email and `consent` true, with an empty `code`. With the booth's code, which the load test and older clients send, the email may be empty.
+- Answer: `201` with `RegisterResponse`: the token, the profile, and `scan`, which is null without a code. With one it is the result of scanning the booth as the new player, normally `joined`.
+- Errors: `invalid_username`, `username_taken`, `invalid_code`, `code_expired`, `not_booth_code`, `invalid_email`, `consent_required`.
+- Registration is open at any time. Before the game starts or during a pause, a scan in the answer says so.
 
 ### `POST /api/scan`
 

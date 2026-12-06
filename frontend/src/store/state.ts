@@ -119,7 +119,7 @@ export type Action =
    */
   | { type: 'message'; message: ServerMessage; receivedAt: number; fresh?: boolean }
   | { type: 'snapshot'; snapshot: PlayerSnapshot; receivedAt: number }
-  | { type: 'registered'; response: RegisterResponse; code: string; receivedAt: number }
+  | { type: 'registered'; response: RegisterResponse; receivedAt: number }
   | { type: 'scanned'; code: string; result: ScanResult; receivedAt: number }
   | { type: 'answered'; result: AnswerResult }
   | { type: 'fightEnded'; result: FightResult }
@@ -191,7 +191,7 @@ function applySnapshot(state: GameState, snapshot: PlayerSnapshot, receivedAt: n
   }
 }
 
-/** What a scan changes, shared by `scanned` and `registered`. */
+/** What a scan changes. */
 function applyScan(state: GameState, code: string, result: ScanResult, receivedAt: number): GameState {
   let next = withClock(state, result.serverTime, receivedAt)
   next = { ...next, scan: { code, result }, lastSpot: { poiId: result.poi.id, at: receivedAt } }
@@ -315,12 +315,8 @@ export function reduce(state: GameState, action: Action): GameState {
     case 'snapshot':
       return applySnapshot(state, action.snapshot, action.receivedAt)
     case 'registered':
-      return applyScan(
-        { ...state, token: action.response.token, profile: action.response.profile, boot: 'ready' },
-        action.code,
-        action.response.scan,
-        action.receivedAt,
-      )
+      // A booth stone scanned before registering is over with: the map comes next.
+      return { ...state, token: action.response.token, profile: action.response.profile, boot: 'ready', scan: null }
     case 'scanned':
       return applyScan(state, action.code, action.result, action.receivedAt)
     case 'answered':

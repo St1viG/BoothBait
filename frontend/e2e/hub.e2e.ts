@@ -30,7 +30,6 @@ test.describe('the hub', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await continueButton(page).click()
-    await page.getByRole('button', { name: 'Later' }).click()
     await expect(hub(page)).toBeVisible()
 
     await expect(page.getByLabel('Flags you hold: 1 of 5')).toBeVisible()

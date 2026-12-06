@@ -26,7 +26,7 @@ async function settle(ms = 1) {
 async function registerAndListen(username = 'ana') {
   const scan = await call(mock.api.scan({ code: 'booth' }))
   expect(scan.outcome).toBe('register')
-  const response = await call(mock.api.register({ username, code: 'booth' }))
+  const response = await call(mock.api.register({ username, code: 'booth', email: '', consent: false }))
   token = response.token
   messages = []
   mock.live.connect(
@@ -34,7 +34,7 @@ async function registerAndListen(username = 'ana') {
     { onMessage: (message) => messages.push(message), onStatus: () => {}, onRejected: () => {} },
   )
   await settle()
-  return response
+  return { ...response, scan: response.scan! }
 }
 
 /** Lets a request that waits on a timer finish. */
@@ -99,17 +99,17 @@ describe('registering', () => {
   it('joins the first fight at once', async () => {
     const response = await registerAndListen()
     expect(response.profile.username).toBe('ana')
-    expect(response.scan.outcome).toBe('joined')
-    expect(response.scan.round?.status).toBe('forming')
-    expect(response.scan.round?.startsAt).toBeGreaterThan(Date.now())
+    expect(response.scan!.outcome).toBe('joined')
+    expect(response.scan!.round?.status).toBe('forming')
+    expect(response.scan!.round?.startsAt).toBeGreaterThan(Date.now())
   })
 
   it('checks the username and the code', async () => {
-    await expect(call(mock.api.register({ username: '  ', code: 'booth' }))).rejects.toMatchObject({ code: 'invalid_username' })
-    await expect(call(mock.api.register({ username: 'x'.repeat(21), code: 'booth' }))).rejects.toMatchObject({ code: 'invalid_username' })
-    await expect(call(mock.api.register({ username: 'ana', code: 'pycharm-hall' }))).rejects.toMatchObject({ code: 'not_booth_code' })
+    await expect(call(mock.api.register({ username: '  ', code: 'booth', email: '', consent: false }))).rejects.toMatchObject({ code: 'invalid_username' })
+    await expect(call(mock.api.register({ username: 'x'.repeat(21), code: 'booth', email: '', consent: false }))).rejects.toMatchObject({ code: 'invalid_username' })
+    await expect(call(mock.api.register({ username: 'ana', code: 'pycharm-hall', email: '', consent: false }))).rejects.toMatchObject({ code: 'not_booth_code' })
     await registerAndListen('Ana')
-    await expect(call(mock.api.register({ username: 'ANA', code: 'booth' }))).rejects.toMatchObject({ code: 'username_taken' })
+    await expect(call(mock.api.register({ username: 'ANA', code: 'booth', email: '', consent: false }))).rejects.toMatchObject({ code: 'username_taken' })
   })
 
   it('answers a bad token with unauthorized', async () => {
@@ -228,8 +228,8 @@ describe('a fight', () => {
   it('gives everyone in a round the same questions', async () => {
     const first = await registerAndListen('ana')
     const firstToken = token
-    const second = await call(mock.api.register({ username: 'ben', code: 'booth' }))
-    expect(second.scan.round?.id).toBe(first.scan.round?.id)
+    const second = await call(mock.api.register({ username: 'ben', code: 'booth', email: '', consent: false }))
+    expect(second.scan!.round?.id).toBe(first.scan.round?.id)
     await settle(5_000)
 
     const forAna = ofType('question')[0].data.question
@@ -342,7 +342,7 @@ describe('restart and going offline', () => {
   it('forgets the round and the open question, and answers a tap with 404', async () => {
     const response = await registerAndListen()
     await settle(5_000)
-    const roundId = response.scan.round!.id
+    const roundId = response.scan!.round!.id
     mock.control.restart({ downMs: 1_000 })
     await settle(1_000)
 
@@ -358,7 +358,7 @@ describe('restart and going offline', () => {
   it('keeps players, scores, flags and cooldowns', async () => {
     const response = await registerAndListen()
     await settle(5_000)
-    await call(mock.api.leave(response.scan.round!.id))
+    await call(mock.api.leave(response.scan!.round!.id))
     const before = await call(mock.api.me())
     expect(before.cooldowns).toHaveLength(1)
 
@@ -420,5 +420,14 @@ describe('restart and going offline', () => {
     connection.wake()
     await settle(1_000)
     expect(statuses.at(-1)).toBe('reconnecting')
+  })
+})
+
+describe('registering without a code', () => {
+  it('takes a name and an email, and starts no fight', async () => {
+    start()
+    const request = { username: 'ana', code: '', email: 'ana@example.com', consent: true }
+    await expect(call(mock.api.register({ ...request, consent: false }))).rejects.toMatchObject({ code: 'consent_required' })
+    expect(await call(mock.api.register(request))).toMatchObject({ scan: null, profile: { emailStatus: 'unverified' } })
   })
 })

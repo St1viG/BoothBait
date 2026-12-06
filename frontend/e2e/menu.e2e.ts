@@ -79,7 +79,6 @@ test.describe('the title menu', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await continueButton(page).click()
-    await page.getByRole('button', { name: 'Later' }).click()
     // The map behind the Hub has the way to the main menu.
     await page.getByRole('link', { name: 'Dungeons' }).click()
     await page.getByRole('button', { name: 'Main menu' }).click()

@@ -932,14 +932,23 @@ export function createMockBackend(options: MockOptions): MockBackend {
     if (players.some((player) => player.username.toLowerCase() === username.toLowerCase())) {
       throw new ApiError('username_taken', 'Another player has the name', 409)
     }
-    if (request.code === 'expired') throw new ApiError('code_expired', 'The code has changed since; scan again', 410)
-    const poi = MOCK_POIS.find((candidate) => candidate.id === request.code)
-    if (!poi) throw new ApiError('invalid_code', 'Not a code of this game', 400)
-    if (poi.kind !== 'booth') throw new ApiError('not_booth_code', 'Registration needs the booth code', 403)
+    const code = request.code
+    if (code !== '') {
+      if (code === 'expired') throw new ApiError('code_expired', 'The code has changed since; scan again', 410)
+      const poi = MOCK_POIS.find((candidate) => candidate.id === code)
+      if (!poi) throw new ApiError('invalid_code', 'Not a code of this game', 400)
+      if (poi.kind !== 'booth') throw new ApiError('not_booth_code', 'Registration needs the booth code', 403)
+    }
+    const email = !code || request.email ? checkEmail(request.email, request.consent) : null
 
     const player = addPlayer(username, `mock-${hash(username + now())}-${Math.floor(random() * 1e9)}`)
+    if (email) {
+      player.email = email
+      player.emailStatus = 'unverified'
+      save()
+    }
     pushFeed('player_registered', `${username} joined the game`, null, username)
-    return { token: player.token, profile: profileOf(player), scan: scanOutcome(player, request.code) }
+    return { token: player.token, profile: profileOf(player), scan: code ? scanOutcome(player, code) : null }
   }
 
   function answer(roundId: string, request: AnswerRequest): AnswerResult {
@@ -975,13 +984,17 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return finish(run, human, fighter, 'left')
   }
 
+  /** The address as it is stored, or the refusal of it. */
+  function checkEmail(raw: string, consent: boolean): string {
+    const email = raw.trim()
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new ApiError('invalid_email', 'Not an email address', 400)
+    if (!consent) throw new ApiError('consent_required', 'The player did not agree', 400)
+    return email
+  }
+
   function setEmail(request: EmailRequest): Profile {
     const player = authenticate()
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(request.email.trim())) {
-      throw new ApiError('invalid_email', 'Not an email address', 400)
-    }
-    if (!request.consent) throw new ApiError('consent_required', 'The player did not agree', 400)
-    player.email = request.email.trim()
+    player.email = checkEmail(request.email, request.consent)
     player.emailStatus = 'unverified'
     save()
     emitSnapshot(player.id)

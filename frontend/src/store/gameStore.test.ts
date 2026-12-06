@@ -37,7 +37,8 @@ async function run<T>(promise: Promise<T>): Promise<T> {
 
 async function registerAna(store: GameStore) {
   await run(store.actions.scan('booth'))
-  await run(store.actions.register('ana'))
+  await run(store.actions.register('ana', 'ana@example.com', true))
+  await run(store.actions.scan('booth'))
   await tick()
 }
 
@@ -79,9 +80,10 @@ describe('the first visit', () => {
     expect(JSON.parse(storage.getItem('bb.fight')!)).toMatchObject({ poiId: 'booth' })
   })
 
-  it('cannot register without a scan', async () => {
+  it('registers with a name and an email, without a scan and without a fight', async () => {
     const store = open(createMemoryStorage(), createMemoryStorage())
-    await expect(store.actions.register('ana')).rejects.toMatchObject({ code: 'invalid_code' })
+    await run(store.actions.register('ana', 'ana@example.com', true))
+    expect(store.getState()).toMatchObject({ profile: { username: 'ana', needsEmail: false }, round: null, scan: null })
   })
 
   it('shows the server error for a name that is taken', async () => {
@@ -90,7 +92,7 @@ describe('the first visit', () => {
 
     const other = open(createMemoryStorage(), mockStorage)
     await run(other.actions.scan('booth'))
-    const failed = other.actions.register('ana').catch((error: unknown) => error)
+    const failed = other.actions.register('ana', 'ana@example.com', true).catch((error: unknown) => error)
     await tick()
     expect(await failed).toMatchObject({ code: 'username_taken' })
   })
@@ -121,7 +123,7 @@ describe('a fight', () => {
 
     const state = store.getState()
     expect(state.result).toMatchObject({ outcome: 'won', capture: 'captured' })
-    expect(state.profile).toMatchObject({ score: 100, needsEmail: true })
+    expect(state.profile).toMatchObject({ score: 100, needsEmail: false })
     expect(state.profile?.flags.map((flag) => flag.id)).toEqual(['booth'])
     expect(state.cooldowns.map((cooldown) => cooldown.poiId)).toEqual(['booth'])
 
@@ -243,14 +245,14 @@ describe('coming back', () => {
 })
 
 describe('email', () => {
-  it('registers it after the first fight', async () => {
+  it('is not asked for again after the first fight, and can be changed', async () => {
     const store = open(createMemoryStorage(), createMemoryStorage())
     await registerAna(store)
     await tick(5_000)
     await run(store.actions.leave())
-    expect(store.getState().profile?.needsEmail).toBe(true)
+    expect(store.getState().profile?.needsEmail).toBe(false)
 
-    await run(store.actions.submitEmail(' ana@example.com ', true))
+    await run(store.actions.submitEmail(' ana@work.example.com ', true))
     expect(store.getState().profile).toMatchObject({ emailStatus: 'unverified', needsEmail: false })
   })
 })
