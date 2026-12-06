@@ -33,7 +33,7 @@ describe('createMockAdmin', () => {
 
   it('creates, checks and deletes POIs', async () => {
     const api = admin()
-    const request = { name: 'Stage', kind: 'spot' as const, bossId: 'clion', capturable: true, mapX: 0.1, mapY: 0.2 }
+    const request = { name: 'Stage', hint: '', kind: 'spot' as const, bossId: 'clion', capturable: true, mapX: 0.1, mapY: 0.2 }
     expect((await api.putPOI('stage', request)).bossId).toBe('clion')
     expect(await errorCode(api.putPOI('Bad Id', request))).toBe('invalid_poi')
     expect(await errorCode(api.putPOI('stage', { ...request, bossId: 'eclipse' }))).toBe('unknown_boss')

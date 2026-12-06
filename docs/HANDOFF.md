@@ -404,3 +404,11 @@
 - Still missing: IntelliJ IDEA's death (borrows idle frames) and a character name (`BOSS_TITLES`), the Storm Wizard's attack, hurt and death, and all art of CLion, PyCharm and RustRover.
 - The venue display (`features/display/BossSprite.tsx`) shows idle, hurt and death only.
 - Not tried on a real phone; checked in headless Chromium at 390x800.
+
+## 2026-12-06 (MAP-HERE, the phone map)
+
+- Done on branch `feat/player-map`: a hint per POI, tap-to-place in the admin panel, and the phone map behind START with the last scanned spot. `MAP-ARROW` (a compass arrow on that map) comes next, on `feat/map-arrow`.
+- The database moves to schema version 2 at the next start (a `hint` column); an older server then refuses it.
+- To do for the event: sketch the venue, make `venue.png` (see `frontend/public/assets/maps/README.md`), commit it, then place the spots and write their hints in the admin panel.
+- Nobody has tried the map on a real phone.
+- C0 files changed (`docs/API.md`, `backend/internal/model/`, `frontend/src/types/`): `POI`, `AdminPOI`, `POIRequest` and `POIRecord` have `hint`.

@@ -45,6 +45,7 @@ function makePOIs(): POI[] {
   const spot = (id: string, name: string, bossId: string, bossName: string, mapX: number, mapY: number): POI => ({
     id,
     name,
+    hint: '',
     kind: 'spot',
     boss: { id: bossId, name: bossName },
     capturable: true,

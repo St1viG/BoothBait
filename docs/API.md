@@ -73,7 +73,7 @@ Any endpoint can answer `bad_request` or `internal`, and any endpoint that needs
 | `invalid_config` | 400 | The message names every bad setting |
 | `invalid_state` | 409 | The game is not in a state that allows this |
 | `confirmation_required` | 400 | Wiping needs the confirmation word |
-| `invalid_poi` | 400 | Bad POI id, name, kind or map position |
+| `invalid_poi` | 400 | Bad POI id, name, hint, kind or map position |
 | `unknown_boss` | 400 | No question pool has this boss id |
 | `booth_exists` | 409 | Another POI is already the booth |
 | `poi_busy` | 409 | A round is forming or running at the POI |
@@ -180,7 +180,7 @@ All but the login need an admin token.
 | `GET /api/admin/prizes` | | `PrizeList` | |
 
 - `PUT /api/admin/config` replaces every setting, so send all of them, starting from `GET`. Running rounds keep the settings they started with.
-- `PUT /api/admin/pois/{poiId}` creates the POI or replaces it. The caller chooses the id of a new one: lower case letters, digits and hyphens.
+- `PUT /api/admin/pois/{poiId}` creates the POI or replaces it. The caller chooses the id of a new one: lower case letters, digits and hyphens. `hint` tells players how to find the spot: at most 120 characters, and it may be empty.
 - `PUT /api/admin/pools/{bossId}` replaces the pool; its `bossId` must match the path.
 - The game actions:
 

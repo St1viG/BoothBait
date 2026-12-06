@@ -31,6 +31,7 @@ function basePOI(): POI {
   return {
     id: 'pycharm-corner',
     name: 'PyCharm corner',
+    hint: '',
     kind: 'spot',
     boss: { id: 'pycharm', name: 'PyCharm' },
     capturable: true,

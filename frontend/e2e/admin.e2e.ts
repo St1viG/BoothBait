@@ -75,6 +75,26 @@ test('adds, pairs, edits and deletes a POI, and shows the booth code', async ({ 
   await expect(row).toHaveCount(0)
 })
 
+test('places a new spot by tapping the map, and gives it a hint', async ({ page }) => {
+  await logIn(page, 'pois')
+  await page.getByRole('button', { name: 'Add a POI' }).click()
+  await page.getByLabel('Id', { exact: true }).fill('roof')
+  await page.getByLabel('Name').fill('Roof')
+  await page.getByLabel('Hint').fill('Up the back stairs')
+
+  const map = page.getByRole('group', { name: 'Place the spot on the map' })
+  // The size of the area inside the border, which is what a tap and the pins are measured in.
+  const size = await map.evaluate((element) => ({ width: element.clientWidth, height: element.clientHeight }))
+  await map.click({ position: { x: size.width / 4, y: (size.height * 3) / 4 } })
+  await expect(page.getByLabel('Map position across (0 to 1)')).toHaveValue('0.25')
+  await expect(page.getByLabel('Map position down (0 to 1)')).toHaveValue('0.75')
+
+  await page.getByRole('button', { name: 'Save' }).click()
+  const row = page.getByRole('row').filter({ hasText: 'roof' })
+  await expect(row).toContainText('Up the back stairs')
+  await expect(row).toContainText('0.25, 0.75')
+})
+
 test('refuses a second booth with the server message', async ({ page }) => {
   await logIn(page, 'pois')
   await page.getByRole('button', { name: 'Add a POI' }).click()

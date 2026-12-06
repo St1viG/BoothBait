@@ -1,11 +1,12 @@
 import { type FormEvent, type ReactNode, useState } from 'react'
 import { Button, Panel } from '../../components/ui/index.ts'
 import type { AdminPOI, Boss, PairingCodeResponse, POIRequest } from '../../types'
+import { PlacementMap } from '../map/index.ts'
 import { QrCode } from '../tablet/QrCode.tsx'
 import { formatDateTime } from './format.ts'
 import { useAction, useLoad } from './hooks.ts'
 import type { PanelProps } from './panelProps.ts'
-import { emptyPoiDraft, type PoiDraft, poiDraftProblems, poiToDraft, draftToRequest } from './poiDraft.ts'
+import { emptyPoiDraft, MAX_HINT, type PoiDraft, poiDraftProblems, poiToDraft, draftToRequest } from './poiDraft.ts'
 
 /** Every POI: its boss, flag, map position and tablet. */
 export function PoiPanel({ api, onUnauthorized }: PanelProps) {
@@ -59,6 +60,7 @@ export function PoiPanel({ api, onUnauthorized }: PanelProps) {
                   <small className="bb-admin__muted">
                     {poi.id}
                     {poi.kind === 'booth' && ' · booth'}
+                    {poi.hint && ` · ${poi.hint}`}
                   </small>
                 </td>
                 <td>{bossName(bosses, poi.bossId) ?? <span className="bb-admin__muted">none</span>}</td>
@@ -103,7 +105,7 @@ export function PoiPanel({ api, onUnauthorized }: PanelProps) {
         )}
 
         {draft ? (
-          <PoiForm draft={draft} bosses={bosses} busy={action.busy} onChange={setDraft} onCancel={() => setDraft(null)} onSave={save} />
+          <PoiForm draft={draft} bosses={bosses} others={pois.filter((p) => p.id !== draft.id)} busy={action.busy} onChange={setDraft} onCancel={() => setDraft(null)} onSave={save} />
         ) : (
           <Button onClick={() => setDraft(emptyPoiDraft())}>Add a POI</Button>
         )}
@@ -131,13 +133,15 @@ function bossName(bosses: Boss[], id: string | null): string | null {
 interface PoiFormProps {
   draft: PoiDraft
   bosses: Boss[]
+  /** The other POIs, to place this one among them. */
+  others: AdminPOI[]
   busy: boolean
   onChange: (draft: PoiDraft) => void
   onCancel: () => void
   onSave: (id: string, request: POIRequest) => void
 }
 
-function PoiForm({ draft, bosses, busy, onChange, onCancel, onSave }: PoiFormProps) {
+function PoiForm({ draft, bosses, others, busy, onChange, onCancel, onSave }: PoiFormProps) {
   const problems = poiDraftProblems(draft)
   const set = (patch: Partial<PoiDraft>) => onChange({ ...draft, ...patch })
   const submit = (event: FormEvent) => {
@@ -154,6 +158,9 @@ function PoiForm({ draft, bosses, busy, onChange, onCancel, onSave }: PoiFormPro
         </Field>
         <Field id="poi-name" label="Name">
           <input id="poi-name" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
+        </Field>
+        <Field id="poi-hint" label="Hint" help="How players find the spot, for example “next to the café, 1st floor”.">
+          <input id="poi-hint" aria-describedby="poi-hint-help" maxLength={MAX_HINT} value={draft.hint} onChange={(e) => set({ hint: e.target.value })} />
         </Field>
         <Field id="poi-kind" label="Kind">
           <select id="poi-kind" value={draft.kind} onChange={(e) => set({ kind: e.target.value as PoiDraft['kind'] })}>
@@ -181,6 +188,10 @@ function PoiForm({ draft, bosses, busy, onChange, onCancel, onSave }: PoiFormPro
           <input type="checkbox" checked={draft.capturable} onChange={(e) => set({ capturable: e.target.checked })} />
           Has a flag to capture
         </label>
+      </div>
+      <div className="bb-admin__placement">
+        <p className="bb-admin__muted">Tap the map to place the spot.</p>
+        <PlacementMap others={others} x={Number(draft.mapX)} y={Number(draft.mapY)} onPlace={(x, y) => set({ mapX: String(x), mapY: String(y) })} />
       </div>
       {problems.length > 0 && <p className="bb-admin__error">{problems.join('\n')}</p>}
       <div className="bb-admin__row">

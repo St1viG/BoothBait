@@ -72,8 +72,8 @@ func (s *Store) Save(ctx context.Context, state model.State) (err error) {
 const (
 	insertPlayer = `INSERT INTO players (pos, id, username, token_hash, email, email_consent_at, email_status, score, created_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-	insertPOI = `INSERT INTO pois (pos, id, name, kind, boss_id, capturable, map_x, map_y, tablet_token_hash)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+	insertPOI = `INSERT INTO pois (pos, id, name, hint, kind, boss_id, capturable, map_x, map_y, tablet_token_hash)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 	insertFlag = `INSERT INTO flags (pos, poi_id, holder_id, time_ms, captured_at, passive_paid_until)
 		VALUES (?, ?, ?, ?, ?, ?)`
 	insertCooldown  = `INSERT INTO cooldowns (pos, player_id, poi_id, ends_at) VALUES (?, ?, ?, ?)`
@@ -141,7 +141,7 @@ func playerArgs(p model.PlayerRecord) ([]any, error) {
 }
 
 func poiArgs(p model.POIRecord) ([]any, error) {
-	return []any{string(p.ID), p.Name, string(p.Kind), nullable(p.BossID), p.Capturable, p.MapX, p.MapY,
+	return []any{string(p.ID), p.Name, p.Hint, string(p.Kind), nullable(p.BossID), p.Capturable, p.MapX, p.MapY,
 		p.TabletTokenHash}, nil
 }
 
@@ -230,7 +230,7 @@ func (s *Store) Load(ctx context.Context) (state model.State, err error) {
 const (
 	selectPlayers = `SELECT id, username, token_hash, email, email_consent_at, email_status, score, created_at
 		FROM players ORDER BY pos`
-	selectPOIs = `SELECT id, name, kind, boss_id, capturable, map_x, map_y, tablet_token_hash
+	selectPOIs = `SELECT id, name, hint, kind, boss_id, capturable, map_x, map_y, tablet_token_hash
 		FROM pois ORDER BY pos`
 	selectFlags     = `SELECT poi_id, holder_id, time_ms, captured_at, passive_paid_until FROM flags ORDER BY pos`
 	selectCooldowns = `SELECT player_id, poi_id, ends_at FROM cooldowns ORDER BY pos`
@@ -290,7 +290,7 @@ func scanPlayer(rows *sql.Rows) (p model.PlayerRecord, err error) {
 func scanPOI(rows *sql.Rows) (p model.POIRecord, err error) {
 	var id, kind string
 	var boss sql.NullString
-	err = rows.Scan(&id, &p.Name, &kind, &boss, &p.Capturable, &p.MapX, &p.MapY, &p.TabletTokenHash)
+	err = rows.Scan(&id, &p.Name, &p.Hint, &kind, &boss, &p.Capturable, &p.MapX, &p.MapY, &p.TabletTokenHash)
 	p.ID, p.Kind, p.BossID = model.POIID(id), model.POIKind(kind), optional[model.BossID](boss)
 	return p, err
 }

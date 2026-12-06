@@ -198,7 +198,10 @@ type WipeRequest struct {
 
 // POIRequest creates or replaces a POI.
 type POIRequest struct {
-	Name       string  `json:"name"`
+	Name string `json:"name"`
+	// Hint tells players how to find the spot, at most 120 characters. Spaces
+	// around it are trimmed, and it may be empty.
+	Hint       string  `json:"hint"`
 	Kind       POIKind `json:"kind"`
 	BossID     *BossID `json:"bossId"`
 	Capturable bool    `json:"capturable"`

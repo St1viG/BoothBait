@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -41,7 +42,7 @@ func sampleState() model.State {
 		},
 		POIs: []model.POIRecord{
 			{ID: "booth", Name: "Booth", Kind: model.POIBooth, Capturable: false, MapX: 0.25, MapY: 0.75},
-			{ID: "poi-clion", Name: "CLion", Kind: model.POISpot, BossID: ptr(model.BossID("clion")), Capturable: true,
+			{ID: "poi-clion", Name: "CLion", Hint: "Next to the café, 1st floor", Kind: model.POISpot, BossID: ptr(model.BossID("clion")), Capturable: true,
 				MapX: 0.5, MapY: 0.125, TabletTokenHash: bytes.Repeat([]byte{0xCD}, 32)},
 		},
 		Flags: []model.FlagRecord{
@@ -380,8 +381,8 @@ func TestMigrationUpgradesAnOldDatabaseAndKeepsItsData(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "game.db")
 	dsn := "file:" + filepath.ToSlash(path) + "?" + pragmas("WAL")
 
-	// A database as the first release left it.
-	old, err := open(dsn, migrations[:1])
+	// A database as the current release leaves it.
+	old, err := open(dsn, migrations)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -396,13 +397,13 @@ func TestMigrationUpgradesAnOldDatabaseAndKeepsItsData(t *testing.T) {
 			INSERT INTO player_notes SELECT id, 'migrated' FROM players;`)
 		return err
 	}
-	upgraded, err := open(dsn, []migration{migrations[0], upgrade})
+	upgraded, err := open(dsn, append(slices.Clone(migrations), upgrade))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer upgraded.Close()
-	if version, _ := upgraded.Version(context.Background()); version != 2 {
-		t.Fatalf("version %d after the upgrade, want 2", version)
+	if version, _ := upgraded.Version(context.Background()); version != SchemaVersion+1 {
+		t.Fatalf("version %d after the upgrade, want %d", version, SchemaVersion+1)
 	}
 	assertEqual(t, mustLoad(t, upgraded), want)
 	var notes int
@@ -414,7 +415,7 @@ func TestMigrationUpgradesAnOldDatabaseAndKeepsItsData(t *testing.T) {
 func TestFailedMigrationChangesNothing(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "game.db")
 	dsn := "file:" + filepath.ToSlash(path) + "?" + pragmas("WAL")
-	old, err := open(dsn, migrations[:1])
+	old, err := open(dsn, migrations)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -427,17 +428,17 @@ func TestFailedMigrationChangesNothing(t *testing.T) {
 		}
 		return errors.New("the migration fails")
 	}
-	if _, err := open(dsn, []migration{migrations[0], broken}); err == nil {
+	if _, err := open(dsn, append(slices.Clone(migrations), broken)); err == nil {
 		t.Fatal("a failing migration should fail Open")
 	}
 
-	again, err := open(dsn, migrations[:1])
+	again, err := open(dsn, migrations)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer again.Close()
-	if version, _ := again.Version(context.Background()); version != 1 {
-		t.Fatalf("version %d after a failed migration, want 1", version)
+	if version, _ := again.Version(context.Background()); version != SchemaVersion {
+		t.Fatalf("version %d after a failed migration, want %d", version, SchemaVersion)
 	}
 	var tables int
 	again.db.QueryRow("SELECT count(*) FROM sqlite_master WHERE name = 'half_done'").Scan(&tables)
@@ -445,6 +446,27 @@ func TestFailedMigrationChangesNothing(t *testing.T) {
 		t.Fatal("the failed migration left a table behind")
 	}
 	assertEqual(t, mustLoad(t, again), sampleState())
+}
+
+func TestADatabaseFromBeforeHintsKeepsItsPOIs(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "game.db")
+	dsn := "file:" + filepath.ToSlash(path) + "?" + pragmas("WAL")
+	old, err := open(dsn, migrations[:1])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := old.db.Exec(`
+		INSERT INTO game (id, status, config) VALUES (1, 'running', '{}');
+		INSERT INTO pois (pos, id, name, kind, capturable, map_x, map_y) VALUES (0, 'hall', 'Hall', 'spot', 1, 0.25, 0.5)`); err != nil {
+		t.Fatal(err)
+	}
+	old.Close()
+
+	s := openFile(t, path)
+	var name, hint string
+	if err := s.db.QueryRow("SELECT name, hint FROM pois WHERE id = 'hall'").Scan(&name, &hint); err != nil || name != "Hall" || hint != "" {
+		t.Fatalf("POI after the upgrade: name %q, hint %q, %v", name, hint, err)
+	}
 }
 
 func TestBackupRestores(t *testing.T) {

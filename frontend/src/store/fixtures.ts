@@ -25,6 +25,7 @@ export const profile: Profile = {
 export const poi: POI = {
   id: 'pycharm-hall',
   name: 'Main hall',
+  hint: '',
   kind: 'spot',
   boss: { id: 'pycharm', name: 'PyCharm' },
   capturable: true,

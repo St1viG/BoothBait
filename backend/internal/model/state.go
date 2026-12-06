@@ -48,6 +48,7 @@ type PlayerRecord struct {
 type POIRecord struct {
 	ID         POIID
 	Name       string
+	Hint       string
 	Kind       POIKind
 	BossID     *BossID
 	Capturable bool

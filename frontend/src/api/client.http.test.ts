@@ -169,7 +169,7 @@ describe('every route of the Go server', () => {
     [(api) => api.resetMap()],
     [(api) => api.wipeGame({ confirm: 'WIPE' })],
     [(api) => api.listPOIs()],
-    [(api) => api.putPOI('P1', { name: 'n', kind: 'spot', bossId: null, capturable: true, mapX: 0.5, mapY: 0.5 })],
+    [(api) => api.putPOI('P1', { name: 'n', hint: '', kind: 'spot', bossId: null, capturable: true, mapX: 0.5, mapY: 0.5 })],
     [(api) => api.deletePOI('P1')],
     [(api) => api.createPairingCode('P1')],
     [(api) => api.listPools()],
@@ -215,9 +215,9 @@ describe('every route of the Go server', () => {
     expectBody({ password: 'secret' })
     await api.wipeGame({ confirm: 'WIPE' })
     expectBody({ confirm: 'WIPE' })
-    await api.putPOI('idea-lab', { name: 'Lab', kind: 'spot', bossId: null, capturable: false, mapX: 0.1, mapY: 0.9 })
+    await api.putPOI('idea-lab', { name: 'Lab', hint: '', kind: 'spot', bossId: null, capturable: false, mapX: 0.1, mapY: 0.9 })
     expect(last()).toMatchObject({ method: 'PUT', url: '/api/admin/pois/idea-lab' })
-    expectBody({ name: 'Lab', kind: 'spot', bossId: null, capturable: false, mapX: 0.1, mapY: 0.9 })
+    expectBody({ name: 'Lab', hint: '', kind: 'spot', bossId: null, capturable: false, mapX: 0.1, mapY: 0.9 })
   })
 })
 

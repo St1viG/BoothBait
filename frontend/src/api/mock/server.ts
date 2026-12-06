@@ -381,6 +381,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return {
       id: seed.id,
       name: seed.name,
+      hint: seed.hint,
       kind: seed.kind,
       boss: MOCK_BOSSES.find((boss) => boss.id === seed.bossId) ?? null,
       capturable: true,

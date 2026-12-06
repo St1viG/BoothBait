@@ -127,6 +127,8 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **SCANNER.** Scan a spot's QR code from inside the player app on a phone; not yet tried on a real one. (St1viG)
 - [x] **UI-FIGHT.** The fight screen after the team's design mockup, with the Storm Wizard art for WebStorm. (St1viG)
 - [x] **TITLE-MENU.** The title menu as the home screen of the phone app. The map behind START is a placeholder. (St1viG)
+- [x] **MAP-HERE.** The map on the phone: where the player last scanned, every spot with a hint, and tap-to-place for the admin. The picture of the venue is not made yet. (St1viG)
+- [ ] **MAP-ARROW.** A compass arrow on that map, pointing from the last scanned spot to a chosen one. (in progress, St1viG)
 - [ ] **UI-FIGHT-2.** The fight screen after the updated design mockup. (in progress, St1viG)
 
 ## Phase 3: event and demo
