@@ -756,3 +756,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 ## The browser tests' time limit in CI (2026-12-06)
 
 - **The `e2e` job had 5 minutes, and the 74 browser tests take 4.5 on their own.** With `npm ci` and the Playwright install, the job passed every test of #54 and was still cancelled at 5:01. The limit is now 10 minutes. The tests run on one worker; more workers would be the next step if they grow again.
+
+## Parchment empty on iPhone (2026-12-06)
+
+- **On Safari the parchment panels showed only their torn rim, and the text inside was cut away.** The paper's mask (`paper-mask.png`, a nine-slice) had no `fill`, and WebKit paints the middle slice of a mask border only with it. The desktop tests run in Chromium, which fills it anyway, so nothing caught it. Both mask declarations in `wood.css` now say `14 fill`. Checked in Playwright's WebKit (`npx playwright install webkit`) and in Chromium.
