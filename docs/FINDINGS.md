@@ -2,6 +2,7 @@
 
 ## Decisions (2026-12-05)
 
+- **PyCharm's right answer is always "A" (demo aid, 2026-12-06).** Asked for by the team so the presentation can show a win against the snake without hunting for answers. `quiz.AnswerFirstBosses` in `backend/internal/quiz/answer_first.go` lists the bosses whose choices are not shuffled, and the mock server does the same for `pycharm`. The other bosses still shuffle. Remove the boss from that map (and the one `pycharm` check in `frontend/src/api/mock/server.ts`) to play fairly again. Players can notice the pattern, so this is not for the event itself.
 - **POI QR codes are shown on tablets and update dynamically.** A static code could be shared and used remotely.
 - **Players register with a username first, and an email after their first fight once they have points.** Replaced: the email is asked for after the first fight whatever the score, since scores can be negative (see below).
 - **The live view needs no special protection against leaking questions.** The question pool is planned to be large.
@@ -805,4 +806,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A screen's root only fades.** The camp, the result and the battle have a `position: fixed` backdrop inside; a moved or scaled root becomes its containing block and the backdrop would jump while it animates.
 - **Selectors are inside `:where()`**, so a piece with an animation of its own (title menu, hub, scanner, battle) keeps it. Everything is inside `prefers-reduced-motion: no-preference`.
 - **`CountUp` shows only the final number to screen readers**, and the plain number once it has settled, so tests and text searches see `+120`, not the steps.
+## Sound fixes after a first listen (2026-12-06)
+
+- **The round-start horn was swapped for a door creak.** The horn (`encounter.start`) is the loudest clip of the set (-13.7 dB RMS, about 4 dB above the hits) and sustained, and the set cuts it at 1.5 s with a 30 ms fade, so it ended in a crash. It was heard as harsh. `start` now plays `world.opened` (`creak1`, 590 ms, ends by itself, -20 dB RMS); the made fallback is a soft triangle swell.
+- **The boss's attack (a wrong or missed answer) was silent on a phone.** The `combat.hurt` clips are almost pure bass: above 800 Hz they sit about 35 dB below their total (-49 against -16 dB RMS), and a phone speaker does not play that. `wrong` now plays `attack-1` to `3`, each a hurt thud mixed with a `combat.blocked` metal clang (above 800 Hz: -27 dB, 22 dB more) and set back to a -3 dBFS peak, with gain 1.4 because the mix is quieter than the hits.
+- **Lesson:** the set normalises peaks, not loudness or spectrum, so a clip that measures well can still be inaudible on a phone speaker or too loud. The boss hit clips are also bass-heavy (above 800 Hz about 19 dB under their total); they are audible because the correct-answer chime plays with them.
+- **Still not heard by the author:** all of this is from measurements. The player's ear on a real phone is the check.
 

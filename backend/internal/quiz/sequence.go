@@ -30,6 +30,8 @@ type Sequence struct {
 	levels        [model.MaxDifficulty + 1][]model.PoolQuestion
 	perDifficulty int
 	questionTime  time.Duration
+	// answerFirst keeps the right answer as the first choice, see AnswerFirstBosses.
+	answerFirst bool
 }
 
 // NewSequence returns the questions of a new round against a boss. It keeps the
@@ -50,6 +52,7 @@ func (l *Library) NewSequence(boss model.BossID, seed Seed, config model.Config)
 		levels:        byDifficulty(pool),
 		perDifficulty: perDifficulty,
 		questionTime:  questionTime,
+		answerFirst:   AnswerFirstBosses[boss],
 	}, nil
 }
 
@@ -72,6 +75,10 @@ func (s *Sequence) at(seq int) item {
 	// Before shuffling, the right answer is the first choice.
 	unshuffled := append([]string{question.Answer}, question.Wrong...)
 	result := item{difficulty: difficulty, question: question, choices: make([]string, len(unshuffled))}
+	if s.answerFirst {
+		copy(result.choices, unshuffled)
+		return result
+	}
 	for to, from := range s.random("choices", seq).Perm(len(unshuffled)) {
 		result.choices[to] = unshuffled[from]
 		if from == 0 {

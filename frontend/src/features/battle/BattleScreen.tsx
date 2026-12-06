@@ -30,8 +30,8 @@ import { Sprite } from './Sprite.tsx'
 import { tauntCue } from './taunts.ts'
 import { BACKDROP_STILL_URL, BACKDROP_URL, attackSide, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
-/** The round whose horn has sounded, so a screen that remounts during a fight does not blow it again. */
-let hornRound: string | null = null
+/** The round whose horn has started, so a screen that remounts during a fight does not play it again. */
+let startRound: string | null = null
 
 /**
  * The question and its timer, running. The clock ticks in these two and nowhere else: if the whole
@@ -68,11 +68,11 @@ export function BattleScreen() {
   const [error, setError] = useState<string | null>(null)
   const [leaving, setLeaving] = useState(false)
 
-  // The fight begins: one horn per round.
+  // The fight begins: one start sound per round.
   const roundId = round?.id ?? null
   useEffect(() => {
-    if (roundId === null || roundId === hornRound) return
-    hornRound = roundId
+    if (roundId === null || roundId === startRound) return
+    startRound = roundId
     playSound('start')
   }, [roundId])
 
