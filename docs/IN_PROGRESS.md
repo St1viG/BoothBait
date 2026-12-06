@@ -86,6 +86,7 @@ Why this split:
 | UI-FIGHT-3. A bigger boss on the fight screen, as large as in the design | St1viG | done | `frontend/src/features/battle/` (`BattleScreen.tsx`, `battle.css`, `battle.test.tsx`; also listed under DA5, same owner), `docs/` notes and `ROADMAP.md` |
 | DOOR-OPENING. The title menu's doors open on START, after the updated design mockup | St1viG | done | `frontend/src/features/menu/`, `frontend/public/assets/backgrounds/`, `frontend/e2e/menu.e2e.ts` and `frontend/e2e/README.md`, `docs/` notes and `ROADMAP.md` |
 | DEFEAT-PAGE. A page of its own for a player the boss killed | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/Hearts.tsx`, `frontend/src/lib/heart.ts` (new), `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
+| SAVER-PILEUP. Slow saves queue up behind each other, which fails the backend load test in CI | St1viG | in progress | `backend/internal/store/saver.go` and `saver_test.go` (BE2 is done; `backend/cmd/server/load_test.go` is I6's and is left alone), `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -558,3 +559,9 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Shown after a death, with "Leaderboard" and "To the hub"
 - [x] Unit and browser tests, and checked in a browser at phone size
 - [x] Session notes
+
+### SAVER-PILEUP
+
+- [ ] Cause found in CI's failure and reproduced locally
+- [ ] Fix in the saver, with a regression test
+- [ ] Session notes
