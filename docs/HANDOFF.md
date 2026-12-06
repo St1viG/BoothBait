@@ -521,6 +521,11 @@
 - Still open: a person should play rounds of each pool to find ambiguous questions.
 - A fight asks `questionsPerDifficulty` (4 by default) questions per level and then stays on hard, so a fight uses about 4 easy and 4 medium questions and then only hard ones; most of the 120 easy ones are rarely seen, and the 20 hard ones repeat after 20 answers. Raise `questionsPerDifficulty` in the admin settings, or change the ramp, if rounds should use more of the easy and medium questions.
 
+## 2026-12-06 (JB-LOGOS, logos on the wood and paper)
+
+- `<Logo kind material size tilt />` from `components/logo/` is the one way to put a JetBrains tile on a screen; `logoForBoss(bossId)` gives the kind of a boss. Use `material="stamp"` on parchment and `"engraved"` on wood.
+- Next: the Flex card and a PWA manifest were discussed, not built. Real JetBrains artwork would replace `logoPath` if the team wants the gradients.
+
 ## 2026-12-06 (boss icons)
 
 - Each boss has `icon.png` and `icon-dark.png` (128 x 128) under `frontend/public/assets/sprites/bosses/<id>/`, built by `npm run build` in `art/`; see `art/README.md`. No screen uses them yet.

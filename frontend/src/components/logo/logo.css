@@ -1,0 +1,30 @@
+/*
+ * The JetBrains tiles on the surfaces of the wood look. Both are one colour and take the grain or the
+ * parchment under them, so that they read as made on the surface and not laid over it.
+ */
+.logo {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+
+/* Cut into wood: a dark groove, with the wood's own light catching the lower lip. */
+.logo--engraved {
+  color: #1f1106;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 1px 0 #ffd9a059) drop-shadow(0 -1px 0 #00000040);
+}
+
+/* Ink pressed on parchment: red-brown, a little crooked, with the paper showing through in specks. */
+.logo--stamp {
+  --logo-worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 -3.3'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: #86281a;
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+  transform: rotate(var(--logo-tilt, -7deg));
+  -webkit-mask-image: var(--logo-worn);
+  mask-image: var(--logo-worn);
+  -webkit-mask-size: 72px 72px;
+  mask-size: 72px 72px;
+}

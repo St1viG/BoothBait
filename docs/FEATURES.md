@@ -115,6 +115,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 - [x] A short vibration on a wrong answer and on death, where the phone allows it
 - [x] Fight screen after the team's design mockup: the boss in a cave with its name written on its ten segment health bar, a row with the player's health as five hearts, the timer and the question number, then the question with the answers two to a row. The boss is nearly as wide as the screen; the sound and leave buttons and the line about the last answer sit in the bottom of the boss area. WebStorm is the Storm Wizard and IntelliJ IDEA the Twin Dragons; the other bosses use the same screen under their product name. The player's own character is not drawn
 - [x] Game UI: the wood and parchment look of the seven "wood" design exports on every screen of the player app (title, Hub, Dungeons, venue map, scanner, join and refused scans, fight, results, Camp, How to play); the tablet, display and admin keep the placeholder look
+- [x] JetBrains logos as ink stamps on the paper and engravings on the wood: the company's mark on the title, a boss's product tile in the fight's health plank, stamped on the result pages and the Dungeons rows of bosses met, and inlaid on the Camp's trophy mounts; not on the Flex card or the unmet bosses
 
 ## Ideas (not decided)
 

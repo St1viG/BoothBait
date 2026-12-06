@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from 'react'
+import { Logo, type LogoKind } from '../../components/logo/index.ts'
 import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
 import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { REDUCED_MOTION } from '../../hooks/useMediaQuery.ts'
@@ -30,6 +31,8 @@ export interface OutcomePageProps {
   children?: ReactNode
   /** A button over the top right of the picture. */
   tool?: ReactNode
+  /** The logo stamped on the ledger: the product of the boss that was fought. */
+  stamp?: LogoKind | null
   /** Anything between the picture and the ledger. */
   below?: ReactNode
   ledgerTitle: string
@@ -56,7 +59,7 @@ function SoundPlank() {
  * A whole page for the end of a fight, after the "Flag captured" wood mockup: a scroll with the
  * heading, the boss, a parchment ledger of what the fight was worth, and the ways on.
  */
-export function OutcomePage({ tone, backdrop, kicker, title, lines, seal, children, tool, below, ledgerTitle, rows, totalLabel, points, actions, particles }: OutcomePageProps) {
+export function OutcomePage({ tone, backdrop, kicker, title, lines, seal, children, tool, below, stamp, ledgerTitle, rows, totalLabel, points, actions, particles }: OutcomePageProps) {
   const [first, ...rest] = lines
   return (
     <div className="outcome" data-tone={tone}>
@@ -94,6 +97,7 @@ export function OutcomePage({ tone, backdrop, kicker, title, lines, seal, childr
       <section className="wood-paper wood-dog outcome__ledger" aria-label={ledgerTitle}>
         <span className="wood-nail" style={{ left: 10, top: 10 }} />
         <span className="wood-nail" style={{ right: 10, top: 10 }} />
+        {stamp && <Logo kind={stamp} material="stamp" size={46} tilt={tone === 'defeat' ? 12 : -9} className="outcome__stamp" />}
         <h2 className="wood-hd outcome__ledger-title">{ledgerTitle}</h2>
         <dl className="outcome__rows">
           {rows.map((row) => (

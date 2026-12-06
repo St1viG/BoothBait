@@ -1,3 +1,4 @@
+import { Logo, logoForBoss } from '../../components/logo/index.ts'
 import type { PlayerStats, POI } from '../../types/index.ts'
 import { BossHead } from './BossHead.tsx'
 import { shelves, type Trophy, trophies } from './campView.ts'
@@ -18,6 +19,7 @@ function Mount({ trophy, index }: { trophy: Trophy; index: number }) {
               <path d="M1 0h1v1H1zM8 0h1v1H8zM1 1h2v1H1zM7 1h2v1H7zM2 2h6v1H2zM1 3h8v3H1zM2 6h6v1H2zM1 7h8v1H1zM0 8h10v2H0zM0 10h2v1H0zM3 10h4v2H3zM8 10h2v1H8z" />
             </svg>
           )}
+          {trophy.fought && logoForBoss(trophy.bossId) && <Logo kind={logoForBoss(trophy.bossId)!} material="engraved" size={20} className="camp-trophy__logo" />}
         </div>
       </div>
       {trophy.slain > 0 && (

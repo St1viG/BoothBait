@@ -95,6 +95,7 @@ Why this split:
 | SAVER-PILEUP. Slow saves queue up behind each other, which fails the backend load test in CI | St1viG | done | `backend/internal/store/saver.go` and `saver_test.go` (BE2 is done; `backend/cmd/server/load_test.go` is I6's and is left alone), `docs/` notes and `ROADMAP.md` |
 | SCANNER-SHADE. The scanner dims the camera outside the ring, so its text reads in a bright room | St1viG | done | `frontend/src/features/scanner/scanner.css` |
 | FASTER-DOORS. A quicker way through the title menu's doors: about 2.7 s from START to the Hub, down from 4.4 s | St1viG | done | `frontend/src/features/menu/` (`doorEntry.ts`, `menu.css`, `menu.test.tsx`), `docs/FINDINGS.md` |
+| JB-LOGOS. JetBrains product logos as ink stamps on paper and engravings on wood | St1viG | done | `frontend/src/components/logo/` (new), and a line or two in `frontend/src/features/{menu,battle,result,dungeons,camp}/` (components and their CSS), `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -609,3 +610,9 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### FASTER-DOORS
 
 - [x] Doors at 16 frames a second, the walk in at 0.9 s and the Hub's fade in at 0.5 s, with the tests
+
+### JB-LOGOS
+
+- [x] `Logo` component: pixel tile with the product's initials, as a stamp and as an engraving, with tests
+- [x] Title, fight, result pages, Dungeons and Camp
+- [x] Browser tests, screenshots at phone size, session notes

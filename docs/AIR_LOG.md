@@ -328,3 +328,10 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** bring the player app to the seven "wood" design exports, keeping or dropping features the mockups did not show, in its own git worktree.
 - **Result:** the wood kit, title menu, stats contract and integration by the lead agent; four agents in parallel worktrees built the server stats, the Hub with the Dungeons and the venue map, the scanner and the fight with the join and refusal screens, and the results with the Camp and How to play. Merged on `feat/wood-redesign`: Go checks, frontend build, lint, 697 unit tests, 74 browser tests on the mock and 12 against the real server passed; screenshots were checked against the mockups at phone sizes.
 - **Review:** St1viG decided the base branch, server stats, keeping the hints and compass, building Flex and dropping manual code entry. Pull request review is still open.
+
+### 2026-12-06, JB-LOGOS, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** put JetBrains logos in the game as stamps on the paper and engravings on the wood, in its own git worktree.
+- **Result:** a `Logo` component with pixel tiles for the company and the five products, used on the title, the fight plank, the result pages, the Dungeons rows and the Camp trophies; unit tests, 34 browser tests and screenshots at phone size.
+- **Review:** the placements and the look are Claude's choice; St1viG has not seen them yet. Pull request review is open.
+

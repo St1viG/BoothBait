@@ -101,7 +101,7 @@
 /* The parchment tag nailed to the top left. */
 .title-menu__label {
   margin: 4px 0 0;
-  padding: 11px 18px 10px 32px;
+  padding: 11px 18px 10px 42px;
   background-position: calc(-120 * var(--wood-u)) calc(-40 * var(--wood-u));
   font-family: var(--wood-font);
   font-size: clamp(0.75rem, 2.8cqw, 0.9375rem);
@@ -268,4 +268,11 @@
   padding-left: 1.5rem;
   color: var(--bb-color-text-muted);
   line-height: 1.5;
+}
+
+/* The company's mark, stamped at the start of the label. */
+.title-menu__stamp {
+  position: absolute;
+  top: 3px;
+  left: 8px;
 }

@@ -1,6 +1,7 @@
 import { type Ref, useState } from 'react'
 import type { ParticleCanvasHandle } from '../../components/particles/index.ts'
 import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
+import { logoForBoss } from '../../components/logo/index.ts'
 import { bossTitle } from '../../lib/bosses.ts'
 import type { FightResult } from '../../types/index.ts'
 import { bossSheetUrl, VICTORY_BACKDROP_STILL_URL, VICTORY_BACKDROP_URL } from '../battle/sprites.ts'
@@ -31,6 +32,7 @@ export function FlagCaptured({ result, message, spot, cooldown, particles }: Fla
       kicker="Dungeon cleared"
       title={message.title}
       lines={message.lines}
+      stamp={logoForBoss(result.bossId)}
       seal={
         <span className="captured__flag">
           <span className="captured__pole" />

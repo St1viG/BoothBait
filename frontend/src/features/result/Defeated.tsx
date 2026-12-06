@@ -1,6 +1,7 @@
 import { useEffect, useState, type Ref } from 'react'
 import type { ParticleCanvasHandle } from '../../components/particles/index.ts'
 import { Icon } from '../../components/ui/index.ts'
+import { logoForBoss } from '../../components/logo/index.ts'
 import { bossTitle } from '../../lib/bosses.ts'
 import { HEART_PATH } from '../../lib/heart.ts'
 import type { FightResult } from '../../types/index.ts'
@@ -40,6 +41,7 @@ export function Defeated({ result, message, spot, cooldown, particles }: Defeate
       kicker="Dungeon failed"
       title={message.title}
       lines={message.lines}
+      stamp={logoForBoss(result.bossId)}
       seal={<Icon name="skull" size={26} className="defeated__skull" />}
       below={
         <div className="defeated__hearts" role="img" aria-label="No hearts left">
