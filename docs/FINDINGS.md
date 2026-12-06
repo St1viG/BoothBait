@@ -601,6 +601,12 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts. It is a third family, for the menu's small print only (the scanner had left it out; its hint still uses Pixelify Sans).
 - **The scanner's button is on the map screen** since the welcome page is gone. START still opens the map.
 
+## Printed spot codes (STATIC-QR)
+
+- **Fixed spot codes are an opt-in server setting, `STATIC_QR`** (St1viG), off by default, because a photo of a fixed code starts a fight from anywhere.
+- **A long `rounds.qrRefreshMs` is not enough:** it is capped at 1 hour, and a code lives for two periods at most.
+- **An environment variable, not an admin setting**, so the contract, the generated types and the admin panel did not change. `docs/API.md` (held by C0) does not name the variable yet.
+
 ## IntelliJ IDEA sprites (2026-12-06)
 
 - **The 48 frame attacks are packed as every third frame at 8 fps,** so they last 2 seconds instead of 4. A sheet holds at most 16 frames a row (4096 px wide), and the next answer would cut a 4 second attack off anyway. The full 48 frame sheets are not in the repo.

@@ -393,6 +393,11 @@
 - A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.
 - Not tried on a real phone: safe areas on a notched screen, the GIF on mobile data, the browser bars changing the height.
 
+## 2026-12-06 (printed spot codes)
+
+- `STATIC_QR=1` fixes the spot codes and `go run ./cmd/spotcodes <ids>` prints their links (`docs/DEPLOY.md`). Branch `feat/static-qr`.
+- Not done: no code has been printed or scanned from paper, `docs/API.md` does not name `STATIC_QR`, and a demo address and a lasting `QR_SECRET` are still to be settled.
+
 ## 2026-12-06 (DA5, IntelliJ IDEA art)
 
 - Branch `feat/intellij-sprites` packs the twin dragons: idle, hurt, the orange fire attack and the purple laser (`special`). The phone fight screen now plays attacks.
