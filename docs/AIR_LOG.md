@@ -300,3 +300,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** an arrow on the phone map from the last scanned spot to a chosen one, turning with the phone's compass.
 - **Result:** the arrow with words and the spot's hint, the compass on a tap, `venue.json` for the map's heading and `/map?calibrate`, on branch `feat/map-arrow`. The browser tests use made-up compass readings; no real phone was tried. Repeating the map tests showed that a test of the previous pull request passed only by timing, and it was fixed.
 - **Review:** St1viG asked for this after the map. The heading file and the calibration address are the agent's own choices; not yet reviewed.
+
+### 2026-12-06, DOOR-OPENING, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** update the title menu with the door-opening animation of a new design export, in its own git worktree.
+- **Result:** the animation on START, a smaller lossless title picture, unit and browser tests, on branch `feat/door-opening`. Frontend build, lint, 630 unit tests and 61 browser tests on the mock passed; screenshots of the sequence were checked in headless Chromium.
+- **Review:** not yet reviewed.

@@ -450,3 +450,9 @@
 - Branch `feat/bigger-boss`: the boss on the phone fight screen is about as large as in the design. The venue display was not changed.
 - Checked in headless Chromium in test mode from 320 x 568 to 540 x 960. Not tried on a real phone or Safari.
 - `feat/random-hurt` (#36) edits the same two files in other places.
+## 2026-12-06 (DOOR-OPENING, the title menu's doors)
+
+- Done on branch `feat/door-opening`: START opens the doors and walks through them to the map (`frontend/src/features/menu/doorEntry.ts`).
+- Not tried on a real phone or in Safari: the zoom's smoothness, the animated WebP, a possible seam around the door at odd screen sizes.
+- The design export also holds a "Hub" screen (map with flags, the chosen spot, a short leaderboard and a bottom bar). Nobody has that task.
+- `npm run e2e:real` was not run: only the title menu and the arrival on the map changed.
