@@ -306,3 +306,8 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** replace the generic panel after the boss kills the player with a page of its own, in its own git worktree.
 - **Result:** the defeat page, a layout shared with "Flag captured", unit and browser tests, on branch `feat/defeat-page`. Frontend build, lint, 636 unit tests, 59 browser tests on the mock and 12 against the real server passed. Screenshots showed the sound button over the title on short phones; the skull now stays there and keeps the title below it.
 - **Review:** St1viG chose a design by the agent, the winning boss as the picture, only deaths, and the buttons of the capture page. The words and colours are the agent's own; not yet reviewed.
+### 2026-12-06, DOOR-OPENING, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** update the title menu with the door-opening animation of a new design export, in its own git worktree.
+- **Result:** the animation on START, a smaller lossless title picture, unit and browser tests, on branch `feat/door-opening`. Frontend build, lint, 630 unit tests and 61 browser tests on the mock passed; screenshots of the sequence were checked in headless Chromium.
+- **Review:** not yet reviewed.

@@ -4,6 +4,7 @@ import { ScanButton } from '../../lib/ScanButton.tsx'
 import { usePath } from '../../pages/router.ts'
 import { useGame, useGameActions } from '../../store/index.ts'
 import { PlayerMap, SpotGuide } from '../map/index.ts'
+import { useArrival } from './doorEntry.ts'
 import { MenuButton } from './MenuButton.tsx'
 import { clockTime, spotStatus } from './spots.ts'
 import { usePolled } from './usePolled.ts'
@@ -21,6 +22,7 @@ export function MapScreen() {
   // `/map?calibrate` is for whoever sets up the venue; see `public/assets/maps/README.md`.
   const calibrating = usePath().includes('calibrate')
   const top = useRef<HTMLDivElement>(null)
+  const arrived = useArrival()
 
   /** A spot picked far down the list brings the map and the arrow back into view. */
   function chooseFromList(poiId: string) {
@@ -30,6 +32,7 @@ export function MapScreen() {
 
   return (
     <>
+      {arrived && <div className="menu-arrival" aria-hidden="true" />}
       <h1 className="app__title">Map</h1>
       {pois ? (
         <>

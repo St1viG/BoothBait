@@ -82,6 +82,7 @@ Why this split:
 | MAP-ARROW. Compass arrow from the last scanned spot to a chosen one (after MAP-HERE) | St1viG | done | `frontend/src/features/{map,menu}/`, `frontend/public/assets/maps/`, `frontend/e2e/`, `docs/` notes and `ROADMAP.md` |
 | FLAG-PAGE. "Flag captured" page after the design mockup | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/` (`sprites.ts`, `preload.ts`), `frontend/src/pages/AppScreen.tsx` and `lazyScreens.test.ts`, `frontend/public/assets/backgrounds/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | UI-FIGHT-2. The fight screen after the updated design mockup | St1viG | done | `frontend/src/features/battle/` (also listed under DA5, same owner), `frontend/src/lib/bosses.ts` and its test, `docs/` notes and `ROADMAP.md` (`frontend/e2e/` is held by MAP-ARROW and left alone) |
+| DOOR-OPENING. The title menu's doors open on START, after the updated design mockup | St1viG | done | `frontend/src/features/menu/`, `frontend/public/assets/backgrounds/`, `frontend/e2e/menu.e2e.ts` and `frontend/e2e/README.md`, `docs/` notes and `ROADMAP.md` |
 | DEFEAT-PAGE. A page of its own for a player the boss killed | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/Hearts.tsx`, `frontend/src/lib/heart.ts` (new), `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 
 ## Points
@@ -533,6 +534,13 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] A bigger boss with its shadow, and the new shading of the cave
 - [x] The IntelliJ IDEA boss called Twin Dragons
 - [x] Tests and session notes
+
+### DOOR-OPENING
+
+- [x] The doors as a layer of their own over the animated entrance
+- [x] START opens them, walks in, fades to black and fades the map in; skipped with reduced motion
+- [x] Tests, and checked with screenshots in headless Chromium at phone size
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
 
 ### DEFEAT-PAGE
 
