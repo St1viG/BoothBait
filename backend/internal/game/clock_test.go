@@ -202,6 +202,36 @@ func TestResetMap(t *testing.T) {
 	})
 }
 
+func TestResetCooldowns(t *testing.T) {
+	inClock(t, nil, func(t *testing.T, w clockWorld) {
+		w.start()
+		w.capture("ana", "lib")
+		w.fight("hall", "bo")
+		w.die("bo")
+		w.fight("lib", "cy")
+		w.wire.take()
+		if got := w.scan("bo", "hall"); got.Outcome != model.ScanCooldown {
+			t.Fatalf("before: scan = %s, want a cooldown", got.Outcome)
+		}
+
+		if game := w.clock.ResetCooldowns(); game.Status != model.GameRunning {
+			t.Errorf("game = %+v", game)
+		}
+		// The players with a cooldown get a new snapshot, and nothing is announced.
+		if got := lines(w.wire.take()); !slices.Equal(got, []string{"refresh player:ana", "refresh player:bo"}) {
+			t.Errorf("published = %v", got)
+		}
+		// The flag, the points and the fight that is on stay.
+		if w.holder("lib") != "ana" || w.score("ana") == 0 {
+			t.Errorf("holder = %q, score = %d", w.holder("lib"), w.score("ana"))
+		}
+		if round, _ := w.current("cy"); round.Status != model.RoundRunning {
+			t.Errorf("cy's round = %+v", round)
+		}
+		w.join("bo", "hall")
+	})
+}
+
 func TestWipeStartsOver(t *testing.T) {
 	inClock(t, nil, func(t *testing.T, w clockWorld) {
 		w.start()

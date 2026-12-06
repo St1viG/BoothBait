@@ -813,6 +813,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Lesson:** the set normalises peaks, not loudness or spectrum, so a clip that measures well can still be inaudible on a phone speaker or too loud. The boss hit clips are also bass-heavy (above 800 Hz about 19 dB under their total); they are audible because the correct-answer chime plays with them.
 - **Still not heard by the author:** all of this is from measurements. The player's ear on a real phone is the check.
 
+- **The cooldown reset is outside the contract for now.** `POST /api/demo/reset-cooldowns` is declared in `backend/internal/api/admin.go` (`RouteDemoResetCooldowns`) and called by path from `frontend/src/features/booth/BoothPage.tsx`, since C0 (`docs/API.md`, `backend/internal/model/`, `frontend/src/types/`) is held by St1viG. It should move into `model.Routes` and `docs/API.md`. It takes no token, as the team chose for the demo: before a real event, guard it or remove it. It sends a new snapshot only to players who had a cooldown, and announces nothing (no `game.reset`), so the flags and the fights that are on are not disturbed.
 
 ## Players hit harder (2026-12-06, STRONGER-HITS)
 

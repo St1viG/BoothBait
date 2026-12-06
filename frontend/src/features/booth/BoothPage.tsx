@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createApiClient, createLiveTransport, type LiveStatus } from '../../api/index.ts'
 import type { ServerMessage } from '../../types/index.ts'
 import { applyDisplayMessage, type DisplayState } from '../display/displayState.ts'
@@ -9,6 +9,12 @@ import { applyLogMessage, logFromSnapshot, type LogLine } from './boothLog.ts'
 import { BoothView } from './BoothView.tsx'
 import { needsFreshBoard } from './boothView.ts'
 import './booth.css'
+
+/**
+ * Clears every player's cooldowns, with no token: the team chose an open button for testing and the
+ * demo. The route is the backend's `api.RouteDemoResetCooldowns`; it is not in the contract yet.
+ */
+const RESET_COOLDOWNS = '/api/demo/reset-cooldowns'
 
 /** The time on the server, ticking four times a second. The same as the display's. */
 function useServerNow(clockOffsetMs: number): number {
@@ -35,6 +41,13 @@ export function BoothPage() {
   const [idle, setIdle] = useState(false)
 
   useEffect(() => startKiosk(browserKioskHost(), setIdle), [])
+
+  const resetCooldowns = useCallback(async () => {
+    // The mock keeps no cooldowns for the screen to clear.
+    if (wantsMock(location.search)) return
+    const response = await fetch(RESET_COOLDOWNS, { method: 'POST' })
+    if (!response.ok) throw new Error(`reset cooldowns: HTTP ${response.status}`)
+  }, [])
 
   useEffect(() => {
     const mock = wantsMock(location.search)
@@ -102,5 +115,5 @@ export function BoothPage() {
       </div>
     )
   }
-  return <BoothView log={screen.log} snapshot={state.snapshot} serverNow={serverNow} joinUrl={link} offline={status !== 'open'} idle={idle} />
+  return <BoothView onResetCooldowns={resetCooldowns} log={screen.log} snapshot={state.snapshot} serverNow={serverNow} joinUrl={link} offline={status !== 'open'} idle={idle} />
 }

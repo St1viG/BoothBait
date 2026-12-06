@@ -30,12 +30,13 @@ export function BoothRanks({ entries, limit = 10 }: BoothRanksProps) {
         </p>
       ) : (
         <ol className="booth-ranks__list">
-          {shown.map((entry) => {
+          {shown.map((entry, index) => {
             const colour = playerColour(entry.playerId, undefined)
             const style = { '--player': colour, '--share': barShare(entry.score, top) } as CSSProperties
             return (
               <li key={entry.playerId} className="booth-ranks__row" data-place={entry.rank <= 3 ? entry.rank : undefined} style={style}>
-                {entry.rank === 1 && <BoothIcon name="crown" size={24} className="booth-ranks__crown" />}
+                {/* One crown, even when several players share the first place. */}
+                {index === 0 && <BoothIcon name="crown" size={24} className="booth-ranks__crown" />}
                 <span className="booth-ranks__rank">{placeName(entry.rank)}</span>
                 <span className="booth-ranks__who">
                   <span className="booth-ranks__name">{entry.username}</span>
