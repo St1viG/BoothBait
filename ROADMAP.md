@@ -127,6 +127,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **REGISTER-QR.** Registration from its own QR code with a name and an email, apart from the booth's boss; not yet tried on a phone. (St1viG)
 - [x] **WOOD.** The player app in the wood and parchment look of the seven "wood" design mockups, with the Dungeons and Camp pages and player stats on the server; not yet tried on a real phone. (St1viG)
 - [x] **JB-LOGOS.** JetBrains product logos as ink stamps on the paper and engravings on the wood of the player app. (St1viG)
+- [ ] **BOOTH-SCREEN.** The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard; not yet tried on the TV (in progress, Mihailo Mitrovic)
 - [x] **BARE-CODES.** The in-app scanner reads fixed codes printed without a web address; no print scanned yet. (St1viG)
 - [x] **STONE-CODES.** The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm whatever the server's `QR_SECRET`; no stone scanned yet. (St1viG)
 - [x] **SCANNER.** Scan a spot's QR code from inside the player app on a phone; not yet tried on a real one. (St1viG)
@@ -140,7 +141,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **UI-FIGHT-2.** The fight screen after the updated design mockup. (St1viG)
 - [x] **UI-FIGHT-3.** A bigger boss on the fight screen, as large as in the design; not tried on a real phone. (St1viG)
 - [x] **DOOR-OPENING.** START on the title menu opens the dungeon's doors and walks through them to the map; not yet tried on a real phone. (St1viG)
-- [x] **HUB.** The Hub screen behind the title menu's doors, on live data. Its map is the mockup's until the demo's own is made; not yet tried on a real phone. (St1viG)
+- [x] **HUB.** The Hub screen behind the title menu's doors, on live data. Its map is the demo's own; not yet tried on a real phone. (St1viG)
 
 ## Phase 3: event and demo
 

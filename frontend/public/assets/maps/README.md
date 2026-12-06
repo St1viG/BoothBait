@@ -9,7 +9,7 @@
 
 ## The Hub's drawn map
 
-`hub.png` is the map on the Hub, the screen behind the title menu's doors. It is the design mockup's stand-in (250 x 220, shown at twice that) and is not the venue. To replace it, commit the new picture and set its size and its rooms in `src/features/hub/hubMap.ts`: a room is the middle of its floor, where the flag stands, the boss that lives there and whether the name goes below or to the left.
+`hub.webp` is the map on the Hub, the screen behind the title menu's doors: the demo's own four realms and the lake, 1200 x 896 (about 220 KB). It is not the venue. To replace it, commit the new picture and set its size and its rooms in `src/features/hub/hubMap.ts`, and its shape in `.hub__map` of `hub.css`. A room is the middle of its floor, where the flag stands, the boss that lives there and whether the name goes below or to the left.
 
 - **Leave the pins and names out of the picture.** The app draws them.
 - **Keep the top left corner and the bottom strip quiet:** the "LIVE" box and the news line lie over them.

@@ -466,7 +466,7 @@
 ## 2026-12-06 (HUB)
 
 - Done on branch `feat/hub`: the Hub (`frontend/src/features/hub/`) behind the title menu's doors.
-- Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
+- The demo's own map is in (`frontend/public/assets/maps/hub.webp`, rooms in `features/hub/hubMap.ts`). Realms: CLion dark mountains (north west), WebStorm storm (north east), PyCharm green with the snake (south west), IntelliJ IDEA lava (south east), and the lake hut for the booth's spot (RustRover's old room). The venue picture `venue.png` is still not made.
 - RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
 - Not tried on a real phone or in Safari.
 
