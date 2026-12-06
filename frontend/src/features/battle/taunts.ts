@@ -32,3 +32,16 @@ export function tauntCue(roundId: string, firstQuestionOpen: boolean, answer: An
   }
   return firstQuestionOpen ? { key: `${roundId}:start`, kind: 'start' } : null
 }
+
+/** The bosses that spit, and so shout when they do. */
+const SPITTERS = ['pycharm']
+
+/** Whether this attack is a spit: the cobra's `special`. */
+export function spits(bossId: string, attack: string): boolean {
+  return attack === 'special' && SPITTERS.includes(bossId)
+}
+
+/** The cue, or what the boss shouts when it spits instead, in place of the line for the miss that made it spit. */
+export function spitCue(cue: Cue | null, bossId: string, attack: string): Cue | null {
+  return cue && (cue.kind === 'miss' || cue.kind === 'playerLow') && spits(bossId, attack) ? { key: cue.key, kind: 'spit' } : cue
+}

@@ -1,7 +1,7 @@
 import { pickIndex } from './bosses.ts'
 
 /** The moments a boss speaks at. */
-export type TauntKind = 'start' | 'miss' | 'playerLow' | 'bossLow'
+export type TauntKind = 'start' | 'miss' | 'playerLow' | 'bossLow' | 'spit'
 
 /** A boss with two heads has them speak in turn: which side of the boss area the bubble stands on. */
 export type Side = 'left' | 'right'
@@ -12,7 +12,8 @@ export interface Line {
   side?: Side
 }
 
-type Pool = Record<TauntKind, (string | Line)[]>
+/** `spit` is only for a boss that spits: the line it shouts as it does. */
+type Pool = Record<Exclude<TauntKind, 'spit'>, (string | Line)[]> & { spit?: (string | Line)[] }
 
 /** The left dragon of the twins, the orange one that breathes fire. */
 const fire = (text: string): Line => ({ text, side: 'left' })
@@ -85,6 +86,7 @@ const POOLS: Record<string, Pool> = {
       'My venom... returned None?!',
       'Impossible! My scales were type checked!',
     ],
+    spit: ['HAWK TUAH!'],
   },
   // The Storm Wizard: JavaScript, thunder, promises, node_modules.
   webstorm: {
@@ -157,13 +159,16 @@ const GENERIC: Pool = {
   miss: ['Wrong! Better luck next time.', 'Not quite. Try again!', 'Missed it!'],
   playerLow: ['You are running low. Careful now!', 'One more slip and it is over!'],
   bossLow: ['I am weakening... but I am not beaten yet!', 'Impressive. But I am still standing!'],
+  spit: ['Ptooey!'],
 }
 
 const asLine = (line: string | Line): Line => (typeof line === 'string' ? { text: line } : line)
 
+const poolFor = (bossId: string, kind: TauntKind) => (POOLS[bossId] ?? GENERIC)[kind] ?? GENERIC[kind] ?? []
+
 /** The lines a boss has for one moment. */
 export function taunts(bossId: string, kind: TauntKind): readonly string[] {
-  return (POOLS[bossId] ?? GENERIC)[kind].map((line) => asLine(line).text)
+  return poolFor(bossId, kind).map((line) => asLine(line).text)
 }
 
 /**
@@ -171,7 +176,7 @@ export function taunts(bossId: string, kind: TauntKind): readonly string[] {
  * `speaker`, only the lines said from that side are kept, if the boss has any.
  */
 export function lineFor(bossId: string, kind: TauntKind, key: string, speaker?: Side): Line {
-  const all = (POOLS[bossId] ?? GENERIC)[kind].map(asLine)
+  const all = poolFor(bossId, kind).map(asLine)
   const own = speaker ? all.filter((line) => line.side === speaker) : []
   const lines = own.length > 0 ? own : all
   return lines[pickIndex(`${key}:${kind}`, lines.length)]!
@@ -183,7 +188,7 @@ export function tauntFor(bossId: string, kind: TauntKind, key: string): string {
 
 /** Which side each line of a boss is said from, `null` for a boss that speaks from either. */
 export function speakers(bossId: string, kind: TauntKind): readonly (Side | null)[] {
-  return (POOLS[bossId] ?? GENERIC)[kind].map((line) => asLine(line).side ?? null)
+  return poolFor(bossId, kind).map((line) => asLine(line).side ?? null)
 }
 
 /** The bosses with a voice of their own. */
