@@ -87,6 +87,7 @@ Why this split:
 | DOOR-OPENING. The title menu's doors open on START, after the updated design mockup | St1viG | done | `frontend/src/features/menu/`, `frontend/public/assets/backgrounds/`, `frontend/e2e/menu.e2e.ts` and `frontend/e2e/README.md`, `docs/` notes and `ROADMAP.md` |
 | DEFEAT-PAGE. A page of its own for a player the boss killed | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/Hearts.tsx`, `frontend/src/lib/heart.ts` (new), `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | HUB. The Hub screen behind the title menu's doors, after the design export | St1viG | done | `frontend/src/features/hub/` (new), `frontend/src/features/menu/`, `frontend/src/features/result/OutcomePage.tsx`, `frontend/src/features/scanner/ScannerScreen.tsx`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/hooks/usePolled.ts`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a venue request), `frontend/public/assets/maps/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
+| SAVER-PILEUP. Slow saves queue up behind each other, which fails the backend load test in CI | St1viG | done | `backend/internal/store/saver.go` and `saver_test.go` (BE2 is done; `backend/cmd/server/load_test.go` is I6's and is left alone), `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -559,3 +560,9 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Unit and browser tests, and checked with screenshots in headless Chromium at phone sizes
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
 - [ ] The map made for the demo in place of the mockup's (St1viG, planned for 2026-12-07)
+
+### SAVER-PILEUP
+
+- [x] Cause found in CI's failure and reproduced locally
+- [x] Fix in the saver, with a regression test
+- [x] Session notes

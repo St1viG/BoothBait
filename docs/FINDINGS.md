@@ -706,6 +706,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The cobra's frames are committed fitted to 256 px and snapped to their source palette,** like the lion's.
 - **Not packed: the screen effects.** The wizard's attack expects a screen flash, shake and dimming (see its atlas), and the cobra's bite and spit come with full screen overlays (fangs and cracks, venom goo). They need work in the fight screen.
 
+## The save queue (SAVER-PILEUP)
+
+- **Why `TestSmallCrowdThroughTheWiredServer` failed now and then in CI** (three times in a day): the saver armed its next timer as soon as a timed save started, so a save slower than the delay had a new one queued behind it every delay, each waiting for the save lock. In the dump of a failed run 488 goroutines waited in `Saver.flush`. The game keeps changing (the leaderboard watcher notes a change every 50 ms in the test), so each of them then saved the whole state in turn, back to back: the test's last save waited 55 s behind them, and the goroutines of the connections were not gone in 10 s. A private repository's runner has 2 cores, and with the race detector a save takes longer than the test's 20 ms delay; with `GOMAXPROCS=2` the failure repeats on a laptop, with 8 cores it never showed.
+- **The fix is in `Saver.fire`:** its timer stays set until its save is over, so a change made meanwhile waits for the next one, which is timed from the end of the save. Saves can no longer line up.
+- **In production (delay 1 s) it needs a save slower than a second,** which a state this size should not need. If it ever happened, registrations and tablet pairings, which wait for a save, would have stood behind the queue.
+- **Left alone: the flood of 1500 settings saves in the load test is slow on 2 cores** (16 to 77 s, 6 s on 8), with or without the fix: every one of them sends a snapshot to every display, tablet and phone, in a process that also holds the load tool. It does not fail the test, but it is most of its run time and the likeliest next cause of a flake. `backend/cmd/server/load_test.go` belongs to I6, so the size of the flood is for its owner to lower.
 ## Screen effects of the attacks (2026-12-06)
 
 - **Effects are a table in `features/battle/effects.ts`, counted in packed attack frames.** A re-cut attack needs the table updated; its test reads the shipped sheets.
