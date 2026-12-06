@@ -199,7 +199,7 @@ describe('a fight', () => {
       const wrong = (mock.control.correctChoice()! + 1) % 4
       await call(mock.api.answer(roundId, { seq, choice: wrong }))
     }
-    expect(ofType('fight.result')[0].data).toMatchObject({ outcome: 'died', pointsDelta: -50, score: -50 })
+    expect(ofType('fight.result')[0].data).toMatchObject({ outcome: 'died', pointsDelta: 0, score: 0 })
   })
 
   it('counts a question nobody answers as missed, and keeps asking', async () => {
@@ -228,7 +228,7 @@ describe('a fight', () => {
     await settle(5_000)
     const roundId = ofType('round.updated').at(-1)!.data.id
     const result = await call(mock.api.leave(roundId))
-    expect(result).toMatchObject({ outcome: 'left', pointsDelta: -50 })
+    expect(result).toMatchObject({ outcome: 'left', pointsDelta: 0 })
     expect(result.cooldownEndsAt).not.toBeNull()
     await expect(call(mock.api.leave(roundId))).rejects.toMatchObject({ code: 'not_in_round' })
     expect((await call(mock.api.scan({ code: 'booth' }))).outcome).toBe('cooldown')

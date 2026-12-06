@@ -36,7 +36,7 @@ The mock's codes and console switches are in `frontend/src/api/mock/README.md`.
 | 2:15 | **Optional: the tablet** | Open `http://localhost:5173/tablet?mock=1` on a second window. Its fake data is separate from the player mock, so do not try to scan it with the player app. Check how it looks before the demo: the author of this file did not open it in a browser | The POI tablet page: a rotating QR code and the round states (forming, in progress, paused, closed), per `docs/AIR_LOG.md` |
 | 2:20 | **Rough edges** | Start a fight at `pycharm-hall` (a real code, so it needs the account again if you wiped) and run `bbMock.dropConnection(5000)` | A connection-lost banner and a fresh snapshot when it returns. `bbMock.setPaused(true)` cancels a running fight, with no points lost. Say that questions never pause, even offline |
 
-If a fight goes badly, that is the demo too: "The boss got you" costs points, and a score can go below zero. Leaving costs the same as dying.
+If a fight goes badly, that is the demo too: "The boss got you" costs points, down to zero at most. Leaving costs the same as dying.
 
 Other codes: `rust-corner`, `web-cafe`, `idea-lab` are the other POIs; `expired` and anything unknown give `code_expired` and `invalid_code`. After a fight you are on a 15 minute cooldown at that POI, so use another code for a second fight.
 

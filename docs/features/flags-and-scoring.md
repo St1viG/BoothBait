@@ -29,7 +29,7 @@
 - A player the boss kills loses points, in a solo or a group fight.
 - A player who leaves a running fight loses the same points as one who dies. Leaving during the join window costs nothing.
 - Dying and leaving are the only ways to lose points; losing health on wrong or missed answers costs no points.
-- A score can go below zero.
+- A score never goes below zero. A penalty takes only the points the player has, so a player with none loses nothing by dying or leaving.
 - In a group fight, players who are still in the round when someone else kills their boss get 0 points.
 
 ## Resets, pause and time of peace

@@ -787,7 +787,8 @@ export function createMockBackend(options: MockOptions): MockBackend {
     const player = requirePlayerById(human.playerId)
     const poiId = run.round.poiId
     let pointsDelta = 0
-    if (outcome === 'died' || outcome === 'left') pointsDelta = -scoring.deathPenaltyPoints
+    // A score stops at zero, so a penalty only takes what the player has.
+    if (outcome === 'died' || outcome === 'left') pointsDelta = 0 - Math.min(scoring.deathPenaltyPoints, Math.max(0, player.score)) // `0 -`, so that nothing lost is 0 and not -0
     if (outcome === 'won' && extras.capture === 'captured') pointsDelta = scoring.capturePoints
     fighter.status = outcome
 

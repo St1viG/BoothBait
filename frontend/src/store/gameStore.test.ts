@@ -159,8 +159,8 @@ describe('a fight', () => {
     await registerAna(store)
     await tick(5_000)
     await run(store.actions.leave())
-    expect(store.getState().result).toMatchObject({ outcome: 'left', pointsDelta: -50 })
-    expect(store.getState().profile?.score).toBe(-50)
+    expect(store.getState().result).toMatchObject({ outcome: 'left', pointsDelta: 0 })
+    expect(store.getState().profile?.score).toBe(0)
   })
 
   it('shows a cancelled fight when the game is paused', async () => {

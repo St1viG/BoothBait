@@ -34,7 +34,8 @@ func NewLedger(players []model.PlayerRecord, flags []model.FlagRecord, cooldowns
 		stats:     map[model.PlayerID]*model.PlayerStats{},
 	}
 	for _, player := range players {
-		l.scores[player.ID] = player.Score
+		// A game saved before scores stopped at zero may hold a negative one.
+		l.scores[player.ID] = max(0, player.Score)
 		stats := cloneStats(player.Stats)
 		l.stats[player.ID] = &stats
 	}

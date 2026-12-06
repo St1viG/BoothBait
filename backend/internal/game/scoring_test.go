@@ -142,11 +142,11 @@ func TestPointsAndCooldownByOutcome(t *testing.T) {
 	}
 }
 
-func TestScoreGoesBelowZero(t *testing.T) {
-	l := NewLedger(nil, nil, nil)
+func TestScoreStopsAtZero(t *testing.T) {
+	l := NewLedger([]model.PlayerRecord{{ID: "ana", Score: 70}}, nil, nil)
 	finish(t, l, lost("ana", "p1", start))
-	if got := finish(t, l, lost("ana", "p2", start)); got.Score != -100 {
-		t.Errorf("score = %d, want -100", got.Score)
+	if got := finish(t, l, lost("ana", "p2", start)); got.Score != 0 || got.PointsDelta != -20 {
+		t.Errorf("second loss = %+v, want 0 left after losing the last 20", got)
 	}
 }
 
@@ -199,6 +199,7 @@ func TestFinishUsesTheRoundsSettings(t *testing.T) {
 	if got := l.Score("ana"); got != 60 {
 		t.Errorf("Ana was paid %d, want 60 at the current rate", got)
 	}
+	l.scores["cy"] = 10
 	lostBy, err := l.Finish(lost("cy", "p1", start), round, current)
 	if err != nil {
 		t.Fatal(err)

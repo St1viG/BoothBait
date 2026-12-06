@@ -207,6 +207,7 @@ func TestWrongAndMissedAnswers(t *testing.T) {
 // Questions never pause, so a player who stops answering dies of it.
 func TestSilentPlayerDies(t *testing.T) {
 	inWorld(t, func(t *testing.T, w *world) {
+		w.rounds.WithLedger(func(l *Ledger) { l.scores["ana"] = 100 }) // a score stops at zero, so there is something to lose
 		round := w.fight("lib", "ana")
 		startsAt := time.Now()
 		w.wire.take()
@@ -216,7 +217,7 @@ func TestSilentPlayerDies(t *testing.T) {
 		// 15, 15, 15 and the last 11 of 17.
 		diedAt := model.ToUnixMs(startsAt.Add(8 * questionTime))
 		result := w.lastResult("ana", model.OutcomeDied)
-		if result.RoundID != round.ID || result.PointsDelta != -50 || result.Score != -50 || result.EndedAt != diedAt ||
+		if result.RoundID != round.ID || result.PointsDelta != -50 || result.Score != 50 || result.EndedAt != diedAt ||
 			*result.CooldownEndsAt != diedAt+model.UnixMs(cooldown.Milliseconds()) {
 			t.Errorf("result = %+v", result)
 		}
@@ -238,6 +239,7 @@ func TestSilentPlayerDies(t *testing.T) {
 
 func TestDeathInAGroupLeavesTheOthers(t *testing.T) {
 	inWorld(t, func(t *testing.T, w *world) {
+		w.rounds.WithLedger(func(l *Ledger) { l.scores["ana"] = 100 }) // a score stops at zero, so there is something to lose
 		round := w.fight("lib", "ana", "bo")
 		died := w.die("ana")
 		if died.PointsDelta != -50 {
@@ -368,12 +370,13 @@ func TestLeaveDuringTheJoinWindow(t *testing.T) {
 
 func TestLeaveARunningRound(t *testing.T) {
 	inWorld(t, func(t *testing.T, w *world) {
+		w.rounds.WithLedger(func(l *Ledger) { l.scores["ana"] = 100 }) // a score stops at zero, so there is something to lose
 		round := w.fight("lib", "ana", "bo")
 		left := w.leave("ana")
 		if left.RoundID != round.ID || left.Outcome != model.OutcomeLeft || left.PointsDelta != -50 || left.CooldownEndsAt == nil {
 			t.Errorf("result = %+v", left)
 		}
-		if w.score("ana") != -50 {
+		if w.score("ana") != 50 {
 			t.Errorf("score = %d", w.score("ana"))
 		}
 		running, _ := w.current("bo")
@@ -392,6 +395,7 @@ func TestLeaveARunningRound(t *testing.T) {
 
 func TestCancel(t *testing.T) {
 	inWorld(t, func(t *testing.T, w *world) {
+		w.rounds.WithLedger(func(l *Ledger) { l.scores["bo"] = 100 }) // a score stops at zero, so there is something to lose
 		running := w.fight("lib", "ana", "bo")
 		w.hit("ana", 1)
 		w.die("bo")
@@ -401,7 +405,7 @@ func TestCancel(t *testing.T) {
 		ran := false
 		w.rounds.Cancel(model.CancelPause, func(l *Ledger) {
 			ran = true
-			if l.Score("bo") != -50 {
+			if l.Score("bo") != 50 {
 				t.Errorf("ledger score = %d", l.Score("bo"))
 			}
 		})

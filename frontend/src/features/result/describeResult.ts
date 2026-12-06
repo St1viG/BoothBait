@@ -79,7 +79,7 @@ export function describeResult(result: FightResult, spot: string): ResultMessage
         lines:
           result.pointsDelta < 0
             ? ['Leaving costs the same points as losing.']
-            : ['You left before the fight started, so it cost nothing.'],
+            : ['Leaving costs points, but nothing was taken from you: the fight had not started, or you had none.'],
         tone: 'lose',
         icon: 'leave',
         effect: null,

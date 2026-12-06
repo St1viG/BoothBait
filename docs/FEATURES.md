@@ -30,7 +30,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [x] Correct answers damage the boss (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] Answer chains build stacks that cause critical hits (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end
 - [ ] Wrong and missed answers cost the player health, not points (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end
-- [x] Death, which takes the player out of the round and costs points (the score can go below zero) (a player dies on purpose and sees the result, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
+- [x] Death, which takes the player out of the round and costs points (the score never goes below zero) (a player dies on purpose and sees the result, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 - [ ] Same questions in the same order for every player in a round (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end
 - [ ] Each player moves through the questions at their own pace (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end
 - [ ] A wrong or missed answer resets the stacks (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end

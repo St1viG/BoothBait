@@ -66,7 +66,7 @@ test.describe('the join window', () => {
     await register(page, 'Ada')
     await page.getByRole('button', { name: 'Leave' }).click()
     await expect(page.getByRole('heading', { name: 'You left the fight' })).toBeVisible()
-    await expect(page.getByText('You left before the fight started, so it cost nothing.')).toBeVisible()
+    await expect(page.getByText('Leaving costs points, but nothing was taken from you: the fight had not started, or you had none.')).toBeVisible()
   })
 })
 

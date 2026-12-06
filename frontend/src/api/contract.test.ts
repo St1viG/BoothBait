@@ -396,7 +396,7 @@ describe('a player who loses', () => {
     await loseFight(scan.round!.id)
 
     const result = ofType('fight.result')[0].data
-    expect(result).toMatchObject({ outcome: 'died', capture: null, timeMs: null, pointsDelta: -50, score: -50 })
+    expect(result).toMatchObject({ outcome: 'died', capture: null, timeMs: null, pointsDelta: 0, score: 0 })
     expect(result.cooldownEndsAt).not.toBeNull()
     expect(ofType('round.updated').at(-1)!.data).toMatchObject({ status: 'ended', endReason: 'no_survivors' })
 
@@ -416,7 +416,7 @@ describe('a player who loses', () => {
     const { scan } = await registerAndListen('cem')
     await settle(5_000)
     const result = await ok.leave(scan.round!.id)
-    expect(result).toMatchObject({ outcome: 'left', capture: null, pointsDelta: -50, score: -50 })
+    expect(result).toMatchObject({ outcome: 'left', capture: null, pointsDelta: 0, score: 0 })
     expect(result.cooldownEndsAt).not.toBeNull()
     expect(ofType('fight.result')[0].data).toEqual(result)
   })

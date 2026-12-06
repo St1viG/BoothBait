@@ -61,7 +61,7 @@ describe('describeResult', () => {
 
   it('tells a leaver what leaving cost', () => {
     expect(text({ outcome: 'left', capture: null, timeMs: null, pointsDelta: -50 })).toContain('same points as losing')
-    expect(text({ outcome: 'left', capture: null, timeMs: null, pointsDelta: 0 })).toContain('cost nothing')
+    expect(text({ outcome: 'left', capture: null, timeMs: null, pointsDelta: 0 })).toContain('nothing was taken from you')
   })
 
   it('names who beat a player in a group fight, and that nothing was lost', () => {

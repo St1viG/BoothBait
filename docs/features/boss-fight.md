@@ -48,7 +48,7 @@
 ### Solo fight
 
 - Killing the boss wins the fight. Whether the player captures the flag and earns points is described in [flags and scoring](flags-and-scoring.md).
-- If the boss kills the player, the player loses the fight and loses points. The score can go below zero.
+- If the boss kills the player, the player loses the fight and loses points. A score never goes below zero: the penalty takes what the player has, no more.
 
 ### Group fight
 

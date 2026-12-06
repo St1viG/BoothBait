@@ -50,7 +50,7 @@ These replace the 1 minute round above.
 
 - **A round has no time limit. It ends when the boss is killed or every player in it has died.** Missed answers cost health too, so a round cannot run forever. Refined below: questions escalate, and players can leave.
 - **Wrong and missed answers cost health, never points. Points are lost only when the boss kills the player, in a solo or a group fight.** One rule for both fight types, and a bad answer is already punished through health.
-- **A score can go below zero.** Death has to cost something even for a new player with no points yet.
+- **A score never goes below zero.** Changed on 2026-12-06 at the request of the team: the penalty takes only the points a player has (`PointsDelta` shows what was really lost), and a saved negative score loads as zero. This replaces the earlier rule that a score can go below zero. The cost is that a player with no points loses nothing by dying or leaving, so a free fight against a boss is possible for them.
 
 ## Decisions (2026-12-05, refused scans, leaving, pause and prizes)
 

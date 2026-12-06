@@ -14,8 +14,8 @@ type cooldownKey struct {
 	poi    model.POIID
 }
 
-// Score returns a player's points, which can be below zero. Passive points count
-// up to the latest PayPassive.
+// Score returns a player's points, which never go below zero. Passive points
+// count up to the latest PayPassive.
 func (l *Ledger) Score(player model.PlayerID) int {
 	return l.scores[player]
 }
@@ -61,7 +61,8 @@ type Settlement struct {
 	// time they had to beat. If the player captured it, that holder has lost it,
 	// and their score has gained the passive points it still owed them.
 	PreviousFlag *model.FlagRecord
-	// PointsDelta is what the fight itself won or cost the player.
+	// PointsDelta is what the fight itself won or cost the player. A penalty is
+	// cut off at zero, so it can be smaller than the death penalty.
 	PointsDelta int
 	Score       int
 	// CooldownEndsAt is nil if no cooldown started.
@@ -103,8 +104,13 @@ func (l *Ledger) Finish(end FightEnd, round model.Config, passive model.ScoringC
 	case model.OutcomeDied, model.OutcomeLeft:
 		settled.PointsDelta = -round.Scoring.DeathPenaltyPoints
 	}
-	l.scores[end.PlayerID] += settled.PointsDelta
-	settled.Score = l.scores[end.PlayerID]
+	// A penalty stops at zero: PointsDelta is what the player really lost, so a
+	// player with fewer points than the penalty is not shown a loss they did not
+	// have.
+	before := l.scores[end.PlayerID]
+	settled.Score = max(0, before+settled.PointsDelta)
+	settled.PointsDelta = settled.Score - before
+	l.scores[end.PlayerID] = settled.Score
 
 	if cooldown := round.Rounds.CooldownMs; cooldown > 0 {
 		endsAt := end.At + model.UnixMs(cooldown)
