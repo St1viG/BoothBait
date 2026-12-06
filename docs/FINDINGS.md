@@ -612,6 +612,25 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **The 48 frame attacks are packed as every third frame at 8 fps,** so they last 2 seconds instead of 4. A sheet holds at most 16 frames a row (4096 px wide), and the next answer would cut a 4 second attack off anyway. The full 48 frame sheets are not in the repo.
 - **The PNG library's default settings are bad for sprite sheets.** `encodePng` now writes without a row filter and with the full deflate search: the IntelliJ sheet went from 3.8 MB to 0.65 MB with the same pixels. The packer compares pixels, so sheets that did not change keep their old bytes; deleting WebStorm's `sheet.png` and rebuilding would shrink it from 1.2 MB to about 0.2 MB.
 
+## Decisions (2026-12-06, MAP-HERE: the phone map)
+
+- **The app does not track the phone; it marks the POI whose code was last scanned.** Indoor GPS is off by tens of metres, and counting steps in a browser drifts and stops when the screen locks. A scan is the one moment the position is certain, and the wording says "you were here". Any answered scan counts, a refused one too.
+- **Finding a POI rests on a written hint.** St1viG chose a text hint over a photo, which would have needed uploads and storage.
+- **The venue picture is a committed file, `frontend/public/assets/maps/venue.png`, 16:10.** St1viG chose it over uploading from the admin panel, so changing it during the event means deploying the frontend again.
+- **POIs and pins are never part of the picture.** Image generators move or invent things, so the app draws every pin from `mapX` and `mapY`.
+- **The phone reads the POIs from the public `GET /api/display`.** No new endpoint; it asks again every 10 s while the map is looked at.
+- **Without a floor plan the plan is a walked sketch turned into art, then spots placed on the finished picture.** No path editor or walk recording is needed.
+
+## Gotchas (2026-12-06, MAP-HERE)
+
+- **Playwright's click `position` is measured from inside the border,** so a test of the placement map uses `clientWidth`, not the bounding box.
+
+## CLion sprites (2026-12-06)
+
+- **The lion's frames are committed already fitted to 256 px.** The export is 1280 x 1152, about 21 MB for the frames used; the sheet only needs 256. The originals are not in the repo. After the smooth shrink each pixel was snapped back to the nearest color of its source frame: the same look, and the sheet is 1.6 MB instead of 4.0 MB. Do the same for other large pixel art, or the packer's smooth shrink will bloat it.
+- **The whole export frame is kept, not cropped,** because the scream and the stomp's shockwave reach its edges. The lion stands about 10% smaller than the IntelliJ dragons.
+- **Stomp (34 frames) and scream (40) are thinned to 16 evenly spread frames at 8 fps,** keeping the first and last, which are the rest pose.
+
 ## Flag captured page (2026-12-06)
 
 - **The mockup's score breakdown (correct answers, speed bonus, lives kept) is not in the game.** St1viG chose to show what the server sends: spot, fight time, the time that was beaten, score, cooldown and points won.

@@ -195,19 +195,21 @@ func TestPOIOfUnknownID(t *testing.T) {
 
 func TestPutCreatesAndReplaces(t *testing.T) {
 	v, _ := newVenue(t)
-	created, err := v.Put("hall-2", withBoss(request("  Hall 2 "), "pycharm"))
+	hall := withBoss(request("  Hall 2 "), "pycharm")
+	hall.Hint = "  By the stairs  "
+	created, err := v.Put("hall-2", hall)
 	if err != nil {
 		t.Fatalf("Put: %v", err)
 	}
 	want := model.AdminPOI{
-		ID: "hall-2", Name: "Hall 2", Kind: model.POISpot, BossID: new(model.BossID("pycharm")),
+		ID: "hall-2", Name: "Hall 2", Hint: "By the stairs", Kind: model.POISpot, BossID: new(model.BossID("pycharm")),
 		Capturable: true, MapX: 0.25, MapY: 0.75,
 	}
 	if !reflect.DeepEqual(created, want) {
 		t.Errorf("Put = %+v, want %+v", created, want)
 	}
 	poi, ok := v.POI("hall-2")
-	if !ok || poi.Boss == nil || poi.Boss.Name != "PyCharm" || poi.Name != "Hall 2" {
+	if !ok || poi.Boss == nil || poi.Boss.Name != "PyCharm" || poi.Name != "Hall 2" || poi.Hint != "By the stairs" {
 		t.Errorf("POI = %+v, %v", poi, ok)
 	}
 
@@ -266,6 +268,7 @@ func TestPutInvalidPOI(t *testing.T) {
 		{"non ascii id", "hälle", request("Hall"), []string{"id"}},
 		{"empty name", "hall", request("   "), []string{"name must not be empty"}},
 		{"long name", "hall", request(strings.Repeat("n", 61)), []string{"name must be at most"}},
+		{"long hint", "hall", model.POIRequest{Name: "Hall", Kind: model.POISpot, Hint: strings.Repeat("é", 121)}, []string{"hint must be at most"}},
 		{"bad kind", "hall", model.POIRequest{Name: "Hall", Kind: "castle"}, []string{"kind"}},
 		{"no kind", "hall", model.POIRequest{Name: "Hall"}, []string{"kind"}},
 		{"x negative", "hall", model.POIRequest{Name: "Hall", Kind: model.POISpot, MapX: -0.1}, []string{"mapX"}},
@@ -755,5 +758,21 @@ func TestVenueConcurrentUse(t *testing.T) {
 	defer changes.Unlock()
 	if count != 8*(50+5) {
 		t.Errorf("%d notifications, want %d", count, 8*55)
+	}
+}
+
+func TestHintsSurviveARestart(t *testing.T) {
+	v, pools := newVenue(t)
+	req := request("Hall")
+	req.Hint = strings.Repeat("é", 120)
+	if _, err := v.Put("hall", req); err != nil {
+		t.Fatalf("a hint of 120 characters: %v", err)
+	}
+	restored, err := New(v.Records(), pools)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if poi, _ := restored.POI("hall"); poi.Hint != req.Hint {
+		t.Errorf("hint after a restart = %q", poi.Hint)
 	}
 }

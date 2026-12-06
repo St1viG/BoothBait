@@ -1,4 +1,4 @@
-import type { FightHint, GameState, Persisted } from './state.ts'
+import type { FightHint, GameState, LastSpot, Persisted } from './state.ts'
 
 /** The few `localStorage` calls the store needs. */
 export interface KeyValueStorage {
@@ -12,6 +12,9 @@ const ACKED_KEY = 'bb.acked'
 const FIGHT_KEY = 'bb.fight'
 /** The id of the player who skipped the email prompt: another player is asked again. */
 const EMAIL_SKIPPED_KEY = 'bb.emailSkipped'
+
+/** Where the player last scanned, for the map. */
+const SPOT_KEY = 'bb.spot'
 
 /** A storage that forgets everything when the page closes, for tests and for browsers that refuse `localStorage`. */
 export function createMemoryStorage(): KeyValueStorage {
@@ -50,6 +53,19 @@ function parseHint(raw: string | null): FightHint | null {
   return null
 }
 
+function parseSpot(raw: string | null): LastSpot | null {
+  if (!raw) return null
+  try {
+    const value: unknown = JSON.parse(raw)
+    if (typeof value !== 'object' || value === null) return null
+    const { poiId, at } = value as Record<string, unknown>
+    if (typeof poiId === 'string' && typeof at === 'number') return { poiId, at }
+  } catch {
+    // Damaged: the next scan writes it again.
+  }
+  return null
+}
+
 /**
  * Reads what the phone kept. None of it is trusted: the token is checked by the
  * server, and the hint only decides what is drawn until the first snapshot.
@@ -61,9 +77,10 @@ export function loadPersisted(storage: KeyValueStorage): Persisted {
       ackedRoundId: storage.getItem(ACKED_KEY) || null,
       hint: parseHint(storage.getItem(FIGHT_KEY)),
       emailSkippedFor: storage.getItem(EMAIL_SKIPPED_KEY) || null,
+      lastSpot: parseSpot(storage.getItem(SPOT_KEY)),
     }
   } catch {
-    return { token: null, ackedRoundId: null, hint: null, emailSkippedFor: null }
+    return { token: null, ackedRoundId: null, hint: null, emailSkippedFor: null, lastSpot: null }
   }
 }
 
@@ -78,6 +95,7 @@ export function savePersisted(storage: KeyValueStorage, before: GameState, after
     if (before.token !== after.token) write(storage, TOKEN_KEY, after.token)
     if (before.ackedRoundId !== after.ackedRoundId) write(storage, ACKED_KEY, after.ackedRoundId)
     if (before.emailSkippedFor !== after.emailSkippedFor) write(storage, EMAIL_SKIPPED_KEY, after.emailSkippedFor)
+    if (before.lastSpot !== after.lastSpot) write(storage, SPOT_KEY, after.lastSpot ? JSON.stringify(after.lastSpot) : null)
     if (before.hint !== after.hint) write(storage, FIGHT_KEY, after.hint ? JSON.stringify(after.hint) : null)
   } catch {
     // A full or blocked storage only costs the reconnect help.

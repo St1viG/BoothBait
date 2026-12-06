@@ -16,7 +16,8 @@ The art can arrive piece by piece. An animation without frames keeps its placeho
 | `red`, `blue`, `green`, `yellow`, `purple` | 192 x 192 | `idle*`, `attack`, `hurt`, `death`, `victory*` |
 | `flags` | 128 x 128 | `neutral*`, `capture`, `held*`, `own*` |
 
-- A boss with a second attack has it as `special`, added to that sprite in `sprites.config.mjs`; the fight screen takes turns between the two. `intellij-idea` has one.
+- A boss with a second attack has it as `special`, added to that sprite in `sprites.config.mjs`; the fight screen takes turns between the two. `intellij-idea` and `clion` have one.
+- `clion` also has `hurtleft` and `hurtright`, hit reactions of its side heads. The fight screen does not pick them yet and always plays `hurt`.
 - A sprite can also change a speed for itself there, as `intellij-idea` does.
 - `neutral` is an uncaptured flag, `capture` raises a new flag, `held` is a flag someone else holds and `own` is the player's own.
 - Frame sizes, animations and speeds (`fps`) are set in `sprites.config.mjs`.

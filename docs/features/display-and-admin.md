@@ -6,6 +6,11 @@
 - A message feed shows what happens, for example "Ana captured the PyCharm flag at the Library".
 - While at least one fight is active, part of the screen streams it, so people near the booth can watch.
 
+## Player map
+
+- Behind START, the phone shows the venue map with a numbered pin per POI, and under it each POI's name, boss, flag and hint.
+- The map marks the POI whose code the player last scanned. The phone's position is not tracked.
+
 ## DungeonMaster (admin)
 
 The admin panel configures the whole game, so booth staff never need code or a terminal.
@@ -14,6 +19,7 @@ The admin panel configures the whole game, so booth staff never need code or a t
 - Start, pause and reset the game with one click. Resuming after a pause removes all flags and clears all cooldowns, but keeps points.
 - Two resets: "reset map" clears flags and cooldowns and keeps points; "wipe game" also deletes players, points and history, after a confirmation.
 - Choose the active bosses and which POI hosts which boss.
+- Place each POI on the venue map by tapping it, and write a hint for finding it, such as "next to the café, 1st floor".
 - Manage question pools and difficulty, and how fast difficulty and damage grow during a round.
 - Set join window, fight cooldown, flag reset interval, QR refresh rate and the cutoff for new fights before a time of peace or the game end.
 - Set point values: capture, passive rate and floor, death penalty, player health, damage and crit values.

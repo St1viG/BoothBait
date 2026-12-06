@@ -42,7 +42,20 @@ export const KINDS = {
 // one sprite, or adds an animation that only this sprite has. A boss is named by its boss id, as listed in
 // `backend/data/questions/README.md`, so the app finds its sprite by that id.
 export const SPRITES = [
-  { name: 'clion', kind: 'boss', output: 'bosses/clion', color: '#12b5a6', label: 'CL', feature: 'mane' },
+  {
+    name: 'clion', kind: 'boss', output: 'bosses/clion', color: '#12b5a6', label: 'CL', feature: 'mane',
+    // The three headed lion. `attack` is its stomp and `special` its scream, both
+    // thinned to 16 frames and played in 2 seconds. It has one hit reaction per
+    // head: `hurt` is the centre one, then `hurtleft` and `hurtright`.
+    animations: {
+      idle: { fps: 10 },
+      attack: { fps: 8 },
+      special: { fps: 8, loop: false },
+      hurt: { fps: 15 },
+      hurtleft: { fps: 15, loop: false },
+      hurtright: { fps: 15, loop: false },
+    },
+  },
   { name: 'rustrover', kind: 'boss', output: 'bosses/rustrover', color: '#f26522', label: 'RR', feature: 'claws' },
   { name: 'pycharm', kind: 'boss', output: 'bosses/pycharm', color: '#2fbf62', label: 'PC', feature: 'tail' },
   {

@@ -204,16 +204,61 @@
   }
 }
 
-/* The placeholder for the venue map. */
-.menu-map {
-  display: grid;
-  min-height: 16rem;
-  place-items: center;
-  border: 2px dashed var(--bb-color-border);
+/* The spots under the map, numbered like its pins. */
+.menu-spots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-spot {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bb-space-3);
+  width: 100%;
+  padding: var(--bb-space-2) var(--bb-space-3);
+  border: var(--bb-border);
   border-radius: var(--bb-radius);
-  background: var(--bb-color-track);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-text);
+  font: inherit;
+  font-variant-ligatures: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-spot[aria-pressed='true'] {
+  border-color: var(--bb-color-warning);
+}
+
+.menu-spot__number {
+  min-width: 1.5rem;
+  color: var(--bb-color-primary);
+  font-weight: 700;
+}
+
+.menu-spot__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.menu-spot__here {
+  margin-left: var(--bb-space-2);
+  color: var(--bb-color-success);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+
+.menu-spot__status {
   color: var(--bb-color-text-muted);
-  text-align: center;
+  font-size: 0.8125rem;
 }
 
 .menu-steps {
