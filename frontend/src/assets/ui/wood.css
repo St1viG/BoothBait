@@ -159,11 +159,28 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.wood-btn:hover {
-  filter: brightness(1.1);
+/* The press is quick and the release springs back, so a tap feels like pushing a plank. */
+@media (prefers-reduced-motion: no-preference) {
+  .wood-btn {
+    transition:
+      filter 140ms ease-out,
+      transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      outline-offset 140ms ease-out;
+  }
+
+  .wood-btn:active {
+    transition-duration: 140ms, 40ms, 140ms;
+  }
 }
 
-.wood-btn:active {
+/* Hover is for a pointer; on a phone it would stay lit after a tap. */
+@media (hover: hover) {
+  .wood-btn:hover:not(:disabled, [aria-disabled='true']) {
+    filter: brightness(1.1);
+  }
+}
+
+.wood-btn:active:not(:disabled, [aria-disabled='true']) {
   transform: translateY(2px);
 }
 

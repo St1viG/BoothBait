@@ -1,8 +1,11 @@
+import { CountUp } from '../../components/ui/CountUp.tsx'
 import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import type { DisplaySnapshot, Profile } from '../../types/index.ts'
 import { MenuLink } from '../menu/MenuLink.tsx'
 import { myEntry } from './hubView.ts'
 import './playerBar.css'
+
+const formatScore = (score: number) => score.toLocaleString('en-US')
 
 /**
  * The top of the Hub and the Dungeons: the player's parchment card, with their score and rank,
@@ -42,7 +45,10 @@ export function PlayerBar({ profile, venue }: { profile: Profile | null; venue: 
         <span className="player-bar__who">
           <strong>{profile.username}</strong>
           <span className="wood-ink2">
-            <span className="wood-num">{mine.score.toLocaleString('en-US')}</span> pts · rank <span className="wood-num">#{mine.rank}</span>
+            <span className="wood-num">
+              <CountUp value={mine.score} format={formatScore} />
+            </span>{' '}
+            pts · rank <span className="wood-num">#{mine.rank}</span>
           </span>
         </span>
       </MenuLink>

@@ -276,8 +276,8 @@ How the settings in `Config.combat` apply:
 | `combat.playerHealth` | `100` |
 | `combat.bossHealth` | `130` |
 | `combat.bossHealthByBoss` | `{}` |
-| `combat.correctDamage` | `10` |
-| `combat.critTiers` | `[{"minStacks":3,"damage":15},{"minStacks":6,"damage":20}]` |
+| `combat.correctDamage` | `15` |
+| `combat.critTiers` | `[{"minStacks":3,"damage":25},{"minStacks":6,"damage":35}]` |
 | `combat.wrongDamage` | `20` |
 | `combat.missedDamage` | `10` |
 | `combat.escalationStepMs` | `20000` |

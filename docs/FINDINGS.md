@@ -800,6 +800,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 
 - **The server pushes no display snapshot when a player registers.** It refreshes the displays when a fight ends and on clock events, so a newcomer's line on the leaderboard waited for the next fight. The booth screen (`features/booth/BoothPage.tsx`) fetches `GET /api/display` itself on a `player_registered` feed event; `/display` does not yet. A push from the backend on registration would fix both.
 
+## Motion rules (2026-12-06, `motion.css`)
+
+- **Entrances use `translate`, `scale` and `opacity`, never `transform`.** The map pins, stamps and centred backdrops already carry a `transform`, and an animation of `transform` would replace it for the length of the animation.
+- **A screen's root only fades.** The camp, the result and the battle have a `position: fixed` backdrop inside; a moved or scaled root becomes its containing block and the backdrop would jump while it animates.
+- **Selectors are inside `:where()`**, so a piece with an animation of its own (title menu, hub, scanner, battle) keeps it. Everything is inside `prefers-reduced-motion: no-preference`.
+- **`CountUp` shows only the final number to screen readers**, and the plain number once it has settled, so tests and text searches see `+120`, not the steps.
 ## Sound fixes after a first listen (2026-12-06)
 
 - **The round-start horn was swapped for a door creak.** The horn (`encounter.start`) is the loudest clip of the set (-13.7 dB RMS, about 4 dB above the hits) and sustained, and the set cuts it at 1.5 s with a 30 ms fade, so it ended in a crash. It was heard as harsh. `start` now plays `world.opened` (`creak1`, 590 ms, ends by itself, -20 dB RMS); the made fallback is a soft triangle swell.
@@ -807,3 +813,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Lesson:** the set normalises peaks, not loudness or spectrum, so a clip that measures well can still be inaudible on a phone speaker or too loud. The boss hit clips are also bass-heavy (above 800 Hz about 19 dB under their total); they are audible because the correct-answer chime plays with them.
 - **Still not heard by the author:** all of this is from measurements. The player's ear on a real phone is the check.
 
+
+## Players hit harder (2026-12-06, STRONGER-HITS)
+
+- **Decision:** the bosses were too strong, so the player's damage went up by about half: a correct answer 10 to 15, the crits 15 to 25 (3 stacks) and 20 to 35 (6 stacks). Boss health (130), the damage bosses deal (20 wrong, 10 missed) and the escalation are unchanged, so the only thing that moved is how fast the player wins. An unbroken chain now kills a 130 health boss in 6 answers instead of 9, and with no crits it takes 9 instead of 13.
+- **Why damage and not boss health:** the boss health bar would still read 130 and the fight keeps its shape; the crit tiers must stay above the correct damage and in order (`Config.Validate`), so all three values moved together.
+- **Gotcha:** these are defaults. Settings the server has saved win over them (`NewSettings`), so a server with an existing database keeps the old damage until it is changed in the admin panel or the database is wiped.
+- Still a placeholder, not the balance task I5: it has not been tried against real players.

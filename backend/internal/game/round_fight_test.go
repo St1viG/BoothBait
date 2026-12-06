@@ -20,7 +20,7 @@ func TestSoloWin(t *testing.T) {
 
 		now := model.ToUnixMs(time.Now())
 		fightTime := model.ToMillis(killingChain * pace)
-		if answer.Outcome != model.AnswerCorrect || answer.BossDamage != 5 || !answer.Crit || answer.CorrectChoice != nil ||
+		if answer.Outcome != model.AnswerCorrect || answer.BossDamage != 25 || !answer.Crit || answer.CorrectChoice != nil ||
 			answer.Fighter.Status != model.FighterWon || *answer.Fighter.TimeMs != fightTime {
 			t.Errorf("killing answer = %+v", answer)
 		}

@@ -100,6 +100,7 @@ Why this split:
 | COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
 | STONE-CODES. The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm | St1viG | done | `backend/internal/qr/` (`stones.go` new, `codes.go`), `backend/internal/venue/venue.go` and `venue_test.go`, `backend/cmd/server/app.go` and `wired_test.go`, `docs/` notes |
 | BOOTH-SCREEN. The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard | Mihailo Mitrovic | in progress | `frontend/src/features/booth/` (new), `frontend/public/assets/brand/jetbrains.png` (new: JetBrains' logo, given by the team for the hackathon), `frontend/src/main.tsx` (held by DA1, DA2 and DA3, all Mihailo Mitrovic's) for the `/booth` route, `frontend/src/pages/lazyScreens.test.ts` (FE2 is done: one word, so that the booth may show bosses with the fight's sprite player), `docs/` notes and `ROADMAP.md` |
+| STRONGER-HITS. Player damage up by half (defaults only) | St1viG | done | `backend/internal/model/config.go` (the combat defaults), the tests that assumed them, `docs/API.md` (defaults table), `docs/DEMO.md`, `docs/HANDOFF.md`, `docs/FINDINGS.md` |
 | README. A root `README.md`: how the game plays, the bosses, the mechanics, the app pages and the architecture, with Mermaid diagrams | St1viG | done | `README.md` (new) |
 
 ## Points
@@ -636,3 +637,4 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Battle log under the high scores: each hit, critical hit and blow taken from the live answers, the fight's start, the boss beaten, deaths and flags, newest on top; the scores show the top six to make room
 - [x] The code opens the registration page, `/register`, which leads to the Hub once the player has a name; the screen fetches the board when someone registers, since the server pushes no snapshot then (checked in headless Chromium against a local server)
 - [ ] Tried on the booth's TV against the real server
+| Hawk tuah: the cobra's spit shouts and sounds it | St1viG | done | `frontend/src/lib/taunts.ts`, `frontend/src/lib/sound.ts`, `frontend/src/features/battle/` (`BattleScreen.tsx`, `bubble.ts`, `taunts.ts`, `taunts.test.ts`), `docs/FEATURES.md` |

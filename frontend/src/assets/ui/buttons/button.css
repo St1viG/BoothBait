@@ -38,12 +38,27 @@
   width: 100%;
 }
 
-.bb-button:hover:not(:disabled) {
-  filter: brightness(1.12);
+@media (prefers-reduced-motion: no-preference) {
+  .bb-button {
+    transition:
+      filter 140ms ease-out,
+      opacity 200ms ease-out,
+      transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .bb-button:active {
+    transition-duration: 140ms, 200ms, 40ms;
+  }
+}
+
+@media (hover: hover) {
+  .bb-button:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
 }
 
 .bb-button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.98);
 }
 
 .bb-button:focus-visible {

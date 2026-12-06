@@ -267,7 +267,7 @@ func TestJoinWithoutCode(t *testing.T) {
 // A round keeps the settings it started with.
 func TestRoundKeepsItsSettings(t *testing.T) {
 	inWorld(t, func(t *testing.T, w *world) {
-		w.settings.config.Combat.BossHealthByBoss = map[model.BossID]int{"clion": 40}
+		w.settings.config.Combat.BossHealthByBoss = map[model.BossID]int{"clion": 70}
 		w.join("ana", "lib")
 
 		changed := &w.settings.config
@@ -278,17 +278,17 @@ func TestRoundKeepsItsSettings(t *testing.T) {
 		changed.Rounds.QuestionTimeMs = model.ToMillis(time.Hour)
 		changed.Scoring.CapturePoints = 7
 
-		if round := w.join("bo", "lib"); round.Fighters[1].BossHealth != 40 {
-			t.Errorf("boss health of a late joiner = %d, want 40", round.Fighters[1].BossHealth)
+		if round := w.join("bo", "lib"); round.Fighters[1].BossHealth != 70 {
+			t.Errorf("boss health of a late joiner = %d, want 70", round.Fighters[1].BossHealth)
 		}
 		w.pass(joinWindow)
 		_, question := w.current("ana")
 		if got := question.DeadlineAt - question.AskedAt; got != model.UnixMs(questionTime.Milliseconds()) {
 			t.Errorf("question time = %d ms", got)
 		}
-		w.hit("ana", 3) // 10, 10 and the first crit of 15
-		if round, _ := w.current("ana"); round.Fighters[0].BossHealth != 5 {
-			t.Errorf("boss health = %d, want 5", round.Fighters[0].BossHealth)
+		w.hit("ana", 3) // 15, 15 and the first crit of 25
+		if round, _ := w.current("ana"); round.Fighters[0].BossHealth != 15 {
+			t.Errorf("boss health = %d, want 15", round.Fighters[0].BossHealth)
 		}
 		w.hit("ana", 1)
 		if won := w.lastResult("ana", model.OutcomeWon); won.PointsDelta != 100 {

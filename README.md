@@ -163,9 +163,9 @@ All of it lives in [`backend/internal/boss/combat.go`](backend/internal/boss/com
 | Player health | 100 | Shown as five hearts |
 | Boss health | 130 | Per boss overrides possible; shown as a ten-segment bar |
 | Question time | 8 s | Then the question counts as missed |
-| Correct answer | 10 damage to the boss | Adds one stack |
-| Crit tier 1 | 15 damage | From 3 stacks |
-| Crit tier 2 | 20 damage | From 6 stacks |
+| Correct answer | 15 damage to the boss | Adds one stack |
+| Crit tier 1 | 25 damage | From 3 stacks |
+| Crit tier 2 | 35 damage | From 6 stacks |
 | Wrong answer | 20 damage to the player | Resets stacks |
 | Missed answer | 10 damage to the player | Resets stacks |
 | Escalation | +25% of base damage per 20 s | To both sides, not compounded |
@@ -176,9 +176,9 @@ flowchart LR
     Q[Question resolved] --> O{Outcome}
     O -->|correct| S1[stacks + 1]
     S1 --> T{stacks}
-    T -->|0 to 2| D1[10 base]
-    T -->|3 to 5| D2[15 base, crit]
-    T -->|6 or more| D3[20 base, crit]
+    T -->|0 to 2| D1[15 base]
+    T -->|3 to 5| D2[25 base, crit]
+    T -->|6 or more| D3[35 base, crit]
     D1 & D2 & D3 --> ESC
     O -->|wrong| W[20 base]
     O -->|missed| M[10 base]
@@ -187,7 +187,7 @@ flowchart LR
     ESC --> AP[apply, capped at the health left]
 ```
 
-**Worked example.** A perfect chain in the first 20 seconds deals 10, 10, 15, 15, 15, 20, 20, 20, and the ninth right answer finishes the boss with the 5 health left. The other way round, five wrong answers or ten misses kill a fresh player. After 40 seconds, both sides hit 50% harder: a wrong answer costs 30, a tier-2 crit deals 30. Long rounds end quickly.
+**Worked example.** A perfect chain in the first 20 seconds deals 15, 15, 25, 25, 25, and the sixth right answer, a tier-2 crit, finishes the boss with the 25 health left. The other way round, five wrong answers or ten misses kill a fresh player. After 40 seconds, both sides hit 50% harder: a wrong answer costs 30, a tier-2 crit deals 52 (fractions are dropped). Long rounds end quickly.
 
 ### Flags and points
 
