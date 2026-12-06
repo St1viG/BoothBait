@@ -10,6 +10,7 @@
 export const loadBattleChunk = () => import('../features/battle/index.ts')
 export const loadResultChunk = () => import('../features/result/index.ts')
 export const loadProfileChunk = () => import('../features/profile/index.ts')
+export const loadCampChunk = () => import('../features/camp/index.ts')
 export const loadScannerChunk = () => import('../features/scanner/index.ts')
 
 /** Starts a download nobody waits for. A failure is ignored: the screen asks again when it is needed. */

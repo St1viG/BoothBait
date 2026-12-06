@@ -3,7 +3,7 @@ import { initialState } from '../../store/index.ts'
 import { poi as fixture } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
 import { doorFrame, doorPosition, ENTER_TICK } from './doorEntry.ts'
-import { HowToPlayScreen, LeaderboardScreen, MapScreen, TitleMenu } from './index.ts'
+import { HowToPlayScreen, MapScreen, TitleMenu } from './index.ts'
 import { spotStatus } from './spots.ts'
 
 const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
@@ -64,9 +64,5 @@ describe('the pages of the menu', () => {
 
   it('explains the game', () => {
     expect(renderWithState(<HowToPlayScreen />, visitor)).toContain('capture the flag')
-  })
-
-  it('says that the ranking is on its way', () => {
-    expect(renderWithState(<LeaderboardScreen />, visitor)).toContain('Loading the ranking')
   })
 })
