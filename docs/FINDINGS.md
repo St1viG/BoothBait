@@ -647,3 +647,16 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Kept from the first version, against the mockup:** five hearts for 100 HP (not three lives), "Q3" without a total (the server sends none), no "Next" button, and the answers in JetBrains Mono (the pixel font makes `println` read as `printIn`).
 - **A long question makes the boss smaller** and moves the hearts row down, since the boss takes the height that is left over.
 - **At 320 px wide the answers use less padding and smaller type,** so "TypeError" no longer breaks in the middle.
+
+## Decisions (2026-12-06, MAP-ARROW: the compass arrow)
+
+- **The arrow is a straight line from the last scanned POI, and says so.** It ignores walls and floors, and gets less true as the player walks away.
+- **The compass starts only on a tap,** because iPhones, and some other browsers, ask for permission and only from a tap. Refused or silent compasses leave the arrow pointing as the map is drawn.
+- **The map's heading is a committed file, `public/assets/maps/venue.json` (`topHeading`),** beside the picture it belongs to, so the contract did not change. Without it players get no compass button.
+- **`/map?calibrate` shows the compass reading,** so the person setting up the venue can find `topHeading` with the same kind of reading the arrow uses.
+
+## Gotchas (2026-12-06, MAP-ARROW)
+
+- **Only `webkitCompassHeading` (iPhones) or an event with `absolute: true` knows north;** a relative `alpha` starts wherever the phone pointed.
+- **The headless test phone reports a screen turned by 90 degrees and refuses the compass.** `e2e/map.e2e.ts` sets both.
+- **A browser test that leaves a fight must pass the result and the email prompt** before it opens another page. The first version of the map test did not and passed only by timing.

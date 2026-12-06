@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Button, Panel } from '../../components/ui/index.ts'
 import { ScanButton } from '../../lib/ScanButton.tsx'
+import { usePath } from '../../pages/router.ts'
 import { useGame, useGameActions } from '../../store/index.ts'
-import { PlayerMap } from '../map/index.ts'
+import { PlayerMap, SpotGuide } from '../map/index.ts'
 import { MenuButton } from './MenuButton.tsx'
 import { clockTime, spotStatus } from './spots.ts'
 import { usePolled } from './usePolled.ts'
@@ -16,20 +17,33 @@ export function MapScreen() {
   const { data: pois, error, load } = usePolled(actions.pois)
   const [chosenId, setChosenId] = useState<string | null>(null)
   const here = pois?.find((poi) => poi.id === lastSpot?.poiId)
+  const chosen = pois?.find((poi) => poi.id === chosenId)
+  // `/map?calibrate` is for whoever sets up the venue; see `public/assets/maps/README.md`.
+  const calibrating = usePath().includes('calibrate')
+  const top = useRef<HTMLDivElement>(null)
+
+  /** A spot picked far down the list brings the map and the arrow back into view. */
+  function chooseFromList(poiId: string) {
+    setChosenId(poiId)
+    top.current?.scrollIntoView({ block: 'nearest' })
+  }
 
   return (
     <>
       <h1 className="app__title">Map</h1>
       {pois ? (
         <>
-          <PlayerMap pois={pois} hereId={here?.id ?? null} chosenId={chosenId} onChoose={setChosenId} />
-          <p className="app__lead" role="status">
-            {here && lastSpot ? `You were at ${here.name} (scanned at ${clockTime(lastSpot.at)}).` : 'Scan a spot’s QR code and the map shows where you are.'}
-          </p>
+          <div className="app__stack" ref={top}>
+            <PlayerMap pois={pois} hereId={here?.id ?? null} chosenId={chosenId} onChoose={setChosenId} />
+            <p className="app__lead" role="status">
+              {here && lastSpot ? `You were at ${here.name} (scanned at ${clockTime(lastSpot.at)}).` : 'Scan a spot’s QR code and the map shows where you are.'}
+            </p>
+            <SpotGuide from={here ?? null} to={chosen ?? null} calibrating={calibrating} />
+          </div>
           <ol className="menu-spots" aria-label="Spots">
             {pois.map((poi, index) => (
               <li key={poi.id}>
-                <button type="button" className="menu-spot" aria-pressed={poi.id === chosenId} onClick={() => setChosenId(poi.id)}>
+                <button type="button" className="menu-spot" aria-pressed={poi.id === chosenId} onClick={() => chooseFromList(poi.id)}>
                   <span className="menu-spot__number" aria-hidden="true">
                     {index + 1}
                   </span>
