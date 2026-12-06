@@ -520,3 +520,8 @@
 - The four playable pools (`clion`, `pycharm`, `intellij-idea`, `webstorm`) have 200 questions each: 120 easy, 60 medium, 20 hard, 160 language and 40 `ide`. Short on purpose: prompt up to 80 characters, choices up to 25, code up to 4 lines of 30 (easy up to 2). Written by one agent per boss, snippets run and compared with the answers; the Kotlin ones in IntelliJ IDEA were checked by hand.
 - Still open: a person should play rounds of each pool to find ambiguous questions.
 - A fight asks `questionsPerDifficulty` (4 by default) questions per level and then stays on hard, so a fight uses about 4 easy and 4 medium questions and then only hard ones; most of the 120 easy ones are rarely seen, and the 20 hard ones repeat after 20 answers. Raise `questionsPerDifficulty` in the admin settings, or change the ramp, if rounds should use more of the easy and medium questions.
+
+## 2026-12-06 (boss icons)
+
+- Each boss has `icon.png` and `icon-dark.png` (128 x 128) under `frontend/public/assets/sprites/bosses/<id>/`, built by `npm run build` in `art/`; see `art/README.md`. No screen uses them yet.
+- Next: swap `BossPortrait` (Hub, Dungeons), `BossHead` (Trophy shelf) and the Hub marker to `bossIconUrl` where a head fits better than the cut sprite; those files belong to the wood redesign's screens, so check `docs/IN_PROGRESS.md` first.

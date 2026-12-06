@@ -126,6 +126,7 @@ Why this split:
 - [x] Storm Wizard's attack, hurt and death, the IntelliJ IDEA dragons' death, and PyCharm's cobra (idle, bite, spit, hurt)
 - [x] Screen effects that come with the art: the wizard's flash, shake and dimming, the cobra's bite and venom overlays
 - [x] Storm Wizard's new lightning death, and the deaths of CLion and PyCharm
+- [x] Boss icons: each boss's head alone and its silhouette, built from the idle frame
 - [ ] Real player art packed
 - [ ] Real flag art packed
 

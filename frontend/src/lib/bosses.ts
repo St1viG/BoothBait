@@ -12,6 +12,14 @@ export function bossName(bossId: string): string {
   return BOSS_NAMES[bossId] ?? bossId.charAt(0).toUpperCase() + bossId.slice(1)
 }
 
+/**
+ * A boss's icon: its head alone, 128 x 128. `dark` is its silhouette, black with a violet edge, for a
+ * boss the player has not met. A boss with no art yet (RustRover) has neither file.
+ */
+export function bossIconUrl(bossId: string, dark = false): string {
+  return `/assets/sprites/bosses/${bossId}/${dark ? 'icon-dark' : 'icon'}.png`
+}
+
 /** Bosses that have a character name. The others go by their product until their art exists. */
 const BOSS_TITLES: Record<string, string> = {
   'intellij-idea': 'Twin Dragons',

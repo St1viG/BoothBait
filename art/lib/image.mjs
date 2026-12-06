@@ -82,7 +82,7 @@ function divideRounded(a, b) {
 }
 
 /** Nearest neighbour scaling by a whole factor. */
-function enlarge(image, factor) {
+export function enlarge(image, factor) {
   if (factor === 1) return image
   const result = createImage(image.width * factor, image.height * factor)
   for (let y = 0; y < result.height; y++) {
@@ -98,7 +98,7 @@ function enlarge(image, factor) {
  * Area average scaling. Colors are weighted by alpha, so the invisible color of
  * transparent pixels does not bleed into the edges.
  */
-function shrink(image, width, height) {
+export function shrink(image, width, height) {
   const result = createImage(width, height)
   const columns = overlaps(image.width, width)
   const rows = overlaps(image.height, height)
