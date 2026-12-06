@@ -436,3 +436,10 @@
 
 - Branch `feat/random-hurt`: a hit plays any of the boss's `hurt...` animations, on the phone and the venue display, and CLion gets no extra flash from the phone screen.
 - IntelliJ IDEA's hit art also has a flash baked in but is not in `OWN_HIT_FLASH`; nobody has decided that.
+## 2026-12-06 (MAP-ARROW, the compass arrow)
+
+- Done on branch `feat/map-arrow`; MAP-HERE is merged (#30).
+- Not tried on a real phone. Over HTTPS, on an iPhone and an Android phone: open `/map?calibrate`, allow the compass, check that the reading follows the phone (about 0 facing north, 90 facing east), then that the arrow points at a POI; refuse the permission once.
+- To do at the venue: `venue.png` and `venue.json` (see `frontend/public/assets/maps/README.md`).
+- Not built: counting steps to move a character on the map. It was discussed and put off; a small test page on real phones should come before it.
+- This branch also fixes a map browser test of #30 that depended on timing.

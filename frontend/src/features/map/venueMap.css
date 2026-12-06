@@ -161,3 +161,28 @@
   border-radius: 50%;
   background: var(--bb-color-danger);
 }
+
+/* The way to a spot. */
+.bb-guide {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+}
+
+.bb-guide p {
+  margin: 0 0 var(--bb-space-1);
+  line-height: 1.4;
+}
+
+.bb-guide__arrow {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  color: var(--bb-color-warning);
+}
+
+.bb-guide .bb-guide__note {
+  margin: 0;
+  color: var(--bb-color-text-muted);
+  font-size: 0.75rem;
+}

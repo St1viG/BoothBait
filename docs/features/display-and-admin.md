@@ -10,6 +10,7 @@
 
 - Behind START, the phone shows the venue map with a numbered pin per POI, and under it each POI's name, boss, flag and hint.
 - The map marks the POI whose code the player last scanned. The phone's position is not tracked.
+- A player who picks another POI gets an arrow from the last scanned one: a straight line, which turns with the phone's compass if the player allows it and the venue has set the map's heading.
 
 ## DungeonMaster (admin)
 
