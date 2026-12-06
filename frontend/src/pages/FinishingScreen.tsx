@@ -4,7 +4,7 @@ import { Panel } from '../components/ui/index.ts'
 export function FinishingScreen() {
   return (
     <Panel heading="Fight over">
-      <p className="app__lead" role="status">
+      <p className="app__lead app-busy" role="status">
         Counting up your result…
       </p>
     </Panel>

@@ -30,9 +30,20 @@
   font-size: 1rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .app-input {
+    transition:
+      border-color 160ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+}
+
 .app-input:focus-visible {
+  border-color: var(--bb-color-primary);
   outline: 2px solid var(--bb-color-primary);
   outline-offset: 2px;
+  /* A soft glow around the ring: the field being typed in is the brightest thing on the screen. */
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--bb-color-primary) 22%, transparent);
 }
 
 .app-check {
