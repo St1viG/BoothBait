@@ -140,3 +140,14 @@
   margin: var(--bb-space-1) 0;
   color: var(--bb-color-primary);
 }
+
+/* Wide enough to hit a spot exactly, without pushing the Save button off a laptop screen. */
+.bb-admin__placement {
+  display: grid;
+  gap: var(--bb-space-2);
+  max-width: 40rem;
+}
+
+.bb-admin__placement p {
+  margin: 0;
+}

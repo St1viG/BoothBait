@@ -30,6 +30,13 @@ export interface FightHint {
   bossId: string
 }
 
+/** Where the player last scanned a code: the only place the app knows they have been. */
+export interface LastSpot {
+  poiId: string
+  /** The device's clock when the scan was answered. */
+  at: number
+}
+
 /** The scan the player is looking at, with the code it came from. */
 export interface ScanView {
   code: string
@@ -67,6 +74,8 @@ export interface GameState {
   hint: FightHint | null
   /** The id of the player who pressed "Later" on the email prompt, so a reload does not ask again. */
   emailSkippedFor: string | null
+  /** Kept when the player signs out: it is where the phone was, whoever uses it. */
+  lastSpot: LastSpot | null
 }
 
 export interface Persisted {
@@ -75,6 +84,8 @@ export interface Persisted {
   hint: FightHint | null
   /** Optional: a phone that kept nothing has not skipped the prompt. */
   emailSkippedFor?: string | null
+  /** Optional: a phone that kept nothing has not scanned yet. */
+  lastSpot?: LastSpot | null
 }
 
 export function initialState(persisted: Persisted): GameState {
@@ -97,6 +108,7 @@ export function initialState(persisted: Persisted): GameState {
     answerKeys: [],
     hint: persisted.hint,
     emailSkippedFor: persisted.emailSkippedFor ?? null,
+    lastSpot: persisted.lastSpot ?? null,
   }
 }
 
@@ -182,7 +194,7 @@ function applySnapshot(state: GameState, snapshot: PlayerSnapshot, receivedAt: n
 /** What a scan changes, shared by `scanned` and `registered`. */
 function applyScan(state: GameState, code: string, result: ScanResult, receivedAt: number): GameState {
   let next = withClock(state, result.serverTime, receivedAt)
-  next = { ...next, scan: { code, result } }
+  next = { ...next, scan: { code, result }, lastSpot: { poiId: result.poi.id, at: receivedAt } }
   if ((result.outcome === 'joined' || result.outcome === 'already_fighting') && result.round) {
     const same = next.round?.id === result.round.id
     // A scan of the fight the player is already in must not lose its question, and its answer
@@ -342,6 +354,6 @@ export function reduce(state: GameState, action: Action): GameState {
     case 'offline':
       return state.boot === 'loading' ? { ...state, boot: 'offline' } : state
     case 'signedOut':
-      return { ...initialState({ token: null, ackedRoundId: null, hint: null }), connection: state.connection }
+      return { ...initialState({ token: null, ackedRoundId: null, hint: null, lastSpot: state.lastSpot }), connection: state.connection }
   }
 }

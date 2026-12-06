@@ -494,10 +494,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### MAP-HERE
 
 - [x] A hint per spot: contract, server and saved data
-- [ ] Admin: hint field and tap-to-place on the map
-- [ ] Map background from a committed picture, on the phone, the display and the admin panel
-- [ ] Phone map behind START: the last scanned spot, every spot and its hint
-- [ ] Tests, and checked in a browser at phone size
+- [x] Admin: hint field and tap-to-place on the map
+- [x] Map background from a committed picture, on the phone, the display and the admin panel
+- [x] Phone map behind START: the last scanned spot, every spot and its hint
+- [x] Tests, and checked in a browser at phone size
 - [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
 
 ### MAP-ARROW

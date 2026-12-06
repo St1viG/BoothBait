@@ -30,6 +30,7 @@ const noActions: GameActions = {
   networkBack: () => {},
   signOut: () => {},
   leaderboard: () => Promise.resolve([]),
+  pois: () => Promise.resolve([]),
 }
 
 /** A store that holds one fixed state and ignores every action. */

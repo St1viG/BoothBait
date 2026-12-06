@@ -1,4 +1,4 @@
-/* The venue as a grid until a real floor plan exists in public/assets/maps/. */
+/* The venue picture of public/assets/maps/, or a plain grid without one. */
 .bb-map {
   position: relative;
   width: 100%;
@@ -11,6 +11,14 @@
     linear-gradient(90deg, var(--bb-color-surface) 1px, transparent 1px);
   background-size: 10% 10%;
   overflow: hidden;
+}
+
+.bb-map__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 
 .bb-map__poi {
@@ -79,4 +87,77 @@
   font-size: 0.8rem;
   color: var(--bb-color-text-muted);
   white-space: nowrap;
+}
+
+/* The map on a phone: numbered pins that can be tapped. */
+.bb-map__dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: var(--bb-border);
+  border-radius: 50%;
+  background: var(--bb-color-surface);
+  color: var(--bb-color-text);
+  font-family: var(--bb-font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bb-map__dot[data-here='true'] {
+  z-index: 1;
+  border-color: var(--bb-color-success);
+  background: var(--bb-color-success);
+  color: var(--bb-color-on-fill);
+}
+
+.bb-map__dot[data-chosen='true'] {
+  z-index: 2;
+  outline: 3px solid var(--bb-color-warning);
+  outline-offset: 2px;
+}
+
+.bb-map__you {
+  position: absolute;
+  top: 100%;
+  margin-top: 2px;
+  padding: 0 4px;
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-success);
+  color: var(--bb-color-on-fill);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+}
+
+/* The admin's placement map. */
+.bb-map--place {
+  cursor: crosshair;
+}
+
+.bb-map__other,
+.bb-map__target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.bb-map__other {
+  padding: 2px 6px;
+  border: var(--bb-border);
+  border-radius: var(--bb-radius);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.bb-map__target {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--bb-color-warning);
+  border-radius: 50%;
+  background: var(--bb-color-danger);
 }

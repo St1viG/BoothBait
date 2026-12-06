@@ -1,6 +1,8 @@
 import { Icon } from '../../components/ui/index.ts'
 import type { POI } from '../../types'
+import { MapArt } from './MapArt.tsx'
 import { pinIcon, pinLabel } from './pins.ts'
+import { clamp } from './position.ts'
 import './venueMap.css'
 
 export interface VenueMapProps {
@@ -11,6 +13,7 @@ export interface VenueMapProps {
 export function VenueMap({ pois }: VenueMapProps) {
   return (
     <div className="bb-map" role="list" aria-label="Venue map">
+      <MapArt />
       {pois.map((poi) => (
         <div
           key={poi.id}
@@ -30,8 +33,4 @@ export function VenueMap({ pois }: VenueMapProps) {
       ))}
     </div>
   )
-}
-
-function clamp(value: number): number {
-  return Math.min(1, Math.max(0, value))
 }
