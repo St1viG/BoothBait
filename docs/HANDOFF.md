@@ -397,3 +397,10 @@
 
 - `STATIC_QR=1` fixes the spot codes and `go run ./cmd/spotcodes <ids>` prints their links (`docs/DEPLOY.md`). Branch `feat/static-qr`.
 - Not done: no code has been printed or scanned from paper, `docs/API.md` does not name `STATIC_QR`, and a demo address and a lasting `QR_SECRET` are still to be settled.
+
+## 2026-12-06 (DA5, IntelliJ IDEA art)
+
+- Branch `feat/intellij-sprites` packs the twin dragons: idle, hurt, the orange fire attack and the purple laser (`special`). The phone fight screen now plays attacks.
+- Still missing: IntelliJ IDEA's death (borrows idle frames) and a character name (`BOSS_TITLES`), the Storm Wizard's attack, hurt and death, and all art of CLion, PyCharm and RustRover.
+- The venue display (`features/display/BossSprite.tsx`) shows idle, hurt and death only.
+- Not tried on a real phone; checked in headless Chromium at 390x800.

@@ -27,6 +27,15 @@ export function listEntries(dir) {
 /** How many idle frames stand in for an animation that has no art yet. */
 const STAND_IN_FRAMES = 4
 
+/** A sprite's animations: those of its kind, with what the sprite changes or adds. */
+export function animationsOf(sprite, kind) {
+  const animations = { ...kind.animations }
+  for (const [name, settings] of Object.entries(sprite.animations ?? {})) {
+    animations[name] = { ...animations[name], ...settings }
+  }
+  return animations
+}
+
 /**
  * Builds every sheet in memory. An animation without frames borrows the first
  * idle frames of its sprite, so a character never turns into its stand-in in
@@ -96,7 +105,9 @@ function readFrames(framesDir, config, problems) {
 
 /** Reads one sprite folder into a map from animation name to fitted frames. */
 function readSpriteFrames(dir, sprite, config, problems) {
-  const { animations, frameSize } = config.kinds[sprite.kind]
+  const kind = config.kinds[sprite.kind]
+  const animations = animationsOf(sprite, kind)
+  const { frameSize } = kind
   const files = new Map()
   for (const entry of listEntries(dir)) {
     const file = `${sprite.name}/${entry.name}`
@@ -107,7 +118,7 @@ function readSpriteFrames(dir, sprite, config, problems) {
     }
     const [, animation, number] = match
     if (!Object.hasOwn(animations, animation)) {
-      problems.push(`${file}: unknown animation "${animation}". A ${sprite.kind} has: ${Object.keys(animations).join(', ')}`)
+      problems.push(`${file}: unknown animation "${animation}". ${sprite.name} has: ${Object.keys(animations).join(', ')}`)
       continue
     }
     if (!files.has(animation)) files.set(animation, [])
@@ -174,7 +185,7 @@ function readFrame(file, path, problems) {
 
 function buildSheet(sprite, kind, found, placeholder) {
   const { frameSize } = kind
-  const rows = Object.entries(kind.animations).map(([name, settings]) => {
+  const rows = Object.entries(animationsOf(sprite, kind)).map(([name, settings]) => {
     const real = found.get(name)
     const frames =
       real ??
