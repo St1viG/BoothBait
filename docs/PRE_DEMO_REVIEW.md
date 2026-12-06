@@ -2,6 +2,8 @@
 
 Issue #41 lists what is missing before the demo. This file checks each claim against the repo at `d71a373` (2026-12-06) and the remote branches, and says which source to trust. We are short on time, so the goal is an MVP and a well made demo, not full coverage.
 
+> **Update:** `feat/screen-effects` and `feat/hub` were merged after this review (#42 and #43), so their rows below and the first step are done. BARE-CODES is in PR #45.
+
 **Rule used for "stronger truth":** the code, the tests and the remote branches beat the notes (`FEATURES.md`, `ROADMAP.md`, `IN_PROGRESS.md`, `HANDOFF.md`, `DEMO.md`). Notes are written once and drift. The only exception is a "not yet tried on a phone" or "not proven" line: no file can prove that, and the notes are right until someone tries it.
 
 ## 1. Where the issue is out of date
