@@ -1,4 +1,6 @@
+export { useArrival } from './doorEntry.ts'
 export { HowToPlayScreen } from './HowToPlayScreen.tsx'
+export { HubButton } from './HubButton.tsx'
 export { LeaderboardScreen } from './LeaderboardScreen.tsx'
 export { MapScreen } from './MapScreen.tsx'
 export { MenuButton } from './MenuButton.tsx'

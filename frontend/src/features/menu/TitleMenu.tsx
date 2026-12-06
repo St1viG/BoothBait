@@ -33,7 +33,7 @@ function SoundButton() {
 
 /**
  * The home screen of the phone app: the dungeon's doors, with the name of the game on the sign above
- * them. START opens the doors and walks through them to the map.
+ * them. START opens the doors and walks through them to the Hub.
  */
 export function TitleMenu() {
   const registered = useGame((state) => state.profile !== null)
@@ -41,8 +41,8 @@ export function TitleMenu() {
   const leaving = door.phase !== 'closed'
 
   function start() {
-    // Whoever asked for less motion goes straight to the map.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) navigate('/map')
+    // Whoever asked for less motion goes straight to the Hub.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) navigate('/hub')
     else door.open()
   }
 
@@ -77,7 +77,7 @@ export function TitleMenu() {
         </div>
 
         <div className="title-menu__bottom" inert={leaving}>
-          <MenuLink href="/map" className="title-menu__button title-menu__button--start" onFollow={start}>
+          <MenuLink href="/hub" className="title-menu__button title-menu__button--start" onFollow={start}>
             <svg width="22" height="26" viewBox="0 0 6 7" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
               <path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1H2v1H0z" />
             </svg>

@@ -31,6 +31,7 @@ const noActions: GameActions = {
   signOut: () => {},
   leaderboard: () => Promise.resolve([]),
   pois: () => Promise.resolve([]),
+  venue: () => Promise.reject(new Error('stub')),
 }
 
 /** A store that holds one fixed state and ignores every action. */
