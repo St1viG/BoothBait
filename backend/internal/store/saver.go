@@ -23,7 +23,8 @@ var _ Writer = (*Store)(nil)
 //
 // A snapshot is asked for when the save starts, not when Changed is called, so
 // it holds every change made up to then. A change that arrives during a save
-// starts the next one.
+// starts the next one, whose delay is counted from the end of that save: however
+// long saves take, they never line up behind each other.
 type Saver struct {
 	write    Writer
 	snapshot func() model.State
@@ -35,7 +36,7 @@ type Saver struct {
 
 	mu      sync.Mutex
 	dirty   bool    // something changed since the last snapshot
-	timer   stopper // set while a save is waiting for its time
+	timer   stopper // set while a save is waiting for its time, or the timer's save runs
 	closed  bool
 	lastErr error
 
@@ -74,8 +75,8 @@ func (s *Saver) Changed() {
 	s.arm()
 }
 
-// arm starts the timer of the next save, unless one is already waiting. The
-// caller holds mu.
+// arm starts the timer of the next save, unless one is already waiting or
+// running. The caller holds mu.
 func (s *Saver) arm() {
 	if s.timer != nil {
 		return
@@ -84,10 +85,10 @@ func (s *Saver) arm() {
 }
 
 // fire is the timer: it saves, and arms the timer again if a save failed or the
-// state changed during it.
+// state changed during it. The timer stays set until the save is over, so a
+// change made meanwhile does not start a second one.
 func (s *Saver) fire() {
 	s.mu.Lock()
-	s.timer = nil
 	closed := s.closed
 	s.mu.Unlock()
 	if closed {
@@ -95,10 +96,11 @@ func (s *Saver) fire() {
 	}
 	_ = s.flush(context.Background())
 	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.timer = nil
 	if s.dirty && !s.closed {
 		s.arm()
 	}
-	s.mu.Unlock()
 }
 
 // flush saves now if something changed. A failure leaves the state marked

@@ -467,3 +467,9 @@
 - Art still missing: death of CLion and PyCharm, players, flags.
 - Next: the wizard's screen effects and the cobra's overlays in `features/battle/`, after #37. The exports are in St1viG's downloads, not in the repo.
 - Rename the mock spot "Rust corner" once `frontend/e2e/` is free.
+
+## 2026-12-06 (SAVER-PILEUP, the flaky load test)
+
+- Branch `fix/saver-pileup`: `Saver.fire` no longer lets saves queue up (see `docs/FINDINGS.md`), with a regression test in `internal/store/saver_test.go`.
+- To check the cause again: `GOMAXPROCS=2 go test -race -count=1 -run TestSmallCrowd -v ./cmd/server` in `backend/` (or `go test -race -c`, then run the binary with `-test.timeout 75s` for a dump of every goroutine).
+- For I6 (dejooo23): the 1500 setting saves of `load_test.go` take 16 to 77 s on 2 cores; consider a smaller `cfg.Flood` there. Not changed here.

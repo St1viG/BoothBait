@@ -311,3 +311,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** update the title menu with the door-opening animation of a new design export, in its own git worktree.
 - **Result:** the animation on START, a smaller lossless title picture, unit and browser tests, on branch `feat/door-opening`. Frontend build, lint, 630 unit tests and 61 browser tests on the mock passed; screenshots of the sequence were checked in headless Chromium.
 - **Review:** not yet reviewed.
+
+### 2026-12-06, SAVER-PILEUP, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** find out why the backend load test failed in CI now and then, and fix it, in its own git worktree.
+- **Result:** the cause was a queue of saves in `store.Saver`, found from the log of a failed CI run and a goroutine dump of a local run with two cores; fixed there, with a regression test. Backend checks passed (`go test -race ./...`). The flood of settings saves in the load test is still slow on two cores; that file belongs to I6 and was left alone.
+- **Review:** not yet reviewed. St1viG asked for the investigation and the fix; the remaining slowness was not asked about.
