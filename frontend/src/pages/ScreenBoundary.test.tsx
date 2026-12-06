@@ -23,7 +23,7 @@ describe('ScreenBoundary', () => {
 
 describe('AppScreen', () => {
   it('shows the placeholder, not a blank page, for a screen whose code has not arrived', () => {
-    const html = renderToStaticMarkup(<AppScreen screen={{ name: 'profile' }} onSkipEmail={() => {}} />)
+    const html = renderToStaticMarkup(<AppScreen screen={{ name: 'camp' }} onSkipEmail={() => {}} />)
     expect(html).toContain('One moment')
   })
 

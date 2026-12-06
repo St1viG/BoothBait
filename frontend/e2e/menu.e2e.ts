@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { continueButton, hub, openProfile, startFight, titleMenu, winFight } from './support.ts'
+import { campPlayer, continueButton, hub, openProfile, startFight, titleMenu, winFight } from './support.ts'
 
 test.describe('the title menu', () => {
   test('opens the hub, the rules and the leaderboard, and comes back', async ({ page }) => {
@@ -18,11 +18,12 @@ test.describe('the title menu', () => {
     await expect(page.getByRole('heading', { name: 'How to play' })).toBeVisible()
     await page.getByRole('button', { name: 'Main menu' }).click()
 
+    // The leaderboard is the Camp's ranks; the Camp leads back to the Hub.
     await page.getByRole('link', { name: 'Leaderboard' }).click()
     await expect(page.getByRole('heading', { name: 'Leaderboard' })).toBeVisible()
     await expect(page.getByRole('listitem').first()).toBeVisible()
-    await page.getByRole('button', { name: 'Main menu' }).click()
-    await expect(titleMenu(page)).toBeVisible()
+    await page.getByRole('link', { name: 'Back to the hub' }).click()
+    await expect(hub(page)).toBeVisible()
   })
 
   test('opens its doors on START and walks through them to the hub', async ({ page }) => {
@@ -79,13 +80,11 @@ test.describe('the title menu', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await continueButton(page).click()
-    // The map behind the Hub has the way to the main menu.
-    await page.getByRole('link', { name: 'Dungeons' }).click()
-    await page.getByRole('button', { name: 'Main menu' }).click()
+    await expect(hub(page)).toBeVisible()
 
     await openProfile(page)
-    await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
-    await page.getByRole('button', { name: 'Main menu' }).click()
-    await expect(titleMenu(page)).toBeVisible()
+    await expect(campPlayer(page, 'Ada')).toBeVisible()
+    await page.getByRole('link', { name: 'Back to the hub' }).click()
+    await expect(hub(page)).toBeVisible()
   })
 })

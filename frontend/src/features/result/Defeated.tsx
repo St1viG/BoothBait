@@ -7,7 +7,8 @@ import type { FightResult } from '../../types/index.ts'
 import { Sprite } from '../battle/Sprite.tsx'
 import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from '../battle/sprites.ts'
 import type { ResultMessage } from './describeResult.ts'
-import { OutcomePage } from './OutcomePage.tsx'
+import { spoils } from './spoils.ts'
+import { OnwardButtons, OutcomePage } from './OutcomePage.tsx'
 import './defeated.css'
 
 /** How often the boss attacks again. Its longest attack takes two seconds, then it stands for a moment. */
@@ -31,26 +32,15 @@ export function Defeated({ result, message, spot, cooldown, particles }: Defeate
   }, [])
 
   const sheetUrl = bossSheetUrl(result.bossId)
-  const [woreDown, wait] = message.lines
 
   return (
     <OutcomePage
       tone="defeat"
       backdrop={{ moving: BACKDROP_URL, still: BACKDROP_STILL_URL }}
-      result={result}
-      spot={spot}
-      cooldown={cooldown}
-      particles={particles}
-      pointsLabel="Points lost"
-      header={
-        <>
-          <Icon name="skull" size={44} className="defeated__skull" />
-          <p className="outcome__kicker">Dungeon failed</p>
-          <h1 className="outcome__title">{message.title}</h1>
-          <p className="outcome__line">{woreDown}</p>
-          <p className="outcome__note">{wait}</p>
-        </>
-      }
+      kicker="Dungeon failed"
+      title={message.title}
+      lines={message.lines}
+      seal={<Icon name="skull" size={26} className="defeated__skull" />}
       below={
         <div className="defeated__hearts" role="img" aria-label="No hearts left">
           {Array.from({ length: 5 }, (_, index) => (
@@ -60,6 +50,12 @@ export function Defeated({ result, message, spot, cooldown, particles }: Defeate
           ))}
         </div>
       }
+      ledgerTitle="Toll of battle"
+      rows={spoils(result, spot, cooldown)}
+      totalLabel="Points lost"
+      points={result.pointsDelta}
+      actions={<OnwardButtons />}
+      particles={particles}
     >
       <div className="defeated__boss">
         <Sprite

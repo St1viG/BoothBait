@@ -37,6 +37,12 @@ export async function openProfile(page: Page): Promise<void> {
   await page.getByRole('link', { name: /^My profile/ }).click()
 }
 
+/** The player's plank on the Camp, named after them. */
+export const campPlayer = (page: Page, name: string): Locator => page.getByRole('region', { name: new RegExp(`^${name}, rank`) })
+
+/** The Camp's number called `label`: Score, Rank or Flags. */
+export const campNumber = (page: Page, label: string): Locator => page.locator('.camp__numbers div', { hasText: label }).locator('dd')
+
 /** The Hub, where the doors and "To the hub" lead. */
 export const hub = (page: Page): Locator => page.getByRole('heading', { name: 'Hub' })
 

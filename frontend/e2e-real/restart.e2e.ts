@@ -21,7 +21,7 @@ async function phone(browser: Browser): Promise<Page> {
   return await context.newPage()
 }
 
-const profileStat = (page: Page, label: string) => page.locator('.profile__stats div', { hasText: label }).locator('dd')
+const profileStat = (page: Page, label: string) => page.locator('.camp__numbers div', { hasText: label }).locator('dd')
 const offlineBanner = (page: Page) => page.getByRole('status').filter({ hasText: 'Connection lost' })
 
 async function registerAt(page: Page, link: string, name: string): Promise<void> {
@@ -77,7 +77,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
   // A fresh load of the page: still signed in, with the score, the rank and the flag.
   await ada.reload()
   // Signed in, and "Later" is remembered. A reload keeps the path, so this is still the profile.
-  await expect(ada.getByRole('heading', { name: 'Ada' })).toBeVisible()
+  await expect(ada.getByRole('region', { name: /^Ada, rank/ })).toBeVisible()
   await expect(profileStat(ada, 'Score')).toHaveText(/^1\d\d$/)
   await expect(profileStat(ada, 'Rank')).toHaveText('#1')
   await expect(profileStat(ada, 'Flags')).toHaveText('1')
@@ -112,7 +112,7 @@ test('a fight that is running when the server drops: the banner, an error on a t
   await expect(offlineBanner(cleo)).toHaveCount(0)
   await expect(cleo.getByRole('region', { name: /^Question \d+$/ })).toHaveCount(0)
   await openProfile(cleo)
-  await expect(cleo.getByRole('heading', { name: 'Cleo' })).toBeVisible()
+  await expect(cleo.getByRole('region', { name: /^Cleo, rank/ })).toBeVisible()
   await expect(profileStat(cleo, 'Score')).toHaveText('0')
   await expect(cleo.getByText('Fight here again in')).toHaveCount(0)
 

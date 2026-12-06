@@ -1,0 +1,661 @@
+/*
+ * The Camp, after its wood mockup (a 540 x 960 artboard): the cave behind, a parchment tag, the
+ * player's plank, three tabs and the section they open, and the ways on at the bottom.
+ */
+.camp {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 4px 6px 0;
+  color: var(--wood-ink);
+  font-family: var(--wood-font);
+}
+
+/* Without weight, so the classes below can set their own spacing. */
+:where(.camp) :where(p, h1, h2, h3, ol, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.camp) a {
+  text-decoration: none;
+}
+
+/* The cave fills the phone, darker towards the bottom where the sections are. */
+.camp__backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0 auto;
+  left: 50%;
+  width: min(100%, 30rem);
+  transform: translateX(-50%);
+  background: var(--wood-night);
+}
+
+.camp__backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.camp__backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0a0910d9 0, #0a091000 15%, #0a091000 26%, #0a0910f2 42%);
+  content: '';
+}
+
+.camp__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.camp__back {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  background-position: calc(-90 * var(--wood-u)) calc(-40 * var(--wood-u));
+}
+
+.camp__tag {
+  padding: 8px 22px 8px 30px;
+  background-position: calc(-40 * var(--wood-u)) calc(-260 * var(--wood-u));
+  transform: rotate(-1.5deg);
+}
+
+.camp__tag h1 {
+  font-size: 2.625rem;
+  line-height: 0.9;
+}
+
+/* The cave the camp rests in, seen between the tag and the plank. */
+.camp__view {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 200px;
+}
+
+.camp__player {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 82px;
+  box-sizing: border-box;
+  padding: 0 14px 4px 26px;
+  background-position: calc(-40 * var(--wood-u)) calc(-120 * var(--wood-u));
+}
+
+.camp__initial {
+  width: 54px;
+  height: 54px;
+  font-size: 2.375rem;
+}
+
+.camp__who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.camp__name {
+  overflow: hidden;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camp__holding {
+  color: var(--wood-tan);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.camp__rank {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 58px;
+  margin-right: 4px;
+  background-position: calc(-220 * var(--wood-u)) calc(-90 * var(--wood-u));
+  transform: rotate(3deg);
+}
+
+.camp__rank .wood-lbl {
+  font-size: 0.6875rem;
+}
+
+.camp__rank .wood-hd {
+  font-size: 2.375rem;
+  line-height: 0.85;
+}
+
+.camp__visitor {
+  padding: 16px 18px;
+  background-position: calc(-220 * var(--wood-u)) calc(-180 * var(--wood-u));
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.camp__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.camp__tab {
+  gap: 8px;
+  height: 46px;
+  min-height: 0;
+  padding: 0 4px;
+  font-size: 1.125rem;
+}
+
+.camp__tab:focus-visible {
+  outline-offset: 4px;
+}
+
+.camp__panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The ways on, always at the bottom of the screen. */
+.camp__bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  margin: auto -6px 0;
+  padding: 14px 6px max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(#0a091000, #0a0910f2 30%);
+}
+
+.camp__next {
+  height: 64px;
+  font-size: 1.5rem;
+  background-position: calc(-30 * var(--wood-u)) calc(-140 * var(--wood-u));
+}
+
+.camp__flex {
+  width: 132px;
+  height: 64px;
+  font-size: 1.25rem;
+  background-position: calc(-400 * var(--wood-u)) calc(-60 * var(--wood-u));
+}
+
+/* Ranks: the whole leaderboard on a scroll. */
+.camp-ranks {
+  margin: 8px 10px 0;
+  padding: 0 10px 2px;
+  background-position: calc(-60 * var(--wood-u)) calc(-40 * var(--wood-u));
+}
+
+.camp-ranks__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0 6px;
+}
+
+.camp-ranks__head h2 {
+  font-size: 2.125rem;
+  line-height: 1;
+}
+
+.camp-ranks__head .wood-lbl {
+  font-size: 0.75rem;
+}
+
+.camp-ranks__list {
+  list-style: none;
+}
+
+.camp-ranks__row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto 64px;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  box-shadow: inset 0 -2px 0 #b8925a80;
+}
+
+.camp-ranks__row[data-me] {
+  background: #d9a85a73;
+  box-shadow: inset 0 0 0 2px #9a5a14;
+}
+
+.camp-ranks__row[data-me] .camp-ranks__rank {
+  color: var(--wood-link);
+}
+
+.camp-ranks__rank {
+  color: var(--wood-ink-soft);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.camp-ranks__name {
+  overflow: hidden;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camp-ranks__flags {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.camp-ranks__score {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.camp-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0 10px;
+  color: var(--wood-ink-soft);
+  font-weight: 600;
+}
+
+.camp-retry {
+  align-self: flex-start;
+  padding: 0 16px;
+}
+
+/* Stats: the chronicle and the profile's parts, each on parchment. */
+.camp-chronicle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.camp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 16px;
+  background-position: calc(-220 * var(--wood-u)) calc(-180 * var(--wood-u));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.camp-card:first-child {
+  transform: rotate(-0.4deg);
+}
+
+.camp-card + .camp-card {
+  background-position: calc(-40 * var(--wood-u)) calc(-380 * var(--wood-u));
+}
+
+.camp-card__title {
+  padding: 0 14px 4px;
+  font-size: 2.125rem;
+  line-height: 1;
+}
+
+.camp-card__sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.camp-card__sub:not(:first-child) {
+  margin-top: 6px;
+}
+
+.camp-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  box-shadow: inset 0 2px 0 #8a623266;
+}
+
+.camp-tile {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 10px 12px;
+  box-shadow: inset 0 -2px 0 #8a623266;
+}
+
+.camp-tile:nth-child(odd) {
+  box-shadow:
+    inset -2px 0 0 #8a623266,
+    inset 0 -2px 0 #8a623266;
+}
+
+.camp-tile dt {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.camp-tile__value {
+  font-size: 2.25rem;
+  line-height: 0.9;
+}
+
+.camp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+
+.camp-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: inset 0 -2px 0 #b8925a80;
+  padding-bottom: 4px;
+}
+
+.camp-list__value {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.camp-link {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wood-link);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The email form keeps its fields, in ink on parchment. */
+.camp-email .app-field__label,
+.camp-email .app-check {
+  color: var(--wood-ink);
+}
+
+.camp-email .app-field__hint {
+  color: var(--wood-ink-soft);
+}
+
+.camp-email .app-input {
+  border-color: #8a6232;
+  background: #fff6e0;
+  color: var(--wood-ink);
+}
+
+.camp-email .app__error {
+  color: var(--wood-red);
+}
+
+/* Trophies: a wall of boards with two shelves of mounted heads. */
+.camp-shelf {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 0;
+  background-position: calc(-40 * var(--wood-u)) calc(-500 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    inset 0 0 0 6px #2a170b,
+    inset 0 0 40px 6px #000000b3;
+}
+
+.camp-shelf__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--wood-cream);
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+.camp-shelf__head h2 {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.camp-shelf__head .wood-lbl {
+  color: var(--wood-tan);
+}
+
+.camp-shelf__empty {
+  padding: 24px 0 30px;
+  color: var(--wood-tan);
+  text-align: center;
+}
+
+.camp-shelf__row {
+  position: relative;
+  padding-top: 14px;
+}
+
+.camp-shelf__mounts {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  padding-bottom: 18px;
+  list-style: none;
+}
+
+.camp-shelf__plank {
+  height: 18px;
+  margin: 0 -20px;
+}
+
+.camp-trophy {
+  position: relative;
+  display: flex;
+  width: 104px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.camp-trophy__shield {
+  position: relative;
+  width: 92px;
+  height: 96px;
+  clip-path: polygon(0 0, 100% 0, 100% 64%, 50% 100%, 0 64%);
+}
+
+.camp-trophy__mount {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 76px;
+  height: 72px;
+  overflow: hidden;
+  background: var(--wood-dark);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+
+.camp-trophy[data-state='unknown'] .camp-trophy__mount {
+  background: #0f0905;
+  box-shadow: inset 0 0 0 2px #3a2614;
+}
+
+.camp-trophy__unknown {
+  position: absolute;
+  top: 12px;
+  left: 23px;
+  fill: #4a3a2c;
+  opacity: 0.55;
+}
+
+.camp-head {
+  position: absolute;
+  display: block;
+}
+
+.camp-head--dark {
+  filter: brightness(0) drop-shadow(0 0 1px #c39bff);
+}
+
+.camp-trophy__count {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  width: 34px;
+  height: 34px;
+  font-family: var(--wood-font);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.camp-trophy__plate {
+  box-sizing: border-box;
+  max-width: 104px;
+  min-width: 96px;
+  overflow: hidden;
+  padding: 3px 6px;
+  background: linear-gradient(#f3d58f 0 2px, #d9a94e 2px calc(100% - 3px), #8a5a1e calc(100% - 3px));
+  box-shadow: 0 0 0 2px var(--wood-dark);
+  color: #2a1305;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camp-trophy:not([data-state='slain']) .camp-trophy__plate {
+  filter: grayscale(1) brightness(0.6);
+}
+
+/* The Flex card over everything. */
+.camp-flex {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: max(20px, env(safe-area-inset-top)) 22px max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: #0a0910e6;
+}
+
+.camp-flex__head {
+  display: flex;
+  width: min(100%, 428px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.camp-flex__close {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  background-position: calc(-150 * var(--wood-u)) calc(-150 * var(--wood-u));
+}
+
+.camp-flex__title {
+  color: var(--wood-tan);
+}
+
+.camp-flex__card {
+  width: min(100%, 428px, calc((100dvh - 250px) * 428 / 600));
+  height: auto;
+  aspect-ratio: 428 / 600;
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 8px 0 3px #00000099;
+  image-rendering: auto;
+}
+
+.camp-flex__actions {
+  display: grid;
+  width: min(100%, 428px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.camp-flex__actions .wood-btn {
+  height: 58px;
+  font-size: 1.125rem;
+}
+
+.camp-flex__toast {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  padding: 10px 18px;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+@media (max-height: 740px) {
+  .camp {
+    gap: 12px;
+  }
+
+  .camp__tag h1 {
+    font-size: 2.125rem;
+  }
+
+  .camp__player {
+    min-height: 68px;
+  }
+
+  .camp__initial {
+    width: 44px;
+    height: 44px;
+    font-size: 1.875rem;
+  }
+
+  .camp__next,
+  .camp__flex {
+    height: 56px;
+  }
+}
+
+@media (max-width: 370px) {
+  .camp__tab {
+    gap: 4px;
+    font-size: 0.9375rem;
+  }
+
+  .camp__flex {
+    width: 108px;
+  }
+
+  .camp-trophy {
+    width: 96px;
+  }
+}
