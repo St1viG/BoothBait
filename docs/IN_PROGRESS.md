@@ -69,6 +69,7 @@ Why this split:
 | BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
+| SHELVE-ROVER. RustRover out of the playable game | St1viG | done | `backend/data/questions/shelved/`, `backend/internal/venue/wired_test.go`, `frontend/src/api/mock/`, `frontend/src/features/admin/mockAdmin*.ts`, `frontend/src/features/display/mockDisplay.ts` |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
 | FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
 | BUG-START. Round stuck at "Starting 0:00" in a group fight | dejooo23 | stopped (not fixed) | `backend/internal/game/round*.go`, `backend/internal/api/ws.go`, `backend/internal/api/hub.go`, `frontend/src/api/socket.ts`, `frontend/src/store/` only if the bug is there |
@@ -110,10 +111,12 @@ Why this split:
 - [x] Frame data format and a packer for single frame PNGs
 - [x] Placeholder boss, player and flag sheets with frame data
 - [x] Workflow that runs the sprite tests
-- [ ] Real boss art packed (WebStorm idle; IntelliJ IDEA idle, hurt and both attacks)
+- [ ] Real boss art packed (all but the deaths of CLion and PyCharm)
 - [x] IntelliJ IDEA twin dragons packed, and the fight screen plays the boss's attacks on a wrong or missed answer
 - [x] CLion lion packed: idle, stomp and scream attacks, three hit reactions
 - [x] Fight screen and venue display pick one of CLion's three hit reactions at random on each hit; no extra flash on CLion
+- [x] Storm Wizard's attack, hurt and death, the IntelliJ IDEA dragons' death, and PyCharm's cobra (idle, bite, spit, hurt)
+- [ ] Screen effects that come with the art: the wizard's flash, shake and dimming, the cobra's bite and venom overlays (after #37, which changes `features/battle/`)
 - [ ] Real player art packed
 - [ ] Real flag art packed
 

@@ -62,7 +62,6 @@ export const MOCK_PASSWORD = 'admin'
 
 const BOSSES: Boss[] = [
   { id: 'clion', name: 'CLion' },
-  { id: 'rustrover', name: 'RustRover' },
   { id: 'pycharm', name: 'PyCharm' },
   { id: 'intellij-idea', name: 'IntelliJ IDEA' },
   { id: 'webstorm', name: 'WebStorm' },
@@ -119,7 +118,7 @@ export function createMockAdmin({ now = Date.now, delayMs = 150 }: MockAdminOpti
     })
   add({ id: 'booth', hint: 'At the entrance', name: 'JetBrains booth', kind: 'booth', bossId: null, capturable: false, mapX: 0.5, mapY: 0.85 })
   add({ id: 'pycharm-hall', hint: 'Left of the main stage', name: 'Hall B', kind: 'spot', bossId: 'pycharm', capturable: true, mapX: 0.25, mapY: 0.6 })
-  add({ id: 'rust-corner', hint: 'Back right corner, by the stairs', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', capturable: true, mapX: 0.82, mapY: 0.18 })
+  add({ id: 'rust-corner', hint: 'Back right corner, by the stairs', name: 'Rust corner', kind: 'spot', bossId: 'intellij-idea', capturable: true, mapX: 0.82, mapY: 0.18 })
   add({ id: 'web-cafe', hint: 'Next to the coffee counter', name: 'Web café', kind: 'spot', bossId: null, capturable: true, mapX: 0.85, mapY: 0.65 })
   const pools = new Map(BOSSES.map((b) => [b.id, samplePool(b)]))
 

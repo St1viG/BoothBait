@@ -2,7 +2,7 @@
   "image": "sheet.png",
   "frameWidth": 256,
   "frameHeight": 256,
-  "columns": 12,
+  "columns": 16,
   "rows": 4,
   "animations": {
     "idle": {
@@ -14,24 +14,24 @@
     },
     "attack": {
       "row": 1,
-      "frames": 4,
-      "fps": 10,
+      "frames": 16,
+      "fps": 8,
       "loop": false,
-      "placeholder": true
+      "placeholder": false
     },
     "hurt": {
       "row": 2,
-      "frames": 4,
-      "fps": 10,
+      "frames": 13,
+      "fps": 12,
       "loop": false,
-      "placeholder": true
+      "placeholder": false
     },
     "death": {
       "row": 3,
-      "frames": 4,
-      "fps": 8,
+      "frames": 16,
+      "fps": 6,
       "loop": false,
-      "placeholder": true
+      "placeholder": false
     }
   }
 }

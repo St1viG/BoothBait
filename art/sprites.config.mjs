@@ -57,7 +57,16 @@ export const SPRITES = [
     },
   },
   { name: 'rustrover', kind: 'boss', output: 'bosses/rustrover', color: '#f26522', label: 'RR', feature: 'claws' },
-  { name: 'pycharm', kind: 'boss', output: 'bosses/pycharm', color: '#2fbf62', label: 'PC', feature: 'tail' },
+  {
+    name: 'pycharm', kind: 'boss', output: 'bosses/pycharm', color: '#2fbf62', label: 'PC', feature: 'tail',
+    // The cobra. `attack` is its bite and `special` its venom spit.
+    animations: {
+      idle: { fps: 6 },
+      attack: { fps: 12 },
+      special: { fps: 10, loop: false },
+      hurt: { fps: 12 },
+    },
+  },
   {
     name: 'intellij-idea', kind: 'boss', output: 'bosses/intellij-idea', color: '#fe2857', label: 'IJ', feature: 'bulb',
     // The twin dragons: idle and hurt are drawn for 12 fps. The attacks are every
@@ -68,9 +77,14 @@ export const SPRITES = [
       attack: { fps: 8 },
       special: { fps: 8, loop: false },
       hurt: { fps: 12 },
+      death: { fps: 6 },
     },
   },
-  { name: 'webstorm', kind: 'boss', output: 'bosses/webstorm', color: '#087cfa', label: 'WS', feature: 'cloud' },
+  {
+    name: 'webstorm', kind: 'boss', output: 'bosses/webstorm', color: '#087cfa', label: 'WS', feature: 'cloud',
+    // The Storm Wizard.
+    animations: { attack: { fps: 8 }, hurt: { fps: 12 }, death: { fps: 6 } },
+  },
   { name: 'red', kind: 'player', output: 'player/red', color: '#e5484d' },
   { name: 'blue', kind: 'player', output: 'player/blue', color: '#3e63dd' },
   { name: 'green', kind: 'player', output: 'player/green', color: '#30a46c' },

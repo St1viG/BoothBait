@@ -467,3 +467,9 @@
 - Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
 - RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
 - Not tried on a real phone or in Safari.
+## 2026-12-06 (DA5, wizard, cobra, dragon death; RustRover shelved)
+
+- Branch `feat/wizard-art-shelve-rustrover`.
+- Art still missing: death of CLion and PyCharm, players, flags.
+- Next: the wizard's screen effects and the cobra's overlays in `features/battle/`, after #37. The exports are in St1viG's downloads, not in the repo.
+- Rename the mock spot "Rust corner" once `frontend/e2e/` is free.

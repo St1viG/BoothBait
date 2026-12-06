@@ -85,7 +85,7 @@ describe('given questions', () => {
   )
 
   it('are asked of their boss, with rising difficulty and none twice', async () => {
-    start({ questions: { rustrover: pool } })
+    start({ questions: { 'intellij-idea': pool } })
     const { prompts } = await fight('rust-corner', false)
     expect(prompts.length).toBeGreaterThan(4)
     expect(prompts.slice(0, 4).every((prompt) => prompt.startsWith('d1 '))).toBe(true)
@@ -94,7 +94,7 @@ describe('given questions', () => {
   })
 
   it('leave the other bosses the mock questions', async () => {
-    start({ questions: { rustrover: pool } })
+    start({ questions: { 'intellij-idea': pool } })
     const { prompts } = await fight('web-cafe', false)
     expect(prompts.some((prompt) => /^d\d q/.test(prompt))).toBe(false)
   })

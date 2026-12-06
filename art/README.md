@@ -16,8 +16,8 @@ The art can arrive piece by piece. An animation without frames keeps its placeho
 | `red`, `blue`, `green`, `yellow`, `purple` | 192 x 192 | `idle*`, `attack`, `hurt`, `death`, `victory*` |
 | `flags` | 128 x 128 | `neutral*`, `capture`, `held*`, `own*` |
 
-- A boss with a second attack has it as `special`, added to that sprite in `sprites.config.mjs`; the fight screen takes turns between the two. `intellij-idea` and `clion` have one.
-- A boss with several hit reactions names each `hurt...`; the fight screen and the venue display pick one per hit. `clion` has `hurt`, `hurtleft` and `hurtright`. Its first hit frame is a white flash, so it is listed in `OWN_HIT_FLASH` in `frontend/src/lib/bosses.ts` and the screen adds none.
+- A boss with a second attack has it as `special`, added to that sprite in `sprites.config.mjs`; the fight screen takes turns between the two. `intellij-idea`, `clion` and `pycharm` have one.
+- A boss with several hit reactions names each `hurt...`; the fight screen and the venue display pick one per hit. `clion` has `hurt`, `hurtleft` and `hurtright`. A boss whose hit art starts with a white flash (`clion`, `pycharm`, `webstorm`) is listed in `OWN_HIT_FLASH` in `frontend/src/lib/bosses.ts`, and the screen adds none.
 - A sprite can also change a speed for itself there, as `intellij-idea` does.
 - `neutral` is an uncaptured flag, `capture` raises a new flag, `held` is a flag someone else holds and `own` is the player's own.
 - Frame sizes, animations and speeds (`fps`) are set in `sprites.config.mjs`.

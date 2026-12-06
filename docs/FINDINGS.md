@@ -694,3 +694,14 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The Hub reads the public display snapshot every 10 s** (store action `venue()`), so it needed no new endpoint. "LIVE n players" counts registered players, not who is online, and the news line cannot say that a flag was taken from you: the feed names only who captured it.
 - **The chosen boss is drawn from its fight sheet,** so new art shows up by itself, but the Hub then downloads that sheet (up to 1.6 MB for CLion). The code splitting test lets `features/hub/` import the sprite player.
 - **Numbers are in JetBrains Mono** (see the display's finding: a 2 reads as an 8 in Pixelify Sans). Names stay in the pixel font as in the mockup, where the C of "CLion" looks much like an O.
+## RustRover shelved (2026-12-06)
+
+- **RustRover is out of the playable game, and may come back** (St1viG). Its pool moved to `backend/data/questions/shelved/`, which neither the server nor test mode reads, and no mock spot has it as its boss. To bring it back, move the file up one folder and give a spot the boss. The contract, the question README and its sprite folder still list it, because an art test compares them.
+- **The mock spot is still called "Rust corner"** and now has the IntelliJ IDEA boss: `e2e/map.e2e.ts` names it, and `frontend/e2e/` was held by another task. Rename both together.
+
+## Wizard, cobra and dragon death sprites (2026-12-06)
+
+- **The wizard's hurt and death were exported only as 512 px GIFs.** They are the 256 px art exactly doubled, so every second pixel was taken.
+- **Long animations are thinned to at most 16 frames,** keeping the hits and flashes. The wizard's idle in the repo already was every second frame of the 24 frame export.
+- **The cobra's frames are committed fitted to 256 px and snapped to their source palette,** like the lion's.
+- **Not packed: the screen effects.** The wizard's attack expects a screen flash, shake and dimming (see its atlas), and the cobra's bite and spit come with full screen overlays (fangs and cracks, venom goo). They need work in the fight screen.
