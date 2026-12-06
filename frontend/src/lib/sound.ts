@@ -77,8 +77,8 @@ const VOICES: Record<SoundName, Voice> = {
   },
   start: {
     tones: [
-      { at: 0, duration: 0.5, from: 196, type: 'sawtooth', volume: 0.5 },
-      { at: 0.45, duration: 0.7, from: 261.6, type: 'sawtooth', volume: 0.6 },
+      { at: 0, duration: 0.35, from: 196, type: 'triangle', volume: 0.4 },
+      { at: 0.3, duration: 0.5, from: 261.6, type: 'triangle', volume: 0.45 },
     ],
   },
   tick: {
@@ -91,15 +91,15 @@ export const SAMPLE_FILES: Partial<Record<SoundName, string[]>> = {
   correct: ['correct'],
   crit: ['crit'],
   bossHit: ['hit-1', 'hit-2', 'hit-3'],
-  wrong: ['hurt-1', 'hurt-2', 'hurt-3'],
+  wrong: ['attack-1', 'attack-2', 'attack-3'],
   death: ['defeat'],
   victory: ['clear'],
   tick: ['click'],
-  start: ['horn'],
+  start: ['door'],
 }
 
 /** How loud a clip is next to the made sounds. The clips are all normalised to the same peak, so quiet ones (a click) are turned down. */
-const SAMPLE_GAIN: Partial<Record<SoundName, number>> = { tick: 0.5, correct: 0.5, start: 0.6 }
+const SAMPLE_GAIN: Partial<Record<SoundName, number>> = { tick: 0.5, correct: 0.5, wrong: 1.4 }
 
 export const SAMPLE_BASE = '/assets/audio/sfx/'
 

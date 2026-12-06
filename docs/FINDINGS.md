@@ -798,3 +798,11 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A new server seeds those four spots** (`venue.NewWithStones`, used by the server only; `venue.New` still starts with the booth alone, which the venue tests rely on). A server that already has saved POIs is left as it is: create `spot-1` to `spot-4` in the admin panel, with those bosses. A stone whose POI is missing, or has become the booth, is refused as an invalid code.
 
 - **The server pushes no display snapshot when a player registers.** It refreshes the displays when a fight ends and on clock events, so a newcomer's line on the leaderboard waited for the next fight. The booth screen (`features/booth/BoothPage.tsx`) fetches `GET /api/display` itself on a `player_registered` feed event; `/display` does not yet. A push from the backend on registration would fix both.
+
+## Sound fixes after a first listen (2026-12-06)
+
+- **The round-start horn was swapped for a door creak.** The horn (`encounter.start`) is the loudest clip of the set (-13.7 dB RMS, about 4 dB above the hits) and sustained, and the set cuts it at 1.5 s with a 30 ms fade, so it ended in a crash. It was heard as harsh. `start` now plays `world.opened` (`creak1`, 590 ms, ends by itself, -20 dB RMS); the made fallback is a soft triangle swell.
+- **The boss's attack (a wrong or missed answer) was silent on a phone.** The `combat.hurt` clips are almost pure bass: above 800 Hz they sit about 35 dB below their total (-49 against -16 dB RMS), and a phone speaker does not play that. `wrong` now plays `attack-1` to `3`, each a hurt thud mixed with a `combat.blocked` metal clang (above 800 Hz: -27 dB, 22 dB more) and set back to a -3 dBFS peak, with gain 1.4 because the mix is quieter than the hits.
+- **Lesson:** the set normalises peaks, not loudness or spectrum, so a clip that measures well can still be inaudible on a phone speaker or too loud. The boss hit clips are also bass-heavy (above 800 Hz about 19 dB under their total); they are audible because the correct-answer chime plays with them.
+- **Still not heard by the author:** all of this is from measurements. The player's ear on a real phone is the check.
+
