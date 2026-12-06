@@ -55,7 +55,6 @@
   opacity: 1;
 }
 
-
 .scanner__header {
   display: flex;
   align-items: center;
@@ -93,11 +92,38 @@
 
 /* The ring of runes, with the frame in its middle, on the design's 520 x 520 grid. */
 .scanner__ring {
+  --ring: min(100vw - 20px, 520px, 48dvh);
   position: relative;
-  width: min(100vw - 20px, 520px, 48dvh);
+  width: var(--ring);
   aspect-ratio: 1;
   flex: none;
   container-type: inline-size;
+}
+
+/*
+ * The camera shows across the screen but is dimmed outside the ring, which is about the square
+ * the decoder reads (middleSquare in decodeFrame.ts), so the text around it reads on a bright room.
+ * The ring is a stacking context (its containment), so the header, the hint and the note are lifted
+ * above the shade.
+ */
+.scanner__ring::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 400vmax;
+  height: 400vmax;
+  background: radial-gradient(circle, #08070b00 calc(var(--ring) * 0.45), #08070bb8 calc(var(--ring) * 0.52));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.scanner__header,
+.scanner__hint,
+.scanner__bottom {
+  position: relative;
+  z-index: 1;
 }
 
 .rune-circle {
