@@ -123,6 +123,12 @@ const MIN_GAP_SECONDS = 0.05
 
 export const SOUND_KEY = 'bb.sound'
 
+/** Background music, looped in the player app (see `public/assets/audio/CREDITS.md`). */
+export const MUSIC_FILE = '/assets/audio/music/karma.mp3'
+
+/** The music sits well under the effects: it goes through the master volume and is turned down again here. */
+const MUSIC_GAIN = 0.3
+
 type AudioContextConstructor = typeof AudioContext
 
 function audioConstructor(): AudioContextConstructor | null {
@@ -148,6 +154,8 @@ const lastStarted = new Map<SoundName, number>()
 const samples = new Map<SoundName, AudioBuffer[]>()
 let samplesRequested = false
 const listeners = new Set<() => void>()
+let musicWanted = false
+let music: HTMLAudioElement | null = null
 
 /** Makes the audio context. Only called from a gesture, or after one. */
 function ensureContext(): AudioContext | null {
@@ -193,12 +201,45 @@ function wake(): AudioContext | null {
 function onGesture(): void {
   touched = true
   if (!muted) wake()
+  syncMusic()
+}
+
+/** Plays the music while it is wanted, sound is on, the page was touched and is visible; pauses it otherwise. */
+function syncMusic(): void {
+  try {
+    const hidden = typeof document !== 'undefined' && document.hidden
+    if (!musicWanted || muted || !touched || hidden) {
+      music?.pause()
+      return
+    }
+    const ready = wake()
+    if (!ready || !master) return
+    if (!music) {
+      // Through Web Audio, not the element's own volume, which iPhones ignore.
+      music = new Audio(MUSIC_FILE)
+      music.loop = true
+      const gain = ready.createGain()
+      gain.gain.value = MUSIC_GAIN
+      ready.createMediaElementSource(music).connect(gain)
+      gain.connect(master)
+    }
+    if (music.paused) music.play().catch(() => {})
+  } catch {
+    // Music is a bonus too.
+  }
+}
+
+/** Asks for the background music. It starts at the first tap, and follows the sound setting. */
+export function startMusic(): void {
+  musicWanted = true
+  syncMusic()
 }
 
 const GESTURES = ['pointerdown', 'touchend', 'keydown', 'click'] as const
 
 if (typeof document !== 'undefined') {
   for (const type of GESTURES) document.addEventListener(type, onGesture, { capture: true, passive: true })
+  document.addEventListener('visibilitychange', syncMusic)
 }
 
 function noiseBuffer(ready: AudioContext): AudioBuffer {
@@ -295,5 +336,6 @@ export function setMuted(next: boolean): void {
     wake()
     playSound('tick')
   }
+  syncMusic()
   for (const listener of listeners) listener()
 }

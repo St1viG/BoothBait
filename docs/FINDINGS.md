@@ -821,3 +821,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Why damage and not boss health:** the boss health bar would still read 130 and the fight keeps its shape; the crit tiers must stay above the correct damage and in order (`Config.Validate`), so all three values moved together.
 - **Gotcha:** these are defaults. Settings the server has saved win over them (`NewSettings`), so a server with an existing database keeps the old damage until it is changed in the admin panel or the database is wiped.
 - Still a placeholder, not the balance task I5: it has not been tried against real players.
+
+## Music (2026-12-06)
+
+- **One looped track in the player app,** started from `main.tsx` for the player app only, so the booth TV and the other pages stay silent. It shares the `bb.sound` button with the effects; there is no separate music setting.
+- **Through Web Audio:** the `<audio>` element goes into a `MediaElementSource` and the master gain, because iPhones ignore an element's `volume`. `MUSIC_GAIN` 0.3 on top of `MASTER_VOLUME` 0.18 keeps it well under the effects. Like the effects it waits for the first tap, and it pauses while the page is hidden.
+- **Size:** the Mixkit file was 4.3 MB at 256 kbps; it is re-encoded to 96 kbps (1.6 MB) and only fetched once the music starts.
+- **Not heard:** built and tested only.

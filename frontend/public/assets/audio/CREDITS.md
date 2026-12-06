@@ -18,3 +18,8 @@ Each is a trimmed, normalised mono 44.1 kHz WAV, copied unchanged except `attack
 | `click.wav` | the last seconds' countdown tick (`tick`) | `ui.click` | Interface Sounds, `click_001` |
 
 The set's own notes say the defeat and clear jingles were picked by pitch contour, not by ear.
+
+## Music
+
+`music/karma.mp3` is "Karma" from Mixkit (<https://mixkit.co/free-stock-music/>, item 1183), under the
+Mixkit Stock Music Free License, re-encoded to 96 kbps MP3 with its tags removed. It loops in the player app.
