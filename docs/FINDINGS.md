@@ -683,7 +683,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 
 - **The picture is the design's own 48 frames as a lossless animated WebP** (`title.webp`, 197 kB), not its 1 MB frame sheet. It replaces `title.gif`: that GIF is pixel for pixel these frames with the closed doors (frame 0 of `title-door.png`) drawn in.
 - **GIF was tried and dropped:** the optimised GIFs from ImageMagick and ffmpeg changed pixels, and the unoptimised one was 2.5 MB.
-- **Only the doors are driven by code** (`features/menu/doorEntry.ts`, 12 frames a second); the zoom and the fades are CSS. The background keeps its own loop.
+- **Only the doors are driven by code** (`features/menu/doorEntry.ts`, 16 frames a second, sped up from the mockup's 12 so START reaches the Hub in about 2.7 s rather than 4.4 s); the zoom and the fades are CSS. The background keeps its own loop.
 - **The whole way takes about 3.6 s on every press of START** and cannot be skipped, as in the mockup. With reduced motion START goes straight to the map. "To the hub" after a fight does not pass the doors.
 - **The export's `Hub.dc.html` was not built:** the request was the door animation, and the doors lead to the existing map.
 

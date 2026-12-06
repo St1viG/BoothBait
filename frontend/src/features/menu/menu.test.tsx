@@ -31,7 +31,7 @@ describe('the doors', () => {
   it('swing open once, then repeat the light of the open doorway', () => {
     const frames = Array.from({ length: ENTER_TICK + 1 }, (_, tick) => doorFrame(tick))
     expect(frames.slice(0, 17)).toEqual(Array.from({ length: 17 }, (_, frame) => frame))
-    expect(frames.slice(17)).toEqual([17, 18, 19, 16, 17, 18, 19, 16, 17])
+    expect(frames.slice(17)).toEqual([17, 18, 19, 16])
   })
 
   it('are cut from a sheet of 5 by 4 frames', () => {
