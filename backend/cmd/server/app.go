@@ -95,6 +95,10 @@ func newApp(ctx context.Context, config api.Config, st *store.Store, opts option
 		return nil, fmt.Errorf("the saved POIs: %w", err)
 	}
 	codes := qr.NewCodes(qr.Key(config.QRSecret), config.PublicURL, places, settings)
+	if config.StaticQR {
+		codes.FixSpotCodes()
+		opts.logger.Warn("STATIC_QR is on: spot codes never change, so a photo of one starts a fight from anywhere")
+	}
 	registry := player.NewRegistry(saved.Players)
 
 	hub := api.NewHub()
