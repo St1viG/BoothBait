@@ -1,0 +1,246 @@
+/*
+ * The Dungeons, after the "Quest map" wood mockup (540 by 960): the castle at dusk above, a board
+ * below with a parchment row per spot, and the scan at the bottom. Built on the wood kit.
+ */
+.dungeons {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: clip;
+  background: var(--wood-night);
+  color: var(--wood-ink);
+  font-family: var(--wood-font);
+}
+
+:where(.dungeons) :where(p, ol, h1) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.dungeons) a {
+  text-decoration: none;
+}
+
+:where(.dungeons) a:not(.wood-btn) {
+  color: inherit;
+}
+
+.dungeons :is(a, button):focus-visible {
+  outline: 3px solid var(--wood-focus);
+  outline-offset: 3px;
+}
+
+/* The castle fills the top; the board starts at 342 of 960 in the mockup. */
+.dungeons__art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.dungeons::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 150px;
+  background: linear-gradient(#0a0910d9, #0a091000);
+  content: '';
+  pointer-events: none;
+}
+
+.dungeons .player-bar {
+  padding: max(20px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+}
+
+.dungeons__board {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: max(120px, calc(342 * 100vw / 540 - 90px));
+  padding: 0 max(26px, env(safe-area-inset-right)) 24px max(26px, env(safe-area-inset-left));
+  background-position: 0 calc(-300 * var(--wood-u));
+  box-shadow:
+    0 -6px 0 #00000066,
+    inset 0 0 70px 10px #000000a0;
+}
+
+/* The beam across the top of the board and the sign nailed over it. */
+.dungeons__beam {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  left: -8px;
+  height: 26px;
+  background-position: calc(-60 * var(--wood-u)) calc(-260 * var(--wood-u));
+}
+
+.dungeons__sign {
+  position: relative;
+  display: grid;
+  width: min(240px, 62%);
+  height: 64px;
+  place-items: center;
+  margin: -32px auto 0;
+  background-position: calc(-280 * var(--wood-u)) calc(-150 * var(--wood-u));
+}
+
+.dungeons__sign h1 {
+  color: #2a1305;
+  font-size: clamp(2.375rem, 11vw, 2.875rem);
+  line-height: 1;
+}
+
+.dungeons__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  list-style: none;
+}
+
+/* One spot. The link on its name covers the whole row; the action stands above it. */
+.dungeon {
+  display: flex;
+  min-height: 70px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 10px;
+}
+
+.dungeon[data-kind='sealed'] {
+  min-height: 58px;
+  padding: 8px 16px 8px 12px;
+}
+
+.dungeon:has(.dungeon__open:hover) {
+  filter: brightness(1.06);
+}
+
+.dungeons .dungeon__seal {
+  width: 40px;
+  height: 40px;
+  margin: 0 6px;
+}
+
+.dungeon__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dungeon__open {
+  font-size: clamp(1.0625rem, 5vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dungeon__open::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+}
+
+.dungeons .dungeon__open:focus-visible {
+  outline: none;
+}
+
+.dungeon:has(.dungeon__open:focus-visible) {
+  outline: 3px solid var(--wood-focus);
+  outline-offset: 4px;
+}
+
+.dungeon__line {
+  color: var(--wood-ink-soft);
+  font-size: clamp(0.8125rem, 3.6vw, 0.875rem);
+  font-weight: 600;
+}
+
+.dungeon__line[data-taken='true'] {
+  color: var(--wood-red);
+  font-weight: 700;
+}
+
+.dungeon[data-kind='sealed'] .dungeon__line {
+  color: var(--wood-ink);
+}
+
+.dungeon__hint {
+  color: var(--wood-ink-soft);
+  font-size: clamp(0.75rem, 3.4vw, 0.8125rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.dungeon__here {
+  margin-right: 6px;
+  font-size: 0.6875rem;
+  font-style: normal;
+}
+
+.dungeon__action {
+  position: relative;
+  z-index: 2;
+  flex: none;
+}
+
+.dungeon[data-kind='sealed'] .dungeon__action {
+  color: var(--wood-ink);
+}
+
+.dungeons__note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dungeons__retry {
+  min-height: 48px;
+  font-size: 1.125rem;
+}
+
+.dungeons__tip {
+  color: #d9c094;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+/* The scan and the way back to the Hub stay at the bottom of the screen. */
+.dungeons__nav {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  gap: 16px;
+  margin: auto calc(-1 * max(26px, env(safe-area-inset-left))) -24px;
+  padding: 10px max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  background: linear-gradient(#1a0f0700, #1a0f07f0 14px);
+}
+
+.dungeons__scan {
+  min-height: 70px;
+  background-position: calc(-10 * var(--wood-u)) calc(-180 * var(--wood-u));
+  font-size: clamp(1.5rem, 7vw, 1.75rem);
+}
+
+.dungeons__hub {
+  min-height: 70px;
+  background-position: calc(-460 * var(--wood-u)) calc(-100 * var(--wood-u));
+}
