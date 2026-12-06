@@ -439,3 +439,10 @@
 - To do at the venue: `venue.png` and `venue.json` (see `frontend/public/assets/maps/README.md`).
 - Not built: counting steps to move a character on the map. It was discussed and put off; a small test page on real phones should come before it.
 - This branch also fixes a map browser test of #30 that depended on timing.
+
+## 2026-12-06 (DOOR-OPENING, the title menu's doors)
+
+- Done on branch `feat/door-opening`: START opens the doors and walks through them to the map (`frontend/src/features/menu/doorEntry.ts`).
+- Not tried on a real phone or in Safari: the zoom's smoothness, the animated WebP, a possible seam around the door at odd screen sizes.
+- The design export also holds a "Hub" screen (map with flags, the chosen spot, a short leaderboard and a bottom bar). Nobody has that task.
+- `npm run e2e:real` was not run: only the title menu and the arrival on the map changed.

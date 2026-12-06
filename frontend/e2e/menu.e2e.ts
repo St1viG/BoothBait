@@ -25,6 +25,34 @@ test.describe('the title menu', () => {
     await expect(titleMenu(page)).toBeVisible()
   })
 
+  test('opens its doors on START and walks through them to the map', async ({ page }) => {
+    await page.goto('/')
+    const door = page.locator('.title-menu__door')
+    await expect(door).toHaveAttribute('data-frame', '0')
+
+    await page.getByRole('link', { name: 'START' }).click()
+    // The doors move while the menu is still there, and its buttons no longer answer.
+    await expect(door).not.toHaveAttribute('data-frame', '0')
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.locator('.title-menu__bottom')).toHaveAttribute('inert')
+    await expect(page.locator('.title-menu')).toHaveAttribute('data-door', 'entering')
+
+    await expect(page).toHaveURL(/\/map$/)
+    await expect(page.locator('.menu-arrival')).toBeHidden()
+    // Coming back finds the doors closed again.
+    await page.goBack()
+    await expect(door).toHaveAttribute('data-frame', '0')
+    await expect(page.locator('.title-menu')).toHaveAttribute('data-door', 'closed')
+  })
+
+  test('goes straight to the map for a player who asked for less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await page.getByRole('link', { name: 'START' }).click()
+    await expect(page).toHaveURL(/\/map$/, { timeout: 1000 })
+    await expect(page.locator('.menu-arrival')).toHaveCount(0)
+  })
+
   // The smallest and a large phone, and one held sideways.
   for (const size of [{ width: 320, height: 568 }, { width: 430, height: 932 }, { width: 844, height: 390 }]) {
     test(`fits a ${size.width}x${size.height} screen`, async ({ page }) => {

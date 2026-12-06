@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { initialState } from '../../store/index.ts'
 import { poi as fixture } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
+import { doorFrame, doorPosition, ENTER_TICK } from './doorEntry.ts'
 import { HowToPlayScreen, LeaderboardScreen, MapScreen, TitleMenu } from './index.ts'
 import { spotStatus } from './spots.ts'
 
@@ -17,6 +18,28 @@ describe('TitleMenu', () => {
   it('offers the profile only to a registered player', () => {
     expect(renderWithState(<TitleMenu />, visitor)).not.toContain('href="/profile"')
     expect(renderWithState(<TitleMenu />, readyState())).toContain('href="/profile"')
+  })
+})
+
+describe('the doors', () => {
+  it('are closed until START', () => {
+    const html = renderWithState(<TitleMenu />, visitor)
+    expect(html).toContain('data-door="closed"')
+    expect(html).toContain('data-frame="0"')
+    expect(html).not.toContain('inert')
+  })
+
+  it('swing open once, then repeat the light of the open doorway', () => {
+    const frames = Array.from({ length: ENTER_TICK + 1 }, (_, tick) => doorFrame(tick))
+    expect(frames.slice(0, 17)).toEqual(Array.from({ length: 17 }, (_, frame) => frame))
+    expect(frames.slice(17)).toEqual([17, 18, 19, 16, 17, 18, 19, 16, 17])
+  })
+
+  it('are cut from a sheet of 5 by 4 frames', () => {
+    expect(doorPosition(0)).toBe('0% 0%')
+    expect(doorPosition(4)).toBe('100% 0%')
+    expect(doorPosition(5)).toMatch(/^0% 33\.3+\d*%$/)
+    expect(doorPosition(19)).toBe('100% 100%')
   })
 })
 
