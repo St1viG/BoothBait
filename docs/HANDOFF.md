@@ -412,3 +412,9 @@
 - To do for the event: sketch the venue, make `venue.png` (see `frontend/public/assets/maps/README.md`), commit it, then place the spots and write their hints in the admin panel.
 - Nobody has tried the map on a real phone.
 - C0 files changed (`docs/API.md`, `backend/internal/model/`, `frontend/src/types/`): `POI`, `AdminPOI`, `POIRequest` and `POIRecord` have `hint`.
+
+## 2026-12-06 (UI-FIGHT-2, the updated fight mockup)
+
+- Branch `feat/fight-layout-v2` follows the second export of the fight design; `bossTitle` calls IntelliJ IDEA the Twin Dragons.
+- No browser test was added: `frontend/e2e/` is held by MAP-ARROW. The timer's new place is covered by a unit test.
+- Still missing: the victory screen the mockup links to is not in the export, CLion, PyCharm and RustRover have no art, and the layout was not tried on a real phone or Safari.

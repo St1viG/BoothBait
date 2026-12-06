@@ -17,9 +17,9 @@ describe('bossName', () => {
 })
 
 describe('bossTitle', () => {
-  it('calls the WebStorm boss by its character name, and the others by their product', () => {
+  it('calls a boss with a character by that name, and the others by their product', () => {
     expect(bossTitle('webstorm')).toBe('Storm Wizard')
+    expect(bossTitle('intellij-idea')).toBe('Twin Dragons')
     expect(bossTitle('clion')).toBe('CLion')
-    expect(bossTitle('intellij-idea')).toBe('IntelliJ IDEA')
   })
 })

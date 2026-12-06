@@ -13,24 +13,15 @@ export interface QuestionCardProps {
   onChoose(index: number): void
 }
 
-/** A question: its timer, the prompt with its code, and the answers two to a row. */
+/** A question: the prompt with its code, and the answers two to a row. */
 export function QuestionCard({ question, now, chosen, onChoose }: QuestionCardProps) {
   const fraction = timeFraction(question, now)
   const seconds = Math.ceil(Math.max(0, question.deadlineAt - now) / 1000)
-  const urgent = fraction < 0.3
   // A tick a second for the last three, while the player has not answered. The timer bar says the same.
   useTickSound(seconds, 3, chosen === null, question.seq)
 
   return (
     <section className="battle-question" aria-label={`Question ${question.seq}`}>
-      <div
-        className="battle-question__timer"
-        role="timer"
-        aria-label={`${seconds} seconds left`}
-        data-urgent={urgent}
-      >
-        <div className="battle-question__timer-fill" style={{ width: `${fraction * 100}%` }} />
-      </div>
       <div className="battle-question__box">
         <p className="battle-question__prompt">{question.prompt}</p>
         {question.code && (

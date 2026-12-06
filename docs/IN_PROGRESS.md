@@ -80,7 +80,7 @@ Why this split:
 | STATIC-QR. Printable spot codes | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go` and `config_test.go`, `backend/cmd/server/app.go`, `backend/cmd/spotcodes/` (new), `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
 | MAP-HERE. Phone map: where the player last scanned, the other spots with a hint, tap-to-place in the admin | St1viG | done | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/` (C0, St1viG's own), `backend/internal/venue/`, `backend/internal/store/`, `frontend/src/features/{map,menu,admin}/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/public/assets/maps/`, `frontend/e2e/`, mock data that builds a `POI` (`features/{display,tablet}/`), `docs/` notes and `ROADMAP.md` |
 | MAP-ARROW. Compass arrow from the last scanned spot to a chosen one (after MAP-HERE) | St1viG | in progress | `frontend/src/features/{map,menu}/`, `frontend/public/assets/maps/`, `frontend/e2e/`, `docs/` notes and `ROADMAP.md` |
-| UI-FIGHT-2. The fight screen after the updated design mockup | St1viG | in progress | `frontend/src/features/battle/` (also listed under DA5, same owner), `frontend/src/lib/bosses.ts` and its test, `docs/` notes and `ROADMAP.md` (`frontend/e2e/` is held by MAP-ARROW and left alone) |
+| UI-FIGHT-2. The fight screen after the updated design mockup | St1viG | done | `frontend/src/features/battle/` (also listed under DA5, same owner), `frontend/src/lib/bosses.ts` and its test, `docs/` notes and `ROADMAP.md` (`frontend/e2e/` is held by MAP-ARROW and left alone) |
 
 ## Points
 
@@ -518,7 +518,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### UI-FIGHT-2
 
-- [ ] The boss's name and health in one bar, the timer beside the hearts
-- [ ] A bigger boss with its shadow, and the new shading of the cave
-- [ ] The IntelliJ IDEA boss called Twin Dragons
-- [ ] Tests and session notes
+- [x] The boss's name and health in one bar, the timer beside the hearts
+- [x] A bigger boss with its shadow, and the new shading of the cave
+- [x] The IntelliJ IDEA boss called Twin Dragons
+- [x] Tests and session notes

@@ -282,3 +282,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** let players find the spots: a map on the phone that shows where they are, and an easier way for the admin to place spots.
 - **Result:** after discussing GPS and motion tracking, a hint per spot, tap-to-place in the admin panel and the map behind START with the last scanned spot, on branch `feat/player-map`. Backend checks, frontend build, lint, 608 unit tests, 55 browser tests on the mock and 12 against the real server passed.
 - **Review:** St1viG chose a text hint, tap-to-place without upload, and the order: this first, then a compass arrow. The numbered pins and the list under the map are the agent's own; not yet reviewed.
+
+### 2026-12-06, UI-FIGHT-2, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** bring the fight screen up to the updated export of its design mockup, in its own git worktree.
+- **Result:** the boss's name on its health bar, the timer beside the hearts, a bigger boss with a floor shadow, new cave shading and the Twin Dragons name, on branch `feat/fight-layout-v2`. Frontend build, lint, 613 unit tests and 12 browser tests against the real server passed (one failed in the first run and passed in the next). Of 55 browser tests on the mock 54 passed; the map test "is a way back for a registered player" failed on some runs here and also on untouched `main` under load.
+- **Review:** not yet reviewed. Keeping five hearts, the number without a total, no "Next" button and the code font in the answers follows the first version.

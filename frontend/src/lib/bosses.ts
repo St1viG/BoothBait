@@ -14,6 +14,7 @@ export function bossName(bossId: string): string {
 
 /** Bosses that have a character name. The others go by their product until their art exists. */
 const BOSS_TITLES: Record<string, string> = {
+  'intellij-idea': 'Twin Dragons',
   webstorm: 'Storm Wizard',
 }
 
