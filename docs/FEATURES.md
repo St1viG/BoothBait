@@ -59,6 +59,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Leaderboard, map, live stats and event messages on JetBrains screens (leaderboard order and feed events are proved on the display, the map and the stats are not, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 - [x] Live view of an active fight (the display shows the running fight, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 - [ ] DungeonMaster admin panel that configures the whole game (in progress): page at `/admin`, built against a mock, the backend is wired; not yet checked end to end
+- [x] The admin places a spot by tapping the map and writes a hint for finding it (checked in a headless browser on the mock)
 - [x] One-click start, pause and reset (start checked end to end by `backend/cmd/server/wired_test.go`; pause and reset by the admin API tests; the buttons are not clicked through yet)
 - [x] Admin panel protected by a shared password (the API side: login with the right and a wrong password, checked by a real run and `wired_test.go`; the login form is not clicked through yet)
 - [ ] Two resets: reset map (keeps points) and wipe game (in progress): wipe needs the word WIPE typed
@@ -90,7 +91,8 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 ## Look and feel
 
 - [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
-- [ ] Venue map on the phone, behind START (a placeholder for now)
+- [x] Venue map on the phone, behind START: every spot with its hint, boss and flag, and where the player last scanned (checked in headless browsers on the mock; not yet tried on a phone)
+- [ ] Picture of the venue behind the pins: the app draws `public/assets/maps/venue.png`, which is not made yet
 - [ ] Art style (to be made later; placeholders until then)
 - [ ] Sprites and animations for bosses, players and flags (in progress): placeholder sheets and packer ready, real art to come
 - [x] Particle effects in the player app: hit and crit on the boss, stack and damage on the player, death and capture on the result; none with reduced motion

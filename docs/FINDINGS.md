@@ -600,3 +600,16 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **With "reduce motion" on, a still first frame** (`title-still.png`) replaces the animated GIF (270x480, 272 kB). Its cost on a slow network was not measured.
 - **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts. It is a third family, for the menu's small print only (the scanner had left it out; its hint still uses Pixelify Sans).
 - **The scanner's button is on the map screen** since the welcome page is gone. START still opens the map.
+
+## Decisions (2026-12-06, MAP-HERE: the phone map)
+
+- **The app does not track the phone; it marks the POI whose code was last scanned.** Indoor GPS is off by tens of metres, and counting steps in a browser drifts and stops when the screen locks. A scan is the one moment the position is certain, and the wording says "you were here". Any answered scan counts, a refused one too.
+- **Finding a POI rests on a written hint.** St1viG chose a text hint over a photo, which would have needed uploads and storage.
+- **The venue picture is a committed file, `frontend/public/assets/maps/venue.png`, 16:10.** St1viG chose it over uploading from the admin panel, so changing it during the event means deploying the frontend again.
+- **POIs and pins are never part of the picture.** Image generators move or invent things, so the app draws every pin from `mapX` and `mapY`.
+- **The phone reads the POIs from the public `GET /api/display`.** No new endpoint; it asks again every 10 s while the map is looked at.
+- **Without a floor plan the plan is a walked sketch turned into art, then spots placed on the finished picture.** No path editor or walk recording is needed.
+
+## Gotchas (2026-12-06, MAP-HERE)
+
+- **Playwright's click `position` is measured from inside the border,** so a test of the placement map uses `clientWidth`, not the bounding box.

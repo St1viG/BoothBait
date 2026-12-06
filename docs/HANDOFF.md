@@ -392,3 +392,11 @@
 - Two sessions running `npm run e2e` at once share port 5198, and the second one silently tests the first one's code (`reuseExistingServer`). Run yours on another port when someone else is testing.
 - A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.
 - Not tried on a real phone: safe areas on a notched screen, the GIF on mobile data, the browser bars changing the height.
+
+## 2026-12-06 (MAP-HERE, the phone map)
+
+- Done on branch `feat/player-map`: a hint per POI, tap-to-place in the admin panel, and the phone map behind START with the last scanned spot. `MAP-ARROW` (a compass arrow on that map) comes next, on `feat/map-arrow`.
+- The database moves to schema version 2 at the next start (a `hint` column); an older server then refuses it.
+- To do for the event: sketch the venue, make `venue.png` (see `frontend/public/assets/maps/README.md`), commit it, then place the spots and write their hints in the admin panel.
+- Nobody has tried the map on a real phone.
+- C0 files changed (`docs/API.md`, `backend/internal/model/`, `frontend/src/types/`): `POI`, `AdminPOI`, `POIRequest` and `POIRecord` have `hint`.

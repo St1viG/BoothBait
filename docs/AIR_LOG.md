@@ -270,3 +270,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** put the exported title menu mockup into the player app for mobile phones, in its own git worktree.
 - **Result:** the menu as the home screen, a placeholder map, How to play and Leaderboard screens, a profile button, unit and browser tests, on branch `feat/title-menu`. Frontend build, lint, 568 unit tests, 47 browser tests on the mock and 12 against the real server passed. Screenshots showed the sign pushed off the screen although the first tests passed; the layout and the test were fixed. After merging the QR scanner: 591 unit tests and 50 browser tests passed; on the real server the group fight test failed once and passed in three reruns.
 - **Review:** St1viG chose who sees the menu, a placeholder map behind START, both extra screens and the title. The profile button, the texts and the fit to other screen sizes are the agent's own; not yet reviewed.
+
+### 2026-12-06, MAP-HERE, Claude (Sonnet 5.5) in Air
+
+- **Task:** let players find the spots: a map on the phone that shows where they are, and an easier way for the admin to place spots.
+- **Result:** after discussing GPS and motion tracking, a hint per spot, tap-to-place in the admin panel and the map behind START with the last scanned spot, on branch `feat/player-map`. Backend checks, frontend build, lint, 608 unit tests, 55 browser tests on the mock and 12 against the real server passed.
+- **Review:** St1viG chose a text hint, tap-to-place without upload, and the order: this first, then a compass arrow. The numbered pins and the list under the map are the agent's own; not yet reviewed.
