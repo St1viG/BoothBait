@@ -19,6 +19,8 @@ import type {
 const JOIN_WINDOW_MS = 10_000
 const ANSWER_EVERY_MS = 1_500
 const BREAK_MS = 4_000
+/** How often flags pay their holders, as `payEvery` on the server. */
+const PAY_EVERY_MS = 10_000
 const PLAYER_HEALTH = 100
 const BOSS_HEALTH = 130
 
@@ -91,6 +93,7 @@ export function createDisplaySim(seed: number, startedAt: UnixMs): DisplaySim {
   let roundNumber = 0
   let nextRoundAt = startedAt + 1_000
   let nextAnswerAt = 0
+  let nextPayAt = startedAt + PAY_EVERY_MS
   const seqs = new Map<string, number>()
   const questions = new Map<string, RoundQuestion>()
   const game: Game = { ...runningGame, nextFlagResetAt: startedAt + 2 * 60 * 60_000 }
@@ -312,7 +315,22 @@ export function createDisplaySim(seed: number, startedAt: UnixMs): DisplaySim {
         out.push(...answerAll(at))
       }
     }
+    if (now >= nextPayAt) out.push(...payPassive(now))
     return out
+  }
+
+  /** Pays every flag's holder, as the server does every 10 s, so the maps show their points rise. */
+  function payPassive(now: UnixMs): ServerMessage[] {
+    let paid = false
+    for (; nextPayAt <= now; nextPayAt += PAY_EVERY_MS) {
+      for (const poi of pois) {
+        if (!poi.holder) continue
+        const points = Math.round((poi.holder.passivePointsPerMinute * PAY_EVERY_MS) / 60_000)
+        scores.set(poi.holder.username, (scores.get(poi.holder.username) ?? 0) + points)
+        paid = true
+      }
+    }
+    return paid ? [{ type: 'display.snapshot', at: now, data: snapshot(now) }] : []
   }
 
   // A few events, so the feed is not empty at the start.

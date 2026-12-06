@@ -31,6 +31,23 @@ describe('createDisplaySim', () => {
     expect(state!.snapshot.pois.some((p) => p.holder !== null)).toBe(true)
   })
 
+  it('pays flag holders every 10 s, as the server does', () => {
+    const sim = createDisplaySim(7, T0)
+    // Play on to just before a payout at which someone holds a flag.
+    let pay = T0
+    do sim.step((pay += 10_000) - 1)
+    while (!sim.snapshot(pay - 1).pois.some((p) => p.holder) && pay < T0 + 10 * 60_000)
+    const holder = sim.snapshot(pay - 1).pois.find((p) => p.holder)!.holder!.username
+    const flags = sim.snapshot(pay - 1).pois.filter((p) => p.holder?.username === holder).length
+    const scoreOf = (at: number) => sim.snapshot(at).leaderboard.find((e) => e.username === holder)!.score
+    const before = scoreOf(pay - 1)
+
+    const messages = sim.step(pay)
+    expect(messages.map((m) => m.type)).toEqual(['display.snapshot'])
+    // 10 points a minute, for 10 s, for each flag.
+    expect(scoreOf(pay)).toBe(before + 2 * flags)
+  })
+
   it('is the same for the same seed', () => {
     const run = () => {
       const sim = createDisplaySim(3, T0)
