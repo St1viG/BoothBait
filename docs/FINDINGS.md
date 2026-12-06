@@ -752,3 +752,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A bubble is the smallest of the art's sizes that holds the line.** Every line of the pools was checked to fit on a 390 px phone; the test caps a line at 80 characters. A longer line needs a size larger than the screen has room for.
 - **Bubbles are hidden from screen readers and take no tap.** They only decorate; the question stays the one thing read out.
 - **Not done:** the venue display, sound, and a line for when the player nearly runs out of time.
+
+## The browser tests' time limit in CI (2026-12-06)
+
+- **The `e2e` job had 5 minutes, and the 74 browser tests take 4.5 on their own.** With `npm ci` and the Playwright install, the job passed every test of #54 and was still cancelled at 5:01. The limit is now 10 minutes. The tests run on one worker; more workers would be the next step if they grow again.
