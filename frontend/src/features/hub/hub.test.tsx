@@ -1,4 +1,3 @@
-import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { poi, profile } from '../../store/fixtures.ts'
 import { initialState } from '../../store/index.ts'
@@ -6,7 +5,7 @@ import { readyState, renderWithState } from '../../store/testing.tsx'
 import type { DisplaySnapshot, FeedEvent, LeaderboardEntry, POI } from '../../types/index.ts'
 import { HubMap } from './HubMap.tsx'
 import { ROOMS } from './hubMap.ts'
-import { defaultSpot, dungeonName, dungeonPlace, feedLine, freshCaptures, holderLine, placeSpots, playerColour, shortRanking } from './hubView.ts'
+import { defaultSpot, dungeonName, dungeonPlace, feedLine, freshCaptures, holderLine, isSealed, lostFlags, placeSpots, playerColour, playerInk, sandRows, shortRanking, shownName, shownPlace } from './hubView.ts'
 import { HubScreen } from './index.ts'
 
 const spot = (id: string, bossId: string | null, extra: Partial<POI> = {}): POI => ({
@@ -67,20 +66,60 @@ describe('what the hub says about a spot', () => {
 
   it('keeps a player in one colour, and the player themselves in gold', () => {
     expect(playerColour('p2', 'p1')).toBe(playerColour('p2', undefined))
-    expect(playerColour('p1', 'p1')).toBe('#fccd67')
+    expect(playerColour('p1', 'p1')).toBe('#f2b04c')
+    expect(playerInk('p2', 'p1')).not.toBe(playerColour('p2', 'p1'))
   })
 })
 
 describe('the news of the venue', () => {
   it('shows the newest event with its age', () => {
-    expect(feedLine([capture], 130_000, 3, 'bo')).toEqual({ text: capture.message, tag: 'just now', mine: false })
-    expect(feedLine([capture], 100_000 + 5 * 60_000, 3, 'ana')).toEqual({ text: capture.message, tag: '5 min ago', mine: true })
+    expect(feedLine([capture], 130_000, 3, 'bo')).toEqual({ text: capture.message, tag: 'just now', tone: 'plain' })
+    expect(feedLine([capture], 100_000 + 5 * 60_000, 3, 'ana')).toEqual({ text: capture.message, tag: '5 min ago', tone: 'mine' })
     expect(feedLine([], 0, 1, undefined).text).toBe('1 player in the game. Flags change hands live.')
+  })
+
+  it('turns red when the flag taken was the player\'s', () => {
+    const line = feedLine([capture], 130_000, 3, 'bo', new Set(['booth']))
+    expect(line.tone).toBe('stolen')
+    expect(line.text).toBe('ana captured the CLion flag. It was yours!')
+  })
+
+  it('notices a flag taken from the player between two looks at the venue', () => {
+    const before = [spot('booth', 'clion', { holder: holder('p1', 'ana') }), spot('cafe', 'webstorm', { holder: holder('p1', 'ana') })]
+    const after = [spot('booth', 'clion', { holder: holder('p2', 'bo') }), spot('cafe', 'webstorm', { holder: holder('p1', 'ana') })]
+    expect(lostFlags(before, after, 'p1')).toEqual(['booth'])
+    expect(lostFlags(before, after, undefined)).toEqual([])
+  })
+
+  it('runs the hourglass down a row of sand a second', () => {
+    expect(sandRows(15_999)).toBe(15)
+    expect(sandRows(15_000)).toBe(15)
+    expect(sandRows(14_999)).toBe(14)
+    expect(sandRows(0)).toBe(0)
   })
 
   it('rings around a capture of a moment ago only', () => {
     expect(freshCaptures([capture], 105_000)).toEqual(new Set(['booth']))
     expect(freshCaptures([capture], 200_000)).toEqual(new Set())
+  })
+})
+
+describe('sealed bosses', () => {
+  const fought = { ...profile, stats: { ...profile.stats, bossesFought: ['clion'] } }
+
+  it('hide a boss the player has not faced yet behind the spot\'s own name', () => {
+    const cafe = spot('Cafe', 'webstorm')
+    expect(isSealed(cafe, fought)).toBe(true)
+    expect(shownName(cafe, fought)).toBe('Cafe')
+    expect(shownPlace(cafe, fought)).toBe('boss unrevealed · sealed')
+    expect(isSealed(cafe, null)).toBe(true)
+  })
+
+  it('show a boss once faced, and never seal a spot without one', () => {
+    const booth = spot('Booth', 'clion')
+    expect(isSealed(booth, fought)).toBe(false)
+    expect(shownName(booth, fought)).toBe('CLion')
+    expect(isSealed(spot('Hall', null), null)).toBe(false)
   })
 })
 
@@ -107,20 +146,29 @@ describe('the short ranking', () => {
 describe('the hub', () => {
   const venue = {
     serverTime: 105_000,
+    game: { nextFlagResetAt: null },
     pois: [spot('booth', 'clion', { holder: holder('p1', 'ana') }), spot('cafe', 'webstorm')],
     feed: [capture],
     stats: { players: 7, activeRounds: 0, pois: [] },
   } as unknown as DisplaySnapshot
-  const map = (error: string | null = null) =>
-    renderToStaticMarkup(<HubMap venue={venue} error={error} me={profile} hereId="booth" chosenId="booth" onChoose={() => {}} />)
+  const me = { ...profile, stats: { ...profile.stats, bossesFought: ['clion'] } }
+  const map = (error: string | null = null, snapshot = venue) =>
+    renderWithState(<HubMap venue={snapshot} error={error} me={me} hereId="booth" chosenId="booth" onChoose={() => {}} />, readyState())
 
-  it('flies each flag in its room, with its holder', () => {
+  it('flies each flag in its room, with its holder, and keeps unfaced bosses in shadow', () => {
     const html = map()
     expect(html).toContain('CLion, flag held by you, you are here')
-    expect(html).toContain('Storm Wizard, unclaimed')
+    expect(html).toContain('cafe, boss not yet faced, unclaimed')
+    expect(html).toContain('data-sealed="true"')
     expect(html).toContain('7 players')
-    expect(html).toContain('LIVE')
-    expect(map('lost')).toContain('OFFLINE')
+    expect(html).toContain('Live')
+    expect(map('lost')).toContain('Offline')
+  })
+
+  it('shows when the flags reset, only when a reset is planned', () => {
+    expect(map()).not.toContain('Flags reset in')
+    const resetting = { ...venue, game: { nextFlagResetAt: Date.now() + 2 * 3_600_000 } } as unknown as DisplaySnapshot
+    expect(map(null, resetting)).toMatch(/role="timer" aria-label="Flags reset in [\d:]+"/)
   })
 
   it('invites a visitor, and greets a player by name', () => {
@@ -128,6 +176,6 @@ describe('the hub', () => {
     const html = renderWithState(<HubScreen />, readyState())
     expect(html).toContain('My profile: ana')
     expect(html).toContain('Loading the dungeons')
-    for (const path of ['/map', '/scanner', '/leaderboard']) expect(html).toContain(`href="${path}"`)
+    for (const path of ['/dungeons', '/scanner', '/camp', '/leaderboard', '/profile']) expect(html).toContain(`href="${path}"`)
   })
 })

@@ -17,3 +17,8 @@ export function spotStatus(poi: POI, playerId: string | undefined): string {
 export function clockTime(at: number): string {
   return new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
+
+/** The spot a link to the map asks for, such as `/map?spot=cafe`, or null. */
+export function spotOfPath(path: string): string | null {
+  return new URL(path, 'http://app.local').searchParams.get('spot') || null
+}

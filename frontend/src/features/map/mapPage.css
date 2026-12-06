@@ -1,0 +1,292 @@
+/*
+ * The venue map page of the phone, in the wood look of the other pages: the drawn venue in a
+ * nailed parchment frame, the way to the chosen spot, and every spot with its hint.
+ */
+.map-page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+  color: var(--wood-ink);
+  font-family: var(--wood-font);
+}
+
+.map-page::before {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 6px var(--wood-dark),
+    inset 0 0 90px 16px #000000a6;
+  content: '';
+  pointer-events: none;
+}
+
+:where(.map-page) :where(p, ol, h1) {
+  margin: 0;
+  padding: 0;
+}
+
+.map-page :is(a, button):focus-visible {
+  outline: 3px solid var(--wood-focus);
+  outline-offset: 4px;
+}
+
+.map-page__top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.map-page__back {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  padding: 0;
+  background-position: calc(-90 * var(--wood-u)) calc(-40 * var(--wood-u));
+  text-decoration: none;
+}
+
+.map-page__title {
+  flex: 1;
+  padding: 0 8px;
+  background-position: calc(-200 * var(--wood-u)) calc(-100 * var(--wood-u));
+  text-align: center;
+}
+
+.map-page__title h1 {
+  font-size: clamp(2rem, 9vw, 2.375rem);
+  line-height: 1;
+}
+
+.map-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 16px;
+}
+
+.map-page__frame {
+  padding: 8px;
+  background-position: calc(-10 * var(--wood-u)) calc(-60 * var(--wood-u));
+}
+
+/* The phone's venue map, darker and with seals for pins. */
+.map-page .bb-map--player {
+  border: 0;
+  border-radius: 0;
+  background-color: #13100d;
+  background-image:
+    linear-gradient(#2a1f16 1px, transparent 1px),
+    linear-gradient(90deg, #2a1f16 1px, transparent 1px);
+  box-shadow: 0 0 0 2px var(--wood-ink-soft);
+}
+
+.map-page .bb-map__dot {
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--wood-red);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  box-shadow:
+    inset 0 0 0 3px #c2453a,
+    inset 0 0 0 5px #7d1f1a;
+  color: #f6cdb0;
+  font-family: var(--wood-font);
+}
+
+.map-page .bb-map__dot[data-here='true'] {
+  background: var(--wood-green);
+  box-shadow:
+    inset 0 0 0 3px #4d8f5d,
+    inset 0 0 0 5px #1f4a2b;
+  clip-path: none;
+  overflow: visible;
+}
+
+.map-page .bb-map__dot[data-chosen='true'] {
+  outline: 0;
+  background: var(--wood-gold);
+  box-shadow:
+    inset 0 0 0 3px #ffe2a6,
+    inset 0 0 0 5px #9a5a14;
+  color: #2a1305;
+}
+
+.map-page .bb-map__you {
+  border-radius: 0;
+  background: var(--wood-green);
+  color: var(--wood-cream);
+  font-family: var(--wood-font);
+  font-weight: 700;
+}
+
+.map-page__where {
+  color: var(--wood-tan);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+/* The way to the chosen spot, on a pinned parchment. */
+.bb-guide-panel {
+  padding: 18px 18px 16px;
+  background-position: calc(-100 * var(--wood-u)) calc(-320 * var(--wood-u));
+  transform: rotate(-0.4deg);
+}
+
+.bb-guide-panel__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bb-guide-panel__lead {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bb-guide-panel .bb-guide__arrow {
+  color: var(--wood-red);
+  filter: drop-shadow(0 2px 0 #00000066);
+}
+
+.bb-guide-panel .bb-guide__way {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.bb-guide-panel .bb-guide__hint {
+  color: var(--wood-ink-soft);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.bb-guide-panel .bb-guide__note {
+  color: var(--wood-ink-soft);
+  font-size: 0.8125rem;
+}
+
+.bb-guide-panel__compass {
+  min-height: 52px;
+  background-position: calc(-50 * var(--wood-u)) calc(-150 * var(--wood-u));
+  font-size: 1.0625rem;
+}
+
+.map-page__spots {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.map-page__spot {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 0;
+  font-family: var(--wood-font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-page__spot:hover {
+  filter: brightness(1.06);
+}
+
+.map-page__spot[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 200px #d9a85a40;
+}
+
+.map-page .map-page__number {
+  width: 36px;
+  height: 36px;
+  font-family: var(--wood-font);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.map-page__spot[aria-pressed='true'] .map-page__number {
+  background: var(--wood-gold);
+  box-shadow:
+    inset 0 0 0 4px #ffe2a6,
+    inset 0 0 0 7px #9a5a14;
+  color: #2a1305;
+}
+
+.map-page__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.map-page__text strong {
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+
+.map-page__here {
+  margin-left: 8px;
+  font-size: 0.6875rem;
+  font-style: normal;
+}
+
+.map-page__status {
+  color: var(--wood-ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.map-page__hint {
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.map-page__note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.map-page__retry {
+  min-height: 48px;
+  font-size: 1.125rem;
+}
+
+.map-page__tip {
+  color: #d9c094;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+.map-page__nav {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  margin: auto calc(-1 * max(18px, env(safe-area-inset-left))) 0;
+  padding: 10px max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  background: linear-gradient(#1a0f0700, #1a0f07f0 14px);
+}
+
+.map-page__scan {
+  min-height: 64px;
+  background-position: calc(-10 * var(--wood-u)) calc(-180 * var(--wood-u));
+  font-size: clamp(1.25rem, 6vw, 1.5rem);
+  text-decoration: none;
+}
