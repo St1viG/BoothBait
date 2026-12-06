@@ -149,7 +149,8 @@ describe('BattleScreen', () => {
   it('tells the stylesheet when the boss art flashes by itself', () => {
     const lion = readyState({ round: round({ bossId: 'clion' }), question: question() })
     expect(renderWithState(<BattleScreen />, lion)).toContain('data-own-flash="true"')
-    expect(renderWithState(<BattleScreen />, fighting)).toContain('data-own-flash="false"')
+    const dragons = readyState({ round: round({ bossId: 'intellij-idea' }), question: question() })
+    expect(renderWithState(<BattleScreen />, dragons)).toContain('data-own-flash="false"')
   })
 
   it('titles a boss without a character name by its product', () => {

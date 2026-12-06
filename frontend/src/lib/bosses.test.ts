@@ -51,6 +51,8 @@ describe('bossHurt', () => {
 describe('bossFlashesItself', () => {
   it('is true only for art that brings its own hit flash', () => {
     expect(bossFlashesItself('clion')).toBe(true)
-    expect(bossFlashesItself('webstorm')).toBe(false)
+    expect(bossFlashesItself('pycharm')).toBe(true)
+    expect(bossFlashesItself('webstorm')).toBe(true)
+    expect(bossFlashesItself('rustrover')).toBe(false)
   })
 })

@@ -672,3 +672,15 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Only the doors are driven by code** (`features/menu/doorEntry.ts`, 12 frames a second); the zoom and the fades are CSS. The background keeps its own loop.
 - **The whole way takes about 3.6 s on every press of START** and cannot be skipped, as in the mockup. With reduced motion START goes straight to the map. "To the hub" after a fight does not pass the doors.
 - **The export's `Hub.dc.html` was not built:** the request was the door animation, and the doors lead to the existing map.
+
+## RustRover shelved (2026-12-06)
+
+- **RustRover is out of the playable game, and may come back** (St1viG). Its pool moved to `backend/data/questions/shelved/`, which neither the server nor test mode reads, and no mock spot has it as its boss. To bring it back, move the file up one folder and give a spot the boss. The contract, the question README and its sprite folder still list it, because an art test compares them.
+- **The mock spot is still called "Rust corner"** and now has the IntelliJ IDEA boss: `e2e/map.e2e.ts` names it, and `frontend/e2e/` was held by another task. Rename both together.
+
+## Wizard, cobra and dragon death sprites (2026-12-06)
+
+- **The wizard's hurt and death were exported only as 512 px GIFs.** They are the 256 px art exactly doubled, so every second pixel was taken.
+- **Long animations are thinned to at most 16 frames,** keeping the hits and flashes. The wizard's idle in the repo already was every second frame of the 24 frame export.
+- **The cobra's frames are committed fitted to 256 px and snapped to their source palette,** like the lion's.
+- **Not packed: the screen effects.** The wizard's attack expects a screen flash, shake and dimming (see its atlas), and the cobra's bite and spit come with full screen overlays (fangs and cracks, venom goo). They need work in the fight screen.

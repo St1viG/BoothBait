@@ -38,7 +38,7 @@ export function bossHurt(animations: object | undefined, hitKey: string): string
 }
 
 /** Bosses whose hit art starts with a flash of its own, so a screen must not add one. */
-const OWN_HIT_FLASH = new Set(['clion'])
+const OWN_HIT_FLASH = new Set(['clion', 'pycharm', 'webstorm'])
 
 export function bossFlashesItself(bossId: string): boolean {
   return OWN_HIT_FLASH.has(bossId)

@@ -451,3 +451,10 @@
 - Not tried on a real phone or in Safari: the zoom's smoothness, the animated WebP, a possible seam around the door at odd screen sizes.
 - The design export also holds a "Hub" screen (map with flags, the chosen spot, a short leaderboard and a bottom bar). Nobody has that task.
 - `npm run e2e:real` was not run: only the title menu and the arrival on the map changed.
+
+## 2026-12-06 (DA5, wizard, cobra, dragon death; RustRover shelved)
+
+- Branch `feat/wizard-art-shelve-rustrover`.
+- Art still missing: death of CLion and PyCharm, players, flags.
+- Next: the wizard's screen effects and the cobra's overlays in `features/battle/`, after #37. The exports are in St1viG's downloads, not in the repo.
+- Rename the mock spot "Rust corner" once `frontend/e2e/` is free.
