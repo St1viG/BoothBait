@@ -98,6 +98,7 @@ Why this split:
 | FASTER-DOORS. A quicker way through the title menu's doors: about 2.7 s from START to the Hub, down from 4.4 s | St1viG | done | `frontend/src/features/menu/` (`doorEntry.ts`, `menu.css`, `menu.test.tsx`), `docs/FINDINGS.md` |
 | JB-LOGOS. JetBrains product logos as ink stamps on paper and engravings on wood | St1viG | done | `frontend/src/components/logo/` (new), and a line or two in `frontend/src/features/{menu,battle,result,dungeons,camp}/` (components and their CSS), `docs/` notes and `ROADMAP.md` |
 | COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
+| MUSIC. Background music in the player app | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/src/main.tsx` (one call), `frontend/public/assets/audio/`, `docs/` notes |
 | STONE-CODES. The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm | St1viG | done | `backend/internal/qr/` (`stones.go` new, `codes.go`), `backend/internal/venue/venue.go` and `venue_test.go`, `backend/cmd/server/app.go` and `wired_test.go`, `docs/` notes |
 | BOOTH-SCREEN. The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard | Mihailo Mitrovic | in progress | `frontend/src/features/booth/` (new), `frontend/public/assets/brand/jetbrains.png` (new: JetBrains' logo, given by the team for the hackathon), `frontend/src/main.tsx` (held by DA1, DA2 and DA3, all Mihailo Mitrovic's) for the `/booth` route, `frontend/src/pages/lazyScreens.test.ts` (FE2 is done: one word, so that the booth may show bosses with the fight's sprite player), `docs/` notes and `ROADMAP.md` |
 | DEMO-COOLDOWNS. A button on the booth screen that clears every player's cooldowns, for testing and the demo | Mihailo Mitrovic | done | `backend/internal/game/flags.go`, `backend/internal/game/clock.go` and their tests, `backend/internal/api/admin.go`, `admin_handlers.go` and their tests, `frontend/src/features/booth/`, `docs/` notes and `ROADMAP.md`; not the contract (C0's `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`) |
@@ -631,6 +632,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Seven sounds play recorded CC0 clips, with the made sounds as a fallback until they load
 - [x] Test that every clip exists, is a WAV and is credited; `FINDINGS` and `FEATURES` updated
 - [x] A sound when a fight begins (a door creak after a first listen) (`start`, once per round)
+
+### MUSIC
+
+- [x] Mixkit's "Karma" loops quietly in the player app from the first tap, follows the sound button, pauses when hidden
+- [x] Test that the file exists, is an MP3 and is credited
 
 ### BOOTH-SCREEN
 

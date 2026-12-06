@@ -20,7 +20,7 @@ export interface MockPoiSeed {
 
 /** A scan code in the mock is the POI's id. */
 export const MOCK_POIS: MockPoiSeed[] = [
-  { id: 'booth', name: 'Our booth', kind: 'booth', bossId: 'clion', hint: 'At the entrance, under the JetBrains sign', mapX: 0.5, mapY: 0.85 },
+  { id: 'booth', name: 'Our booth', kind: 'booth', bossId: 'intellij-idea', hint: 'At the entrance, under the JetBrains sign', mapX: 0.5, mapY: 0.85 },
   { id: 'pycharm-hall', name: 'Main hall', kind: 'spot', bossId: 'pycharm', hint: 'Left of the main stage', mapX: 0.2, mapY: 0.3 },
   { id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'intellij-idea', hint: 'Back right corner, by the stairs', mapX: 0.75, mapY: 0.25 },
   { id: 'web-cafe', name: 'Cafe', kind: 'spot', bossId: 'webstorm', hint: 'Next to the coffee counter', mapX: 0.8, mapY: 0.6 },

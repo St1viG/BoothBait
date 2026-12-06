@@ -24,6 +24,4 @@ export const ROOMS: Room[] = [
   { x: 300, y: 580, label: 'below', boss: 'pycharm' },
   // The dark mountain realm, north west.
   { x: 330, y: 270, label: 'below', boss: 'clion' },
-  // The hut on the lake. RustRover is shelved, so the booth's spot takes this room.
-  { x: 552, y: 600, label: 'below', boss: 'rustrover' },
 ]

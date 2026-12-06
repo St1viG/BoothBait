@@ -81,7 +81,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
   await expect(profileStat(ada, 'Score')).toHaveText(/^1\d\d$/)
   await expect(profileStat(ada, 'Rank')).toHaveText('#1')
   await expect(profileStat(ada, 'Flags')).toHaveText('1')
-  await expect(ada.getByRole('listitem').filter({ hasText: 'JetBrains booth · CLion' })).toBeVisible()
+  await expect(ada.getByRole('listitem').filter({ hasText: 'JetBrains booth · IntelliJ IDEA' })).toBeVisible()
 
   // The game is still running, and the booth link printed before the restart still registers a player.
   // (Admin tokens are not saved: the helper logs in again.)

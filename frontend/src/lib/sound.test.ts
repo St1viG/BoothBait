@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SAMPLE_BASE, SAMPLE_FILES } from './sound.ts'
+import { MUSIC_FILE, SAMPLE_BASE, SAMPLE_FILES } from './sound.ts'
 
 describe('recorded clips', () => {
   const files = Object.values(SAMPLE_FILES).flat()
@@ -18,5 +18,16 @@ describe('recorded clips', () => {
   it('are each listed in the credits', () => {
     const credits = readFileSync(resolve(__dirname, '../../public/assets/audio/CREDITS.md'), 'utf8')
     for (const file of files) expect(credits, `${file} has no credit`).toContain(`\`${file}.wav\``)
+  })
+})
+
+describe('music', () => {
+  it('is an MP3 in public/assets/audio/music, and is credited', () => {
+    const path = resolve(__dirname, '../../public', `.${MUSIC_FILE}`)
+    expect(existsSync(path)).toBe(true)
+    const head = readFileSync(path).subarray(0, 3)
+    expect(head.toString('latin1') === 'ID3' || (head[0] === 0xff && (head[1] & 0xe0) === 0xe0)).toBe(true)
+    const credits = readFileSync(resolve(__dirname, '../../public/assets/audio/CREDITS.md'), 'utf8')
+    expect(credits).toContain(MUSIC_FILE.replace('/assets/audio/', ''))
   })
 })
