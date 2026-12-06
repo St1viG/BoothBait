@@ -61,6 +61,21 @@
   content: '';
 }
 
+/* The product's logo, engraved where the left nail would be. */
+.battle-boss-health[data-logo='true'] {
+  padding-left: 42px;
+}
+
+.battle-boss-health[data-logo='true'] .battle-boss-health__text {
+  left: 42px;
+}
+
+.battle-boss-health__logo {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
 /* The boss's plank: its health in segments, with its name and the number written over them. */
 .battle-boss-health {
   position: relative;

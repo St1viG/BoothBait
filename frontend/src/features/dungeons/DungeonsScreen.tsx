@@ -1,3 +1,4 @@
+import { Logo, logoForBoss } from '../../components/logo/index.ts'
 import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { usePolled } from '../../hooks/usePolled.ts'
 import { loadScannerChunk, warm } from '../../lib/screenChunks.ts'
@@ -52,6 +53,7 @@ function DungeonRow({ poi, profile, index, here }: { poi: POI; profile: Profile 
           </span>
         )}
       </div>
+      {kind !== 'sealed' && logoForBoss(poi.boss?.id) && <Logo kind={logoForBoss(poi.boss?.id)!} material="stamp" size={30} tilt={10} className="dungeon__stamp" />}
       <div className="dungeon__action">{kind === 'sealed' ? <span className="wood-lbl">sealed</span> : <SpotAction poi={poi} playerId={profile?.id} sign />}</div>
     </li>
   )

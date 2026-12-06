@@ -244,3 +244,10 @@
   min-height: 70px;
   background-position: calc(-460 * var(--wood-u)) calc(-100 * var(--wood-u));
 }
+
+/* The product's logo, stamped on the row of a boss that was met. */
+.dungeon__stamp {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}

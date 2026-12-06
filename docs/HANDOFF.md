@@ -520,3 +520,9 @@
 - The four playable pools (`clion`, `pycharm`, `intellij-idea`, `webstorm`) have 200 questions each: 120 easy, 60 medium, 20 hard, 160 language and 40 `ide`. Short on purpose: prompt up to 80 characters, choices up to 25, code up to 4 lines of 30 (easy up to 2). Written by one agent per boss, snippets run and compared with the answers; the Kotlin ones in IntelliJ IDEA were checked by hand.
 - Still open: a person should play rounds of each pool to find ambiguous questions.
 - A fight asks `questionsPerDifficulty` (4 by default) questions per level and then stays on hard, so a fight uses about 4 easy and 4 medium questions and then only hard ones; most of the 120 easy ones are rarely seen, and the 20 hard ones repeat after 20 answers. Raise `questionsPerDifficulty` in the admin settings, or change the ramp, if rounds should use more of the easy and medium questions.
+
+## 2026-12-06 (JB-LOGOS, logos on the wood and paper)
+
+- `<Logo kind material size tilt />` from `components/logo/` is the one way to put a JetBrains tile on a screen; `logoForBoss(bossId)` gives the kind of a boss. Use `material="stamp"` on parchment and `"engraved"` on wood.
+- Next: the Flex card and a PWA manifest were discussed, not built. Real JetBrains artwork would replace `logoPath` if the team wants the gradients.
+

@@ -756,3 +756,11 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 ## The browser tests' time limit in CI (2026-12-06)
 
 - **The `e2e` job had 5 minutes, and the 74 browser tests take 4.5 on their own.** With `npm ci` and the Playwright install, the job passed every test of #54 and was still cancelled at 5:01. The limit is now 10 minutes. The tests run on one worker; more workers would be the next step if they grow again.
+
+## JetBrains logos as stamps and engravings (2026-12-06, JB-LOGOS)
+
+- **The tiles are drawn in code, not shipped as images.** `components/logo/glyphs.ts` builds each one as a single SVG path from 5 x 7 pixel letters (3 x 5 for the company name): a frame, a solid square and the initials and the bar cut out of it, as on JetBrains' own tiles. One colour, so the surface decides how it looks: `logo--stamp` is red-brown ink with `mix-blend-mode: multiply`, a turn and a worn mask (SVG noise in a data URI, no file); `logo--engraved` is a dark groove with a light lip. The tiles are our own simplified drawings, not JetBrains' gradient artwork; the team may use the branding (see the boss art note above).
+- **Unmet bosses get no logo.** A tile names the product, so it would give away a sealed boss. The fight, the results, the Dungeons rows of bosses met and the Camp's mounts of bosses met show it; the Hub card and the sealed rows do not.
+- **A groove does not show on dark.** On the Camp's dark mounts the engraving vanished, so there it is inlaid in gold instead (`.camp-trophy__logo`). A plate with a long name ("IntelliJ IDEA") has no room for a logo.
+- **Not done:** the Flex card (a canvas, so it would need the path drawn on it), and the small company tile on the title chip is too small to read its letters; it reads as a mark.
+

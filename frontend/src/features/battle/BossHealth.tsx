@@ -1,9 +1,12 @@
+import { Logo, logoForBoss } from '../../components/logo/index.ts'
 import { healthState } from '../../components/ui/healthState.ts'
 import { cellFills } from './meters.ts'
 
 export const BOSS_SEGMENTS = 10
 
 interface BossHealthProps {
+  /** The boss, whose product's logo is engraved in the plank. */
+  bossId?: string
   /** The name written on the bar. */
   title: string
   /** Whose health the meter is, for screen readers. */
@@ -13,14 +16,15 @@ interface BossHealthProps {
 }
 
 /** The boss's name and health on one nailed plank: ten segments, with the name and the number written over them. */
-export function BossHealth({ title, label, value, max }: BossHealthProps) {
+export function BossHealth({ bossId, title, label, value, max }: BossHealthProps) {
   const health = healthState(value, max)
   // Rounded up, so a boss that is barely alive never reads 0.
   const shown = Math.ceil(health.current)
+  const logo = logoForBoss(bossId)
 
   return (
-    <div className="wood-plank battle-boss-health">
-      <span className="wood-nail" style={{ left: 6, top: 19 }} />
+    <div className="wood-plank battle-boss-health" data-logo={logo !== null}>
+      {logo ? <Logo kind={logo} material="engraved" size={30} className="battle-boss-health__logo" /> : <span className="wood-nail" style={{ left: 6, top: 19 }} />}
       <span className="wood-nail" style={{ right: 6, top: 19 }} />
       <div
         className="battle-boss-health__bar"

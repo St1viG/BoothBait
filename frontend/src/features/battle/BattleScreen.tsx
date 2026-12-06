@@ -148,7 +148,7 @@ export function BattleScreen() {
       )}
 
       <header className="battle__header">
-        <BossHealth title={bossTitle(round.bossId)} label={boss} value={me.bossHealth} max={me.bossMaxHealth} />
+        <BossHealth bossId={round.bossId} title={bossTitle(round.bossId)} label={boss} value={me.bossHealth} max={me.bossMaxHealth} />
       </header>
 
       <div className="battle__arena">

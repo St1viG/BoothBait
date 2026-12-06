@@ -661,3 +661,14 @@
     width: 96px;
   }
 }
+
+/* The product's logo, inlaid in gold in the corner of the mount: a groove would not show on the dark. */
+.camp-trophy__logo {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  color: #d9a94e;
+  opacity: 0.75;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 1px 0 #000000a6);
+}

@@ -1,4 +1,5 @@
 import { useMuted } from '../../hooks/useSound.ts'
+import { Logo } from '../../components/logo/index.ts'
 import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { soundSupported } from '../../lib/sound.ts'
 import { navigate } from '../../pages/router.ts'
@@ -50,7 +51,7 @@ export function TitleMenu() {
 
         <div className="title-menu__top" inert={leaving}>
           <p className="wood-paper wood-dog title-menu__label">
-            <span className="wood-nail" style={{ left: 12, top: 13 }} />
+            <Logo kind="jetbrains" material="stamp" size={26} tilt={-6} className="title-menu__stamp" />
             JetBrains booth quest
           </p>
           <SoundButton />
