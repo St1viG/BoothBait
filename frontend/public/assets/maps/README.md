@@ -7,6 +7,14 @@
 - **Adding or changing it:** commit the file and deploy the frontend again. Then place the spots in the admin panel (POIs → Edit → tap the map).
 - Keep it small, under about 500 KB, because phones load it over mobile data.
 
+## The Hub's drawn map
+
+`hub.png` is the map on the Hub, the screen behind the title menu's doors. It is the design mockup's stand-in (250 x 220, shown at twice that) and is not the venue. To replace it, commit the new picture and set its size and its rooms in `src/features/hub/hubMap.ts`: a room is the middle of its floor, where the flag stands, the boss that lives there and whether the name goes below or to the left.
+
+- **Leave the pins and names out of the picture.** The app draws them.
+- **Keep the top left corner and the bottom strip quiet:** the "LIVE" box and the news line lie over them.
+- A spot beyond the number of rooms is not drawn on the Hub; the venue map shows all of them.
+
 ## The compass arrow
 
 To let the arrow on the phone map turn with the player, put `venue.json` beside the picture:

@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test'
-import { continueButton, openProfile, startFight, titleMenu, winFight } from './support.ts'
+import { continueButton, hub, openProfile, startFight, titleMenu, winFight } from './support.ts'
 
 test.describe('the title menu', () => {
-  test('opens the map, the rules and the leaderboard, and comes back', async ({ page }) => {
+  test('opens the hub, the rules and the leaderboard, and comes back', async ({ page }) => {
     await page.goto('/')
     await expect(titleMenu(page)).toBeVisible()
     await expect(page.getByRole('link', { name: 'My profile' })).toHaveCount(0)
 
     await page.getByRole('link', { name: 'START' }).click()
-    await expect(page).toHaveURL(/\/map$/)
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(page).toHaveURL(/\/hub$/)
+    await expect(hub(page)).toBeVisible()
     // The phone's back button works.
     await page.goBack()
     await expect(titleMenu(page)).toBeVisible()
@@ -25,7 +25,7 @@ test.describe('the title menu', () => {
     await expect(titleMenu(page)).toBeVisible()
   })
 
-  test('opens its doors on START and walks through them to the map', async ({ page }) => {
+  test('opens its doors on START and walks through them to the hub', async ({ page }) => {
     await page.goto('/')
     const door = page.locator('.title-menu__door')
     await expect(door).toHaveAttribute('data-frame', '0')
@@ -37,7 +37,7 @@ test.describe('the title menu', () => {
     await expect(page.locator('.title-menu__bottom')).toHaveAttribute('inert')
     await expect(page.locator('.title-menu')).toHaveAttribute('data-door', 'entering')
 
-    await expect(page).toHaveURL(/\/map$/)
+    await expect(page).toHaveURL(/\/hub$/)
     await expect(page.locator('.menu-arrival')).toBeHidden()
     // Coming back finds the doors closed again.
     await page.goBack()
@@ -45,11 +45,11 @@ test.describe('the title menu', () => {
     await expect(page.locator('.title-menu')).toHaveAttribute('data-door', 'closed')
   })
 
-  test('goes straight to the map for a player who asked for less motion', async ({ page }) => {
+  test('goes straight to the hub for a player who asked for less motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await page.getByRole('link', { name: 'START' }).click()
-    await expect(page).toHaveURL(/\/map$/, { timeout: 1000 })
+    await expect(page).toHaveURL(/\/hub$/, { timeout: 1000 })
     await expect(page.locator('.menu-arrival')).toHaveCount(0)
   })
 
@@ -79,7 +79,8 @@ test.describe('the title menu', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await continueButton(page).click()
-    // "To the hub" led to the map; the profile is reached from the main menu.
+    // The map behind the Hub has the way to the main menu.
+    await page.getByRole('link', { name: 'Dungeons' }).click()
     await page.getByRole('button', { name: 'Main menu' }).click()
 
     await openProfile(page)

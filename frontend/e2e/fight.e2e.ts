@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { continueButton, fillRegistration, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
+import { continueButton, fillRegistration, hub, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
 
 test.describe('registration', () => {
-  test('asks for a name, an email and consent, and then shows the map', async ({ page }) => {
+  test('asks for a name, an email and consent, and then shows the hub', async ({ page }) => {
     await page.goto('/register?mock=1')
     await expect(page.getByRole('heading', { name: 'Welcome to BoothBait' })).toBeVisible()
     const play = page.getByRole('button', { name: 'Play' })
@@ -24,7 +24,7 @@ test.describe('registration', () => {
 
     await page.getByRole('checkbox').check()
     await play.click()
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(hub(page)).toBeVisible()
     // No fight yet: that takes a scan.
     await expect(page.getByRole('timer')).toHaveCount(0)
   })
@@ -32,7 +32,7 @@ test.describe('registration', () => {
   test('is also what an unregistered scan of the booth stone leads to', async ({ page }) => {
     await page.goto(scanLink('booth'))
     await fillRegistration(page, 'Ada')
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(hub(page)).toBeVisible()
   })
 
   test('is followed by a fight once a boss is scanned', async ({ page }) => {
@@ -86,7 +86,7 @@ test.describe('a fight', () => {
     await expect(page.getByText('Fight here again in')).toBeVisible()
 
     await page.getByRole('button', { name: 'To the hub' }).click()
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(hub(page)).toBeVisible()
   })
 
   test('captured leads to the leaderboard too', async ({ page }) => {

@@ -13,6 +13,7 @@ export type Screen =
   | { name: 'register' }
   | { name: 'scan' }
   | { name: 'menu' }
+  | { name: 'hub' }
   | { name: 'map' }
   | { name: 'how-to-play' }
   | { name: 'leaderboard' }
@@ -38,8 +39,8 @@ export interface ScreenOptions {
  *    registration form, for someone without a name who opened its link
  * 6. the answer to a scan: the booth's registration, or a refusal
  * 7. the email prompt after the first fight
- * 8. the page the path names: the map, the rules, the leaderboard or, for a registered
- *    player, the profile
+ * 8. the page the path names: the hub, the map, the rules, the leaderboard or, for a
+ *    registered player, the profile
  * 9. the title menu
  */
 export function pickScreen(state: GameState, route: Route, options: ScreenOptions): Screen {

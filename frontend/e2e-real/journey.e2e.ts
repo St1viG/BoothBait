@@ -170,7 +170,6 @@ test('a player registers, scans the booth link and wins the first fight', async 
 test('Ada sees her profile, with the email from registration', async () => {
   const { page } = ada
   await continueButton(page).click()
-  await page.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(page.getByText('Saved. We will contact you there if you win a prize.')).toBeVisible()
@@ -204,9 +203,7 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
   // The display keeps the ended fight on screen for a few seconds, then it is idle again.
   await expect(display.getByText('No fight right now. Find a boss and scan its QR code!')).toBeVisible({ timeout: 15_000 })
 
-  // "To the hub" leads to the map; the profile is reached from the main menu.
   await continueButton(page).click()
-  await page.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(profileStat(page, 'Score')).toHaveText(/^2\d\d$/)
@@ -227,8 +224,6 @@ test('a second player loses on purpose and sees the death result', async ({ brow
   await expect(display.locator('.bb-feed__event', { hasText: 'Bea was beaten by CLion' })).toBeVisible()
 
   await continueButton(page).click()
-  // "To the hub" led to the map; the profile is reached from the main menu.
-  await page.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Bea' })).toBeVisible()
   await expect(profileStat(page, 'Flags')).toHaveText('0')

@@ -88,6 +88,7 @@ Why this split:
 | UI-FIGHT-3. A bigger boss on the fight screen, as large as in the design | St1viG | done | `frontend/src/features/battle/` (`BattleScreen.tsx`, `battle.css`, `battle.test.tsx`; also listed under DA5, same owner), `docs/` notes and `ROADMAP.md` |
 | DOOR-OPENING. The title menu's doors open on START, after the updated design mockup | St1viG | done | `frontend/src/features/menu/`, `frontend/public/assets/backgrounds/`, `frontend/e2e/menu.e2e.ts` and `frontend/e2e/README.md`, `docs/` notes and `ROADMAP.md` |
 | DEFEAT-PAGE. A page of its own for a player the boss killed | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/Hearts.tsx`, `frontend/src/lib/heart.ts` (new), `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
+| HUB. The Hub screen behind the title menu's doors, after the design export | St1viG | done | `frontend/src/features/hub/` (new), `frontend/src/features/menu/`, `frontend/src/features/result/OutcomePage.tsx`, `frontend/src/features/scanner/ScannerScreen.tsx`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/hooks/usePolled.ts`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a venue request), `frontend/public/assets/maps/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -561,6 +562,14 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Shown after a death, with "Leaderboard" and "To the hub"
 - [x] Unit and browser tests, and checked in a browser at phone size
 - [x] Session notes
+
+### HUB
+
+- [x] The Hub: player card, drawn map with a flag per spot, the chosen spot, short ranking and shortcuts, on live data
+- [x] The doors and "To the hub" lead to it; the venue map is behind "Dungeons"
+- [x] Unit and browser tests, and checked with screenshots in headless Chromium at phone sizes
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
+- [ ] The map made for the demo in place of the mockup's (St1viG, planned for 2026-12-07)
 
 ### BARE-CODES
 

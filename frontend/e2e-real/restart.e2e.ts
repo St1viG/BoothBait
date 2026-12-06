@@ -58,7 +58,6 @@ test('a signed-in player keeps the score and the flag through a restart of the s
   await winFight(ada, answers)
   await expect(ada.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
   await continueButton(ada).click()
-  await ada.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(ada)
   await expect(profileStat(ada, 'Score')).toHaveText('100')
   await expect(profileStat(ada, 'Flags')).toHaveText('1')
@@ -76,7 +75,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
 
   // A fresh load of the page: still signed in, with the score, the rank and the flag.
   await ada.reload()
-  // Signed in, and "Later" is remembered. A reload keeps the path, so this is still the profile.
+  // Signed in. A reload keeps the path, so this is still the profile.
   await expect(ada.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(profileStat(ada, 'Score')).toHaveText(/^1\d\d$/)
   await expect(profileStat(ada, 'Rank')).toHaveText('#1')

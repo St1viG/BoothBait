@@ -18,7 +18,7 @@ function fieldOf(failure: unknown): Field | null {
 
 /**
  * Where a new player creates an account, with a name and an email. It starts no fight:
- * from here they go to the map and scan a boss.
+ * from here they go to the hub and scan a boss.
  */
 export function RegisterScreen() {
   const actions = useGameActions()
@@ -45,7 +45,7 @@ export function RegisterScreen() {
     setError(null)
     try {
       await actions.register(username.username, address.email, consent)
-      navigate('/map', { replace: true })
+      navigate('/hub', { replace: true })
     } catch (failure) {
       fail(describeError(failure), fieldOf(failure))
       setBusy(false)

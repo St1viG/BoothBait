@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense } from 'react'
-import { HowToPlayScreen, LeaderboardScreen, MapScreen, MenuButton, TitleMenu } from '../features/menu/index.ts'
+import { HubScreen } from '../features/hub/index.ts'
+import { HowToPlayScreen, HubButton, LeaderboardScreen, MapScreen, MenuButton, TitleMenu } from '../features/menu/index.ts'
 import { RegisterScreen } from '../features/register/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
 import { BattleScreen, EmailScreen, ProfileScreen, ResultScreen, ScannerScreen } from './lazyScreens.ts'
@@ -24,7 +25,7 @@ export function AppScreen({
   onPending = ignore,
 }: {
   screen: Screen
-  /** Shown instead of the title menu and the map: the place to pick the next fight. */
+  /** Shown instead of the title menu, the hub and the map: the place to pick the next fight. */
   home?: ReactNode
   onSkipEmail: () => void
   onPending?: (pending: boolean) => void
@@ -51,6 +52,8 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return <ScanEntry code={screen.code} />
     case 'menu':
       return home ?? <TitleMenu />
+    case 'hub':
+      return home ?? <HubScreen />
     case 'map':
       return home ?? <MapScreen />
     case 'how-to-play':
@@ -75,6 +78,7 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return (
         <>
           <ProfileScreen />
+          <HubButton />
           <MenuButton />
         </>
       )

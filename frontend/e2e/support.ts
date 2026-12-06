@@ -37,6 +37,9 @@ export async function openProfile(page: Page): Promise<void> {
   await page.getByRole('link', { name: 'My profile' }).click()
 }
 
+/** The Hub, where the doors and "To the hub" lead. */
+export const hub = (page: Page): Locator => page.getByRole('heading', { name: 'Hub' })
+
 /** The question on screen, `seq` being its number in the round. */
 export const question = (page: Page, seq: number): Locator => page.getByRole('region', { name: `Question ${seq}`, exact: true })
 
@@ -55,7 +58,7 @@ export async function fillRegistration(page: Page, name: string): Promise<void> 
 export async function register(page: Page, name: string, options: Parameters<typeof scanLink>[1] = {}): Promise<void> {
   await page.goto('/register?mock=1')
   await fillRegistration(page, name)
-  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+  await expect(hub(page)).toBeVisible()
   await page.goto(scanLink('booth', options))
   await expect(page.getByRole('timer', { name: 'The fight starts in' })).toBeVisible()
 }

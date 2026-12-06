@@ -7,7 +7,8 @@ test.describe('the profile after a fight', () => {
     await loseFight(page)
     await continueButton(page).click()
 
-    // "To the hub" led to the map; the profile is reached from the main menu.
+    // "To the hub" led to the Hub; the map behind it has the way to the main menu.
+    await page.getByRole('link', { name: 'Dungeons' }).click()
     await page.getByRole('button', { name: 'Main menu' }).click()
     await openProfile(page)
     await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
@@ -18,8 +19,7 @@ test.describe('the profile after a fight', () => {
     await startFight(page, 'Ada')
     await winFight(page)
     await continueButton(page).click()
-    await page.getByRole('button', { name: 'Main menu' }).click()
-    await openProfile(page)
+    await page.getByRole('link', { name: /^My profile/ }).click()
 
     await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
     const stats = page.locator('.profile__stats')
