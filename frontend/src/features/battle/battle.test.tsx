@@ -152,7 +152,7 @@ describe('BattleScreen', () => {
     expect(html).toContain('aria-label="WebStorm health"')
     expect(html).toContain('/assets/backgrounds/cave.gif')
     expect(html).toContain('/assets/backgrounds/cave.png')
-    expect(html).toContain('91 HP')
+    expect(html).toContain('>91</span> HP')
     expect(html.match(/battle-boss-health__segment/g)).toHaveLength(10)
     expect(html.match(/data-fill="1"/g)).toHaveLength(3)
     expect(html.match(/data-fill="0"/g)).toHaveLength(2)

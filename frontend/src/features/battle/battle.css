@@ -336,6 +336,7 @@
 
 /* Keeps its place between questions, so the timer bar does not change length. */
 .battle__number {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   min-width: 3ch;
   text-align: right;
 }
