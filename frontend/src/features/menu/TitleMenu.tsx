@@ -1,6 +1,8 @@
 import { useMuted } from '../../hooks/useSound.ts'
 import { soundSupported } from '../../lib/sound.ts'
+import { navigate } from '../../pages/router.ts'
 import { useGame } from '../../store/index.ts'
+import { doorPosition, useDoorEntry } from './doorEntry.ts'
 import { MenuLink } from './MenuLink.tsx'
 import './menu.css'
 
@@ -29,18 +31,31 @@ function SoundButton() {
   )
 }
 
-/** The home screen of the phone app: the dungeon's door, with the name of the game on the sign above it. */
+/**
+ * The home screen of the phone app: the dungeon's doors, with the name of the game on the sign above
+ * them. START opens the doors and walks through them to the map.
+ */
 export function TitleMenu() {
   const registered = useGame((state) => state.profile !== null)
+  const door = useDoorEntry()
+  const leaving = door.phase !== 'closed'
+
+  function start() {
+    // Whoever asked for less motion goes straight to the map.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) navigate('/map')
+    else door.open()
+  }
+
   return (
-    <div className="title-menu">
+    <div className="title-menu" data-door={door.phase}>
       <div className="title-menu__frame">
-        {/* The picture and the sign's text share this box, so the text stays on the sign at every screen size. */}
+        {/* The picture, the doors and the sign's text share this box, so they stay in place at every screen size. */}
         <div className="title-menu__stage">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/backgrounds/title-still.png" />
-            <img className="title-menu__art" src="/assets/backgrounds/title.gif" alt="" width="270" height="480" />
+            <img className="title-menu__art" src="/assets/backgrounds/title.webp" alt="" width="270" height="480" />
           </picture>
+          <div className="title-menu__door" data-frame={door.frame} style={{ backgroundPosition: doorPosition(door.frame) }} />
           <div className="title-menu__sign">
             <h1>
               DUNGEON <br />
@@ -49,7 +64,7 @@ export function TitleMenu() {
           </div>
         </div>
 
-        <div className="title-menu__top">
+        <div className="title-menu__top" inert={leaving}>
           <p className="title-menu__label">JetBrains booth quest</p>
           <div className="title-menu__tools">
             {registered && (
@@ -61,8 +76,8 @@ export function TitleMenu() {
           </div>
         </div>
 
-        <div className="title-menu__bottom">
-          <MenuLink href="/map" className="title-menu__button title-menu__button--start">
+        <div className="title-menu__bottom" inert={leaving}>
+          <MenuLink href="/map" className="title-menu__button title-menu__button--start" onFollow={start}>
             <svg width="22" height="26" viewBox="0 0 6 7" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
               <path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1H2v1H0z" />
             </svg>
@@ -81,6 +96,8 @@ export function TitleMenu() {
             Scan one to wake its boss.
           </p>
         </div>
+
+        <div className="title-menu__fade" />
       </div>
     </div>
   )

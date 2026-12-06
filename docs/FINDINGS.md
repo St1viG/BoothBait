@@ -664,3 +664,11 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Only `webkitCompassHeading` (iPhones) or an event with `absolute: true` knows north;** a relative `alpha` starts wherever the phone pointed.
 - **The headless test phone reports a screen turned by 90 degrees and refuses the compass.** `e2e/map.e2e.ts` sets both.
 - **A browser test that leaves a fight must pass the result and the email prompt** before it opens another page. The first version of the map test did not and passed only by timing.
+
+## Decisions (2026-12-06, DOOR-OPENING: the doors of the title menu)
+
+- **The picture is the design's own 48 frames as a lossless animated WebP** (`title.webp`, 197 kB), not its 1 MB frame sheet. It replaces `title.gif`: that GIF is pixel for pixel these frames with the closed doors (frame 0 of `title-door.png`) drawn in.
+- **GIF was tried and dropped:** the optimised GIFs from ImageMagick and ffmpeg changed pixels, and the unoptimised one was 2.5 MB.
+- **Only the doors are driven by code** (`features/menu/doorEntry.ts`, 12 frames a second); the zoom and the fades are CSS. The background keeps its own loop.
+- **The whole way takes about 3.6 s on every press of START** and cannot be skipped, as in the mockup. With reduced motion START goes straight to the map. "To the hub" after a fight does not pass the doors.
+- **The export's `Hub.dc.html` was not built:** the request was the door animation, and the doors lead to the existing map.

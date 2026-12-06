@@ -34,6 +34,9 @@
   width: max(100cqw, 56.25cqh);
   aspect-ratio: 9 / 16;
   transform: translateX(-50%);
+  /* The middle of the doorway, which the view walks into. */
+  transform-origin: 50.19% 55.42%;
+  transition: transform 1.2s cubic-bezier(0.55, 0, 0.8, 0.3);
   container-type: inline-size;
 }
 
@@ -41,6 +44,18 @@
   display: block;
   width: 100%;
   height: 100%;
+  image-rendering: pixelated;
+}
+
+/* The doors, one frame of their sheet at a time, in the empty doorway of the picture. */
+.title-menu__door {
+  position: absolute;
+  top: 40.833%;
+  left: 39.259%;
+  width: 21.852%;
+  height: 29.167%;
+  background: url('/assets/backgrounds/title-door.png') no-repeat;
+  background-size: 500% 400%;
   image-rendering: pixelated;
 }
 
@@ -163,6 +178,16 @@
   font-weight: 700;
 }
 
+.title-menu__button--start {
+  animation: title-menu-pulse 1.3s steps(2) infinite;
+}
+
+@keyframes title-menu-pulse {
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
 .title-menu__button:hover {
   filter: brightness(1.12);
 }
@@ -186,6 +211,56 @@
   line-height: 1.5;
   text-align: center;
   text-wrap: balance;
+}
+
+/* After START the buttons leave, the view walks in through the doors and everything goes black. */
+.title-menu__top,
+.title-menu__bottom {
+  transition: opacity 0.35s;
+}
+
+.title-menu:not([data-door='closed']) :is(.title-menu__top, .title-menu__bottom) {
+  opacity: 0;
+}
+
+.title-menu[data-door='entering'] .title-menu__stage {
+  transform: translateX(-50%) scale(3.4);
+}
+
+.title-menu__fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s 0.3s;
+}
+
+.title-menu[data-door='entering'] .title-menu__fade {
+  opacity: 1;
+}
+
+/* The other side of the doors: the map comes out of the black. */
+.menu-arrival {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  animation: menu-arrival 0.8s steps(8) both;
+}
+
+@keyframes menu-arrival {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-menu__button--start {
+    animation: none;
+  }
 }
 
 /* A short screen (a small phone with the browser's bars) keeps the door in view. */

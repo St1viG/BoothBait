@@ -92,6 +92,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 ## Look and feel
 
 - [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [x] START on the title menu opens the dungeon's doors, walks in and fades into the map, after the updated mockup; players who asked for reduced motion go straight there (checked in headless Chromium at phone size; not yet tried on a phone)
 - [x] "Flag captured" page after a capture, from a design mockup: the fallen boss, the fight's numbers, and buttons to the leaderboard and the map (checked in headless browsers at phone sizes; not yet tried on a phone)
 - [x] Venue map on the phone, behind START: every spot with its hint, boss and flag, and where the player last scanned (checked in headless browsers on the mock; not yet tried on a phone)
 - [ ] Compass arrow on that map, from the last scanned spot to a chosen one (in progress): built and checked in a headless browser with made-up compass readings; needs the map's heading in `venue.json` and a try on real phones
