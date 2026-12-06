@@ -21,7 +21,7 @@ function render(token: string | null = null) {
 describe('App', () => {
   it('shows the title menu to a visitor who has not registered', () => {
     const html = render()
-    expect(html).toContain('DUNGEON')
+    expect(html).toContain('Dungeon')
     expect(html).toContain('app--menu')
     expect(html).toContain('bb-root')
   })

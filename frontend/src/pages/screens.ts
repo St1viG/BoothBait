@@ -14,6 +14,8 @@ export type Screen =
   | { name: 'scan' }
   | { name: 'menu' }
   | { name: 'hub' }
+  | { name: 'dungeons' }
+  | { name: 'camp' }
   | { name: 'map' }
   | { name: 'how-to-play' }
   | { name: 'leaderboard' }

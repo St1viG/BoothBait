@@ -1,32 +1,17 @@
 import { useMuted } from '../../hooks/useSound.ts'
+import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { soundSupported } from '../../lib/sound.ts'
 import { navigate } from '../../pages/router.ts'
-import { useGame } from '../../store/index.ts'
 import { doorPosition, useDoorEntry } from './doorEntry.ts'
 import { MenuLink } from './MenuLink.tsx'
 import './menu.css'
-
-/** Pixel icons from the design, drawn on an 11 by 11 grid. */
-const ICONS = {
-  sound: 'M1 4h2v3H1zM3 3h1v5H3zM4 2h1v7H4zM5 1h1v9H5zM7 4h1v3H7zM8 3h1v1H8zM8 7h1v1H8zM9 2h1v1H9zM9 8h1v1H9zM10 3h1v5h-1z',
-  mute: 'M1 4h2v3H1zM3 3h1v5H3zM4 2h1v7H4zM5 1h1v9H5zM7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM9 4h1v1H9zM7 6h1v1H7z',
-  player: 'M4 1h3v1h1v3H7v1H4V5H3V2h1zM2 7h7v1h1v3H1V8h1z',
-}
-
-function PixelIcon({ name }: { name: keyof typeof ICONS }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
-      <path d={ICONS[name]} />
-    </svg>
-  )
-}
 
 function SoundButton() {
   const [muted, toggle] = useMuted()
   if (!soundSupported()) return null
   return (
-    <button type="button" className="title-menu__square" aria-label="Sound effects" aria-pressed={!muted} onClick={toggle}>
-      <PixelIcon name={muted ? 'mute' : 'sound'} />
+    <button type="button" className="wood-btn wood-plank title-menu__square" aria-label="Sound effects" aria-pressed={!muted} onClick={toggle}>
+      <PixelIcon name={muted ? 'mute' : 'sound'} size={22} />
     </button>
   )
 }
@@ -36,7 +21,6 @@ function SoundButton() {
  * them. START opens the doors and walks through them to the Hub.
  */
 export function TitleMenu() {
-  const registered = useGame((state) => state.profile !== null)
   const door = useDoorEntry()
   const leaving = door.phase !== 'closed'
 
@@ -57,41 +41,50 @@ export function TitleMenu() {
           </picture>
           <div className="title-menu__door" data-frame={door.frame} style={{ backgroundPosition: doorPosition(door.frame) }} />
           <div className="title-menu__sign">
-            <h1>
-              DUNGEON <br />
-              MASTER
+            <h1 className="wood-hd">
+              Dungeon <br />
+              Master
             </h1>
           </div>
         </div>
 
         <div className="title-menu__top" inert={leaving}>
-          <p className="title-menu__label">JetBrains booth quest</p>
-          <div className="title-menu__tools">
-            {registered && (
-              <MenuLink href="/profile" className="title-menu__square" aria-label="My profile">
-                <PixelIcon name="player" />
-              </MenuLink>
-            )}
-            <SoundButton />
-          </div>
+          <p className="wood-paper wood-dog title-menu__label">
+            <span className="wood-nail" style={{ left: 12, top: 13 }} />
+            JetBrains booth quest
+          </p>
+          <SoundButton />
         </div>
 
         <div className="title-menu__bottom" inert={leaving}>
-          <MenuLink href="/hub" className="title-menu__button title-menu__button--start" onFollow={start}>
-            <svg width="22" height="26" viewBox="0 0 6 7" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
-              <path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1H2v1H0z" />
-            </svg>
-            START
-          </MenuLink>
+          {/* The beam across the screen, and START hanging from it on two ropes. */}
+          <div className="title-menu__post">
+            <div className="wood-plank title-menu__beam" aria-hidden="true">
+              <span className="wood-nail" style={{ left: 38, top: 8 }} />
+              <span className="wood-nail" style={{ left: '28%', top: 8 }} />
+              <span className="wood-nail" style={{ right: '28%', top: 8 }} />
+              <span className="wood-nail" style={{ right: 38, top: 8 }} />
+            </div>
+            <div className="wood-swing title-menu__hang">
+              <span className="wood-rope" style={{ left: '18%', top: 0, height: 34 }} />
+              <span className="wood-rope" style={{ right: '18%', top: 0, height: 34 }} />
+              <MenuLink href="/hub" className="wood-btn wood-sign title-menu__start" onFollow={start}>
+                <span className="wood-nail" style={{ left: 'calc(18% - 3px)', top: 8 }} />
+                <span className="wood-nail" style={{ right: 'calc(18% - 3px)', top: 8 }} />
+                <PixelIcon name="play" size={22} />
+                START
+              </MenuLink>
+            </div>
+          </div>
           <nav className="title-menu__pair" aria-label="More">
-            <MenuLink href="/how-to-play" className="title-menu__button">
+            <MenuLink href="/how-to-play" className="wood-btn wood-plank title-menu__button" style={{ backgroundPosition: 'calc(-40 * var(--wood-u)) calc(-20 * var(--wood-u))' }}>
               How to play
             </MenuLink>
-            <MenuLink href="/leaderboard" className="title-menu__button">
+            <MenuLink href="/leaderboard" className="wood-btn wood-plank title-menu__button" style={{ backgroundPosition: 'calc(-330 * var(--wood-u)) calc(-150 * var(--wood-u))' }}>
               Leaderboard
             </MenuLink>
           </nav>
-          <p className="title-menu__hint">
+          <p className="wood-paper wood-scroll title-menu__hint">
             Find the rune stones around the venue. <br />
             Scan one to wake its boss.
           </p>

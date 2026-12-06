@@ -1,3 +1,4 @@
+import { noStats } from '../lib/stats.ts'
 import type { AnswerResult, FightResult, Fighter, Game, POI, PlayerSnapshot, Profile, Question, Round, ScanResult } from '../types/index.ts'
 
 // Small complete objects for tests of the store and of the screens.
@@ -20,6 +21,7 @@ export const profile: Profile = {
   emailStatus: 'none',
   needsEmail: false,
   flags: [],
+  stats: noStats(),
 }
 
 export const poi: POI = {

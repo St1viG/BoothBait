@@ -29,6 +29,7 @@ import type {
   ServerPayloads,
 } from '../../types/index.ts'
 import { ApiError } from '../errors.ts'
+import { noStats } from '../../lib/stats.ts'
 import type { ApiClient, Backend, LiveConnection, LiveHandlers } from '../types.ts'
 import {
   MOCK_BOSSES,
@@ -415,6 +416,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       emailStatus: player.emailStatus,
       needsEmail: !unlimited && player.fought && player.emailStatus === 'none',
       flags: Object.keys(player.holds).map(poiView),
+      stats: noStats(),
     }
   }
 

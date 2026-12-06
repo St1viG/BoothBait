@@ -1,4 +1,6 @@
 import { type ReactNode, Suspense } from 'react'
+import { CampScreen } from '../features/camp/index.ts'
+import { DungeonsScreen } from '../features/dungeons/index.ts'
 import { HubScreen } from '../features/hub/index.ts'
 import { HowToPlayScreen, HubButton, LeaderboardScreen, MapScreen, MenuButton, TitleMenu } from '../features/menu/index.ts'
 import { RegisterScreen } from '../features/register/index.ts'
@@ -54,8 +56,12 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return home ?? <TitleMenu />
     case 'hub':
       return home ?? <HubScreen />
+    case 'dungeons':
+      return home ?? <DungeonsScreen />
     case 'map':
       return home ?? <MapScreen />
+    case 'camp':
+      return <CampScreen />
     case 'how-to-play':
       return <HowToPlayScreen />
     case 'leaderboard':

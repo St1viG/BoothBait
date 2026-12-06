@@ -32,8 +32,8 @@ const faces: FontFace[] = [...readText(join(uiDir, 'fonts.css')).matchAll(/@font
 
 // The families that show player names and question text.
 const textFamilies = ['Pixelify Sans', 'JetBrains Mono']
-// Silkscreen only draws small English labels.
-const families = [...textFamilies, 'Silkscreen']
+// Silkscreen only draws small English labels, Jacquard 24 only headings.
+const families = [...textFamilies, 'Silkscreen', 'Jacquard 24']
 
 describe('fonts', () => {
   it('declares exactly the chosen families', () => {

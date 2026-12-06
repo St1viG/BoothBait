@@ -29,7 +29,7 @@ describe('AppScreen', () => {
 
   it('draws the first screens without waiting', () => {
     const html = renderWithState(<AppScreen screen={{ name: 'menu' }} onSkipEmail={() => {}} />, readyState())
-    expect(html).toContain('DUNGEON')
+    expect(html).toContain('Dungeon')
     expect(html).not.toContain('One moment')
   })
 })

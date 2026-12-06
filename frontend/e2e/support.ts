@@ -31,10 +31,10 @@ export function scanLink(code: string, options: { joinMs?: number | null; bots?:
 /** The title menu, which the app opens on. */
 export const titleMenu = (page: Page): Locator => page.getByRole('heading', { name: 'DUNGEON MASTER' })
 
-/** From the title menu to the player's own page. */
+/** To the player's own page, through the player card of the Hub. */
 export async function openProfile(page: Page): Promise<void> {
-  await expect(titleMenu(page)).toBeVisible()
-  await page.getByRole('link', { name: 'My profile' }).click()
+  await page.goto('/hub')
+  await page.getByRole('link', { name: /^My profile/ }).click()
 }
 
 /** The Hub, where the doors and "To the hub" lead. */

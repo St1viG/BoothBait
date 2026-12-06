@@ -7,9 +7,10 @@ export const question = (page: Page, seq: number): Locator => page.getByRole('re
 /** The button that moves on from a fight result. After a capture it is "To the hub". */
 export const continueButton = (page: Page): Locator => page.getByRole('button', { name: /^(Continue|To the hub)$/ })
 
-/** From the title menu to the player's own page. */
+/** To the player's own page, through the player card of the Hub. */
 export async function openProfile(page: Page): Promise<void> {
-  await page.getByRole('link', { name: 'My profile' }).click()
+  await page.goto('/hub')
+  await page.getByRole('link', { name: /^My profile/ }).click()
 }
 
 /** The question that is open on the phone, by the number in its name. */

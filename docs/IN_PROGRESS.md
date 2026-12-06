@@ -89,6 +89,7 @@ Why this split:
 | DOOR-OPENING. The title menu's doors open on START, after the updated design mockup | St1viG | done | `frontend/src/features/menu/`, `frontend/public/assets/backgrounds/`, `frontend/e2e/menu.e2e.ts` and `frontend/e2e/README.md`, `docs/` notes and `ROADMAP.md` |
 | DEFEAT-PAGE. A page of its own for a player the boss killed | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/Hearts.tsx`, `frontend/src/lib/heart.ts` (new), `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | HUB. The Hub screen behind the title menu's doors, after the design export | St1viG | done | `frontend/src/features/hub/` (new), `frontend/src/features/menu/`, `frontend/src/features/result/OutcomePage.tsx`, `frontend/src/features/scanner/ScannerScreen.tsx`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/hooks/usePolled.ts`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a venue request), `frontend/public/assets/maps/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
+| WOOD. The player app in the wood and parchment look of the seven "wood" design mockups, with player stats on the server for the Camp | St1viG | in progress | `frontend/src/assets/ui/` (`wood.css`, `fonts.css`, `theme.css`), `frontend/src/components/ui/`, `frontend/public/assets/ui/wood/` (new), `frontend/public/assets/fonts/`, `frontend/tests/`, `frontend/src/features/{menu,hub,dungeons,map,scanner,battle,result,camp,profile}/` (`dungeons/` and `camp/` new), `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/e2e/`, `frontend/e2e-real/`; the stats: `backend/internal/model/` and `frontend/src/types/` (C0, St1viG's own), `docs/API.md`, `backend/internal/{player,game,store}/`; `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -581,3 +582,15 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Server: registration without a code, with name, email and consent
 - [x] Player app: `/register`, the form, the way to it from a refused scan
 - [x] Unit, browser and real server tests, docs
+
+### WOOD
+
+- [x] Wood kit: textures, Jacquard 24, shared classes and pixel icons
+- [x] Title menu
+- [ ] Player stats on the server (wins per boss, bosses fought, flags captured and lost, answers, best streak), in the mock too
+- [ ] Hub, and the Dungeons list with the venue map and compass behind each row
+- [ ] Scanner and fight screen
+- [ ] Flag captured and defeat pages
+- [ ] Camp: ranks, stats with the profile's flags, cooldowns and email, trophies, and the Flex card
+- [ ] Unit and browser tests, and checked with screenshots at phone size
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)

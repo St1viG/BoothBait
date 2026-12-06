@@ -3,6 +3,7 @@
  * Kit components read only these values, so restyle by changing them.
  */
 @import './fonts.css';
+@import './wood.css';
 
 :root {
   --bb-color-bg: #14161d;

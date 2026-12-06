@@ -1,0 +1,354 @@
+/*
+ * The wood and parchment kit of the player app, after the team's "wood" design mockups
+ * (540 x 960 artboards). Screens build on these classes and keep their own layout.
+ *
+ * The textures are drawn for the 540 px artboard and scale with the screen through `--wood-u`,
+ * one artboard pixel: 1px on a wide screen, less on a phone. A texture's offset can be moved with
+ * `background-position` so that two pieces side by side do not look the same.
+ * Files and sources are in `public/assets/ui/wood/README.md`.
+ */
+:root {
+  --wood-u: min(1px, calc(100vw / 540));
+  --wood-ink: #3a2414;
+  --wood-ink-soft: #5e4024;
+  --wood-red: #9e2b25;
+  --wood-green: #2f6b3f;
+  --wood-cream: #f6e7c4;
+  --wood-tan: #e8cfa0;
+  --wood-gold: #f2b04c;
+  --wood-link: #7a3d12;
+  --wood-dark: #1a0f07;
+  --wood-night: #0a0910;
+  --wood-focus: #ffe6a6;
+  --wood-font-head: 'Jacquard 24', 'Pixelify Sans', serif;
+  --wood-font: 'Pixelify Sans', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.wood-board,
+.wood-paper,
+.wood-paper-old,
+.wood-sign,
+.wood-plank {
+  image-rendering: pixelated;
+  background-repeat: repeat;
+}
+
+/* The dark wall of boards behind a whole screen. */
+.wood-board {
+  background-color: #3d2413;
+  background-image: url('/assets/ui/wood/board.png');
+  background-size: calc(540 * var(--wood-u)) calc(960 * var(--wood-u));
+}
+
+/* Parchment with a torn edge. Text on it is dark. */
+.wood-paper,
+.wood-paper-old {
+  position: relative;
+  color: var(--wood-ink);
+  background-image: url('/assets/ui/wood/parchment.png');
+  background-size: calc(540 * var(--wood-u)) calc(600 * var(--wood-u));
+  -webkit-mask-box-image: url('/assets/ui/wood/paper-mask.png') 14 / 14px round;
+  mask-border: url('/assets/ui/wood/paper-mask.png') 14 / 14px round;
+}
+
+.wood-paper::before,
+.wood-paper-old::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 14px solid transparent;
+  border-image: url('/assets/ui/wood/paper-edge.png') 14 / 14px round;
+  image-rendering: pixelated;
+}
+
+/* Older, darker parchment: a sealed dungeon. */
+.wood-paper-old {
+  background-position: calc(-200 * var(--wood-u)) calc(-260 * var(--wood-u));
+  box-shadow: inset 0 0 0 200px #6b4a2a59;
+}
+
+/* A folded corner at the bottom right. */
+.wood-dog::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(315deg, var(--wood-dark) 0 50%, #c9a466 50% 62%, #a8834a 62%);
+}
+
+/* A small square of parchment, such as a label on the map. */
+.wood-paper.wood-chip {
+  -webkit-mask-box-image: none;
+  mask-border: none;
+  box-shadow:
+    0 0 0 2px #24140a,
+    inset 0 0 0 2px #b8925a;
+}
+
+.wood-paper.wood-chip::before {
+  display: none;
+}
+
+/* A parchment scroll with wooden rollers above and below. */
+.wood-paper.wood-scroll {
+  border-style: solid;
+  border-width: 14px 10px;
+  border-image-source: url('/assets/ui/wood/scroll-edge.png');
+  border-image-slice: 22 16;
+  border-image-width: 22px 16px;
+  border-image-outset: 8px 6px;
+  border-image-repeat: round;
+  background-clip: padding-box;
+  -webkit-mask-box-image: none;
+  mask-border: none;
+  filter: drop-shadow(0 5px 0 #00000073);
+}
+
+.wood-paper.wood-scroll::before {
+  display: none;
+}
+
+/* Light, worn wood: the main action of a screen. */
+.wood-sign {
+  color: #2a1305;
+  background-image: url('/assets/ui/wood/sign.png');
+  background-size: calc(600 * var(--wood-u)) calc(320 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 6px 0 3px var(--wood-dark),
+    inset 0 4px 0 #fff1c42e,
+    inset 0 -8px 0 #5c3214b3,
+    inset 4px 0 0 #fff1c41a,
+    inset -4px 0 0 #5c321473;
+  text-shadow: 0 1px 0 #f7d59acc;
+}
+
+/* A dark plank: other actions, bars and frames. Text on it is light. */
+.wood-plank {
+  color: var(--wood-cream);
+  background-image: url('/assets/ui/wood/plank.png');
+  background-size: calc(600 * var(--wood-u)) calc(320 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 5px 0 3px var(--wood-dark),
+    inset 0 3px 0 #ffffff2e,
+    inset 0 -6px 0 #0000008c,
+    inset 3px 0 0 #ffffff14,
+    inset -3px 0 0 #00000059;
+  text-shadow: 0 2px 0 var(--wood-dark);
+}
+
+/* A button or link made of a sign or a plank. */
+.wood-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  font-family: var(--wood-font);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wood-btn:hover {
+  filter: brightness(1.1);
+}
+
+.wood-btn:active {
+  transform: translateY(2px);
+}
+
+.wood-btn:focus-visible {
+  outline: 3px solid var(--wood-focus);
+  outline-offset: 6px;
+}
+
+.wood-btn:disabled,
+.wood-btn[aria-disabled='true'] {
+  filter: grayscale(0.6) brightness(0.75);
+  cursor: default;
+  transform: none;
+}
+
+/* Iron nail heads and pins. Place them with `left`/`right` and `top`/`bottom`. */
+.wood-nail {
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  background: #6f6a74;
+  box-shadow:
+    inset 2px 2px 0 #cfc9d2,
+    inset -2px -2px 0 #34303a,
+    0 0 0 2px var(--wood-dark),
+    2px 3px 0 1px #00000066;
+  pointer-events: none;
+}
+
+.wood-tack {
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #b8322c;
+  box-shadow:
+    inset 3px 3px 0 #e8675c,
+    inset -2px -2px 0 #6e1712,
+    0 0 0 2px var(--wood-dark),
+    2px 4px 0 1px #00000066;
+  pointer-events: none;
+}
+
+.wood-tack--blue {
+  background: #3a6ea8;
+  box-shadow:
+    inset 3px 3px 0 #7fa8d8,
+    inset -2px -2px 0 #1d3d63,
+    0 0 0 2px var(--wood-dark),
+    2px 4px 0 1px #00000066;
+}
+
+/* A rope a sign hangs from. */
+.wood-rope {
+  position: absolute;
+  width: 4px;
+  background: repeating-linear-gradient(180deg, #d1ad72 0 4px, #8a6a3a 4px 6px);
+  box-shadow: 0 0 0 1px var(--wood-dark);
+}
+
+/* A red wax seal with a letter or an icon. Size it with width and height. */
+.wood-seal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: var(--wood-red);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  box-shadow:
+    inset 0 0 0 4px #c2453a,
+    inset 0 0 0 7px #7d1f1a;
+  color: #f6cdb0;
+  font-family: var(--wood-font-head);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* An ink stamp, such as "Yours". */
+.wood-stamp {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 3px solid currentColor;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+}
+
+/* A boss portrait in a dark frame. */
+.wood-port {
+  flex: none;
+  background: var(--wood-dark);
+  box-shadow:
+    0 0 0 2px #24140a,
+    0 0 0 4px #b8925a;
+}
+
+.wood-hd {
+  font-family: var(--wood-font-head);
+  font-weight: 400;
+}
+
+.wood-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Text with a dark outline, readable over a picture. */
+.wood-outline {
+  text-shadow:
+    0 2px 0 var(--wood-dark),
+    2px 0 0 var(--wood-dark),
+    -2px 0 0 var(--wood-dark),
+    0 -2px 0 var(--wood-dark);
+}
+
+.wood-ink {
+  color: var(--wood-ink);
+}
+
+.wood-ink2 {
+  color: var(--wood-ink-soft);
+}
+
+.wood-red {
+  color: var(--wood-red);
+}
+
+.wood-green {
+  color: var(--wood-green);
+}
+
+/* Hidden but read by screen readers. */
+.wood-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  white-space: nowrap;
+}
+
+@keyframes wood-sway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+/* A sign that swings on its ropes. */
+.wood-swing {
+  transform-origin: 50% 0;
+  animation: wood-sway 2.6s steps(6) infinite;
+}
+
+@keyframes wood-rise {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* A panel that rises into place when it opens. */
+.wood-pop {
+  animation: wood-rise 0.4s steps(5) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wood-swing,
+  .wood-pop {
+    animation: none;
+  }
+}
