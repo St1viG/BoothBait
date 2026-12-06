@@ -52,6 +52,12 @@ describe('tauntCue', () => {
 })
 
 describe('bubbleFor', () => {
+  it('stands on the speakers side, its tail pointing in at the boss', () => {
+    expect(bubbleFor('miss', 'Missed it!', 'k', 'left').src).toContain('bottom-right')
+    expect(bubbleFor('miss', 'Missed it!', 'k', 'right').src).toContain('bottom-left')
+    expect(bubbleFor('miss', 'Missed it!', 'k', 'right').side).toBe('right')
+  })
+
   it('takes the smallest bubble that holds the words, tail towards the boss', () => {
     const short = bubbleFor('miss', 'Missed it!', 'r1:2')
     const long = bubbleFor('miss', 'Wrong! Our AbstractSingletonProxyFactoryBean disapproves.', 'r1:2')
