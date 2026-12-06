@@ -81,7 +81,7 @@ export function OutcomePage({ tone, backdrop, header, children, below, result, s
         <button type="button" className="outcome__button" onClick={() => leaveFor('/leaderboard')}>
           Leaderboard
         </button>
-        <button type="button" className="outcome__button outcome__button--hub" onClick={() => leaveFor('/map')}>
+        <button type="button" className="outcome__button outcome__button--hub" onClick={() => leaveFor('/hub')}>
           To the hub
         </button>
       </div>

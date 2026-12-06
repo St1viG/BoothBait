@@ -92,9 +92,11 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 ## Look and feel
 
 - [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
-- [x] START on the title menu opens the dungeon's doors, walks in and fades into the map, after the updated mockup; players who asked for reduced motion go straight there (checked in headless Chromium at phone size; not yet tried on a phone)
-- [x] "Flag captured" page after a capture, from a design mockup: the fallen boss, the fight's numbers, and buttons to the leaderboard and the map (checked in headless browsers at phone sizes; not yet tried on a phone)
-- [x] A page of its own after the boss kills the player: the boss that won, still attacking, over the cave turned red, five empty hearts, the points lost, the score and the wait at that spot, and buttons to the leaderboard and the map (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [x] Hub behind the doors, from the design export: your score, rank and flags, a drawn map with each spot's flag and holder, the chosen spot with the way to scan it, the leaders, the venue's latest news, and shortcuts to the venue map, the scanner and the ranking (checked in headless Chromium at phone sizes; not yet tried on a phone)
+- [ ] The Hub's drawn map is the mockup's stand-in; the demo's own map is still to be made
+- [x] START on the title menu opens the dungeon's doors, walks in and fades into the Hub, after the updated mockup; players who asked for reduced motion go straight there (checked in headless Chromium at phone size; not yet tried on a phone)
+- [x] "Flag captured" page after a capture, from a design mockup: the fallen boss, the fight's numbers, and buttons to the leaderboard and the Hub (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [x] A page of its own after the boss kills the player: the boss that won, still attacking, over the cave turned red, five empty hearts, the points lost, the score and the wait at that spot, and buttons to the leaderboard and the Hub (checked in headless browsers at phone sizes; not yet tried on a phone)
 - [x] Venue map on the phone, behind START: every spot with its hint, boss and flag, and where the player last scanned (checked in headless browsers on the mock; not yet tried on a phone)
 - [ ] Compass arrow on that map, from the last scanned spot to a chosen one (in progress): built and checked in a headless browser with made-up compass readings; needs the map's heading in `venue.json` and a try on real phones
 - [ ] Picture of the venue behind the pins: the app draws `public/assets/maps/venue.png`, which is not made yet

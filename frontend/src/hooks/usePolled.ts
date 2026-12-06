@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { describeError } from '../../api/index.ts'
+import { describeError } from '../api/index.ts'
 
 const REFRESH_MS = 10_000
 

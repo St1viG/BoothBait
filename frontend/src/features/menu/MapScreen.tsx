@@ -4,13 +4,13 @@ import { ScanButton } from '../../lib/ScanButton.tsx'
 import { usePath } from '../../pages/router.ts'
 import { useGame, useGameActions } from '../../store/index.ts'
 import { PlayerMap, SpotGuide } from '../map/index.ts'
-import { useArrival } from './doorEntry.ts'
+import { HubButton } from './HubButton.tsx'
 import { MenuButton } from './MenuButton.tsx'
 import { clockTime, spotStatus } from './spots.ts'
-import { usePolled } from './usePolled.ts'
+import { usePolled } from '../../hooks/usePolled.ts'
 import './menu.css'
 
-/** Where START leads: the venue, every spot with the way to it, and where the player last scanned. */
+/** The venue map: every spot with the way to it, and where the player last scanned. */
 export function MapScreen() {
   const actions = useGameActions()
   const playerId = useGame((state) => state.profile?.id)
@@ -22,7 +22,6 @@ export function MapScreen() {
   // `/map?calibrate` is for whoever sets up the venue; see `public/assets/maps/README.md`.
   const calibrating = usePath().includes('calibrate')
   const top = useRef<HTMLDivElement>(null)
-  const arrived = useArrival()
 
   /** A spot picked far down the list brings the map and the arrow back into view. */
   function chooseFromList(poiId: string) {
@@ -32,7 +31,6 @@ export function MapScreen() {
 
   return (
     <>
-      {arrived && <div className="menu-arrival" aria-hidden="true" />}
       <h1 className="app__title">Map</h1>
       {pois ? (
         <>
@@ -89,6 +87,7 @@ export function MapScreen() {
         </p>
       </Panel>
       <ScanButton />
+      <HubButton />
       <MenuButton />
     </>
   )

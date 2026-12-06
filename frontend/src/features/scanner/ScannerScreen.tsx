@@ -75,7 +75,7 @@ export function ScannerScreen() {
       <video className="scanner__video" ref={video} data-live={live} muted playsInline aria-hidden="true" />
 
       <header className="scanner__header">
-        <button className="scanner__back" type="button" aria-label="Back" onClick={() => navigate('/', { replace: true })}>
+        <button className="scanner__back" type="button" aria-label="Back" onClick={() => navigate('/hub', { replace: true })}>
           <svg width="18" height="22" viewBox="0 0 5 6" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
             <path d="M3 0h2v1H4v1H3v2h1v1h1v1H3V5H2V4H1V2h1V1h1z" />
           </svg>

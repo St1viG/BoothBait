@@ -460,3 +460,10 @@
 - Not tried on a real phone or in Safari: the zoom's smoothness, the animated WebP, a possible seam around the door at odd screen sizes.
 - The design export also holds a "Hub" screen (map with flags, the chosen spot, a short leaderboard and a bottom bar). Nobody has that task.
 - `npm run e2e:real` was not run: only the title menu and the arrival on the map changed.
+
+## 2026-12-06 (HUB)
+
+- Done on branch `feat/hub`: the Hub (`frontend/src/features/hub/`) behind the title menu's doors.
+- Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
+- RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
+- Not tried on a real phone or in Safari.

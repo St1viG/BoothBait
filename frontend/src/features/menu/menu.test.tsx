@@ -9,10 +9,10 @@ import { spotStatus } from './spots.ts'
 const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
 
 describe('TitleMenu', () => {
-  it('names the game and leads to the map, the rules and the leaderboard', () => {
+  it('names the game and leads to the hub, the rules and the leaderboard', () => {
     const html = renderWithState(<TitleMenu />, visitor)
     expect(html).toContain('DUNGEON')
-    for (const path of ['/map', '/how-to-play', '/leaderboard']) expect(html).toContain(`href="${path}"`)
+    for (const path of ['/hub', '/how-to-play', '/leaderboard']) expect(html).toContain(`href="${path}"`)
   })
 
   it('offers the profile only to a registered player', () => {

@@ -1,8 +1,9 @@
 import { Button, Panel } from '../../components/ui/index.ts'
 import { useGameActions } from '../../store/index.ts'
 import { Leaderboard } from '../leaderboard/index.ts'
+import { HubButton } from './HubButton.tsx'
 import { MenuButton } from './MenuButton.tsx'
-import { usePolled } from './usePolled.ts'
+import { usePolled } from '../../hooks/usePolled.ts'
 
 /** The ranking, asked for again while the page is looked at. */
 export function LeaderboardScreen() {
@@ -31,6 +32,7 @@ export function LeaderboardScreen() {
           </p>
         )}
       </Panel>
+      <HubButton />
       <MenuButton />
     </>
   )

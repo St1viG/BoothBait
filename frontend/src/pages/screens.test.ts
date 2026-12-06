@@ -33,7 +33,7 @@ describe('pickScreen', () => {
 
   it('opens the pages of the menu by their paths, and the profile only for a registered player', () => {
     const visitor = initialState({ token: null, ackedRoundId: null, hint: null })
-    for (const page of ['map', 'how-to-play', 'leaderboard'] as const) {
+    for (const page of ['hub', 'map', 'how-to-play', 'leaderboard'] as const) {
       expect(name(visitor, { name: page })).toBe(page)
       expect(name(ready(), { name: page })).toBe(page)
     }

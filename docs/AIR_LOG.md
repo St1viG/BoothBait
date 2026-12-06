@@ -311,3 +311,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** update the title menu with the door-opening animation of a new design export, in its own git worktree.
 - **Result:** the animation on START, a smaller lossless title picture, unit and browser tests, on branch `feat/door-opening`. Frontend build, lint, 630 unit tests and 61 browser tests on the mock passed; screenshots of the sequence were checked in headless Chromium.
 - **Review:** not yet reviewed.
+
+### 2026-12-06, HUB, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** build the Hub screen of the design export on live data, in its own git worktree.
+- **Result:** the Hub with unit and browser tests, on branch `feat/hub`. Screenshots in headless Chromium showed numbers misread in the pixel font and colliding labels on small phones, which were fixed.
+- **Review:** St1viG chose the Hub in front of the venue map, and the mockup's map until their own is made. Pull request review is still open.
