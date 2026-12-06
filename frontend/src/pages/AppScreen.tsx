@@ -24,7 +24,7 @@ export function AppScreen({
   onPending = ignore,
 }: {
   screen: Screen
-  /** Shown instead of the title menu. */
+  /** Shown instead of the title menu and the map: the place to pick the next fight. */
   home?: ReactNode
   onSkipEmail: () => void
   onPending?: (pending: boolean) => void
@@ -52,7 +52,7 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
     case 'menu':
       return home ?? <TitleMenu />
     case 'map':
-      return <MapScreen />
+      return home ?? <MapScreen />
     case 'how-to-play':
       return <HowToPlayScreen />
     case 'leaderboard':

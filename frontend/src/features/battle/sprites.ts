@@ -27,6 +27,10 @@ export function bossAttack(sheet: SpriteSheet | null, nth: number): 'attack' | '
 export const BACKDROP_URL = '/assets/backgrounds/cave.gif'
 export const BACKDROP_STILL_URL = '/assets/backgrounds/cave.png'
 
+/** The road at dusk behind a captured flag, and its first frame. */
+export const VICTORY_BACKDROP_URL = '/assets/backgrounds/victory.gif'
+export const VICTORY_BACKDROP_STILL_URL = '/assets/backgrounds/victory.png'
+
 const cache = new Map<string, Promise<SpriteSheet>>()
 const loaded = new Map<string, SpriteSheet>()
 

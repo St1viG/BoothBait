@@ -9,6 +9,7 @@ import { playSound } from '../../lib/sound.ts'
 import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectSpotName, useGame, useGameActions } from '../../store/index.ts'
 import { describeResult } from './describeResult.ts'
+import { FlagCaptured } from './FlagCaptured.tsx'
 import './result.css'
 
 /** How the fight ended, what it did to the score, and when the player can fight here again. */
@@ -42,6 +43,10 @@ export function ResultScreen() {
   }, [roundId, effect, tone])
 
   if (!result || !message) return null
+  // A captured flag has a page of its own.
+  if (result.capture === 'captured') {
+    return <FlagCaptured result={result} message={message} spot={spot} cooldown={cooldown} particles={particles} />
+  }
   return (
     <>
       <Panel

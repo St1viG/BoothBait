@@ -1,5 +1,5 @@
 import type { IconName } from '../../components/ui/index.ts'
-import { bossName } from '../../lib/bosses.ts'
+import { bossName, bossTitle } from '../../lib/bosses.ts'
 import { formatFightTime } from '../../lib/format.ts'
 import type { CancelReason, FightResult } from '../../types/index.ts'
 
@@ -31,12 +31,11 @@ export function describeResult(result: FightResult, spot: string): ResultMessage
     case 'won': {
       const time = result.timeMs !== null ? ` in ${formatFightTime(result.timeMs)}` : ''
       if (result.capture === 'captured') {
-        const lines = [`You beat ${boss}${time} and captured the flag at ${spot}.`]
-        if (result.holderName && result.holderTimeMs !== null) {
-          lines.push(`You took it from ${result.holderName}, whose time was ${formatFightTime(result.holderTimeMs)}.`)
-        }
-        lines.push('Hold it to keep earning points. Someone faster can take it.')
-        return { title: 'Flag captured!', lines, tone: 'win', icon: 'flag', effect: 'capture' }
+        // The words of the "Flag captured" page, which shows the numbers next to them.
+        const title = bossTitle(result.bossId)
+        const fallen = title === boss ? `${boss} has fallen` : `The ${title} has fallen`
+        const flag = result.holderName ? `Flag taken from ${result.holderName}.` : `The flag at ${spot} is captured.`
+        return { title: 'Flag captured!', lines: [fallen, `${flag} Yours until someone steals it.`], tone: 'win', icon: 'flag', effect: 'capture' }
       }
       if (result.capture === 'too_slow') {
         const holder = result.holderName ?? 'The holder'

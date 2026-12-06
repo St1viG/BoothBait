@@ -15,8 +15,15 @@ describe('describeResult', () => {
   it('celebrates a capture with the time, and names the holder it beat', () => {
     const message = describe_({ holderName: 'Marko', holderTimeMs: 55_000 })
     expect(message).toMatchObject({ title: 'Flag captured!', tone: 'win', effect: 'capture' })
-    expect(message.lines.join(' ')).toContain('42.0 s')
-    expect(message.lines.join(' ')).toContain('Marko')
+    expect(message.lines).toEqual(['PyCharm has fallen', 'Flag taken from Marko. Yours until someone steals it.'])
+  })
+
+  it('names the spot of a flag that nobody held', () => {
+    expect(describe_({}).lines[1]).toBe('The flag at Main hall is captured. Yours until someone steals it.')
+  })
+
+  it('calls a boss with a character name by it', () => {
+    expect(describe_({ bossId: 'webstorm' }).lines[0]).toBe('The Storm Wizard has fallen')
   })
 
   it('explains a win that was too slow for the holder, with both times', () => {
@@ -73,13 +80,26 @@ describe('describeResult', () => {
 })
 
 describe('ResultScreen', () => {
-  it('shows the points, the score and the cooldown', () => {
-    const html = renderWithState(<ResultScreen />, readyState({ result: fightResult({ pointsDelta: 100, score: 250 }) }))
-    expect(html).toContain('Flag captured!')
-    expect(html).toContain('+100')
-    expect(html).toContain('250')
-    expect(html).toContain('Fight here again in')
+  it('gives a captured flag its own page, with the fight numbers and where to go next', () => {
+    const result = fightResult({ pointsDelta: 100, score: 250, holderName: 'Marko', holderTimeMs: 55_000 })
+    const html = renderWithState(<ResultScreen />, readyState({ result }))
+    for (const words of ['Dungeon cleared', 'Flag captured!', 'Flag taken from Marko.', '42.0 s', '55.0 s', '+100', '250', 'Fight here again in', 'Leaderboard', 'To the hub']) {
+      expect(html).toContain(words)
+    }
+    expect(html).toContain('/assets/backgrounds/victory.gif')
+    expect(html).not.toContain('Continue')
+  })
+
+  it('leaves out a time to beat when nobody held the flag', () => {
+    const html = renderWithState(<ResultScreen />, readyState({ result: fightResult() }))
+    expect(html).not.toContain('Time to beat')
+  })
+
+  it('keeps the plain result for a win that did not capture', () => {
+    const slow = fightResult({ capture: 'too_slow', holderName: 'Ana', holderTimeMs: 30_000, pointsDelta: 0 })
+    const html = renderWithState(<ResultScreen />, readyState({ result: slow }))
     expect(html).toContain('Continue')
+    expect(html).not.toContain('Dungeon cleared')
   })
 
   it('shows a loss in the loss colour, and no cooldown when none started', () => {

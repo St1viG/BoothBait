@@ -631,6 +631,13 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **The whole export frame is kept, not cropped,** because the scream and the stomp's shockwave reach its edges. The lion stands about 10% smaller than the IntelliJ dragons.
 - **Stomp (34 frames) and scream (40) are thinned to 16 evenly spread frames at 8 fps,** keeping the first and last, which are the rest pose.
 
+## Flag captured page (2026-12-06)
+
+- **The mockup's score breakdown (correct answers, speed bonus, lives kept) is not in the game.** St1viG chose to show what the server sends: spot, fight time, the time that was beaten, score, cooldown and points won.
+- **"To the hub" opens the map** (St1viG). The email prompt of the first fight still comes first, and saving an email there opens the profile instead.
+- **In test mode the map path shows the test menu,** which is where the next fight is picked there.
+- **The result screen imports the fight's sprite player** (`Sprite.tsx`, `sprites.ts`). Both screens load late, and `lazyScreens.test.ts` allows just that.
+
 ## The updated fight mockup (UI-FIGHT-2)
 
 The second export of the design (St1viG) changes the layout and shows both drawn bosses. Its art was already in the repo: the cave, every second frame of the Storm Wizard and all 16 dragon frames match the export pixel for pixel.

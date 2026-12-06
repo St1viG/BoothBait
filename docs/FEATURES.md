@@ -92,6 +92,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 ## Look and feel
 
 - [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [x] "Flag captured" page after a capture, from a design mockup: the fallen boss, the fight's numbers, and buttons to the leaderboard and the map (checked in headless browsers at phone sizes; not yet tried on a phone)
 - [x] Venue map on the phone, behind START: every spot with its hint, boss and flag, and where the player last scanned (checked in headless browsers on the mock; not yet tried on a phone)
 - [ ] Picture of the venue behind the pins: the app draws `public/assets/maps/venue.png`, which is not made yet
 - [ ] Art style (to be made later; placeholders until then)

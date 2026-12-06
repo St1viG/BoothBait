@@ -43,6 +43,7 @@ test.describe('email and profile after the first fight', () => {
     await winFight(page)
     await continueButton(page).click()
     await page.getByRole('button', { name: 'Later' }).click()
+    await page.getByRole('button', { name: 'Main menu' }).click()
     await openProfile(page)
 
     await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
