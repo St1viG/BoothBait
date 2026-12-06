@@ -791,4 +791,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Lines alternate fire, storm, fire, storm in each pool,** so both dragons speak at every moment.
 - **The speaker follows the attack.** At a wrong or missed answer (the lines `miss` and `playerLow`) `BattleScreen` passes the side of the attack that plays (`attackSide`: `attack` is the fire dragon on the left, `special` the laser dragon on the right) and `lineFor` keeps only that dragon's lines. The greeting and the cry at low boss health have no attack, so either dragon may speak. A boss with no lines from that side gets any line.
 
+## Decisions (2026-12-06, STONE-CODES: the four printed stones)
+
+- **The four stone codes are written into the backend** (`internal/qr/stones.go`), and `Codes.POI` accepts them before it checks any signature (St1viG). The stones were printed with a `QR_SECRET` that is not in the repo or on the machine, so the signatures could not be recomputed. The cost is the one `STATIC_QR` already has: a photo of a stone starts that fight from anywhere. The signed codes still work as before; `spot-5` and the booth are untouched.
+- **Mapping:** `spot-1` Twin Dragons (`intellij-idea`), `spot-2` Storm Wizard (`webstorm`), `spot-3` CLion, `spot-4` PyCharm. The code names the POI, not the boss, so an admin who gives `spot-1` another boss changes what the stone opens.
+- **A new server seeds those four spots** (`venue.NewWithStones`, used by the server only; `venue.New` still starts with the booth alone, which the venue tests rely on). A server that already has saved POIs is left as it is: create `spot-1` to `spot-4` in the admin panel, with those bosses. A stone whose POI is missing, or has become the booth, is refused as an invalid code.
+
 - **The server pushes no display snapshot when a player registers.** It refreshes the displays when a fight ends and on clock events, so a newcomer's line on the leaderboard waited for the next fight. The booth screen (`features/booth/BoothPage.tsx`) fetches `GET /api/display` itself on a `player_registered` feed event; `/display` does not yet. A push from the backend on registration would fix both.

@@ -152,6 +152,20 @@ func New(saved []model.POIRecord, pools Pools) (*Venue, error) {
 	return v, nil
 }
 
+// NewWithStones is New, and a server with no saved POIs also gets the four spots
+// of the printed stones, whose codes the qr package accepts. A server with saved
+// POIs keeps them as they are.
+func NewWithStones(saved []model.POIRecord, pools Pools) (*Venue, error) {
+	v, err := New(saved, pools)
+	if err != nil {
+		return nil, err
+	}
+	if len(saved) == 0 {
+		v.pois = append(v.pois, v.stones()...)
+	}
+	return v, nil
+}
+
 // Attach gives the venue the parts that are made after it. Call it once, before
 // the venue is used by others.
 func (v *Venue) Attach(links Links) {
@@ -176,6 +190,39 @@ func (v *Venue) defaultBooth() entry {
 		e.boss = &model.Boss{ID: summaries[0].BossID, Name: summaries[0].BossName}
 	}
 	return e
+}
+
+// stoneSeed describes a POI of the four printed stones, whose codes the qr package
+// knows by id.
+type stoneSeed struct {
+	id         model.POIID
+	name       string
+	boss       model.BossID
+	mapX, mapY float64
+}
+
+var stoneSeeds = []stoneSeed{
+	{"spot-1", "Twin Dragons", "intellij-idea", 0.2, 0.3},
+	{"spot-2", "Storm Wizard", "webstorm", 0.8, 0.3},
+	{"spot-3", "CLion", "clion", 0.2, 0.6},
+	{"spot-4", "PyCharm", "pycharm", 0.8, 0.6},
+}
+
+// stones are the spots of a new server that the printed stones open. A stone
+// whose boss has no pool is left out.
+func (v *Venue) stones() []entry {
+	var spots []entry
+	for _, seed := range stoneSeeds {
+		boss := v.bossOf(seed.boss)
+		if boss == nil {
+			continue
+		}
+		spots = append(spots, entry{
+			id: seed.id, name: seed.name, kind: model.POISpot, capturable: true,
+			mapX: seed.mapX, mapY: seed.mapY, bossID: new(seed.boss), boss: boss,
+		})
+	}
+	return spots
 }
 
 // POI returns a POI with its id, name, kind, boss, map position and whether it

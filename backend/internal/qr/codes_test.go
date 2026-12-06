@@ -359,3 +359,32 @@ func TestRotate(t *testing.T) {
 		<-done
 	})
 }
+
+// The printed stones work with any key, and with spot codes rotating.
+func TestStoneCodes(t *testing.T) {
+	venue, settings := newVenue(), newSettings()
+	for _, id := range []model.POIID{"spot-1", "spot-2"} {
+		venue.pois[id] = model.POI{ID: id, Name: string(id), Kind: model.POISpot}
+	}
+	otherKey := NewCodes([]byte("another secret"), publicURL(t, "https://elsewhere.example"), venue, settings)
+	later := start.Add(30 * 24 * time.Hour)
+	for code, want := range map[string]model.POIID{
+		"spot-1.static.IesiZP3fIA9ScB2RTCyTuQ": "spot-1",
+		"spot-2.static.AhDDbMyta-4fB5Lc2o6O4w": "spot-2",
+	} {
+		if got, err := otherKey.POI(code, later); err != nil || got != want {
+			t.Errorf("POI(%q) = %q, %v, want %q", code, got, err, want)
+		}
+	}
+
+	// A stone whose POI is gone is refused, and so is one that became the booth.
+	_, err := otherKey.POI("spot-3.static.R1EnbT7STPSNTNxAWEQhCQ", start)
+	wantCode(t, err, model.ErrInvalidCode)
+	venue.change("spot-1", func(p *model.POI) { p.Kind = model.POIBooth })
+	_, err = otherKey.POI("spot-1.static.IesiZP3fIA9ScB2RTCyTuQ", start)
+	wantCode(t, err, model.ErrInvalidCode)
+
+	// A code that only looks like a stone is not one.
+	_, err = otherKey.POI("spot-2.static.AhDDbMyta-4fB5Lc2o6O4x", start)
+	wantCode(t, err, model.ErrInvalidCode)
+}
