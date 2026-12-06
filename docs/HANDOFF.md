@@ -461,6 +461,12 @@
 - The design export also holds a "Hub" screen (map with flags, the chosen spot, a short leaderboard and a bottom bar). Nobody has that task.
 - `npm run e2e:real` was not run: only the title menu and the arrival on the map changed.
 
+## 2026-12-06 (HUB)
+
+- Done on branch `feat/hub`: the Hub (`frontend/src/features/hub/`) behind the title menu's doors.
+- Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
+- RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
+- Not tried on a real phone or in Safari.
 ## 2026-12-06 (DA5, wizard, cobra, dragon death; RustRover shelved)
 
 - Branch `feat/wizard-art-shelve-rustrover`.
@@ -472,3 +478,7 @@
 
 - `docs/PRE_DEMO_REVIEW.md` checks the issue's list against the repo and says what to do first and what to cut. Found: `feat/hub` and `feat/screen-effects` (CLion and PyCharm deaths) are already on the remote, unmerged and unclaimed; BARE-CODES and email registration are on no remote branch.
 - Next: push the local work, run the Docker stack behind a tunnel on two phones, then venue setup and the `DEMO.md` rewrite.
+## 2026-12-06 (DA5, screen effects)
+
+- Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
+- Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.

@@ -29,9 +29,9 @@ describe('code splitting', () => {
         const resolved = resolve(dirname(file), target)
         // `preload.ts` is the one file of the fight that the first screens may import: it holds no screen code.
         if (resolved === join(folder, 'preload.ts')) return false
-        // The result screen, itself loaded late, shows the boss with the fight's sprite player.
-        const fromResult = relative(src, file).split(sep).join('/').startsWith('features/result/')
-        if (fromResult && ['Sprite.tsx', 'sprites.ts'].some((name) => resolved === join(folder, name))) return false
+        // The result screen and the hub show a boss with the fight's sprite player, which is small and holds no screen code.
+        const showsBosses = /^features\/(result|hub)\//.test(relative(src, file).split(sep).join('/'))
+        if (showsBosses && ['Sprite.tsx', 'sprites.ts'].some((name) => resolved === join(folder, name))) return false
         return resolved === folder || resolved.startsWith(folder + sep)
       })
     })

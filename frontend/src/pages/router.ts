@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 /** The pages a player opens from the title menu and its pages. Each has its own path, so the phone's back button works. */
-const PAGES = ['profile', 'map', 'how-to-play', 'leaderboard', 'scanner'] as const
+const PAGES = ['profile', 'hub', 'map', 'how-to-play', 'leaderboard', 'scanner'] as const
 
 export type PageName = (typeof PAGES)[number]
 

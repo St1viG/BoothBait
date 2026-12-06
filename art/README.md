@@ -17,6 +17,7 @@ The art can arrive piece by piece. An animation without frames keeps its placeho
 | `flags` | 128 x 128 | `neutral*`, `capture`, `held*`, `own*` |
 
 - A boss with a second attack has it as `special`, added to that sprite in `sprites.config.mjs`; the fight screen takes turns between the two. `intellij-idea`, `clion` and `pycharm` have one.
+- A row named `...fx` is a full screen overlay of an attack, 1280 x 1152 art fitted like any frame. `pycharm` has `bitefx` and `spitfx`; which attack shows what is listed in `frontend/src/features/battle/effects.ts`.
 - A boss with several hit reactions names each `hurt...`; the fight screen and the venue display pick one per hit. `clion` has `hurt`, `hurtleft` and `hurtright`. A boss whose hit art starts with a white flash (`clion`, `pycharm`, `webstorm`) is listed in `OWN_HIT_FLASH` in `frontend/src/lib/bosses.ts`, and the screen adds none.
 - A sprite can also change a speed for itself there, as `intellij-idea` does.
 - `neutral` is an uncaptured flag, `capture` raises a new flag, `held` is a flag someone else holds and `own` is the player's own.

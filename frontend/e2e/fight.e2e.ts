@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { continueButton, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
+import { continueButton, hub, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
 
 test.describe('registration', () => {
   test('at the booth asks for a name and refuses a bad one', async ({ page }) => {
@@ -68,7 +68,7 @@ test.describe('a fight', () => {
     await page.getByRole('button', { name: 'To the hub' }).click()
     await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
     await page.getByRole('button', { name: 'Later' }).click()
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(hub(page)).toBeVisible()
   })
 
   test('captured leads to the leaderboard too', async ({ page }) => {

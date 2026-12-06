@@ -24,6 +24,7 @@ import { Hearts } from './Hearts.tsx'
 import { warmAfterBattle } from './preload.ts'
 import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
 import { QuestionTimer } from './QuestionTimer.tsx'
+import { ScreenEffects } from './ScreenEffects.tsx'
 import { Sprite } from './Sprite.tsx'
 import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
@@ -137,6 +138,11 @@ export function BattleScreen() {
         <source media={REDUCED_MOTION} srcSet={BACKDROP_STILL_URL} />
         <img src={BACKDROP_URL} alt="" />
       </picture>
+
+      {/* Mounted anew for each miss, and left to finish even if the next answer is right. */}
+      {attacks.key !== null && (
+        <ScreenEffects key={attacks.key} bossId={round.bossId} attack={attack} sheetUrl={bossSheetUrl(round.bossId)} scene={sceneRef} />
+      )}
 
       <header className="battle__header">
         <BossHealth title={bossTitle(round.bossId)} label={boss} value={me.bossHealth} max={me.bossMaxHealth} />
