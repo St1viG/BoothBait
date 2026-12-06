@@ -94,6 +94,7 @@ Why this split:
 | WOOD. The player app in the wood and parchment look of the seven "wood" design mockups, with player stats on the server for the Camp | St1viG | done | `frontend/src/assets/ui/` (`wood.css`, `fonts.css`, `theme.css`), `frontend/src/components/ui/`, `frontend/public/assets/ui/wood/` (new), `frontend/public/assets/fonts/`, `frontend/tests/`, `frontend/src/features/{menu,hub,dungeons,map,scanner,battle,result,camp,profile}/` (`dungeons/` and `camp/` new), `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/e2e/`, `frontend/e2e-real/`; the stats: `backend/internal/model/` and `frontend/src/types/` (C0, St1viG's own), `docs/API.md`, `backend/internal/{player,game,store}/`; `docs/` notes and `ROADMAP.md` |
 | SAVER-PILEUP. Slow saves queue up behind each other, which fails the backend load test in CI | St1viG | done | `backend/internal/store/saver.go` and `saver_test.go` (BE2 is done; `backend/cmd/server/load_test.go` is I6's and is left alone), `docs/` notes and `ROADMAP.md` |
 | SCANNER-SHADE. The scanner dims the camera outside the ring, so its text reads in a bright room | St1viG | done | `frontend/src/features/scanner/scanner.css` |
+| FASTER-DOORS. A quicker way through the title menu's doors: about 2.7 s from START to the Hub, down from 4.4 s | St1viG | done | `frontend/src/features/menu/` (`doorEntry.ts`, `menu.css`, `menu.test.tsx`), `docs/FINDINGS.md` |
 
 ## Points
 
@@ -603,3 +604,7 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 ### SCANNER-SHADE
 
 - [x] Shade outside the ring, with the header, hint and note above it, checked with a screenshot at phone size
+
+### FASTER-DOORS
+
+- [x] Doors at 16 frames a second, the walk in at 0.9 s and the Hub's fade in at 0.5 s, with the tests
