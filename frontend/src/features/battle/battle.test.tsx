@@ -173,6 +173,17 @@ describe('BattleScreen', () => {
     expect(between).not.toContain('role="timer"')
   })
 
+  it('keeps the sound and leave buttons and the last answer in the boss area, with no row below the answers', () => {
+    const state = readyState({ round: round(), question: question(2), lastAnswer: answerResult({ crit: true, bossDamage: 15 }) })
+    const html = renderWithState(<BattleScreen />, state)
+    const status = html.indexOf('class="battle__status"')
+    for (const part of ['class="battle__corners"', 'Critical hit! Boss −15', 'aria-label="Leave fight"']) {
+      expect(html.indexOf(part)).toBeGreaterThan(-1)
+      expect(html.indexOf(part)).toBeLessThan(status)
+    }
+    expect(html).not.toContain('<footer')
+  })
+
   it('waits for the next question between questions', () => {
     expect(renderWithState(<BattleScreen />, readyState({ round: round() }))).toContain('Next question')
   })

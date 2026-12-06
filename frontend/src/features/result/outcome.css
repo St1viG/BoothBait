@@ -1,0 +1,240 @@
+/*
+ * A whole page for the end of a fight, after the "Flag captured" design mockup (a 540 x 960
+ * artboard), with its sizes scaled down to a phone. The pictures are dark whatever the theme, so
+ * these pages keep their own colours. The defeat page takes the same shape in red.
+ */
+.outcome {
+  --outcome-night: #05060c;
+  --outcome-panel: #121629;
+  --outcome-edge: #39405e;
+  --outcome-text: #e9ecf5;
+  --outcome-soft: #c8cfe0;
+  --outcome-gold: #fccd67;
+  /* The kicker and the points. */
+  --outcome-accent: var(--outcome-gold);
+  --outcome-note: #f7c89a;
+  --outcome-shade: #05060cc4;
+  --outcome-small: 'Silkscreen', var(--bb-font-display);
+
+  position: relative;
+  /* Keeps the backdrop's negative layer inside the page. */
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  color: var(--outcome-text);
+  font-family: var(--bb-font-display);
+}
+
+.outcome[data-tone='defeat'] {
+  --outcome-accent: #ff8fa3;
+  --outcome-note: #ffc2cd;
+  /* Red where the boss stands, nearly black behind the numbers. */
+  --outcome-shade: linear-gradient(#2b0610e0 0, #3a081499 42%, #05060cf2 70%);
+}
+
+/* The picture fills the phone, and on a wide screen the same column as the game. */
+.outcome__backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0 auto;
+  left: 50%;
+  width: min(100%, 30rem);
+  transform: translateX(-50%);
+  background: var(--outcome-night);
+}
+
+.outcome__backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* Darkens the picture so the text on it reads. */
+.outcome__backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: var(--outcome-shade);
+  content: '';
+}
+
+.outcome__sound {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+}
+
+.outcome__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.outcome__header p {
+  margin: 0;
+}
+
+.outcome__kicker {
+  color: var(--outcome-accent);
+  font-family: var(--outcome-small);
+  font-size: 0.8125rem;
+}
+
+.outcome__title {
+  margin: 0;
+  font-size: clamp(2rem, 10.5vw, 3.125rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 4px 0 var(--outcome-night);
+}
+
+.outcome__line {
+  color: var(--outcome-soft);
+  font-size: 1.125rem;
+}
+
+.outcome__note {
+  padding: 0 16px;
+  color: var(--outcome-note);
+  font-family: var(--outcome-small);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The boss takes the height the rest leaves over, and stays square inside it. */
+.outcome__arena {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  container-type: size;
+}
+
+.outcome__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* The border is drawn outside the box, as shadows: the margin makes room for it. */
+  margin: 0 4px;
+  padding: 14px 16px;
+  background: var(--outcome-panel);
+  box-shadow:
+    0 0 0 2px var(--outcome-night),
+    0 0 0 4px var(--outcome-edge);
+  font-size: 1.0625rem;
+}
+
+.outcome__stats div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.outcome__stats dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.outcome__stats .outcome__points {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 4px solid #262c44;
+  font-weight: 700;
+}
+
+.outcome__points dd {
+  color: var(--outcome-accent);
+  font-size: 1.875rem;
+}
+
+.outcome__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 2px 4px 6px;
+}
+
+.outcome__button {
+  min-height: 58px;
+  padding: 4px 8px;
+  border: 0;
+  background: #1a2038;
+  box-shadow:
+    0 0 0 3px var(--outcome-night),
+    inset 0 -4px 0 #0d1122,
+    inset 0 3px 0 var(--outcome-edge);
+  color: var(--outcome-text);
+  font-family: var(--bb-font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.outcome__button--hub {
+  background: var(--outcome-gold);
+  box-shadow:
+    0 0 0 4px #1a0d06,
+    inset 0 -6px 0 #d9822b,
+    inset 0 4px 0 #fff1b8;
+  color: #1a0d06;
+  font-size: 1.25rem;
+}
+
+.outcome__button:hover {
+  filter: brightness(1.12);
+}
+
+.outcome__button:active {
+  transform: translateY(1px);
+}
+
+.outcome__button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 6px;
+}
+
+/* A short phone: both buttons should show without scrolling. */
+@media (max-height: 740px) {
+  .outcome {
+    gap: 10px;
+  }
+
+  .outcome__header {
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .outcome__arena {
+    min-height: 72px;
+  }
+
+  .outcome__stats {
+    gap: 4px;
+    padding: 10px 14px;
+    font-size: 0.9375rem;
+  }
+
+  .outcome__points dd {
+    font-size: 1.5rem;
+  }
+
+  .outcome__button {
+    min-height: 48px;
+  }
+}

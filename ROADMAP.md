@@ -130,7 +130,9 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **MAP-HERE.** The map on the phone: where the player last scanned, every spot with a hint, and tap-to-place for the admin. The picture of the venue is not made yet. (St1viG)
 - [x] **MAP-ARROW.** A compass arrow on that map, pointing from the last scanned spot to a chosen one; not yet tried on a phone. (St1viG)
 - [x] **FLAG-PAGE.** The "Flag captured" page after the team's design mockup, shown after a capture; not yet tried on a real phone. (St1viG)
+- [x] **DEFEAT-PAGE.** A page of its own for a player the boss killed; not yet tried on a real phone. (St1viG)
 - [x] **UI-FIGHT-2.** The fight screen after the updated design mockup. (St1viG)
+- [x] **UI-FIGHT-3.** A bigger boss on the fight screen, as large as in the design; not tried on a real phone. (St1viG)
 - [x] **DOOR-OPENING.** START on the title menu opens the dungeon's doors and walks through them to the map; not yet tried on a real phone. (St1viG)
 
 ## Phase 3: event and demo

@@ -22,7 +22,7 @@ npx playwright test --config e2e/playwright.config.ts --ui    # watch it work
 | File | Covers |
 |---|---|
 | `scan.e2e.ts` | A scan from an unregistered player (far spot: go to the booth, expired and unknown codes, no code); every `x-*` refusal of the mock |
-| `fight.e2e.ts` | Registration at `/scan?code=booth`, the real 15 s join countdown, leaving the join window, a won fight (the "Flag captured" page and both of its buttons), a lost one, leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
+| `fight.e2e.ts` | Registration at `/scan?code=booth`, the real 15 s join countdown, leaving the join window, a won fight (the "Flag captured" page and both of its buttons), a lost one (the defeat page), leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
 | `scanner.e2e.ts` | The in-app scanner at `/scanner`, with a camera that is a canvas showing a QR code: a booth code leads to registration, a foreign code is ignored, a blocked camera is explained |
 | `profile.e2e.ts` | The email form (bad address, missing consent, saved), "Later", the profile |
 | `menu.e2e.ts` | The title menu: the doors that open on START (and are skipped with reduced motion), START, How to play, Leaderboard and the way back, the layout on small, large and sideways phones, the way to the profile |

@@ -49,6 +49,11 @@ describe('describeResult', () => {
     })
   })
 
+  it('says which boss wore the player down, by its character name when it has one', () => {
+    expect(describe_({ outcome: 'died', capture: null, timeMs: null }).lines[0]).toBe('PyCharm wore you down')
+    expect(describe_({ outcome: 'died', capture: null, timeMs: null, bossId: 'intellij-idea' }).lines[0]).toBe('The Twin Dragons wore you down')
+  })
+
   it('speaks of a wait after a death only when a cooldown started', () => {
     expect(text({ outcome: 'died', capture: null, timeMs: null, cooldownEndsAt: 1_000 })).toContain('for a while')
     expect(text({ outcome: 'died', capture: null, timeMs: null, cooldownEndsAt: null })).not.toContain('for a while')
@@ -102,8 +107,24 @@ describe('ResultScreen', () => {
     expect(html).not.toContain('Dungeon cleared')
   })
 
+  it('gives a player the boss killed a page of their own: the boss, no hearts, the cost and where to go next', () => {
+    const died = fightResult({ outcome: 'died', capture: null, timeMs: null, bossId: 'webstorm', pointsDelta: -50, score: 170 })
+    const html = renderWithState(<ResultScreen />, readyState({ result: died }))
+    for (const words of ['Dungeon failed', 'The boss got you', 'The Storm Wizard wore you down', 'No hearts left', 'Points lost', '−50', '170', 'Fight here again in', 'Leaderboard', 'To the hub']) {
+      expect(html).toContain(words)
+    }
+    expect(html).toContain('data-tone="defeat"')
+    expect(html).toContain('/assets/backgrounds/cave.gif')
+    expect(html).not.toContain('Continue')
+  })
+
+  it('shows no countdown after a death without a cooldown', () => {
+    const lost = fightResult({ outcome: 'died', capture: null, timeMs: null, pointsDelta: -50, cooldownEndsAt: null })
+    expect(renderWithState(<ResultScreen />, readyState({ result: lost }))).not.toContain('Fight here again in')
+  })
+
   it('shows a loss in the loss colour, and no cooldown when none started', () => {
-    const lost = fightResult({ outcome: 'died', capture: null, timeMs: null, pointsDelta: -50, score: -50, cooldownEndsAt: null })
+    const lost = fightResult({ outcome: 'left', capture: null, timeMs: null, pointsDelta: -50, score: -50, cooldownEndsAt: null })
     const html = renderWithState(<ResultScreen />, readyState({ result: lost }))
     expect(html).toContain('app-points--loss')
     expect(html).toContain('−50')

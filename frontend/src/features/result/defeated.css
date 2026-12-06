@@ -1,0 +1,33 @@
+/*
+ * What the defeat page has of its own: the skull, the boss that won and the empty hearts.
+ * The skull stays on short phones too: it keeps the title below the sound button.
+ */
+.defeated__skull {
+  color: var(--outcome-accent);
+}
+
+.defeated__boss {
+  width: min(100cqw, 100cqh, 26rem);
+  filter: drop-shadow(0 0 22px #e0506a73);
+}
+
+.defeated__hearts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.defeated__heart {
+  width: 30px;
+  height: 27px;
+  fill: #2a1620;
+  stroke: #a8394f;
+  stroke-width: 0.5;
+}
+
+@media (max-height: 740px) {
+  .defeated__heart {
+    width: 22px;
+    height: 20px;
+  }
+}

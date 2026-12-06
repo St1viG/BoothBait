@@ -445,6 +445,15 @@
 - Not built: counting steps to move a character on the map. It was discussed and put off; a small test page on real phones should come before it.
 - This branch also fixes a map browser test of #30 that depended on timing.
 
+## 2026-12-06 (DEFEAT-PAGE)
+
+- Branch `feat/defeat-page`: a death now shows its own page (`features/result/Defeated.tsx`).
+- Not done: no `death` art for any drawn boss is used here (the page shows the winner), and the page was not tried on a real phone or Safari.
+## 2026-12-06 (UI-FIGHT-3, a bigger boss)
+
+- Branch `feat/bigger-boss`: the boss on the phone fight screen is about as large as in the design. The venue display was not changed.
+- Checked in headless Chromium in test mode from 320 x 568 to 540 x 960. Not tried on a real phone or Safari.
+- `feat/random-hurt` (#36) edits the same two files in other places.
 ## 2026-12-06 (DOOR-OPENING, the title menu's doors)
 
 - Done on branch `feat/door-opening`: START opens the doors and walks through them to the map (`frontend/src/features/menu/doorEntry.ts`).

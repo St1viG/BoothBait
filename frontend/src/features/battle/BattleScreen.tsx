@@ -174,6 +174,20 @@ export function BattleScreen() {
             />
           </div>
         </div>
+        {/* On the cave floor, so that no row of its own takes height from the boss. */}
+        <div className="battle__corners">
+          <SoundToggle />
+          <div className="battle__verdict" aria-live="polite">
+            {feedback && (
+              <p className="battle__feedback" data-tone={feedback.tone} key={answerKey}>
+                {feedback.text}
+              </p>
+            )}
+          </div>
+          <Button variant="secondary" className="battle__leave" aria-label="Leave fight" onClick={() => setConfirmLeave(true)}>
+            <Icon name="leave" />
+          </Button>
+        </div>
       </div>
 
       <div className="battle__status">
@@ -211,19 +225,6 @@ export function BattleScreen() {
         </p>
       )}
 
-      <footer className="battle__footer">
-        <div className="battle__verdict" aria-live="polite">
-          {feedback && (
-            <p className="battle__feedback" data-tone={feedback.tone} key={answerKey}>
-              {feedback.text}
-            </p>
-          )}
-        </div>
-        <SoundToggle />
-        <Button variant="secondary" className="battle__leave" aria-label="Leave fight" onClick={() => setConfirmLeave(true)}>
-          <Icon name="leave" /> Leave
-        </Button>
-      </footer>
 
       {confirmLeave && (
         <div className="battle__confirm">
