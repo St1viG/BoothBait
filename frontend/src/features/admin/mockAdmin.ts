@@ -16,6 +16,7 @@ import type {
   UnixMs,
 } from '../../types'
 import { checkPool } from './poolCheck.ts'
+import { MAX_HINT } from './poiDraft.ts'
 
 /** What the admin panel talks to: the admin endpoints, and the display snapshot for the game state. */
 export type AdminBackend = AdminApi & Pick<DisplayApi, 'display'>
@@ -116,10 +117,10 @@ export function createMockAdmin({ now = Date.now, delayMs = 150 }: MockAdminOpti
       tabletPaired: poi.id === 'pycharm-hall',
       boothUrl: poi.kind === 'booth' ? 'https://boothbait.example/scan?code=booth-code' : null,
     })
-  add({ id: 'booth', name: 'JetBrains booth', kind: 'booth', bossId: null, capturable: false, mapX: 0.5, mapY: 0.85 })
-  add({ id: 'pycharm-hall', name: 'Hall B', kind: 'spot', bossId: 'pycharm', capturable: true, mapX: 0.25, mapY: 0.6 })
-  add({ id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', capturable: true, mapX: 0.82, mapY: 0.18 })
-  add({ id: 'web-cafe', name: 'Web café', kind: 'spot', bossId: null, capturable: true, mapX: 0.85, mapY: 0.65 })
+  add({ id: 'booth', hint: 'At the entrance', name: 'JetBrains booth', kind: 'booth', bossId: null, capturable: false, mapX: 0.5, mapY: 0.85 })
+  add({ id: 'pycharm-hall', hint: 'Left of the main stage', name: 'Hall B', kind: 'spot', bossId: 'pycharm', capturable: true, mapX: 0.25, mapY: 0.6 })
+  add({ id: 'rust-corner', hint: 'Back right corner, by the stairs', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', capturable: true, mapX: 0.82, mapY: 0.18 })
+  add({ id: 'web-cafe', hint: 'Next to the coffee counter', name: 'Web café', kind: 'spot', bossId: null, capturable: true, mapX: 0.85, mapY: 0.65 })
   const pools = new Map(BOSSES.map((b) => [b.id, samplePool(b)]))
 
   const respond = <T>(value: () => T): Promise<T> =>
@@ -147,6 +148,7 @@ export function createMockAdmin({ now = Date.now, delayMs = 150 }: MockAdminOpti
   const toPOI = (p: AdminPOI): POI => ({
     id: p.id,
     name: p.name,
+    hint: p.hint,
     kind: p.kind,
     boss: p.bossId ? { id: p.bossId, name: bossName(p.bossId) ?? p.bossId } : null,
     capturable: p.capturable,
@@ -190,6 +192,7 @@ export function createMockAdmin({ now = Date.now, delayMs = 150 }: MockAdminOpti
     putPOI: (id, request: POIRequest) =>
       respond(() => {
         if (!POI_ID.test(id) || request.name.trim() === '') fail('invalid_poi', 'Bad id or name', 400)
+        if ([...request.hint.trim()].length > MAX_HINT) fail('invalid_poi', `The hint must be at most ${MAX_HINT} characters`, 400)
         if (request.mapX < 0 || request.mapX > 1 || request.mapY < 0 || request.mapY > 1) {
           fail('invalid_poi', 'The map position must be from 0 to 1', 400)
         }
@@ -200,6 +203,7 @@ export function createMockAdmin({ now = Date.now, delayMs = 150 }: MockAdminOpti
         const poi: AdminPOI = {
           id,
           ...request,
+          hint: request.hint.trim(),
           tabletPaired: old?.tabletPaired ?? false,
           boothUrl: request.kind === 'booth' ? 'https://boothbait.example/scan?code=booth-code' : null,
         }

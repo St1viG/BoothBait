@@ -98,6 +98,7 @@ type DisplaySnapshot struct {
 type AdminPOI struct {
 	ID           POIID   `json:"id"`
 	Name         string  `json:"name"`
+	Hint         string  `json:"hint"`
 	Kind         POIKind `json:"kind"`
 	BossID       *BossID `json:"bossId"`
 	Capturable   bool    `json:"capturable"`

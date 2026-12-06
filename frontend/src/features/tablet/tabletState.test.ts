@@ -23,6 +23,7 @@ const game: Game = {
 const poi: POI = {
   id: 'spot-1',
   name: 'Spot 1',
+  hint: '',
   kind: 'spot',
   boss: { id: 'clion', name: 'CLion' },
   capturable: true,
