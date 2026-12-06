@@ -7,6 +7,7 @@ import { VenueMap } from './VenueMap.tsx'
 const poi: POI = {
   id: 'idea-lab',
   name: 'IDEA lab',
+  hint: '',
   kind: 'spot',
   boss: { id: 'intellij-idea', name: 'IntelliJ IDEA' },
   capturable: true,

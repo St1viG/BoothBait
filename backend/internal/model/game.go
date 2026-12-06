@@ -73,8 +73,10 @@ type FlagHolder struct {
 
 // POI is a point of interest with its flag and boss.
 type POI struct {
-	ID   POIID   `json:"id"`
-	Name string  `json:"name"`
+	ID   POIID  `json:"id"`
+	Name string `json:"name"`
+	// Hint tells players how to find the spot. It is empty without one.
+	Hint string  `json:"hint"`
 	Kind POIKind `json:"kind"`
 	// Boss is null until the admin assigns one.
 	Boss *Boss `json:"boss"`

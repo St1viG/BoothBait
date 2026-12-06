@@ -1,6 +1,6 @@
 import { ApiError, isApiError } from '../api/errors.ts'
 import type { Backend, LiveConnection, LiveStatus } from '../api/types.ts'
-import type { AnswerResult, ScanResult, LeaderboardEntry } from '../types/index.ts'
+import type { AnswerResult, LeaderboardEntry, POI, ScanResult } from '../types/index.ts'
 import { type KeyValueStorage, loadPersisted, savePersisted } from './persist.ts'
 import { selectAwaitingResult } from './selectors.ts'
 import { type Action, type Connection, type GameState, initialState, reduce } from './state.ts'
@@ -36,6 +36,8 @@ export interface GameActions {
   signOut(): void
   /** The current ranking, as the venue display gets it. It is not kept in the state. */
   leaderboard(): Promise<LeaderboardEntry[]>
+  /** Every POI, for the map, as the venue display gets them. Not kept in the state either. */
+  pois(): Promise<POI[]>
 }
 
 export interface GameStore {
@@ -234,6 +236,7 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     },
     actions: {
       leaderboard: () => api.display().then((display) => display.leaderboard),
+      pois: () => api.display().then((display) => display.pois),
 
       scan,
       register,

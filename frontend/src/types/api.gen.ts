@@ -13,6 +13,7 @@ export interface APIError {
 export interface AdminPOI {
   id: POIID
   name: string
+  hint: string
   kind: POIKind
   bossId: BossID | null
   capturable: boolean
@@ -333,6 +334,8 @@ export type Millis = number
 export interface POI {
   id: POIID
   name: string
+  /** Hint tells players how to find the spot. It is empty without one. */
+  hint: string
   kind: POIKind
   /** Boss is null until the admin assigns one. */
   boss: Boss | null
@@ -358,6 +361,11 @@ export type POIKind = 'booth' | 'spot'
 /** POIRequest creates or replaces a POI. */
 export interface POIRequest {
   name: string
+  /**
+   * Hint tells players how to find the spot, at most 120 characters. Spaces
+   * around it are trimmed, and it may be empty.
+   */
+  hint: string
   kind: POIKind
   bossId: BossID | null
   capturable: boolean

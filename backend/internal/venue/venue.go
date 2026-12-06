@@ -20,6 +20,7 @@ const (
 
 	maxIDLength   = 40
 	maxNameLength = 60
+	maxHintLength = 120
 )
 
 // Pools knows which bosses have a question pool. quiz.Library is one.
@@ -79,6 +80,7 @@ type Links struct {
 type entry struct {
 	id         model.POIID
 	name       string
+	hint       string
 	kind       model.POIKind
 	bossID     *model.BossID
 	boss       *model.Boss // nil when there is no boss, or its pool has gone
@@ -92,6 +94,7 @@ func (e entry) poi() model.POI {
 	poi := model.POI{
 		ID:          e.id,
 		Name:        e.name,
+		Hint:        e.hint,
 		Kind:        e.kind,
 		Capturable:  e.capturable,
 		RoundStatus: model.POIIdle,
@@ -235,6 +238,7 @@ func (v *Venue) records(entries []entry) []model.POIRecord {
 		records = append(records, model.POIRecord{
 			ID:              e.id,
 			Name:            e.name,
+			Hint:            e.hint,
 			Kind:            e.kind,
 			BossID:          copyBoss(e.bossID),
 			Capturable:      e.capturable,
@@ -250,8 +254,8 @@ func (v *Venue) records(entries []entry) []model.POIRecord {
 // admin sees it. Every error is a model.APIError:
 //
 //   - invalid_poi: the id is not lower case letters, digits and hyphens, the name
-//     is empty or too long, the kind is not booth or spot, or a map position is
-//     outside 0 to 1. The message names every one.
+//     is empty or too long, the hint is too long, the kind is not booth or spot,
+//     or a map position is outside 0 to 1. The message names every one.
 //   - unknown_boss: the boss has no question pool.
 //   - booth_exists: another POI is already the booth.
 //   - poi_busy: a round is forming or running at the POI.
@@ -392,11 +396,13 @@ func (v *Venue) build(id model.POIID, req model.POIRequest) (entry, error) {
 		}
 	}
 	name := strings.TrimSpace(req.Name)
+	hint := strings.TrimSpace(req.Hint)
 
 	add(idPattern.MatchString(string(id)) && len(id) <= maxIDLength,
 		"id %q must be lower case letters, digits and single hyphens, at most %d characters", id, maxIDLength)
 	add(name != "", "name must not be empty")
 	add(utf8.RuneCountInString(name) <= maxNameLength, "name must be at most %d characters", maxNameLength)
+	add(utf8.RuneCountInString(hint) <= maxHintLength, "hint must be at most %d characters", maxHintLength)
 	add(req.Kind == model.POIBooth || req.Kind == model.POISpot, "kind must be %q or %q", model.POIBooth, model.POISpot)
 	add(inUnit(req.MapX), "mapX must be from 0 to 1")
 	add(inUnit(req.MapY), "mapY must be from 0 to 1")
@@ -407,6 +413,7 @@ func (v *Venue) build(id model.POIID, req model.POIRequest) (entry, error) {
 	e := entry{
 		id:         id,
 		name:       name,
+		hint:       hint,
 		kind:       req.Kind,
 		capturable: req.Capturable,
 		mapX:       req.MapX,
@@ -430,7 +437,7 @@ func (v *Venue) build(id model.POIID, req model.POIRequest) (entry, error) {
 // boss.
 func (v *Venue) restore(record model.POIRecord) (entry, error) {
 	req := model.POIRequest{
-		Name: record.Name, Kind: record.Kind, Capturable: record.Capturable,
+		Name: record.Name, Hint: record.Hint, Kind: record.Kind, Capturable: record.Capturable,
 		MapX: record.MapX, MapY: record.MapY,
 	}
 	e, err := v.build(record.ID, req)
@@ -478,6 +485,7 @@ func (v *Venue) admin(e entry) model.AdminPOI {
 	out := model.AdminPOI{
 		ID:         e.id,
 		Name:       e.name,
+		Hint:       e.hint,
 		Kind:       e.kind,
 		BossID:     copyBoss(e.bossID),
 		Capturable: e.capturable,

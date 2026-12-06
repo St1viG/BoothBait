@@ -14,17 +14,18 @@ export interface MockPoiSeed {
   name: string
   kind: 'booth' | 'spot'
   bossId: string
+  hint: string
   mapX: number
   mapY: number
 }
 
 /** A scan code in the mock is the POI's id. */
 export const MOCK_POIS: MockPoiSeed[] = [
-  { id: 'booth', name: 'Our booth', kind: 'booth', bossId: 'clion', mapX: 0.5, mapY: 0.85 },
-  { id: 'pycharm-hall', name: 'Main hall', kind: 'spot', bossId: 'pycharm', mapX: 0.2, mapY: 0.3 },
-  { id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', mapX: 0.75, mapY: 0.25 },
-  { id: 'web-cafe', name: 'Cafe', kind: 'spot', bossId: 'webstorm', mapX: 0.8, mapY: 0.6 },
-  { id: 'idea-lab', name: 'Lab', kind: 'spot', bossId: 'intellij-idea', mapX: 0.15, mapY: 0.7 },
+  { id: 'booth', name: 'Our booth', kind: 'booth', bossId: 'clion', hint: 'At the entrance, under the JetBrains sign', mapX: 0.5, mapY: 0.85 },
+  { id: 'pycharm-hall', name: 'Main hall', kind: 'spot', bossId: 'pycharm', hint: 'Left of the main stage', mapX: 0.2, mapY: 0.3 },
+  { id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', hint: 'Back right corner, by the stairs', mapX: 0.75, mapY: 0.25 },
+  { id: 'web-cafe', name: 'Cafe', kind: 'spot', bossId: 'webstorm', hint: 'Next to the coffee counter', mapX: 0.8, mapY: 0.6 },
+  { id: 'idea-lab', name: 'Lab', kind: 'spot', bossId: 'intellij-idea', hint: 'First floor, the room with the whiteboards', mapX: 0.15, mapY: 0.7 },
 ]
 
 /** Other players on the leaderboard, so that the player's rank means something. */
