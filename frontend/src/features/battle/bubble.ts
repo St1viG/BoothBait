@@ -16,6 +16,7 @@ const STYLES: Record<TauntKind, 'speech' | 'cloud' | 'shout'> = {
   miss: 'speech',
   playerLow: 'cloud',
   bossLow: 'shout',
+  spit: 'shout',
 }
 
 /** The type size in the picture's own pixels, and how wide a letter is next to it. */
