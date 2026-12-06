@@ -59,18 +59,20 @@ export function describeResult(result: FightResult, spot: string): ResultMessage
         effect: null,
       }
     }
-    case 'died':
+    case 'died': {
+      // The words of the defeat page, which shows the numbers next to them.
+      const title = bossTitle(result.bossId)
       return {
         title: 'The boss got you',
         lines: [
-          result.cooldownEndsAt === null
-            ? `${boss} wore you down. You lose points.`
-            : `${boss} wore you down. You lose points, and you cannot fight at ${spot} for a while.`,
+          `${title === boss ? boss : `The ${title}`} wore you down`,
+          result.cooldownEndsAt === null ? 'Try again when you are ready.' : `You cannot fight at ${spot} for a while.`,
         ],
         tone: 'lose',
         icon: 'skull',
         effect: 'death',
       }
+    }
     case 'left':
       return {
         title: 'You left the fight',

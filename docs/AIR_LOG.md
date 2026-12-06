@@ -300,3 +300,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** an arrow on the phone map from the last scanned spot to a chosen one, turning with the phone's compass.
 - **Result:** the arrow with words and the spot's hint, the compass on a tap, `venue.json` for the map's heading and `/map?calibrate`, on branch `feat/map-arrow`. The browser tests use made-up compass readings; no real phone was tried. Repeating the map tests showed that a test of the previous pull request passed only by timing, and it was fixed.
 - **Review:** St1viG asked for this after the map. The heading file and the calibration address are the agent's own choices; not yet reviewed.
+
+### 2026-12-06, DEFEAT-PAGE, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** replace the generic panel after the boss kills the player with a page of its own, in its own git worktree.
+- **Result:** the defeat page, a layout shared with "Flag captured", unit and browser tests, on branch `feat/defeat-page`. Frontend build, lint, 636 unit tests, 59 browser tests on the mock and 12 against the real server passed. Screenshots showed the sound button over the title on short phones; the skull now stays there and keeps the title below it.
+- **Review:** St1viG chose a design by the agent, the winning boss as the picture, only deaths, and the buttons of the capture page. The words and colours are the agent's own; not yet reviewed.

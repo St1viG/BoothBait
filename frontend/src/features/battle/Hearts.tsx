@@ -1,11 +1,11 @@
 import type { Ref } from 'react'
 import { healthState } from '../../components/ui/healthState.ts'
+import { HEART_PATH } from '../../lib/heart.ts'
 import { cellFills } from './meters.ts'
 
 export const HEARTS = 5
 /** A heart is this many pixels wide, and empties one of its pixel columns at a time. */
 const HEART_COLUMNS = 8
-const HEART_PATH = 'M1 0h2v1h2V0h2v1h1v3H7v1H6v1H5v1H3V6H2V5H1V4H0V1h1z'
 
 function Heart({ fill }: { fill: number }) {
   return (

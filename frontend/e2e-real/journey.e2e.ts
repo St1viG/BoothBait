@@ -236,6 +236,8 @@ test('a second player loses on purpose and sees the death result', async ({ brow
 
   await continueButton(page).click()
   await page.getByRole('button', { name: 'Later' }).click()
+  // "To the hub" led to the map; the profile is reached from the main menu.
+  await page.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Bea' })).toBeVisible()
   await expect(profileStat(page, 'Flags')).toHaveText('0')
