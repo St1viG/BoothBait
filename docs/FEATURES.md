@@ -24,7 +24,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [ ] Questions get harder and deal more damage to both sides the longer a round runs (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end
 - [x] Join window of 15 seconds after the first player scans; the round starts solo if nobody joins (the window runs and the fight starts, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
 - [x] Stream of timed multiple-choice questions, a few seconds each, that never pause, even on a connection drop (questions arrive and are answered in a fight, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
-- [ ] Large question pool per boss, about 80% on the language and 20% on IDE features (in progress)
+- [x] Large question pool per boss: 200 questions (120 easy, 60 medium, 20 hard), about 80% on the language and 20% on IDE features, short enough to answer in a few seconds. Not yet played through by a person to find ambiguous questions
 - [x] Server-side answer checking (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [ ] After answering, a player learns whether they were right, never which choice was (in progress): round logic ready, served by the running server and covered by its package tests; not yet checked end to end
 - [x] Correct answers damage the boss (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)

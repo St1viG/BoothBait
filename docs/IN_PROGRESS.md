@@ -70,7 +70,7 @@ Why this split:
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
 | SPEECH-BUBBLES. The boss speaks in the fight: bubbles, lines for each boss, when it speaks | St1viG | done | `frontend/src/features/battle/` (`BossBubble.tsx`, `bubble.ts`, `taunts.ts`, `BattleScreen.tsx`, `battle.css`), `frontend/src/lib/taunts.ts`, `frontend/src/lib/bosses.ts`, `frontend/public/assets/bubbles/`, `frontend/src/assets/bubbles/` |
-| DA4b. Question pools of 200 per boss (120 easy, 60 medium, 20 hard), short enough for a few seconds | St1viG | in progress | `backend/data/questions/clion.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` (four pull requests, one per boss), `backend/data/questions/README.md`, `docs/FEATURES.md`, `docs/DEMO.md` |
+| DA4b. Question pools of 200 per boss (120 easy, 60 medium, 20 hard), short enough for a few seconds | St1viG | done | `backend/data/questions/clion.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` (four pull requests, one per boss), `backend/data/questions/README.md`, `docs/FEATURES.md`, `docs/DEMO.md` |
 | SHELVE-ROVER. RustRover out of the playable game | St1viG | done | `backend/data/questions/shelved/`, `backend/internal/venue/wired_test.go`, `frontend/src/api/mock/`, `frontend/src/features/admin/mockAdmin*.ts`, `frontend/src/features/display/mockDisplay.ts` |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
 | FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
@@ -189,7 +189,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### DA4
 
-About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`). DA4b then grows the four playable pools to 200 each (120 easy, 60 medium, 20 hard).
+About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`). DA4b then grew the four playable pools to 200 each (120 easy, 60 medium, 20 hard; #49 to #52).
+
+- [x] CLion, PyCharm, IntelliJ IDEA, WebStorm: 200 each, 160 language and 40 `ide`, prompts up to 80 characters, choices up to 25, code up to 4 lines of 30
+- [x] Code snippets run (clang, python 3.12, java, node, tsc) and compared with the answers; Kotlin snippets (about 15 in IntelliJ IDEA) checked by hand, `kotlinc` was not installed
+- [x] `go test -count=1 ./internal/model -run ShippedQuestionPools`
 
 - [x] CLion (`clion`)
 - [x] RustRover (`rustrover`)
