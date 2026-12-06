@@ -850,7 +850,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     if (scenario === 'already_fighting') {
       return reply('already_fighting', {
         ...startingRound('rust-corner'),
-        fighters: [newFighter(player.id, player.username, 'rustrover')],
+        fighters: [newFighter(player.id, player.username, 'intellij-idea')],
       })
     }
 
@@ -888,7 +888,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return {
       id: 'round-elsewhere',
       poiId,
-      bossId: 'rustrover',
+      bossId: 'intellij-idea',
       status: 'running',
       createdAt: now() - 20_000,
       startsAt: now() - 5_000,

@@ -81,8 +81,9 @@ func TestWiredWithTheRealParts(t *testing.T) {
 	v.Attach(venue.Links{Busy: venue.BusyFromRounds(rounds), Tablets: tablets, Booth: codes})
 
 	list := v.List()
-	if len(list.Bosses) != 5 {
-		t.Errorf("%d bosses, want the 5 shipped pools", len(list.Bosses))
+	// RustRover's pool is in questions/shelved/, which the server does not read.
+	if len(list.Bosses) != 4 {
+		t.Errorf("%d bosses, want the 4 shipped pools", len(list.Bosses))
 	}
 	booth := list.POIs[0]
 	if booth.Kind != model.POIBooth || booth.BoothURL == nil || booth.BossID == nil || booth.TabletPaired {

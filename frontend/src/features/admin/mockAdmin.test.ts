@@ -59,6 +59,6 @@ describe('createMockAdmin', () => {
     expect((await api.putPool('clion', pool)).easy).toBe(2)
     expect(await errorCode(api.putPool('clion', { ...pool, questions: [] }))).toBe('invalid_pool')
     expect(await errorCode(api.getPool('eclipse'))).toBe('not_found')
-    expect((await api.listPools()).pools).toHaveLength(5)
+    expect((await api.listPools()).pools).toHaveLength(4)
   })
 })

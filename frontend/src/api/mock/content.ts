@@ -3,7 +3,6 @@ import type { Boss, CombatConfig, RoundConfig, ScoringConfig } from '../../types
 /** The bosses the mock offers. The ids match the sprite folders in `public/assets/sprites/bosses/`. */
 export const MOCK_BOSSES: Boss[] = [
   { id: 'clion', name: 'CLion' },
-  { id: 'rustrover', name: 'RustRover' },
   { id: 'pycharm', name: 'PyCharm' },
   { id: 'intellij-idea', name: 'IntelliJ IDEA' },
   { id: 'webstorm', name: 'WebStorm' },
@@ -23,7 +22,7 @@ export interface MockPoiSeed {
 export const MOCK_POIS: MockPoiSeed[] = [
   { id: 'booth', name: 'Our booth', kind: 'booth', bossId: 'clion', hint: 'At the entrance, under the JetBrains sign', mapX: 0.5, mapY: 0.85 },
   { id: 'pycharm-hall', name: 'Main hall', kind: 'spot', bossId: 'pycharm', hint: 'Left of the main stage', mapX: 0.2, mapY: 0.3 },
-  { id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'rustrover', hint: 'Back right corner, by the stairs', mapX: 0.75, mapY: 0.25 },
+  { id: 'rust-corner', name: 'Rust corner', kind: 'spot', bossId: 'intellij-idea', hint: 'Back right corner, by the stairs', mapX: 0.75, mapY: 0.25 },
   { id: 'web-cafe', name: 'Cafe', kind: 'spot', bossId: 'webstorm', hint: 'Next to the coffee counter', mapX: 0.8, mapY: 0.6 },
   { id: 'idea-lab', name: 'Lab', kind: 'spot', bossId: 'intellij-idea', hint: 'First floor, the room with the whiteboards', mapX: 0.15, mapY: 0.7 },
 ]

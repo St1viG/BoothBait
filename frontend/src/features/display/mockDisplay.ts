@@ -58,7 +58,7 @@ function makePOIs(): POI[] {
   return [
     { ...spot('booth', 'JetBrains booth', '', '', 0.5, 0.85), kind: 'booth', boss: null, capturable: false },
     spot('clion-stage', 'Main stage', 'clion', 'CLion', 0.15, 0.2),
-    spot('rust-corner', 'Rust corner', 'rustrover', 'RustRover', 0.82, 0.18),
+    spot('rust-corner', 'Rust corner', 'intellij-idea', 'IntelliJ IDEA', 0.82, 0.18),
     spot('pycharm-hall', 'Hall B', 'pycharm', 'PyCharm', 0.25, 0.6),
     spot('idea-lab', 'IDEA lab', 'intellij-idea', 'IntelliJ IDEA', 0.55, 0.4),
     spot('web-cafe', 'Web café', 'webstorm', 'WebStorm', 0.85, 0.65),
