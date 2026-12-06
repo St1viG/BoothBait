@@ -106,6 +106,8 @@ Why this split:
 - [x] Workflow that runs the sprite tests
 - [ ] Real boss art packed (WebStorm idle; IntelliJ IDEA idle, hurt and both attacks)
 - [x] IntelliJ IDEA twin dragons packed, and the fight screen plays the boss's attacks on a wrong or missed answer
+- [x] CLion lion packed: idle, stomp and scream attacks, three hit reactions
+- [ ] Fight screen picks one of CLion's three hit reactions at random on each hit (after UI-FIGHT-2, which holds `features/battle/`)
 - [ ] Real player art packed
 - [ ] Real flag art packed
 
