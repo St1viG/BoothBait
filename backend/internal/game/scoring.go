@@ -24,6 +24,7 @@ func (l *Ledger) Score(player model.PlayerID) int {
 type FightEnd struct {
 	PlayerID model.PlayerID
 	POIID    model.POIID
+	BossID   model.BossID
 	// Capturable is whether the POI has a flag.
 	Capturable bool
 	Outcome    model.FightOutcome
@@ -94,8 +95,10 @@ func (l *Ledger) Finish(end FightEnd, round model.Config, passive model.ScoringC
 	case model.OutcomeWon:
 		capture, previous := l.capture(end, passive)
 		settled.Capture, settled.PreviousFlag = &capture, previous
+		l.countWin(end.PlayerID, end.BossID)
 		if capture == model.CaptureTaken {
 			settled.PointsDelta = round.Scoring.CapturePoints
+			l.countCapture(end.PlayerID, previous)
 		}
 	case model.OutcomeDied, model.OutcomeLeft:
 		settled.PointsDelta = -round.Scoring.DeathPenaltyPoints

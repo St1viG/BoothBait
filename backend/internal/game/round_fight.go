@@ -91,6 +91,12 @@ func (r *Rounds) participant(player model.PlayerID, round model.RoundID) (*liveR
 // running round.
 func (r *Rounds) apply(live *liveRound, f *liveFighter, question quiz.Result) model.AnswerResult {
 	since := question.At.Sub(live.startsAt)
+	if question.Outcome == model.AnswerCorrect {
+		f.streak++
+	} else {
+		f.streak = 0
+	}
+	r.ledger.countAnswer(f.state.PlayerID, question.Outcome == model.AnswerCorrect, f.streak)
 	hit, err := boss.Resolve(&f.state, live.config.Combat, question.Outcome, since)
 	if err != nil {
 		// A fighter who is in a round has health left, and so has their boss.
@@ -228,6 +234,7 @@ func (r *Rounds) settle(live *liveRound, f *liveFighter, outcome model.FightOutc
 	end := FightEnd{
 		PlayerID:    f.state.PlayerID,
 		POIID:       live.poi,
+		BossID:      live.bossID,
 		Capturable:  live.capturable,
 		Outcome:     outcome,
 		BeforeStart: forming,

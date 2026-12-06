@@ -48,6 +48,8 @@ type Standing struct {
 	// Fought is true once a fight of the player has ended, however it did: a
 	// cancelled fight counts too.
 	Fought bool
+	// Stats count what the player has done in the game.
+	Stats model.PlayerStats
 }
 
 // Parts are what registration and profiles need from the rest of the game. All
@@ -149,6 +151,7 @@ func (s *Service) Profile(player model.PlayerID) (model.Profile, error) {
 		EmailStatus: record.EmailStatus,
 		NeedsEmail:  standing.Fought && record.Email == nil,
 		Flags:       standing.Flags,
+		Stats:       withEmpties(standing.Stats),
 	}, nil
 }
 
@@ -166,4 +169,16 @@ func (s *Service) booth(code string) (model.POIID, error) {
 		return "", errNotBoothCode
 	}
 	return id, nil
+}
+
+// withEmpties gives stats an empty map and slice in place of missing ones, so the
+// app gets {} and [] and never null.
+func withEmpties(stats model.PlayerStats) model.PlayerStats {
+	if stats.BossWins == nil {
+		stats.BossWins = map[model.BossID]int{}
+	}
+	if stats.BossesFought == nil {
+		stats.BossesFought = []model.BossID{}
+	}
+	return stats
 }

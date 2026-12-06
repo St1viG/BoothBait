@@ -42,6 +42,8 @@ type PlayerRecord struct {
 	EmailStatus    EmailStatus
 	Score          int
 	CreatedAt      UnixMs
+	// Stats are kept with the score, and cleared with it.
+	Stats PlayerStats
 }
 
 // POIRecord is a saved POI.

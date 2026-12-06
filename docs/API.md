@@ -121,6 +121,19 @@ The first outcome in this table that applies is the answer:
 
 Answer: `PlayerSnapshot`, the same as the WebSocket's `player.snapshot`.
 
+The snapshot's `profile.stats` (`PlayerStats`) counts what the player has done, for the Camp page and the sealed dungeons of the app:
+
+| Field | Counts |
+|---|---|
+| `bossesFought` | Each boss the player has fought, once, in the order first fought. A boss is added when the round starts; a round cancelled in its join window does not count |
+| `bossWins` | Fights won, by boss. A boss never beaten is left out. A win counts with or without a capture |
+| `flagsCaptured` | Flags the player took |
+| `flagsLost` | Flags another player took from them. A flag reset, a pause or "reset map" takes no flag from anyone |
+| `answersRight`, `answersTotal` | Right answers, and every answered or missed question |
+| `bestStreak` | The most right answers in a row within one fight |
+
+`bossWins` is `{}` and `bossesFought` `[]` for a player who has not fought, never null. The stats are saved, kept by a flag reset and a pause, and cleared with the scores by "wipe".
+
 ### `PUT /api/me/email`
 
 - Body: `EmailRequest`. `consent` must be true.

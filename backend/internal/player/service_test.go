@@ -1,6 +1,7 @@
 package player
 
 import (
+	"encoding/json"
 	"errors"
 	"maps"
 	"slices"
@@ -20,6 +21,7 @@ type fakeGame struct {
 	scores  map[model.PlayerID]int
 	flags   []model.POI
 	fought  map[model.PlayerID]bool
+	stats   map[model.PlayerID]model.PlayerStats
 	// asked, if set, runs inside Standing.
 	asked func(model.PlayerID)
 }
@@ -50,7 +52,7 @@ func (g *fakeGame) Standing(player model.PlayerID) Standing {
 	if g.asked != nil {
 		g.asked(player)
 	}
-	return Standing{Scores: maps.Clone(g.scores), Flags: slices.Clone(g.flags), Fought: g.fought[player]}
+	return Standing{Scores: maps.Clone(g.scores), Flags: slices.Clone(g.flags), Fought: g.fought[player], Stats: g.stats[player]}
 }
 
 type fakeVenue struct{}
@@ -264,5 +266,29 @@ func TestRegisterWithoutACodeNeedsAnEmailAndStartsNoFight(t *testing.T) {
 	// A refused registration leaves the name free.
 	if _, err := service.Register(t.Context(), model.RegisterRequest{Username: "Bo", Email: "bo@example.com", Consent: true}); err != nil {
 		t.Errorf("registering after a refusal: %v", err)
+	}
+}
+
+func TestProfileStats(t *testing.T) {
+	game := &fakeGame{stats: map[model.PlayerID]model.PlayerStats{}}
+	service, _ := newService(game)
+	id := register(t, service, "Ana").Profile.ID
+
+	// A new player's stats reach the app as an empty object and list, not null.
+	profile, err := service.Profile(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, err := json.Marshal(profile.Stats)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `{"bossWins":{},"bossesFought":[],"flagsCaptured":0,"flagsLost":0,"answersRight":0,"answersTotal":0,"bestStreak":0}`; string(body) != want {
+		t.Errorf("stats = %s, want %s", body, want)
+	}
+
+	game.stats[id] = model.PlayerStats{BossWins: map[model.BossID]int{"clion": 1}, BossesFought: []model.BossID{"clion"}, FlagsCaptured: 1, AnswersRight: 9, AnswersTotal: 9, BestStreak: 9}
+	if profile, _ := service.Profile(id); profile.Stats.BossWins["clion"] != 1 || profile.Stats.BestStreak != 9 {
+		t.Errorf("stats = %+v, want the game's", profile.Stats)
 	}
 }

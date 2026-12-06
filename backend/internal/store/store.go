@@ -24,7 +24,7 @@ import (
 
 // SchemaVersion is the schema this build writes. A database with a higher
 // version was made by a newer server, and Open refuses it.
-const SchemaVersion = 2
+const SchemaVersion = 3
 
 // migration moves a database from the schema version equal to its index in the
 // list to the next one. Version 0 is an empty file, and its migration builds
@@ -32,7 +32,7 @@ const SchemaVersion = 2
 // an existing one, and raise SchemaVersion.
 type migration func(ctx context.Context, tx *sql.Tx) error
 
-var migrations = []migration{migrateTo1, migrateTo2}
+var migrations = []migration{migrateTo1, migrateTo2, migrateTo3}
 
 // Store is an open database. It is safe for concurrent use.
 type Store struct {
@@ -168,6 +168,13 @@ func (s *Store) Backup(ctx context.Context, destPath string) error {
 		return fmt.Errorf("store: put the backup in place: %w", err)
 	}
 	return nil
+}
+
+// migrateTo3 adds each player's stats, as JSON. A player saved before has none
+// yet, which loads as empty stats.
+func migrateTo3(ctx context.Context, tx *sql.Tx) error {
+	_, err := tx.ExecContext(ctx, "ALTER TABLE players ADD COLUMN stats TEXT NOT NULL DEFAULT ''")
+	return err
 }
 
 // migrateTo2 adds the hint of each POI.

@@ -37,6 +37,8 @@ type liveFighter struct {
 	// cursor is the fighter's place in the questions, once the round has started and
 	// while they are in it.
 	cursor *quiz.Cursor
+	// streak counts the right answers in a row of this fight.
+	streak int
 }
 
 // in reports whether the fighter is still in the round.
@@ -173,6 +175,7 @@ func (r *Rounds) begin(live *liveRound) {
 	for _, f := range live.fighters {
 		f.state.Status = model.FighterFighting
 		f.cursor = live.sequence.Start(live.startsAt)
+		r.ledger.countFought(f.state.PlayerID, live.bossID)
 	}
 	r.publishRound(live)
 	for _, f := range live.fighters {

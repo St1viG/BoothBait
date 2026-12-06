@@ -21,18 +21,22 @@ type Ledger struct {
 	scores    map[model.PlayerID]int
 	flags     map[model.POIID]model.FlagRecord
 	cooldowns map[cooldownKey]model.UnixMs
+	stats     map[model.PlayerID]*model.PlayerStats
 }
 
-// NewLedger returns a ledger holding the saved scores, flags and cooldowns. For
-// a new game, all three are nil.
+// NewLedger returns a ledger holding the saved scores, stats, flags and
+// cooldowns. For a new game, all three are nil.
 func NewLedger(players []model.PlayerRecord, flags []model.FlagRecord, cooldowns []model.CooldownRecord) *Ledger {
 	l := &Ledger{
 		scores:    map[model.PlayerID]int{},
 		flags:     map[model.POIID]model.FlagRecord{},
 		cooldowns: map[cooldownKey]model.UnixMs{},
+		stats:     map[model.PlayerID]*model.PlayerStats{},
 	}
 	for _, player := range players {
 		l.scores[player.ID] = player.Score
+		stats := cloneStats(player.Stats)
+		l.stats[player.ID] = &stats
 	}
 	for _, flag := range flags {
 		l.flags[flag.POIID] = flag
@@ -62,7 +66,7 @@ func (l *Ledger) RemoveFlag(poi model.POIID) {
 	delete(l.flags, poi)
 }
 
-// Clear removes every flag and cooldown and keeps the scores, which is what a
+// Clear removes every flag and cooldown and keeps the scores and stats, which is what a
 // flag reset, "reset map" and resuming after a pause do.
 //
 // It pays no passive points. Before a reset of a running game, call PayPassive.

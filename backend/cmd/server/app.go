@@ -267,8 +267,10 @@ func buildState(
 ) model.State {
 	state := model.State{Config: settings.Config()}
 	var scores map[model.PlayerID]int
+	var stats map[model.PlayerID]model.PlayerStats
 	rounds.WithLedger(func(ledger *game.Ledger) {
 		scores = ledger.Scores()
+		stats = ledger.AllStats()
 		state.Flags = ledger.Flags()
 		state.Cooldowns = ledger.Cooldowns(model.ToUnixMs(time.Now()))
 	})
@@ -277,6 +279,7 @@ func buildState(
 	state.Players = registry.Records()
 	for i := range state.Players {
 		state.Players[i].Score = scores[state.Players[i].ID]
+		state.Players[i].Stats = stats[state.Players[i].ID]
 	}
 	state.POIs = places.Records()
 	for i := range state.POIs {
