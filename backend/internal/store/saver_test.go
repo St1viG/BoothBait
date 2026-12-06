@@ -194,6 +194,38 @@ func TestSaverChangeDuringASaveStartsTheNextOne(t *testing.T) {
 	}
 }
 
+// A save that takes longer than the delay must not have the next ones lining up
+// behind it: they would run back to back, and a Flush would wait for them all.
+func TestSaverArmsNoTimerWhileATimedSaveRuns(t *testing.T) {
+	rec, game := &recorder{}, &counter{}
+	saver, clock := newTestSaver(rec, game, time.Second)
+	waiting := -1
+	rec.during = func() {
+		if waiting >= 0 {
+			return
+		}
+		game.bump()
+		saver.Changed()
+		saver.Changed()
+		waiting = clock.pending()
+	}
+
+	game.bump()
+	saver.Changed()
+	clock.advance(time.Second)
+	if waiting != 0 {
+		t.Fatalf("%d timers waiting while a save was running, want none", waiting)
+	}
+	// The change made during the save gets its own window, counted from the end.
+	if clock.pending() != 1 {
+		t.Fatalf("%d timers waiting after the save, want 1", clock.pending())
+	}
+	clock.advance(time.Second)
+	if rec.count() != 2 || clock.pending() != 0 {
+		t.Fatalf("%d saves and %d waiting timers, want 2 and 0", rec.count(), clock.pending())
+	}
+}
+
 func TestSaverSavesOnceMoreOnClose(t *testing.T) {
 	rec, game := &recorder{}, &counter{}
 	saver, clock := newTestSaver(rec, game, time.Minute)

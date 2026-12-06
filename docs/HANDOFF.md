@@ -484,7 +484,17 @@
 - Branch `feat/bare-codes`, with BARE-CODES: registration moved to `<address>/register`. The booth stone is now only the CLion boss.
 - Not tried on a real phone.
 
+## 2026-12-06 (SAVER-PILEUP, the flaky load test)
+
+- Branch `fix/saver-pileup`: `Saver.fire` no longer lets saves queue up (see `docs/FINDINGS.md`), with a regression test in `internal/store/saver_test.go`.
+- To check the cause again: `GOMAXPROCS=2 go test -race -count=1 -run TestSmallCrowd -v ./cmd/server` in `backend/` (or `go test -race -c`, then run the binary with `-test.timeout 75s` for a dump of every goroutine).
+- For I6 (dejooo23): the 1500 setting saves of `load_test.go` take 16 to 77 s on 2 cores; consider a smaller `cfg.Flood` there. Not changed here.
 ## 2026-12-06 (DA5, screen effects)
 
 - Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
 - Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.
+
+## 2026-12-06 (pre-demo review, issue #41)
+
+- `docs/PRE_DEMO_REVIEW.md` checks the issue's list against the repo and says what to do first and what to cut. Found: `feat/hub` and `feat/screen-effects` (CLion and PyCharm deaths) were on the remote, unmerged and unclaimed (merged since, #42 and #43); BARE-CODES and email registration are on no remote branch.
+- Next: push the local work, run the Docker stack behind a tunnel on two phones, then venue setup and the `DEMO.md` rewrite.
