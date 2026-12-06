@@ -461,6 +461,12 @@
 - The design export also holds a "Hub" screen (map with flags, the chosen spot, a short leaderboard and a bottom bar). Nobody has that task.
 - `npm run e2e:real` was not run: only the title menu and the arrival on the map changed.
 
+## 2026-12-06 (HUB)
+
+- Done on branch `feat/hub`: the Hub (`frontend/src/features/hub/`) behind the title menu's doors.
+- Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
+- RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
+- Not tried on a real phone or in Safari.
 ## 2026-12-06 (DA5, wizard, cobra, dragon death; RustRover shelved)
 
 - Branch `feat/wizard-art-shelve-rustrover`.
@@ -473,3 +479,7 @@
 - Branch `fix/saver-pileup`: `Saver.fire` no longer lets saves queue up (see `docs/FINDINGS.md`), with a regression test in `internal/store/saver_test.go`.
 - To check the cause again: `GOMAXPROCS=2 go test -race -count=1 -run TestSmallCrowd -v ./cmd/server` in `backend/` (or `go test -race -c`, then run the binary with `-test.timeout 75s` for a dump of every goroutine).
 - For I6 (dejooo23): the 1500 setting saves of `load_test.go` take 16 to 77 s on 2 cores; consider a smaller `cfg.Flood` there. Not changed here.
+## 2026-12-06 (DA5, screen effects)
+
+- Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
+- Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.

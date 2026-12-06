@@ -1,6 +1,6 @@
 /**
- * What happens between START and the map: the dungeon's doors swing open, the view walks in
- * through them and fades to black, and the map fades in. The timing is that of the design mockup.
+ * What happens between START and the Hub: the dungeon's doors swing open, the view walks in
+ * through them and fades to black, and the Hub fades in. The timing is that of the design mockup.
  */
 import { useEffect, useState } from 'react'
 import { navigate } from '../../pages/router.ts'
@@ -44,7 +44,7 @@ export function useArrival(): boolean {
 
 export type DoorPhase = 'closed' | 'opening' | 'entering'
 
-/** The way through the doors. `open` starts it; it ends on the map. Leaving the menu stops it. */
+/** The way through the doors. `open` starts it; it ends on the Hub. Leaving the menu stops it. */
 export function useDoorEntry(): { phase: DoorPhase; frame: number; open: () => void } {
   const [tick, setTick] = useState<number | null>(null)
 
@@ -55,7 +55,7 @@ export function useDoorEntry(): { phase: DoorPhase; frame: number; open: () => v
         ? setTimeout(() => setTick(tick + 1), DOOR_TICK_MS)
         : setTimeout(() => {
             arriving = true
-            navigate('/map')
+            navigate('/hub')
           }, ENTER_MS)
     return () => clearTimeout(timer)
   }, [tick])

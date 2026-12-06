@@ -317,3 +317,8 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** find out why the backend load test failed in CI now and then, and fix it, in its own git worktree.
 - **Result:** the cause was a queue of saves in `store.Saver`, found from the log of a failed CI run and a goroutine dump of a local run with two cores; fixed there, with a regression test. Backend checks passed (`go test -race ./...`). The flood of settings saves in the load test is still slow on two cores; that file belongs to I6 and was left alone.
 - **Review:** not yet reviewed. St1viG asked for the investigation and the fix; the remaining slowness was not asked about.
+### 2026-12-06, HUB, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** build the Hub screen of the design export on live data, in its own git worktree.
+- **Result:** the Hub with unit and browser tests, on branch `feat/hub`. Screenshots in headless Chromium showed numbers misread in the pixel font and colliding labels on small phones, which were fixed.
+- **Review:** St1viG chose the Hub in front of the venue map, and the mockup's map until their own is made. Pull request review is still open.

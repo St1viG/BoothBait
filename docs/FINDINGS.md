@@ -685,6 +685,15 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The whole way takes about 3.6 s on every press of START** and cannot be skipped, as in the mockup. With reduced motion START goes straight to the map. "To the hub" after a fight does not pass the doors.
 - **The export's `Hub.dc.html` was not built:** the request was the door animation, and the doors lead to the existing map.
 
+## Decisions (2026-12-06, HUB: the screen behind the doors)
+
+- **The Hub stands in front of the venue map** (St1viG): the doors and "To the hub" lead to `/hub`, and its "Dungeons" button opens `/map`, which keeps the hints and the compass. The map, the leaderboard and the profile have "Back to the hub", and the scanner's back arrow returns there.
+- **The drawn map is the mockup's stand-in** (St1viG will make the demo's own). Each boss has a fixed room (`features/hub/hubMap.ts`); the admin's map positions are for the venue picture and are not used here.
+- **Every fight starts with a scan,** so the mockup's "Steal" button, which went straight into a fight, is "Scan to steal" or "Scan to claim" and opens the scanner. A spot on cooldown shows the time left instead.
+- **"Camp" and "All ranks" both open the leaderboard,** as the export links them; the export has no Camp page. The player card opens the profile. The title menu is reached through "Dungeons" or the phone's back button, since the Hub has no button for it.
+- **The Hub reads the public display snapshot every 10 s** (store action `venue()`), so it needed no new endpoint. "LIVE n players" counts registered players, not who is online, and the news line cannot say that a flag was taken from you: the feed names only who captured it.
+- **The chosen boss is drawn from its fight sheet,** so new art shows up by itself, but the Hub then downloads that sheet (up to 1.6 MB for CLion). The code splitting test lets `features/hub/` import the sprite player.
+- **Numbers are in JetBrains Mono** (see the display's finding: a 2 reads as an 8 in Pixelify Sans). Names stay in the pixel font as in the mockup, where the C of "CLion" looks much like an O.
 ## RustRover shelved (2026-12-06)
 
 - **RustRover is out of the playable game, and may come back** (St1viG). Its pool moved to `backend/data/questions/shelved/`, which neither the server nor test mode reads, and no mock spot has it as its boss. To bring it back, move the file up one folder and give a spot the boss. The contract, the question README and its sprite folder still list it, because an art test compares them.
@@ -703,3 +712,9 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The fix is in `Saver.fire`:** its timer stays set until its save is over, so a change made meanwhile waits for the next one, which is timed from the end of the save. Saves can no longer line up.
 - **In production (delay 1 s) it needs a save slower than a second,** which a state this size should not need. If it ever happened, registrations and tablet pairings, which wait for a save, would have stood behind the queue.
 - **Left alone: the flood of 1500 settings saves in the load test is slow on 2 cores** (16 to 77 s, 6 s on 8), with or without the fix: every one of them sends a snapshot to every display, tablet and phone, in a process that also holds the load tool. It does not fail the test, but it is most of its run time and the likeliest next cause of a flake. `backend/cmd/server/load_test.go` belongs to I6, so the size of the flood is for its owner to lower.
+## Screen effects of the attacks (2026-12-06)
+
+- **Effects are a table in `features/battle/effects.ts`, counted in packed attack frames.** A re-cut attack needs the table updated; its test reads the shipped sheets.
+- **The cobra's overlays are rows of its own sheet** (`bitefx`, `spitfx`), so they load with the boss. They cover the screen without being squashed, so a tall phone loses their sides.
+- **The spit covers part of the question for about a second.** Taps pass through it.
+- **Not used:** the effects listed for the wizard's death (deaths show only on the venue display, which has no screen effects), and its last frame as a victory backdrop.

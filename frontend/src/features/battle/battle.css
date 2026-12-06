@@ -622,6 +622,54 @@
   }
 }
 
+/* What an attack does to the whole screen (see `effects.ts`). None of it takes a tap. */
+.battle-fx {
+  position: fixed;
+  inset: 0 auto;
+  left: 50%;
+  overflow: hidden;
+  width: min(100%, 30rem);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* Over the backdrop, behind everything else. */
+.battle-fx--dim {
+  z-index: -1;
+  background: var(--battle-night);
+}
+
+.battle-fx--overlay {
+  z-index: 3;
+  container-type: size;
+}
+
+.battle-fx--flash {
+  z-index: 3;
+  background: #ffffff;
+}
+
+/*
+ * An overlay is a 1280 x 1152 picture standing on the bottom of its square frame, 230 of 256 rows.
+ * It covers the screen, centred, and loses its sides on a tall phone rather than being squashed.
+ */
+.battle-fx__frame {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: max(100cqw, 111.31cqh);
+  transform: translate(-50%, 44.92%);
+}
+
+/* Only while shaking: a lasting `translate` would change how the screen is layered. */
+.battle[data-shaking] > header,
+.battle[data-shaking] .battle__arena,
+.battle[data-shaking] .battle__status,
+.battle[data-shaking] .battle__slot,
+.battle[data-shaking] .battle__backdrop img {
+  translate: var(--battle-shake-x) var(--battle-shake-y);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .battle__bob,
   .battle__boss[data-hit='true'] .battle__bob,
