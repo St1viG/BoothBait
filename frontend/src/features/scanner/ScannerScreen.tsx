@@ -75,11 +75,6 @@ export function ScannerScreen() {
   return (
     <div className="scanner">
       <video className="scanner__video" ref={video} data-live={live} muted playsInline aria-hidden="true" />
-      {!live && (
-        <p className="scanner__feed" aria-hidden="true">
-          Camera feed
-        </p>
-      )}
 
       <header className="scanner__header">
         <button className="wood-btn wood-plank scanner__back" type="button" aria-label="Back to the hub" onClick={() => navigate('/hub', { replace: true })}>

@@ -55,18 +55,6 @@
   opacity: 1;
 }
 
-.scanner__feed {
-  position: absolute;
-  z-index: -2;
-  top: 40%;
-  left: 50%;
-  margin: 0;
-  color: #7a7080;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transform: translate(-50%, -50%);
-}
 
 .scanner__header {
   display: flex;
