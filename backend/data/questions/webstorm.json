@@ -20,7 +20,7 @@
       "difficulty": 1,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log(0.1 + 0.2 === 0.3);",
+      "code": "const s = 0.1 + 0.2;\nconsole.log(s === 0.3);",
       "answer": "false",
       "wrong": [
         "true",
@@ -59,7 +59,7 @@
       "difficulty": 1,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "const a = [1, 2, 3];\nconsole.log(a.map(x => x * 2));",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.map(n => n*2));",
       "answer": "[2, 4, 6]",
       "wrong": [
         "[1, 2, 3]",
@@ -71,7 +71,7 @@
       "id": "webstorm-006",
       "difficulty": 1,
       "topic": "language",
-      "prompt": "Which JavaScript keyword declares a block-scoped binding that cannot be reassigned?",
+      "prompt": "Which keyword declares a binding that cannot be reassigned?",
       "answer": "const",
       "wrong": [
         "var",
@@ -162,7 +162,7 @@
       "difficulty": 1,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "let x = 1;\n{\n  let x = 2;\n}\nconsole.log(x);",
+      "code": "let x = 1; { let x = 2; }\nconsole.log(x);",
       "answer": "1",
       "wrong": [
         "2",
@@ -175,7 +175,7 @@
       "difficulty": 1,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log(typeof function () {});",
+      "code": "console.log(typeof (() => 1));",
       "answer": "function",
       "wrong": [
         "object",
@@ -225,7 +225,683 @@
       "id": "webstorm-018",
       "difficulty": 1,
       "topic": "language",
-      "prompt": "In TypeScript, which type accepts any value but must be narrowed before you use it?",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(typeof undefined);",
+      "answer": "undefined",
+      "wrong": [
+        "null",
+        "object",
+        "string"
+      ]
+    },
+    {
+      "id": "webstorm-019",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(typeof NaN);",
+      "answer": "number",
+      "wrong": [
+        "NaN",
+        "undefined",
+        "object"
+      ]
+    },
+    {
+      "id": "webstorm-020",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(typeof 10n);",
+      "answer": "bigint",
+      "wrong": [
+        "number",
+        "int",
+        "object"
+      ]
+    },
+    {
+      "id": "webstorm-021",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.includes(2));",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "1",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-022",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"a\" + 1 + 2);",
+      "answer": "a12",
+      "wrong": [
+        "a3",
+        "3a",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-023",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log([1, 2, 3].at(-1));",
+      "answer": "3",
+      "wrong": [
+        "1",
+        "2",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-024",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Math.round(2.5));",
+      "answer": "3",
+      "wrong": [
+        "2",
+        "2.5",
+        "4"
+      ]
+    },
+    {
+      "id": "webstorm-025",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Number(\"abc\"));",
+      "answer": "NaN",
+      "wrong": [
+        "0",
+        "undefined",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-026",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log([...\"hi\"]);",
+      "answer": "[\"h\", \"i\"]",
+      "wrong": [
+        "[\"hi\"]",
+        "[\"i\", \"h\"]",
+        "\"hi\""
+      ]
+    },
+    {
+      "id": "webstorm-027",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.reverse());",
+      "answer": "[3, 2, 1]",
+      "wrong": [
+        "[1, 2, 3]",
+        "[2, 1, 3]",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-028",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.join(\"-\"));",
+      "answer": "1-2-3",
+      "wrong": [
+        "123",
+        "1,2,3",
+        "[1-2-3]"
+      ]
+    },
+    {
+      "id": "webstorm-029",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"a,b\".split(\",\"));",
+      "answer": "[\"a\", \"b\"]",
+      "wrong": [
+        "[\"ab\"]",
+        "\"a b\"",
+        "[\"a\", \",\", \"b\"]"
+      ]
+    },
+    {
+      "id": "webstorm-030",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.filter(x=>x>1));",
+      "answer": "[2, 3]",
+      "wrong": [
+        "[1]",
+        "[1, 2, 3]",
+        "[true, true]"
+      ]
+    },
+    {
+      "id": "webstorm-031",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Math.min(4, 9));",
+      "answer": "4",
+      "wrong": [
+        "9",
+        "13",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-032",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(!!\"0\");",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "\"0\"",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-033",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(null ?? \"x\");",
+      "answer": "x",
+      "wrong": [
+        "null",
+        "undefined",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-034",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const u = undefined;\nconsole.log(u == null);",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "TypeError",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-035",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [5, 6, 7];\nconsole.log(a.indexOf(6));",
+      "answer": "1",
+      "wrong": [
+        "6",
+        "2",
+        "-1"
+      ]
+    },
+    {
+      "id": "webstorm-036",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const o = { a: 1 }; o.a = 2;\nconsole.log(o.a);",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "TypeError",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-037",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const o = { a: 1, b: 2 };\nconsole.log(Object.keys(o));",
+      "answer": "[\"a\", \"b\"]",
+      "wrong": [
+        "[1, 2]",
+        "[\"a\"]",
+        "[[\"a\", 1], [\"b\", 2]]"
+      ]
+    },
+    {
+      "id": "webstorm-038",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const o = { a: 1 };\nconsole.log(o.b);",
+      "answer": "undefined",
+      "wrong": [
+        "null",
+        "ReferenceError",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-039",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.indexOf(4));",
+      "answer": "-1",
+      "wrong": [
+        "0",
+        "undefined",
+        "null"
+      ]
+    },
+    {
+      "id": "webstorm-040",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"abc\"[1]);",
+      "answer": "b",
+      "wrong": [
+        "a",
+        "c",
+        "ab"
+      ]
+    },
+    {
+      "id": "webstorm-041",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"abc\".slice(1));",
+      "answer": "bc",
+      "wrong": [
+        "ab",
+        "abc",
+        "c"
+      ]
+    },
+    {
+      "id": "webstorm-042",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const s = \" hi \";\nconsole.log(s.trim().length);",
+      "answer": "2",
+      "wrong": [
+        "3",
+        "4",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-043",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Array(3).fill(0));",
+      "answer": "[0, 0, 0]",
+      "wrong": [
+        "[0]",
+        "[null, null, null]",
+        "[3]"
+      ]
+    },
+    {
+      "id": "webstorm-044",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Number(\"7\") + 1);",
+      "answer": "8",
+      "wrong": [
+        "71",
+        "NaN",
+        "7"
+      ]
+    },
+    {
+      "id": "webstorm-045",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(5 / 0);",
+      "answer": "Infinity",
+      "wrong": [
+        "NaN",
+        "0",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-046",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(-5 % 3);",
+      "answer": "-2",
+      "wrong": [
+        "2",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "id": "webstorm-047",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "let x;\nconsole.log(x);",
+      "answer": "undefined",
+      "wrong": [
+        "null",
+        "0",
+        "ReferenceError"
+      ]
+    },
+    {
+      "id": "webstorm-048",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const f = (a, b = 2) => a+b;\nconsole.log(f(1));",
+      "answer": "3",
+      "wrong": [
+        "1",
+        "NaN",
+        "12"
+      ]
+    },
+    {
+      "id": "webstorm-049",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log([...[1, 2], 3]);",
+      "answer": "[1, 2, 3]",
+      "wrong": [
+        "[[1, 2], 3]",
+        "[1, 2]",
+        "[3]"
+      ]
+    },
+    {
+      "id": "webstorm-050",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const o = { a: 1 };\nconsole.log({ ...o, b: 2 });",
+      "answer": "{ a: 1, b: 2 }",
+      "wrong": [
+        "{ a: 1 }",
+        "{ b: 2 }",
+        "{ o: 1, b: 2 }"
+      ]
+    },
+    {
+      "id": "webstorm-051",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"abc\".length);",
+      "answer": "3",
+      "wrong": [
+        "2",
+        "4",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-052",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.some(n => n>2));",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "3",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-053",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.every(x=>x>1));",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "1",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-054",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.find(x=>x>1));",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "3",
+        "[2, 3]"
+      ]
+    },
+    {
+      "id": "webstorm-055",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.slice(1));",
+      "answer": "[2, 3]",
+      "wrong": [
+        "[1]",
+        "[1, 2]",
+        "[3]"
+      ]
+    },
+    {
+      "id": "webstorm-056",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const s = new Set([1, 1, 2]);\nconsole.log(s.size);",
+      "answer": "2",
+      "wrong": [
+        "3",
+        "1",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-057",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const m = new Map([[\"a\", 1]]);\nconsole.log(m.get(\"a\"));",
+      "answer": "1",
+      "wrong": [
+        "\"a\"",
+        "undefined",
+        "null"
+      ]
+    },
+    {
+      "id": "webstorm-058",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Number(true));",
+      "answer": "1",
+      "wrong": [
+        "true",
+        "0",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-059",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"5\" * \"2\");",
+      "answer": "10",
+      "wrong": [
+        "52",
+        "NaN",
+        "7"
+      ]
+    },
+    {
+      "id": "webstorm-060",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(true + 1);",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "true1",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-061",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const s = \"abc\";\nconsole.log(s.includes(\"b\"));",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "1",
+        "\"b\""
+      ]
+    },
+    {
+      "id": "webstorm-062",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "let i = 1;\nconsole.log(i++, i);",
+      "answer": "1 2",
+      "wrong": [
+        "2 2",
+        "1 1",
+        "2 1"
+      ]
+    },
+    {
+      "id": "webstorm-063",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const [a, b] = [1, 2];\nconsole.log(b);",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "undefined",
+        "[1, 2]"
+      ]
+    },
+    {
+      "id": "webstorm-064",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(2 + 2 + \"2\");",
+      "answer": "42",
+      "wrong": [
+        "222",
+        "6",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-065",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Math.trunc(-1.7));",
+      "answer": "-1",
+      "wrong": [
+        "-2",
+        "1",
+        "-1.7"
+      ]
+    },
+    {
+      "id": "webstorm-066",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Boolean([]));",
+      "answer": "true",
+      "wrong": [
+        "false",
+        "undefined",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-067",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 9, 3];\nconsole.log(Math.max(...a));",
+      "answer": "9",
+      "wrong": [
+        "1",
+        "3",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-068",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\nconsole.log(a.shift());",
+      "answer": "1",
+      "wrong": [
+        "3",
+        "[2, 3]",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-069",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const s = \"abc\";\nconsole.log(s.toUpperCase());",
+      "answer": "ABC",
+      "wrong": [
+        "abc",
+        "Abc",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-070",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, which type accepts any value but must be narrowed before use?",
       "answer": "unknown",
       "wrong": [
         "any",
@@ -234,7 +910,7 @@
       ]
     },
     {
-      "id": "webstorm-019",
+      "id": "webstorm-071",
       "difficulty": 1,
       "topic": "language",
       "prompt": "In TypeScript, what is the type of x?",
@@ -247,7 +923,7 @@
       ]
     },
     {
-      "id": "webstorm-020",
+      "id": "webstorm-072",
       "difficulty": 1,
       "topic": "language",
       "prompt": "In TypeScript, what is the type of x?",
@@ -260,7 +936,7 @@
       ]
     },
     {
-      "id": "webstorm-021",
+      "id": "webstorm-073",
       "difficulty": 1,
       "topic": "language",
       "prompt": "Does this TypeScript compile with tsc --strict?",
@@ -273,7 +949,7 @@
       ]
     },
     {
-      "id": "webstorm-022",
+      "id": "webstorm-074",
       "difficulty": 1,
       "topic": "language",
       "prompt": "How do you mark a property as optional in a TypeScript interface?",
@@ -285,7 +961,7 @@
       ]
     },
     {
-      "id": "webstorm-023",
+      "id": "webstorm-075",
       "difficulty": 1,
       "topic": "language",
       "prompt": "In TypeScript, what is the type of x?",
@@ -298,7 +974,7 @@
       ]
     },
     {
-      "id": "webstorm-024",
+      "id": "webstorm-076",
       "difficulty": 1,
       "topic": "language",
       "prompt": "Which file configures the TypeScript compiler for a project?",
@@ -310,19 +986,261 @@
       ]
     },
     {
-      "id": "webstorm-025",
+      "id": "webstorm-077",
       "difficulty": 1,
-      "topic": "ide",
-      "prompt": "In WebStorm (default Windows/Linux keymap), which key pressed twice opens Search Everywhere?",
-      "answer": "Shift",
+      "topic": "language",
+      "prompt": "Which TypeScript type is used for a function that returns nothing?",
+      "answer": "void",
       "wrong": [
-        "Ctrl",
-        "Alt",
-        "Tab"
+        "null",
+        "unit",
+        "empty"
       ]
     },
     {
-      "id": "webstorm-026",
+      "id": "webstorm-078",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Does this TypeScript compile with tsc --strict?",
+      "code": "let o = { a: 1 };\no.b = 2;",
+      "answer": "No, b is not on the type",
+      "wrong": [
+        "Yes, b is added",
+        "Yes, o becomes any",
+        "No, a is read-only"
+      ]
+    },
+    {
+      "id": "webstorm-079",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Does this TypeScript compile with tsc --strict?",
+      "code": "let n: number | null = null;\nn.toFixed();",
+      "answer": "No, n may be null",
+      "wrong": [
+        "Yes",
+        "Yes, null has toFixed",
+        "No, toFixed is missing"
+      ]
+    },
+    {
+      "id": "webstorm-080",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, what does x! tell the compiler?",
+      "answer": "x is not null/undefined",
+      "wrong": [
+        "x is a number",
+        "x may be undefined",
+        "x throws if it is null"
+      ]
+    },
+    {
+      "id": "webstorm-081",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What is [string, number] called in TypeScript?",
+      "answer": "tuple",
+      "wrong": [
+        "union",
+        "record",
+        "enum"
+      ]
+    },
+    {
+      "id": "webstorm-082",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Does x as string convert x to a string at runtime?",
+      "answer": "No, it only affects types",
+      "wrong": [
+        "Yes, like String(x)",
+        "Yes, but only for numbers",
+        "It throws on numbers"
+      ]
+    },
+    {
+      "id": "webstorm-083",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which syntax imports only a type in TypeScript?",
+      "answer": "import type { T }",
+      "wrong": [
+        "import types { T }",
+        "type import { T }",
+        "import { T } as type"
+      ]
+    },
+    {
+      "id": "webstorm-084",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which tsc flag type-checks without writing JS files?",
+      "answer": "--noEmit",
+      "wrong": [
+        "--noJs",
+        "--check",
+        "--dryRun"
+      ]
+    },
+    {
+      "id": "webstorm-085",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "What does readonly do to a TypeScript property?",
+      "answer": "Blocks reassignment",
+      "wrong": [
+        "Makes it private",
+        "Freezes it at runtime",
+        "Hides it from JSON"
+      ]
+    },
+    {
+      "id": "webstorm-086",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which TypeScript type turns off type checking for a value?",
+      "answer": "any",
+      "wrong": [
+        "unknown",
+        "never",
+        "void"
+      ]
+    },
+    {
+      "id": "webstorm-087",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which TypeScript keyword declares a set of named constants?",
+      "answer": "enum",
+      "wrong": [
+        "union",
+        "tuple",
+        "record"
+      ]
+    },
+    {
+      "id": "webstorm-088",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "In TypeScript, what does an async function returning a string return?",
+      "answer": "Promise<string>",
+      "wrong": [
+        "string",
+        "Promise<void>",
+        "Awaited<string>"
+      ]
+    },
+    {
+      "id": "webstorm-089",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which HTML tag creates a hyperlink?",
+      "answer": "<a>",
+      "wrong": [
+        "<link>",
+        "<href>",
+        "<url>"
+      ]
+    },
+    {
+      "id": "webstorm-090",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which CSS property sets the text color?",
+      "answer": "color",
+      "wrong": [
+        "text-color",
+        "font-color",
+        "fg"
+      ]
+    },
+    {
+      "id": "webstorm-091",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which CSS property adds space outside an element's border?",
+      "answer": "margin",
+      "wrong": [
+        "padding",
+        "gap",
+        "spacing"
+      ]
+    },
+    {
+      "id": "webstorm-092",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which HTML tag sets the browser tab title?",
+      "answer": "<title>",
+      "wrong": [
+        "<h1>",
+        "<head>",
+        "<meta>"
+      ]
+    },
+    {
+      "id": "webstorm-093",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which attribute opens a link in a new tab?",
+      "answer": "target=\"_blank\"",
+      "wrong": [
+        "new=\"tab\"",
+        "href=\"_blank\"",
+        "rel=\"new\""
+      ]
+    },
+    {
+      "id": "webstorm-094",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which CSS selector targets elements with class box?",
+      "answer": ".box",
+      "wrong": [
+        "#box",
+        "box",
+        "*box"
+      ]
+    },
+    {
+      "id": "webstorm-095",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which HTML tag creates an unordered list?",
+      "answer": "<ul>",
+      "wrong": [
+        "<ol>",
+        "<li>",
+        "<list>"
+      ]
+    },
+    {
+      "id": "webstorm-096",
+      "difficulty": 1,
+      "topic": "language",
+      "prompt": "Which HTML tag loads or runs JavaScript?",
+      "answer": "<script>",
+      "wrong": [
+        "<js>",
+        "<code>",
+        "<run>"
+      ]
+    },
+    {
+      "id": "webstorm-097",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm popup searches files, symbols and actions at once?",
+      "answer": "Search Everywhere",
+      "wrong": [
+        "Find in Files",
+        "File Structure",
+        "Recent Files"
+      ]
+    },
+    {
+      "id": "webstorm-098",
       "difficulty": 1,
       "topic": "ide",
       "prompt": "Which WebStorm action renames a function and updates every reference to it?",
@@ -334,10 +1252,10 @@
       ]
     },
     {
-      "id": "webstorm-027",
+      "id": "webstorm-099",
       "difficulty": 1,
       "topic": "ide",
-      "prompt": "Which WebStorm tool window lists the scripts from package.json so you can run them?",
+      "prompt": "Which WebStorm tool window lists the scripts from package.json?",
       "answer": "npm",
       "wrong": [
         "Bookmarks",
@@ -346,22 +1264,22 @@
       ]
     },
     {
-      "id": "webstorm-028",
+      "id": "webstorm-100",
       "difficulty": 1,
       "topic": "ide",
-      "prompt": "What does Alt+Enter show in WebStorm (default Windows/Linux keymap)?",
-      "answer": "Quick-fixes and intention actions",
+      "prompt": "Which WebStorm action shows quick-fixes and intentions at the caret?",
+      "answer": "Show Context Actions",
       "wrong": [
-        "Recent files",
-        "Run configurations",
-        "Git branches"
+        "Recent Files",
+        "Find Usages",
+        "Reformat Code"
       ]
     },
     {
-      "id": "webstorm-029",
+      "id": "webstorm-101",
       "difficulty": 1,
       "topic": "ide",
-      "prompt": "Which WebStorm feature keeps a history of your file edits even without Git?",
+      "prompt": "Which WebStorm feature keeps a history of file edits even without Git?",
       "answer": "Local History",
       "wrong": [
         "Shelf",
@@ -370,23 +1288,239 @@
       ]
     },
     {
-      "id": "webstorm-030",
+      "id": "webstorm-102",
       "difficulty": 1,
       "topic": "ide",
       "prompt": "In WebStorm, what are Live Templates?",
-      "answer": "Snippets expanded from an abbreviation",
+      "answer": "Expandable code snippets",
       "wrong": [
-        "Project starter wizards",
-        "Pages that reload on save",
-        "Themes for the editor"
+        "Starter project wizards",
+        "Auto-reloading pages",
+        "Editor color themes"
       ]
     },
     {
-      "id": "webstorm-031",
+      "id": "webstorm-103",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm action fixes indentation and spacing by code style?",
+      "answer": "Reformat Code",
+      "wrong": [
+        "Optimize Imports",
+        "Safe Delete",
+        "Rename"
+      ]
+    },
+    {
+      "id": "webstorm-104",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm action removes unused imports?",
+      "answer": "Optimize Imports",
+      "wrong": [
+        "Reformat Code",
+        "Safe Delete",
+        "Surround With"
+      ]
+    },
+    {
+      "id": "webstorm-105",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "What does a red wavy underline in the WebStorm editor mean?",
+      "answer": "An error was found",
+      "wrong": [
+        "A TODO comment",
+        "An unused variable",
+        "A line changed in Git"
+      ]
+    },
+    {
+      "id": "webstorm-106",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm tool window gives you a shell?",
+      "answer": "Terminal",
+      "wrong": [
+        "Structure",
+        "Problems",
+        "Services"
+      ]
+    },
+    {
+      "id": "webstorm-107",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm tool window lists a file's functions and classes?",
+      "answer": "Structure",
+      "wrong": [
+        "Terminal",
+        "npm",
+        "TODO"
+      ]
+    },
+    {
+      "id": "webstorm-108",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm feature suggests names and methods as you type?",
+      "answer": "Code completion",
+      "wrong": [
+        "Local History",
+        "Live Templates",
+        "Shelf"
+      ]
+    },
+    {
+      "id": "webstorm-109",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm action jumps to where a symbol is defined?",
+      "answer": "Go to Declaration",
+      "wrong": [
+        "Find Usages",
+        "Rename",
+        "Reformat Code"
+      ]
+    },
+    {
+      "id": "webstorm-110",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm action lists every place a symbol is used?",
+      "answer": "Find Usages",
+      "wrong": [
+        "Go to Declaration",
+        "File Structure",
+        "Recent Files"
+      ]
+    },
+    {
+      "id": "webstorm-111",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm run configuration runs a .js file with Node?",
+      "answer": "Node.js",
+      "wrong": [
+        "Jest",
+        "Compound",
+        "Shell Script"
+      ]
+    },
+    {
+      "id": "webstorm-112",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "How do you add a breakpoint in WebStorm?",
+      "answer": "Click the editor gutter",
+      "wrong": [
+        "Type // break above it",
+        "Rename the file to .dbg",
+        "Edit package.json"
+      ]
+    },
+    {
+      "id": "webstorm-113",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which action starts a run configuration with breakpoints active?",
+      "answer": "Debug",
+      "wrong": [
+        "Run",
+        "Stop",
+        "Rerun"
+      ]
+    },
+    {
+      "id": "webstorm-114",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm feature checks code for problems as you type?",
+      "answer": "Code inspections",
+      "wrong": [
+        "Local History",
+        "Live Templates",
+        "Shelf"
+      ]
+    },
+    {
+      "id": "webstorm-115",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which file lists a project's npm dependencies and scripts?",
+      "answer": "package.json",
+      "wrong": [
+        "tsconfig.json",
+        ".gitignore",
+        "index.html"
+      ]
+    },
+    {
+      "id": "webstorm-116",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which linter can WebStorm run live in the editor for JavaScript?",
+      "answer": "ESLint",
+      "wrong": [
+        "Checkstyle",
+        "Pylint",
+        "Clippy"
+      ]
+    },
+    {
+      "id": "webstorm-117",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which code formatter does WebStorm integrate for JavaScript?",
+      "answer": "Prettier",
+      "wrong": [
+        "Black",
+        "gofmt",
+        "rustfmt"
+      ]
+    },
+    {
+      "id": "webstorm-118",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which action wraps selected code in an if or try/catch?",
+      "answer": "Surround With",
+      "wrong": [
+        "Reformat Code",
+        "Safe Delete",
+        "Rename"
+      ]
+    },
+    {
+      "id": "webstorm-119",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "What does the WebStorm TODO tool window collect?",
+      "answer": "Comments marked TODO",
+      "wrong": [
+        "Failed tests",
+        "npm scripts",
+        "Git branches"
+      ]
+    },
+    {
+      "id": "webstorm-120",
+      "difficulty": 1,
+      "topic": "ide",
+      "prompt": "Which WebStorm tool window shows a running script's output?",
+      "answer": "Run",
+      "wrong": [
+        "Structure",
+        "Bookmarks",
+        "TODO"
+      ]
+    },
+    {
+      "id": "webstorm-121",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log(typeof ([] + []));",
+      "code": "console.log(typeof([]+[]));",
       "answer": "string",
       "wrong": [
         "object",
@@ -395,11 +1529,11 @@
       ]
     },
     {
-      "id": "webstorm-032",
+      "id": "webstorm-122",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log([10, 1, 2].sort());",
+      "code": "const a = [10, 1, 2];\nconsole.log(a.sort());",
       "answer": "[1, 10, 2]",
       "wrong": [
         "[1, 2, 10]",
@@ -408,7 +1542,7 @@
       ]
     },
     {
-      "id": "webstorm-033",
+      "id": "webstorm-123",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -421,7 +1555,7 @@
       ]
     },
     {
-      "id": "webstorm-034",
+      "id": "webstorm-124",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -434,11 +1568,11 @@
       ]
     },
     {
-      "id": "webstorm-035",
+      "id": "webstorm-125",
       "difficulty": 2,
       "topic": "language",
       "prompt": "In what order does this JavaScript log?",
-      "code": "setTimeout(() => console.log(\"a\"));\nPromise.resolve()\n  .then(() => console.log(\"b\"));\nconsole.log(\"c\");",
+      "code": "const p = console.log;\nsetTimeout(() => p(\"a\"));\nqueueMicrotask(() => p(\"b\"));\np(\"c\");",
       "answer": "c b a",
       "wrong": [
         "a b c",
@@ -447,11 +1581,11 @@
       ]
     },
     {
-      "id": "webstorm-036",
+      "id": "webstorm-126",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}",
+      "code": "const p = console.log;\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => p(i));\n}",
       "answer": "3 3 3",
       "wrong": [
         "0 1 2",
@@ -460,7 +1594,7 @@
       ]
     },
     {
-      "id": "webstorm-037",
+      "id": "webstorm-127",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -473,7 +1607,7 @@
       ]
     },
     {
-      "id": "webstorm-038",
+      "id": "webstorm-128",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -486,7 +1620,7 @@
       ]
     },
     {
-      "id": "webstorm-039",
+      "id": "webstorm-129",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -499,7 +1633,7 @@
       ]
     },
     {
-      "id": "webstorm-040",
+      "id": "webstorm-130",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -512,7 +1646,7 @@
       ]
     },
     {
-      "id": "webstorm-041",
+      "id": "webstorm-131",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -525,7 +1659,7 @@
       ]
     },
     {
-      "id": "webstorm-042",
+      "id": "webstorm-132",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -538,7 +1672,7 @@
       ]
     },
     {
-      "id": "webstorm-043",
+      "id": "webstorm-133",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -551,11 +1685,11 @@
       ]
     },
     {
-      "id": "webstorm-044",
+      "id": "webstorm-134",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log(Array.from(\n  { length: 3 }, (_, i) => i * i\n));",
+      "code": "const f = (_, i) => i * i;\nconst o = { length: 3 };\nconsole.log(Array.from(o, f));",
       "answer": "[0, 1, 4]",
       "wrong": [
         "[1, 4, 9]",
@@ -564,11 +1698,11 @@
       ]
     },
     {
-      "id": "webstorm-045",
+      "id": "webstorm-135",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log in Node.js?",
-      "code": "async function f() { return 1; }\nconsole.log(f());",
+      "code": "async function f() {return 1}\nconsole.log(f());",
       "answer": "Promise { 1 }",
       "wrong": [
         "1",
@@ -577,11 +1711,11 @@
       ]
     },
     {
-      "id": "webstorm-046",
+      "id": "webstorm-136",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log([1, [2, [3]]].flat());",
+      "code": "const a = [1, [2, [3]]];\nconsole.log(a.flat());",
       "answer": "[1, 2, [3]]",
       "wrong": [
         "[1, 2, 3]",
@@ -590,7 +1724,7 @@
       ]
     },
     {
-      "id": "webstorm-047",
+      "id": "webstorm-137",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -603,11 +1737,219 @@
       ]
     },
     {
-      "id": "webstorm-048",
+      "id": "webstorm-138",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(typeof typeof 1);",
+      "answer": "string",
+      "wrong": [
+        "number",
+        "\"number\"",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-139",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const a = [1, 2, 3];\na.length = 1;\nconsole.log(a);",
+      "answer": "[1]",
+      "wrong": [
+        "[1, 2, 3]",
+        "[]",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-140",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(3 > 2 > 1);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "TypeError",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-141",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(\"10\" > \"9\");",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "NaN",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-142",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(3 + 4 + \"5\");",
+      "answer": "75",
+      "wrong": [
+        "345",
+        "12",
+        "NaN"
+      ]
+    },
+    {
+      "id": "webstorm-143",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(Number(null));",
+      "answer": "0",
+      "wrong": [
+        "NaN",
+        "null",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-144",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "let i = 1;\nconsole.log(i++ + ++i);",
+      "answer": "4",
+      "wrong": [
+        "3",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "webstorm-145",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const o = { a: 1 };\nconst p = { ...o, a: 2 };\nconsole.log(o.a);",
+      "answer": "1",
+      "wrong": [
+        "2",
+        "undefined",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "webstorm-146",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const c = (n => () => ++n)(0);\nc();\nconsole.log(c());",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "0",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-147",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(2**53 + 1);",
+      "answer": "9007199254740992",
+      "wrong": [
+        "9007199254740993",
+        "9007199254740991",
+        "Infinity"
+      ]
+    },
+    {
+      "id": "webstorm-148",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "for (const k in [7, 8])\n  console.log(k);",
+      "answer": "0 1",
+      "wrong": [
+        "7 8",
+        "k k",
+        "undefined undefined"
+      ]
+    },
+    {
+      "id": "webstorm-149",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "var a = 1;\n{ var a = 2; }\nconsole.log(a);",
+      "answer": "2",
+      "wrong": [
+        "1",
+        "undefined",
+        "ReferenceError"
+      ]
+    },
+    {
+      "id": "webstorm-150",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const s = \"a\";\nconsole.log(isNaN(s));\nconsole.log(Number.isNaN(s));",
+      "answer": "true false",
+      "wrong": [
+        "true true",
+        "false false",
+        "false true"
+      ]
+    },
+    {
+      "id": "webstorm-151",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "const r = [1].forEach(n => n);\nconsole.log(r);",
+      "answer": "undefined",
+      "wrong": [
+        "[1]",
+        "[undefined]",
+        "1"
+      ]
+    },
+    {
+      "id": "webstorm-152",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "let x = 0;\nx ??= 5;\nconsole.log(x);",
+      "answer": "0",
+      "wrong": [
+        "5",
+        "null",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-153",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log([1, 2] == [1, 2]);",
+      "answer": "false",
+      "wrong": [
+        "true",
+        "TypeError",
+        "undefined"
+      ]
+    },
+    {
+      "id": "webstorm-154",
       "difficulty": 2,
       "topic": "language",
       "prompt": "In TypeScript, what is R?",
-      "code": "type R = ReturnType<\n  () => string[]\n>;",
+      "code": "type F = () => string[];\ntype R = ReturnType<F>;",
       "answer": "string[]",
       "wrong": [
         "() => string[]",
@@ -616,32 +1958,32 @@
       ]
     },
     {
-      "id": "webstorm-049",
+      "id": "webstorm-155",
       "difficulty": 2,
       "topic": "language",
       "prompt": "What does the TypeScript utility type Partial<T> do?",
-      "answer": "Makes every property optional",
+      "answer": "Makes all props optional",
       "wrong": [
-        "Makes every property readonly",
+        "Makes all props readonly",
         "Removes every method",
         "Allows extra properties"
       ]
     },
     {
-      "id": "webstorm-050",
+      "id": "webstorm-156",
       "difficulty": 2,
       "topic": "language",
-      "prompt": "In TypeScript, what is the type of x on the last line?",
-      "code": "function f(x: string | number) {\n  if (typeof x === \"string\")\n    return;\n  x;\n}",
-      "answer": "number",
+      "prompt": "In TypeScript, what is the type of x inside the if?",
+      "code": "function f(x: string|number) {\n  if (typeof x == \"string\") x;\n}",
+      "answer": "string",
       "wrong": [
+        "number",
         "string | number",
-        "string",
         "never"
       ]
     },
     {
-      "id": "webstorm-051",
+      "id": "webstorm-157",
       "difficulty": 2,
       "topic": "language",
       "prompt": "In TypeScript, what is K?",
@@ -654,7 +1996,7 @@
       ]
     },
     {
-      "id": "webstorm-052",
+      "id": "webstorm-158",
       "difficulty": 2,
       "topic": "language",
       "prompt": "Does this TypeScript compile with tsc --strict?",
@@ -667,7 +2009,7 @@
       ]
     },
     {
-      "id": "webstorm-053",
+      "id": "webstorm-159",
       "difficulty": 2,
       "topic": "language",
       "prompt": "In TypeScript, what is the type of t?",
@@ -680,11 +2022,11 @@
       ]
     },
     {
-      "id": "webstorm-054",
+      "id": "webstorm-160",
       "difficulty": 2,
       "topic": "language",
       "prompt": "In TypeScript, what is E?",
-      "code": "type E = Exclude<\n  \"a\" | \"b\" | \"c\", \"a\"\n>;",
+      "code": "type U = \"a\" | \"b\" | \"c\";\ntype E = Exclude<U, \"a\">;",
       "answer": "\"b\" | \"c\"",
       "wrong": [
         "\"a\"",
@@ -693,47 +2035,149 @@
       ]
     },
     {
-      "id": "webstorm-055",
+      "id": "webstorm-161",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is R?",
+      "code": "type F<T> =\n  T extends string ? 1 : 2;\ntype R = F<string | number>;",
+      "answer": "1 | 2",
+      "wrong": [
+        "1",
+        "2",
+        "never"
+      ]
+    },
+    {
+      "id": "webstorm-162",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Does this TypeScript compile with tsc --strict?",
+      "code": "const o: { a: number } =\n  { a: 1, b: 2 };",
+      "answer": "No, b is not in the type",
+      "wrong": [
+        "Yes, extra props are fine",
+        "Yes, b is dropped",
+        "No, a must be optional"
+      ]
+    },
+    {
+      "id": "webstorm-163",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is L?",
+      "code": "type L = [1, 2, 3][\"length\"];",
+      "answer": "3",
+      "wrong": [
+        "number",
+        "2",
+        "1 | 2 | 3"
+      ]
+    },
+    {
+      "id": "webstorm-164",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is the type of x?",
+      "code": "const x = { a: 1 };",
+      "answer": "{ a: number }",
+      "wrong": [
+        "{ a: 1 }",
+        "object",
+        "{ readonly a: 1 }"
+      ]
+    },
+    {
+      "id": "webstorm-165",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is R?",
+      "code": "type K = \"a\" | \"b\";\ntype R = Record<K, number>;",
+      "answer": "{ a: number; b: number }",
+      "wrong": [
+        "number",
+        "{ a: K; b: K }",
+        "{ [k: string]: K }"
+      ]
+    },
+    {
+      "id": "webstorm-166",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In TypeScript, what is x inside f?",
+      "code": "function f(x?: number) { x; }",
+      "answer": "number | undefined",
+      "wrong": [
+        "number",
+        "number | null",
+        "any"
+      ]
+    },
+    {
+      "id": "webstorm-167",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "Which CSS selector has the highest specificity?",
+      "answer": "#nav",
+      "wrong": [
+        ".nav",
+        "nav",
+        "nav a"
+      ]
+    },
+    {
+      "id": "webstorm-168",
+      "difficulty": 2,
+      "topic": "language",
+      "prompt": "In flexbox, which property aligns items along the main axis?",
+      "answer": "justify-content",
+      "wrong": [
+        "align-items",
+        "flex-wrap",
+        "text-align"
+      ]
+    },
+    {
+      "id": "webstorm-169",
       "difficulty": 2,
       "topic": "ide",
-      "prompt": "Which WebStorm refactoring turns a selected expression into a new const?",
+      "prompt": "Which refactoring turns a selected expression into a new const?",
       "answer": "Introduce Variable",
       "wrong": [
-        "Inline",
+        "Inline Variable",
         "Change Signature",
         "Safe Delete"
       ]
     },
     {
-      "id": "webstorm-056",
+      "id": "webstorm-170",
       "difficulty": 2,
       "topic": "ide",
-      "prompt": "What does WebStorm check when you use Safe Delete on a function?",
-      "answer": "Whether it is still used anywhere",
+      "prompt": "What does Safe Delete check before removing a function?",
+      "answer": "That nothing uses it",
       "wrong": [
-        "Whether it is committed to Git",
-        "Whether all tests pass",
-        "Whether it has JSDoc comments"
+        "That it is committed",
+        "That all tests pass",
+        "That it has JSDoc"
       ]
     },
     {
-      "id": "webstorm-057",
+      "id": "webstorm-171",
       "difficulty": 2,
       "topic": "ide",
-      "prompt": "In the WebStorm JavaScript debugger, what does a breakpoint condition do?",
-      "answer": "Pauses only when the expression is true",
+      "prompt": "What does a breakpoint condition do in the debugger?",
+      "answer": "Pauses only if it is true",
       "wrong": [
         "Pauses only on exceptions",
-        "Pauses on the first line only",
-        "Pauses after a time delay"
+        "Pauses on the first line",
+        "Pauses after a delay"
       ]
     },
     {
-      "id": "webstorm-058",
+      "id": "webstorm-172",
       "difficulty": 2,
       "topic": "ide",
-      "prompt": "What does the run icon in the gutter next to a Jest test(...) call do in WebStorm?",
-      "answer": "Runs or debugs just that test",
+      "prompt": "What does the gutter run icon beside a Jest test do?",
+      "answer": "Runs or debugs that test",
       "wrong": [
         "Marks the test as skipped",
         "Updates all snapshots",
@@ -741,31 +2185,103 @@
       ]
     },
     {
-      "id": "webstorm-059",
+      "id": "webstorm-173",
       "difficulty": 2,
       "topic": "ide",
-      "prompt": "Which WebStorm action lists every place where a function is called?",
-      "answer": "Find Usages",
+      "prompt": "What happens to imports when you Move a file with the Move refactoring?",
+      "answer": "Paths are updated",
       "wrong": [
-        "Go to Declaration",
-        "File Structure",
-        "Recent Files"
+        "They stay and break",
+        "They become require()",
+        "They are all deleted"
       ]
     },
     {
-      "id": "webstorm-060",
+      "id": "webstorm-174",
       "difficulty": 2,
       "topic": "ide",
-      "prompt": "In WebStorm, what does Optimize Imports remove from a TypeScript file?",
-      "answer": "Unused imports",
+      "prompt": "What does Evaluate Expression do in the debugger?",
+      "answer": "Runs code in paused scope",
       "wrong": [
-        "Unused functions",
+        "Lints the current file",
+        "Restarts the session",
+        "Steps into next call"
+      ]
+    },
+    {
+      "id": "webstorm-175",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does the Inline refactoring do to a variable?",
+      "answer": "Swaps uses for its value",
+      "wrong": [
+        "Renames it everywhere",
+        "Moves it to a new file",
+        "Makes it global"
+      ]
+    },
+    {
+      "id": "webstorm-176",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does Step Over do in the debugger?",
+      "answer": "Executes the current line",
+      "wrong": [
+        "Enters the next call",
+        "Resumes the program",
+        "Restarts the session"
+      ]
+    },
+    {
+      "id": "webstorm-177",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does Resume Program do in the debugger?",
+      "answer": "Runs until a breakpoint",
+      "wrong": [
+        "Executes one line",
+        "Restarts the session",
+        "Enters the next call"
+      ]
+    },
+    {
+      "id": "webstorm-178",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does a Compound run configuration do?",
+      "answer": "Starts several at once",
+      "wrong": [
+        "Compiles TypeScript",
+        "Merges npm scripts",
+        "Runs tests in order"
+      ]
+    },
+    {
+      "id": "webstorm-179",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does Shelve Changes do in WebStorm?",
+      "answer": "Sets changes aside",
+      "wrong": [
+        "Commits them to a branch",
+        "Pushes them to remote",
+        "Reverts them for good"
+      ]
+    },
+    {
+      "id": "webstorm-180",
+      "difficulty": 2,
+      "topic": "ide",
+      "prompt": "What does Run with Coverage show in WebStorm?",
+      "answer": "Lines your tests ran",
+      "wrong": [
+        "Slowest functions",
         "Unused npm packages",
-        "Console.log calls"
+        "Files changed in Git"
       ]
     },
     {
-      "id": "webstorm-061",
+      "id": "webstorm-181",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -778,7 +2294,7 @@
       ]
     },
     {
-      "id": "webstorm-062",
+      "id": "webstorm-182",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -791,7 +2307,7 @@
       ]
     },
     {
-      "id": "webstorm-063",
+      "id": "webstorm-183",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -804,46 +2320,20 @@
       ]
     },
     {
-      "id": "webstorm-064",
+      "id": "webstorm-184",
       "difficulty": 3,
       "topic": "language",
       "prompt": "In what order does this JavaScript log?",
-      "code": "console.log(1);\nsetTimeout(() => console.log(2));\nqueueMicrotask(\n  () => console.log(3));\nconsole.log(4);",
-      "answer": "1 4 3 2",
+      "code": "const p = console.log;\n(async()=>{await 0;p(1)})();\nqueueMicrotask(() => p(2));\np(3);",
+      "answer": "3 1 2",
       "wrong": [
-        "1 4 2 3",
-        "1 2 3 4",
-        "1 3 4 2"
+        "1 3 2",
+        "3 2 1",
+        "1 2 3"
       ]
     },
     {
-      "id": "webstorm-065",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "In what order does this JavaScript log?",
-      "code": "async function f() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\nf(); console.log(3);",
-      "answer": "1 3 2",
-      "wrong": [
-        "1 2 3",
-        "3 1 2",
-        "2 3 1"
-      ]
-    },
-    {
-      "id": "webstorm-066",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "What does this JavaScript log?",
-      "code": "console.log(typeof typeof 1);",
-      "answer": "string",
-      "wrong": [
-        "number",
-        "\"number\"",
-        "undefined"
-      ]
-    },
-    {
-      "id": "webstorm-067",
+      "id": "webstorm-185",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -856,11 +2346,11 @@
       ]
     },
     {
-      "id": "webstorm-068",
+      "id": "webstorm-186",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log(\"b\"+\"a\" + +\"a\"+\"a\");",
+      "code": "console.log(\"ba\"+ +\"a\"+\"a\");",
       "answer": "baNaNa",
       "wrong": [
         "baaa",
@@ -869,11 +2359,11 @@
       ]
     },
     {
-      "id": "webstorm-069",
+      "id": "webstorm-187",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "function f() {\n  return\n    { a: 1 };\n}\nconsole.log(f());",
+      "code": "function f() { return\n  { a: 1 }; }\nconsole.log(f());",
       "answer": "undefined",
       "wrong": [
         "{ a: 1 }",
@@ -882,37 +2372,24 @@
       ]
     },
     {
-      "id": "webstorm-070",
+      "id": "webstorm-188",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "let x = 1;\nfunction f() {\n  console.log(x);\n  let x = 2;\n}\nf();",
-      "answer": "ReferenceError",
+      "code": "console.log(null >= 0);",
+      "answer": "true",
       "wrong": [
-        "1",
-        "undefined",
-        "2"
+        "false",
+        "TypeError",
+        "undefined"
       ]
     },
     {
-      "id": "webstorm-071",
+      "id": "webstorm-189",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "console.log(null >= 0, null == 0);",
-      "answer": "true false",
-      "wrong": [
-        "false false",
-        "true true",
-        "false true"
-      ]
-    },
-    {
-      "id": "webstorm-072",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "What does this JavaScript log?",
-      "code": "const o = { valueOf: () => 42 };\nconsole.log(o + 1);",
+      "code": "const o = {valueOf: () => 42};\nconsole.log(o + 1);",
       "answer": "43",
       "wrong": [
         "[object Object]1",
@@ -921,7 +2398,7 @@
       ]
     },
     {
-      "id": "webstorm-073",
+      "id": "webstorm-190",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -934,37 +2411,11 @@
       ]
     },
     {
-      "id": "webstorm-074",
+      "id": "webstorm-191",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
-      "code": "const a = [1, 2, 3];\na.length = 1;\nconsole.log(a);",
-      "answer": "[1]",
-      "wrong": [
-        "[1, 2, 3]",
-        "[]",
-        "TypeError"
-      ]
-    },
-    {
-      "id": "webstorm-075",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "What does this JavaScript log?",
-      "code": "console.log(1 < 2 < 3, 3 > 2 > 1);",
-      "answer": "true false",
-      "wrong": [
-        "true true",
-        "false true",
-        "false false"
-      ]
-    },
-    {
-      "id": "webstorm-076",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "What does this JavaScript log?",
-      "code": "class C { m() { return this; } }\nconst m = new C().m;\nconsole.log(m());",
+      "code": "class C { m() { return this }}\nconst m = new C().m;\nconsole.log(m());",
       "answer": "undefined",
       "wrong": [
         "C {}",
@@ -973,20 +2424,7 @@
       ]
     },
     {
-      "id": "webstorm-077",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "What does this JavaScript log?",
-      "code": "Promise.all([1, Promise.reject(2)])\n  .then(v => console.log(v))\n  .catch(e => console.log(e));",
-      "answer": "2",
-      "wrong": [
-        "[1, 2]",
-        "[1, undefined]",
-        "1"
-      ]
-    },
-    {
-      "id": "webstorm-078",
+      "id": "webstorm-192",
       "difficulty": 3,
       "topic": "language",
       "prompt": "What does this JavaScript log?",
@@ -999,7 +2437,20 @@
       ]
     },
     {
-      "id": "webstorm-079",
+      "id": "webstorm-193",
+      "difficulty": 3,
+      "topic": "language",
+      "prompt": "What does this JavaScript log?",
+      "code": "console.log(typeof f);\nvar f = 1;\nfunction f() {}",
+      "answer": "function",
+      "wrong": [
+        "undefined",
+        "number",
+        "ReferenceError"
+      ]
+    },
+    {
+      "id": "webstorm-194",
       "difficulty": 3,
       "topic": "language",
       "prompt": "In TypeScript, what is T?",
@@ -1012,20 +2463,7 @@
       ]
     },
     {
-      "id": "webstorm-080",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "In TypeScript, what is R?",
-      "code": "type F<T> =\n  T extends string ? 1 : 2;\ntype R = F<string | number>;",
-      "answer": "1 | 2",
-      "wrong": [
-        "1",
-        "2",
-        "never"
-      ]
-    },
-    {
-      "id": "webstorm-081",
+      "id": "webstorm-195",
       "difficulty": 3,
       "topic": "language",
       "prompt": "In TypeScript, what is R?",
@@ -1038,20 +2476,7 @@
       ]
     },
     {
-      "id": "webstorm-082",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "Does this TypeScript compile with tsc --strict?",
-      "code": "const o: { a: number } =\n  { a: 1, b: 2 };",
-      "answer": "No, b is an excess property",
-      "wrong": [
-        "Yes, extra props are fine",
-        "Yes, b is dropped",
-        "No, a must be optional"
-      ]
-    },
-    {
-      "id": "webstorm-083",
+      "id": "webstorm-196",
       "difficulty": 3,
       "topic": "language",
       "prompt": "In TypeScript, what is K?",
@@ -1064,88 +2489,51 @@
       ]
     },
     {
-      "id": "webstorm-084",
-      "difficulty": 3,
-      "topic": "language",
-      "prompt": "In TypeScript, what is L?",
-      "code": "type L = [1, 2, 3][\"length\"];",
-      "answer": "3",
-      "wrong": [
-        "number",
-        "2",
-        "1 | 2 | 3"
-      ]
-    },
-    {
-      "id": "webstorm-085",
+      "id": "webstorm-197",
       "difficulty": 3,
       "topic": "ide",
-      "prompt": "Which WebStorm refactoring changes a function's parameters and updates all its call sites?",
+      "prompt": "Which refactoring edits a function's parameters and all its callers?",
       "answer": "Change Signature",
       "wrong": [
         "Rename",
-        "Inline Function",
-        "Extract Method"
+        "Inline",
+        "Safe Delete"
       ]
     },
     {
-      "id": "webstorm-086",
+      "id": "webstorm-198",
       "difficulty": 3,
       "topic": "ide",
-      "prompt": "In WebStorm, what happens to imports when you use the Move refactoring on a TS file?",
-      "answer": "Import paths are updated to match",
+      "prompt": "Which WebStorm feature finds code by syntax pattern, not plain text?",
+      "answer": "Structural Search",
       "wrong": [
-        "They stay and break",
-        "They turn into require()",
-        "They are all deleted"
-      ]
-    },
-    {
-      "id": "webstorm-087",
-      "difficulty": 3,
-      "topic": "ide",
-      "prompt": "Which WebStorm feature searches and replaces code by syntax pattern, not plain text?",
-      "answer": "Structural Search and Replace",
-      "wrong": [
-        "Find in Files with regex",
+        "Find in Files regex",
         "Local History",
         "Live Templates"
       ]
     },
     {
-      "id": "webstorm-088",
+      "id": "webstorm-199",
       "difficulty": 3,
       "topic": "ide",
-      "prompt": "What does Mark Directory as Excluded do in WebStorm?",
-      "answer": "Stops indexing and searching its files",
+      "prompt": "What does Mark Directory as Excluded do?",
+      "answer": "Stops indexing it",
       "wrong": [
         "Deletes it from disk",
         "Adds it to .gitignore",
-        "Makes its files read-only"
+        "Makes it read-only"
       ]
     },
     {
-      "id": "webstorm-089",
+      "id": "webstorm-200",
       "difficulty": 3,
       "topic": "ide",
-      "prompt": "In the WebStorm debugger, what does Evaluate Expression do?",
-      "answer": "Runs code in the paused scope",
-      "wrong": [
-        "Lints the current file",
-        "Restarts the debug session",
-        "Steps into the next call"
-      ]
-    },
-    {
-      "id": "webstorm-090",
-      "difficulty": 3,
-      "topic": "ide",
-      "prompt": "In the WebStorm debugger, what does a breakpoint with Suspend turned off do?",
-      "answer": "Runs on without pausing, e.g. to log",
+      "prompt": "What does a breakpoint with Suspend turned off do?",
+      "answer": "Runs on without pausing",
       "wrong": [
         "Pauses all threads",
         "Is ignored and deleted",
-        "Pauses only on the first hit"
+        "Pauses on the first hit"
       ]
     }
   ]
