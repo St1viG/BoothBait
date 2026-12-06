@@ -635,3 +635,4 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Battle log under the high scores: each hit, critical hit and blow taken from the live answers, the fight's start, the boss beaten, deaths and flags, newest on top; the scores show the top six to make room
 - [x] The code opens the registration page, `/register`, which leads to the Hub once the player has a name; the screen fetches the board when someone registers, since the server pushes no snapshot then (checked in headless Chromium against a local server)
 - [ ] Tried on the booth's TV against the real server
+| STRONGER-HITS. Player damage up by half (defaults only) | St1viG | done | `backend/internal/model/config.go` (the combat defaults), the tests that assumed them, `docs/API.md` (defaults table), `docs/DEMO.md`, `docs/HANDOFF.md`, `docs/FINDINGS.md` |

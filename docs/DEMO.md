@@ -249,7 +249,7 @@ By design: answers are checked on the server; the QR code on each tablet refresh
 Both. Agents commit under the git name of whoever started them, so the commit counts per author (St1viG 68, Mihailo Mitrovic 59, dejooo23 35) mix people and agents. `docs/AIR_LOG.md` is the record of agent work. The log lists 27 agents in 17 entries and is incomplete.
 
 **Is the balance right?**
-No. Health, damage, crits, escalation and points are placeholders (task I5). With them, an unbroken chain kills a 130 health boss in at most 9 answers. Real tuning needs the real backend and real players.
+No. Health, damage, crits, escalation and points are placeholders (task I5). With them, an unbroken chain kills a 130 health boss in 6 answers. Real tuning needs the real backend and real players.
 
 **Are the quiz questions good?**
 Four playable pools of 200 questions each (120 easy, 60 medium, 20 hard, about 80% on the language and 20% on IDE features, kept short for a few seconds of reading), grown from the first five pools of 90 by one agent per boss; RustRover's 90 are shelved. They ran the code snippets they could and the lead agent read every question and replaced one. Rust and Kotlin snippets were checked by hand, and a teammate has not yet played a few rounds of each pool to find ambiguous questions (`docs/AIR_LOG.md`, `docs/HANDOFF.md`). The mock does not use these pools.

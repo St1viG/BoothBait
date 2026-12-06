@@ -136,10 +136,10 @@ func DefaultConfig() Config {
 			PlayerHealth:     100,
 			BossHealth:       130,
 			BossHealthByBoss: map[BossID]int{},
-			CorrectDamage:    10,
+			CorrectDamage:    15,
 			CritTiers: []CritTier{
-				{MinStacks: 3, Damage: 15},
-				{MinStacks: 6, Damage: 20},
+				{MinStacks: 3, Damage: 25},
+				{MinStacks: 6, Damage: 35},
 			},
 			WrongDamage:            20,
 			MissedDamage:           10,

@@ -65,7 +65,7 @@ func TestSetReplacesEverySetting(t *testing.T) {
 	end := model.UnixMs(1_800_000_000_000)
 	cfg.Rounds.JoinWindowMs = model.ToMillis(20 * time.Second)
 	cfg.Combat.BossHealthByBoss = map[model.BossID]int{"clion": 200}
-	cfg.Combat.CritTiers = []model.CritTier{{MinStacks: 2, Damage: 12}}
+	cfg.Combat.CritTiers = []model.CritTier{{MinStacks: 2, Damage: 18}}
 	cfg.Scoring.CapturePoints = 250
 	cfg.Schedule.GameEndAt = &end
 	cfg.Schedule.PeaceWindows = []model.PeaceWindow{{StartAt: 1_000, EndAt: 2_000}}

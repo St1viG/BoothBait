@@ -806,3 +806,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Lesson:** the set normalises peaks, not loudness or spectrum, so a clip that measures well can still be inaudible on a phone speaker or too loud. The boss hit clips are also bass-heavy (above 800 Hz about 19 dB under their total); they are audible because the correct-answer chime plays with them.
 - **Still not heard by the author:** all of this is from measurements. The player's ear on a real phone is the check.
 
+
+## Players hit harder (2026-12-06, STRONGER-HITS)
+
+- **Decision:** the bosses were too strong, so the player's damage went up by about half: a correct answer 10 to 15, the crits 15 to 25 (3 stacks) and 20 to 35 (6 stacks). Boss health (130), the damage bosses deal (20 wrong, 10 missed) and the escalation are unchanged, so the only thing that moved is how fast the player wins. An unbroken chain now kills a 130 health boss in 6 answers instead of 9, and with no crits it takes 9 instead of 13.
+- **Why damage and not boss health:** the boss health bar would still read 130 and the fight keeps its shape; the crit tiers must stay above the correct damage and in order (`Config.Validate`), so all three values moved together.
+- **Gotcha:** these are defaults. Settings the server has saved win over them (`NewSettings`), so a server with an existing database keeps the old damage until it is changed in the admin panel or the database is wiped.
+- Still a placeholder, not the balance task I5: it has not been tried against real players.
