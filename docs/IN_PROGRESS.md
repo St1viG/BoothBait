@@ -100,6 +100,7 @@ Why this split:
 | COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
 | STONE-CODES. The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm | St1viG | done | `backend/internal/qr/` (`stones.go` new, `codes.go`), `backend/internal/venue/venue.go` and `venue_test.go`, `backend/cmd/server/app.go` and `wired_test.go`, `docs/` notes |
 | BOOTH-SCREEN. The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard | Mihailo Mitrovic | in progress | `frontend/src/features/booth/` (new), `frontend/public/assets/brand/jetbrains.png` (new: JetBrains' logo, given by the team for the hackathon), `frontend/src/main.tsx` (held by DA1, DA2 and DA3, all Mihailo Mitrovic's) for the `/booth` route, `frontend/src/pages/lazyScreens.test.ts` (FE2 is done: one word, so that the booth may show bosses with the fight's sprite player), `docs/` notes and `ROADMAP.md` |
+| README. A root `README.md`: how the game plays, the bosses, the mechanics, the app pages and the architecture, with Mermaid diagrams | St1viG | done | `README.md` (new) |
 
 ## Points
 
