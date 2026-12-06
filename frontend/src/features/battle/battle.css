@@ -188,6 +188,11 @@
     battle-bob 2s steps(8) 0.5s infinite;
 }
 
+/* The art flashes by itself: keep the shake, drop the brightening. `!important` is what outranks an animation. */
+.battle__boss[data-own-flash='true'] .battle__bob {
+  filter: none !important;
+}
+
 @keyframes battle-bob {
   0%,
   100% {

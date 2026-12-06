@@ -431,3 +431,8 @@
 - Branch `feat/fight-layout-v2` follows the second export of the fight design; `bossTitle` calls IntelliJ IDEA the Twin Dragons.
 - No browser test was added: `frontend/e2e/` is held by MAP-ARROW. The timer's new place is covered by a unit test.
 - Still missing: the victory screen the mockup links to is not in the export, PyCharm and RustRover have no art, and the layout was not tried on a real phone or Safari.
+
+## 2026-12-06 (DA5, random hit reactions)
+
+- Branch `feat/random-hurt`: a hit plays any of the boss's `hurt...` animations, on the phone and the venue display, and CLion gets no extra flash from the phone screen.
+- IntelliJ IDEA's hit art also has a flash baked in but is not in `OWN_HIT_FLASH`; nobody has decided that.
