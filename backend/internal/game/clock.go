@@ -183,6 +183,21 @@ func (c *Clock) ResetMap() model.Game {
 	return game
 }
 
+// ResetCooldowns removes every cooldown, keeping the flags, the points and the
+// fights that are on, so that players can fight the same boss again at once, for
+// tests and demos. Each player who had a cooldown gets a new snapshot.
+func (c *Clock) ResetCooldowns() model.Game {
+	game, _ := c.act(func(now time.Time) error {
+		var players []model.PlayerID
+		c.rounds.WithLedger(func(ledger *Ledger) { players = ledger.ClearCooldowns(model.ToUnixMs(now)) })
+		for _, player := range players {
+			c.publisher.RefreshPlayer(player)
+		}
+		return nil
+	})
+	return game
+}
+
 // Wipe cancels all fights and forgets scores, flags, cooldowns and fights, and
 // the game has not started. The players are for whoever keeps them to delete.
 func (c *Clock) Wipe() model.Game {

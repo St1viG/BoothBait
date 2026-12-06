@@ -73,6 +73,11 @@ func (a *adminAPI) handleResetMap(w http.ResponseWriter, r *http.Request) {
 	a.game(w, r, func(c AdminClock) (model.Game, error) { return c.ResetMap(), nil })
 }
 
+// handleResetCooldowns needs no token: see RouteDemoResetCooldowns.
+func (a *adminAPI) handleResetCooldowns(w http.ResponseWriter, r *http.Request) {
+	a.game(w, r, func(c AdminClock) (model.Game, error) { return c.ResetCooldowns(), nil })
+}
+
 // handleWipe deletes the players, points and history, and leaves the settings,
 // the POIs, the pools and the pairings. The clock cancels the fights first, while
 // their players are still known; then the players go, and their connections are

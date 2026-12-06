@@ -7,6 +7,7 @@ import { BoothIcon } from './BoothIcon.tsx'
 import { BoothMap } from './BoothMap.tsx'
 import { BoothLog } from './BoothLog.tsx'
 import { BoothRanks } from './BoothRanks.tsx'
+import { ResetCooldowns } from './ResetCooldowns.tsx'
 import type { LogLine } from './boothLog.ts'
 import { shownAddress } from './boothLink.ts'
 import { bossesOnShow, EMBERS } from './boothView.ts'
@@ -22,6 +23,8 @@ export interface BoothViewProps {
   idle?: boolean
   /** The battle log, newest first. */
   log?: LogLine[]
+  /** Clears every player's cooldowns, for tests and the demo. Without it there is no button. */
+  onResetCooldowns?: () => Promise<void>
 }
 
 /** JetBrains' own logo, the mark and the name, on white as the company draws it. */
@@ -85,7 +88,7 @@ function BossHeads({ ids }: { ids: string[] }) {
  * The booth's big screen, at /booth: the code that brings newcomers into the game, the map of the
  * dungeons with their bosses and flags, and the leaderboard, dressed as an arcade game.
  */
-export function BoothView({ snapshot, serverNow, joinUrl, offline = false, idle = false, log = [] }: BoothViewProps) {
+export function BoothView({ snapshot, serverNow, joinUrl, offline = false, idle = false, log = [], onResetCooldowns }: BoothViewProps) {
   const line = gameStatusLine(snapshot.game, serverNow)
   // The map already counts down to the flag reset, so while fights run normally the top says how many are on.
   const usual = snapshot.game.status === 'running' && line.tone === 'calm'
@@ -118,7 +121,8 @@ export function BoothView({ snapshot, serverNow, joinUrl, offline = false, idle 
           <BossHeads ids={bosses.slice(half)} />
         </div>
 
-        <div className="booth__hud" role="status">
+        <div className="booth__hud">
+          <div className="booth__chips" role="status">
           {usual ? (
             <>
               <p className="booth-chip" data-tone={offline ? 'off' : 'live'}>
@@ -137,6 +141,8 @@ export function BoothView({ snapshot, serverNow, joinUrl, offline = false, idle 
               {line.text}
             </p>
           )}
+          </div>
+          {onResetCooldowns && <ResetCooldowns onReset={onResetCooldowns} />}
         </div>
       </header>
 

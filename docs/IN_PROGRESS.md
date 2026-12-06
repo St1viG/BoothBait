@@ -100,6 +100,7 @@ Why this split:
 | COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
 | STONE-CODES. The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm | St1viG | done | `backend/internal/qr/` (`stones.go` new, `codes.go`), `backend/internal/venue/venue.go` and `venue_test.go`, `backend/cmd/server/app.go` and `wired_test.go`, `docs/` notes |
 | BOOTH-SCREEN. The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard | Mihailo Mitrovic | in progress | `frontend/src/features/booth/` (new), `frontend/public/assets/brand/jetbrains.png` (new: JetBrains' logo, given by the team for the hackathon), `frontend/src/main.tsx` (held by DA1, DA2 and DA3, all Mihailo Mitrovic's) for the `/booth` route, `frontend/src/pages/lazyScreens.test.ts` (FE2 is done: one word, so that the booth may show bosses with the fight's sprite player), `docs/` notes and `ROADMAP.md` |
+| DEMO-COOLDOWNS. A button on the booth screen that clears every player's cooldowns, for testing and the demo | Mihailo Mitrovic | done | `backend/internal/game/flags.go`, `backend/internal/game/clock.go` and their tests, `backend/internal/api/admin.go`, `admin_handlers.go` and their tests, `frontend/src/features/booth/`, `docs/` notes and `ROADMAP.md`; not the contract (C0's `docs/API.md`, `backend/internal/model/`, `frontend/src/types/`) |
 
 ## Points
 
@@ -634,4 +635,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Unit tests, screenshots at 1920 x 1080 and 1280 x 720 against the mock, ten lines of scores fit, and the code decodes with the scanner beam over it
 - [x] Battle log under the high scores: each hit, critical hit and blow taken from the live answers, the fight's start, the boss beaten, deaths and flags, newest on top; the scores show the top six to make room
 - [x] The code opens the registration page, `/register`, which leads to the Hub once the player has a name; the screen fetches the board when someone registers, since the server pushes no snapshot then (checked in headless Chromium against a local server)
+- [x] One crown on the high scores, even when several players share the first place
 - [ ] Tried on the booth's TV against the real server
+
+### DEMO-COOLDOWNS
+
+- [x] Server: clear every cooldown, keeping flags, points and running fights, and send the players new snapshots
+- [x] `POST /api/demo/reset-cooldowns`, with no token, as the team chose
+- [x] Button on `/booth`, under the counters at the top right; it says when the cooldowns are cleared or the reset failed
+- [x] Tests, and tried against a local server: a player who left a running fight is on cooldown, the button clears it, and the next scan joins

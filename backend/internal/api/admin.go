@@ -48,6 +48,8 @@ type AdminClock interface {
 	Pause() (model.Game, error)
 	Resume() (model.Game, error)
 	ResetMap() model.Game
+	// ResetCooldowns removes every cooldown and keeps flags, points and fights.
+	ResetCooldowns() model.Game
 	// Wipe cancels the fights and forgets scores, flags, cooldowns and fights.
 	Wipe() model.Game
 	// SettingsChanged takes up changed settings. The API calls it after every
@@ -129,8 +131,15 @@ func (a *adminAPI) route(handle http.HandlerFunc) http.HandlerFunc {
 	})
 }
 
+// RouteDemoResetCooldowns clears every player's cooldowns, from the button on the
+// booth screen. It takes no token, as the team chose for testing and the demo:
+// anyone who can reach the server can call it. It lives here, and not in the
+// model's routes, while the contract (C0) is being changed by its owner.
+const RouteDemoResetCooldowns = "POST /api/demo/reset-cooldowns"
+
 func (a *adminAPI) register(mux *http.ServeMux) {
 	mux.HandleFunc(model.RouteAdminLogin, a.handleLogin)
+	mux.HandleFunc(RouteDemoResetCooldowns, a.handleResetCooldowns)
 	for route, handle := range map[string]http.HandlerFunc{
 		model.RouteAdminConfig:    a.handleConfig,
 		model.RouteAdminSetConfig: a.handleSetConfig,

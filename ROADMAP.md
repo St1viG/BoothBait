@@ -128,6 +128,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **WOOD.** The player app in the wood and parchment look of the seven "wood" design mockups, with the Dungeons and Camp pages and player stats on the server; not yet tried on a real phone. (St1viG)
 - [x] **JB-LOGOS.** JetBrains product logos as ink stamps on the paper and engravings on the wood of the player app. (St1viG)
 - [ ] **BOOTH-SCREEN.** The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard; not yet tried on the TV (in progress, Mihailo Mitrovic)
+- [x] **DEMO-COOLDOWNS.** A button on the booth screen that clears every player's cooldowns, for testing and the demo; no password, so guard or remove it before a real event. (Mihailo Mitrovic)
 - [x] **BARE-CODES.** The in-app scanner reads fixed codes printed without a web address; no print scanned yet. (St1viG)
 - [x] **STONE-CODES.** The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm whatever the server's `QR_SECRET`; no stone scanned yet. (St1viG)
 - [x] **SCANNER.** Scan a spot's QR code from inside the player app on a phone; not yet tried on a real one. (St1viG)

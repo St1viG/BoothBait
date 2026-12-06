@@ -67,6 +67,20 @@ func (l *Ledger) RemoveFlag(poi model.POIID) {
 	delete(l.flags, poi)
 }
 
+// ClearCooldowns removes every cooldown and keeps the flags, scores and stats, so
+// that everyone may fight everywhere again at once. It returns the players who
+// had a cooldown running at now, each once and in order, whose phones show it.
+func (l *Ledger) ClearCooldowns(now model.UnixMs) []model.PlayerID {
+	var players []model.PlayerID
+	for _, cooldown := range l.Cooldowns(now) {
+		if len(players) == 0 || players[len(players)-1] != cooldown.PlayerID {
+			players = append(players, cooldown.PlayerID)
+		}
+	}
+	clear(l.cooldowns)
+	return players
+}
+
 // Clear removes every flag and cooldown and keeps the scores and stats, which is what a
 // flag reset, "reset map" and resuming after a pause do.
 //

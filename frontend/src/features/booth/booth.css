@@ -219,10 +219,63 @@
 .booth__hud {
   justify-self: end;
   display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1em;
+}
+
+.booth__chips {
+  display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 1em;
   max-width: 100%;
+}
+
+/* The demo's button to clear every cooldown: a small gold key under the counters. */
+.booth-reset {
+  padding: 0.4em 0.9em 0.5em;
+  border: 0;
+  background: linear-gradient(180deg, #ffe08a 0%, var(--g-amber) 55%, #c8741c 100%);
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    inset 0 2px 0 #fff3c4,
+    inset 0 -3px 0 #8a4a0e,
+    0 5px 0 3px #00000080;
+  color: #2a1305;
+  cursor: pointer;
+  font-family: var(--g-head);
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.booth-reset:hover {
+  filter: brightness(1.08);
+}
+
+.booth-reset:active {
+  transform: translateY(2px);
+}
+
+.booth-reset:focus-visible {
+  outline: 3px solid var(--g-cyan);
+  outline-offset: 4px;
+}
+
+.booth-reset:disabled {
+  cursor: progress;
+  filter: saturate(0.5);
+}
+
+.booth-reset[data-phase='done'] {
+  background: var(--g-green);
+}
+
+.booth-reset[data-phase='failed'] {
+  background: var(--g-red);
+  color: #fff;
 }
 
 /* A HUD counter: a dot or an icon, a big number and its word. */
