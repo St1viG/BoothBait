@@ -66,6 +66,8 @@
 /* One bar for the boss: its health in segments, with its name and the number written over them. */
 .battle-boss-health {
   position: relative;
+  /* Over the boss, whose frame reaches up under this bar. */
+  z-index: 2;
   box-sizing: border-box;
   height: 36px;
   margin: 0 2px;
@@ -133,8 +135,8 @@
 }
 
 /*
- * The boss takes the height the rest leaves over. Its frame is square and has empty room above and
- * below the figure, so it may be a little taller than that height.
+ * The boss takes the height the rest leaves over. Its frame is square and has empty room around the
+ * figure, so it may be wider than the screen and taller than that height.
  */
 .battle__arena {
   position: relative;
@@ -143,15 +145,17 @@
   align-items: center;
   justify-content: center;
   min-height: 150px;
-  /* Its frame has empty room around the figure, so it may reach under the bars and to the screen's edges. */
-  margin: -8px -8px -6px;
+  /* Out to the screen's edges, past the page's padding, and a little under the bars. */
+  margin: -8px calc(-1 * var(--bb-space-3)) -6px;
+  /* An attack that fills the frame is cut off at the sides instead of scrolling the page. */
+  overflow-x: clip;
   container-type: size;
 }
 
 .battle__boss {
   position: relative;
   flex: none;
-  width: min(100cqw, 115cqh);
+  width: min(112cqw, 128cqh);
 }
 
 /* The shadow on the cave floor. It stays put while the boss bobs above it. */
@@ -235,8 +239,8 @@
   position: absolute;
   z-index: 2;
   top: 8px;
-  right: 8px;
-  left: 8px;
+  right: var(--bb-space-3);
+  left: var(--bb-space-3);
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -489,9 +493,9 @@
 .battle__corners {
   position: absolute;
   z-index: 2;
-  right: 8px;
+  right: var(--bb-space-3);
   bottom: 8px;
-  left: 8px;
+  left: var(--bb-space-3);
   display: flex;
   align-items: flex-end;
   gap: 8px;

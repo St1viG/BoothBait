@@ -669,4 +669,5 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 
 - **Cause:** the boss takes the height the rest leaves over, and the row with the sound and leave buttons, which the mockup does not have, took 60 px of it. At 375 x 667 the boss was 298 px wide; the mockup's proportion is about 357.
 - **Fix:** that row is gone (the buttons are icons in the bottom corners of the boss area, the last answer's line is between them), and the square frame may be 15% taller than the room, since the idle art leaves at least 10% empty above and below. The hearts row is drawn over it, because some attacks reach the bottom of the frame.
-- **Still smaller** on very short windows (266 px at 375 x 548) and while a long code question is open.
+- **Then a bit bigger than the mockup** (St1viG asked): the boss area reaches the screen's edges and the frame may be 12% wider than it and 28% taller. The idle figures stay on screen, since the drawn bosses leave at least 8% empty on each side; an attack that fills the frame is cut off at the sides.
+- **Still smaller** on very short windows and while a long code question is open.
