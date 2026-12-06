@@ -102,7 +102,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 - [x] Particle effects in the player app: hit and crit on the boss, stack and damage on the player, death and capture on the result; none with reduced motion
 - [x] Sound effects in the player app, made with the Web Audio API (no files): correct, wrong, crit, boss hit, death, victory, countdown ticks; a sound button on the join, battle and result screens, saved as `bb.sound`
 - [x] A short vibration on a wrong answer and on death, where the phone allows it
-- [x] Fight screen after the team's design mockup: the boss in a cave dungeon with its name and a ten segment health bar, the player's health as five hearts, the question with the answers two to a row. WebStorm is the Storm Wizard; the other bosses use the same screen with their placeholder sprites. The player's own character is not drawn
+- [x] Fight screen after the team's design mockup: the boss in a cave with its name written on its ten segment health bar, a row with the player's health as five hearts, the timer and the question number, then the question with the answers two to a row. WebStorm is the Storm Wizard and IntelliJ IDEA the Twin Dragons; the other bosses use the same screen under their product name. The player's own character is not drawn
 - [ ] Game UI (in progress): fonts, theme, icons, button, panel and health bar ready, and the fight screen has its design; the other screens still have the placeholder look
 
 ## Ideas (not decided)

@@ -1,3 +1,4 @@
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { answerResult, fighter, question, round } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
@@ -5,6 +6,7 @@ import { BattleScreen } from './BattleScreen.tsx'
 import { centerWithin } from './feel.ts'
 import { answerFeedback, timeFraction } from './feedback.ts'
 import { cellFills } from './meters.ts'
+import { QuestionTimer } from './QuestionTimer.tsx'
 import { frameStyle, type SpriteSheet } from './sprites.ts'
 
 describe('answerFeedback', () => {
@@ -106,6 +108,18 @@ describe('centerWithin', () => {
   })
 })
 
+describe('QuestionTimer', () => {
+  const q = question() // asked at 20 000, due at 28 000
+
+  it('empties with the time, and turns urgent near the end', () => {
+    const half = renderToString(<QuestionTimer question={q} now={24_000} />)
+    expect(half).toContain('aria-label="4 seconds left"')
+    expect(half).toContain('width:50%')
+    expect(half).toContain('data-urgent="false"')
+    expect(renderToString(<QuestionTimer question={q} now={27_000} />)).toContain('data-urgent="true"')
+  })
+})
+
 describe('BattleScreen', () => {
   const fighting = readyState({ round: round(), question: question(3) })
 
@@ -118,11 +132,11 @@ describe('BattleScreen', () => {
     expect(html).toContain('Leave fight')
   })
 
-  it('stands the boss in its dungeon, with its health in ten segments and the player in five hearts', () => {
+  it('stands the boss in the cave, with its name on a bar of ten segments and the player in five hearts', () => {
     const state = readyState({ round: round({ bossId: 'webstorm', fighters: [fighter({ health: 60, bossHealth: 91 })] }), question: question() })
     const html = renderWithState(<BattleScreen />, state)
-    expect(html).toContain('WebStorm dungeon')
     expect(html).toContain('>Storm Wizard</h1>')
+    expect(html).toContain('aria-label="WebStorm health"')
     expect(html).toContain('/assets/backgrounds/cave.gif')
     expect(html).toContain('/assets/backgrounds/cave.png')
     expect(html).toContain('91 HP')
@@ -134,8 +148,22 @@ describe('BattleScreen', () => {
 
   it('titles a boss without a character name by its product', () => {
     const html = renderWithState(<BattleScreen />, fighting)
-    expect(html).toContain('PyCharm dungeon')
     expect(html).toContain('>PyCharm</h1>')
+  })
+
+  it('calls the IntelliJ IDEA boss the Twin Dragons', () => {
+    const state = readyState({ round: round({ bossId: 'intellij-idea' }), question: question() })
+    expect(renderWithState(<BattleScreen />, state)).toContain('>Twin Dragons</h1>')
+  })
+
+  it('puts the timer in the row of the hearts, with the number of the question', () => {
+    const open = renderWithState(<BattleScreen />, fighting)
+    expect(open.indexOf('role="timer"')).toBeLessThan(open.indexOf('class="battle__slot"'))
+    expect(open).toContain('>Q3</span>')
+    // Between questions the bar stays, empty, and is no timer.
+    const between = renderWithState(<BattleScreen />, readyState({ round: round() }))
+    expect(between).toContain('class="battle-timer" aria-hidden="true"')
+    expect(between).not.toContain('role="timer"')
   })
 
   it('waits for the next question between questions', () => {

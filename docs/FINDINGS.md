@@ -638,6 +638,16 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **In test mode the map path shows the test menu,** which is where the next fight is picked there.
 - **The result screen imports the fight's sprite player** (`Sprite.tsx`, `sprites.ts`). Both screens load late, and `lazyScreens.test.ts` allows just that.
 
+## The updated fight mockup (UI-FIGHT-2)
+
+The second export of the design (St1viG) changes the layout and shows both drawn bosses. Its art was already in the repo: the cave, every second frame of the Storm Wizard and all 16 dragon frames match the export pixel for pixel.
+
+- **The boss's name is written on its health bar,** and the "WebStorm dungeon" line is gone. Where the boss has a character name, the product name no longer shows on the screen; screen readers still hear it in the meter's label.
+- **The timer moved out of the question card** into the row of the hearts. Between questions the empty bar stays, so nothing in the row moves.
+- **Kept from the first version, against the mockup:** five hearts for 100 HP (not three lives), "Q3" without a total (the server sends none), no "Next" button, and the answers in JetBrains Mono (the pixel font makes `println` read as `printIn`).
+- **A long question makes the boss smaller** and moves the hearts row down, since the boss takes the height that is left over.
+- **At 320 px wide the answers use less padding and smaller type,** so "TypeError" no longer breaks in the middle.
+
 ## Decisions (2026-12-06, MAP-ARROW: the compass arrow)
 
 - **The arrow is a straight line from the last scanned POI, and says so.** It ignores walls and floors, and gets less true as the player walks away.

@@ -289,6 +289,12 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Result:** the page, its backdrop, unit and browser tests, on branch `feat/flag-captured`. Checked with screenshots of headless Chromium at three phone sizes. Most of the session's time went into rerunning the flaky browser tests against the real server.
 - **Review:** St1viG chose real fight data over the mockup's bonuses and the map behind "To the hub". Pull request review is still open.
 
+### 2026-12-06, UI-FIGHT-2, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** bring the fight screen up to the updated export of its design mockup, in its own git worktree.
+- **Result:** the boss's name on its health bar, the timer beside the hearts, a bigger boss with a floor shadow, new cave shading and the Twin Dragons name, on branch `feat/fight-layout-v2`. Frontend build, lint, 613 unit tests and 12 browser tests against the real server passed (one failed in the first run and passed in the next). Of 55 browser tests on the mock 54 passed; the map test "is a way back for a registered player" failed on some runs here and also on untouched `main` under load.
+- **Review:** not yet reviewed. Keeping five hearts, the number without a total, no "Next" button and the code font in the answers follows the first version.
+
 ### 2026-12-06, MAP-ARROW, Claude (Sonnet 5.5) in Air
 
 - **Task:** an arrow on the phone map from the last scanned spot to a chosen one, turning with the phone's compass.
