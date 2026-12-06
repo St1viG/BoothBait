@@ -611,3 +611,10 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 
 - **The 48 frame attacks are packed as every third frame at 8 fps,** so they last 2 seconds instead of 4. A sheet holds at most 16 frames a row (4096 px wide), and the next answer would cut a 4 second attack off anyway. The full 48 frame sheets are not in the repo.
 - **The PNG library's default settings are bad for sprite sheets.** `encodePng` now writes without a row filter and with the full deflate search: the IntelliJ sheet went from 3.8 MB to 0.65 MB with the same pixels. The packer compares pixels, so sheets that did not change keep their old bytes; deleting WebStorm's `sheet.png` and rebuilding would shrink it from 1.2 MB to about 0.2 MB.
+
+## Flag captured page (2026-12-06)
+
+- **The mockup's score breakdown (correct answers, speed bonus, lives kept) is not in the game.** St1viG chose to show what the server sends: spot, fight time, the time that was beaten, score, cooldown and points won.
+- **"To the hub" opens the map** (St1viG). The email prompt of the first fight still comes first, and saving an email there opens the profile instead.
+- **In test mode the map path shows the test menu,** which is where the next fight is picked there.
+- **The result screen imports the fight's sprite player** (`Sprite.tsx`, `sprites.ts`). Both screens load late, and `lazyScreens.test.ts` allows just that.

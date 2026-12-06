@@ -163,7 +163,7 @@ test('a player scans the booth link, registers and wins the first fight', async 
   await winFight(page, answers)
   // The booth is a spot with a flag too, so beating its boss captures it.
   await expect(page.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
-  await expect(page.getByText(/You beat CLion in .* and captured the flag at JetBrains booth\./)).toBeVisible()
+  await expect(page.getByText('The flag at JetBrains booth is captured.')).toBeVisible()
   await expect(page.getByText('+100', { exact: true })).toBeVisible()
   await expect(page.getByText('Fight here again in')).toBeVisible()
   // The feed names the boss of the flag, not the spot.
@@ -201,7 +201,7 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
 
   await winFight(page, answers)
   await expect(page.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
-  await expect(page.getByText(/You beat CLion in .* and captured the flag at Clion Stage\./)).toBeVisible()
+  await expect(page.getByText('The flag at Clion Stage is captured.')).toBeVisible()
 
   // The flag shows on the tablet, and the feed of the display says so.
   await expect(tablet.getByText('Held by')).toContainText('Ada')
@@ -209,7 +209,9 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
   // The display keeps the ended fight on screen for a few seconds, then it is idle again.
   await expect(display.getByText('No fight right now. Find a boss and scan its QR code!')).toBeVisible({ timeout: 15_000 })
 
+  // "To the hub" leads to the map; the profile is reached from the main menu.
   await continueButton(page).click()
+  await page.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(page)
   await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
   await expect(profileStat(page, 'Score')).toHaveText(/^2\d\d$/)

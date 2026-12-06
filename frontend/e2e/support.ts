@@ -40,7 +40,8 @@ export async function openProfile(page: Page): Promise<void> {
 /** The question on screen, `seq` being its number in the round. */
 export const question = (page: Page, seq: number): Locator => page.getByRole('region', { name: `Question ${seq}`, exact: true })
 
-export const continueButton = (page: Page): Locator => page.getByRole('button', { name: 'Continue' })
+/** The button that moves on from a fight result. After a capture it is "To the hub". */
+export const continueButton = (page: Page): Locator => page.getByRole('button', { name: /^(Continue|To the hub)$/ })
 
 /** Scans the booth code, picks a name and waits in the join window of the first fight. */
 export async function register(page: Page, name: string, options: Parameters<typeof scanLink>[1] = {}): Promise<void> {

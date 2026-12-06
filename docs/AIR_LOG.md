@@ -276,3 +276,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** let spot QR codes be printed for the demo, in its own git worktree, with tests and a pull request.
 - **Result:** the `STATIC_QR` server setting and the `spotcodes` command, with Go tests, on branch `feat/static-qr`.
 - **Review:** St1viG chose an opt-in setting over always fixed codes, and a pull request. Pull request review is still open.
+
+### 2026-12-06, FLAG-PAGE, Claude (Sonnet 5.5) in Claude Code
+
+- **Task:** build the "Flag captured" page from the exported design mockup and wire it into the app, in its own git worktree.
+- **Result:** the page, its backdrop, unit and browser tests, on branch `feat/flag-captured`. Checked with screenshots of headless Chromium at three phone sizes. Most of the session's time went into rerunning the flaky browser tests against the real server.
+- **Review:** St1viG chose real fight data over the mockup's bonuses and the map behind "To the hub". Pull request review is still open.

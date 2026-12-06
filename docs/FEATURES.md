@@ -91,6 +91,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 ## Look and feel
 
 - [x] Title menu as the home screen of the player app, from a design mockup: START, How to play, Leaderboard, sound and profile buttons (checked in headless browsers at phone sizes; not yet tried on a phone)
+- [x] "Flag captured" page after a capture, from a design mockup: the fallen boss, the fight's numbers, and buttons to the leaderboard and the map (checked in headless browsers at phone sizes; not yet tried on a phone)
 - [ ] Venue map on the phone, behind START (a placeholder for now)
 - [ ] Art style (to be made later; placeholders until then)
 - [ ] Sprites and animations for bosses, players and flags (in progress): packer ready; WebStorm has its idle art, IntelliJ IDEA its twin dragons (idle, hurt, fire and laser attacks); the rest are placeholders

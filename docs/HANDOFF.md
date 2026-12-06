@@ -404,3 +404,10 @@
 - Still missing: IntelliJ IDEA's death (borrows idle frames) and a character name (`BOSS_TITLES`), the Storm Wizard's attack, hurt and death, and all art of CLion, PyCharm and RustRover.
 - The venue display (`features/display/BossSprite.tsx`) shows idle, hurt and death only.
 - Not tried on a real phone; checked in headless Chromium at 390x800.
+
+## 2026-12-06 (flag captured page)
+
+- Branch `feat/flag-captured`: a capture now shows its own page (`features/result/FlagCaptured.tsx`) with "Leaderboard" and "To the hub" (the map). Every other result keeps the old panel.
+- Browser tests that leave a result use `continueButton`, which matches "Continue" and "To the hub"; after the latter the title menu is one "Main menu" tap away.
+- `npm run e2e:real` is flaky: runs fail in different tests, also on `main` without this change. The last scan test of `journey.e2e.ts` failed in the one run that reached it, and its cause is not known.
+- Not tried on a real phone.
