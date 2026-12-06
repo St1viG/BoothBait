@@ -467,3 +467,8 @@
 - Art still missing: death of CLion and PyCharm, players, flags.
 - Next: the wizard's screen effects and the cobra's overlays in `features/battle/`, after #37. The exports are in St1viG's downloads, not in the repo.
 - Rename the mock spot "Rust corner" once `frontend/e2e/` is free.
+
+## 2026-12-06 (pre-demo review, issue #41)
+
+- `docs/PRE_DEMO_REVIEW.md` checks the issue's list against the repo and says what to do first and what to cut. Found: `feat/hub` and `feat/screen-effects` (CLion and PyCharm deaths) are already on the remote, unmerged and unclaimed; BARE-CODES and email registration are on no remote branch.
+- Next: push the local work, run the Docker stack behind a tunnel on two phones, then venue setup and the `DEMO.md` rewrite.
