@@ -392,3 +392,8 @@
 - Two sessions running `npm run e2e` at once share port 5198, and the second one silently tests the first one's code (`reuseExistingServer`). Run yours on another port when someone else is testing.
 - A step of `e2e-real/restart.e2e.ts` still expected the email prompt after a reload, which POLISH-1 removed; it is fixed here.
 - Not tried on a real phone: safe areas on a notched screen, the GIF on mobile data, the browser bars changing the height.
+
+## 2026-12-06 (printed spot codes)
+
+- `STATIC_QR=1` fixes the spot codes and `go run ./cmd/spotcodes <ids>` prints their links (`docs/DEPLOY.md`). Branch `feat/static-qr`.
+- Not done: no code has been printed or scanned from paper, `docs/API.md` does not name `STATIC_QR`, and a demo address and a lasting `QR_SECRET` are still to be settled.

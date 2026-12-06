@@ -600,3 +600,9 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **With "reduce motion" on, a still first frame** (`title-still.png`) replaces the animated GIF (270x480, 272 kB). Its cost on a slow network was not measured.
 - **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts. It is a third family, for the menu's small print only (the scanner had left it out; its hint still uses Pixelify Sans).
 - **The scanner's button is on the map screen** since the welcome page is gone. START still opens the map.
+
+## Printed spot codes (STATIC-QR)
+
+- **Fixed spot codes are an opt-in server setting, `STATIC_QR`** (St1viG), off by default, because a photo of a fixed code starts a fight from anywhere.
+- **A long `rounds.qrRefreshMs` is not enough:** it is capped at 1 hour, and a code lives for two periods at most.
+- **An environment variable, not an admin setting**, so the contract, the generated types and the admin panel did not change. `docs/API.md` (held by C0) does not name the variable yet.

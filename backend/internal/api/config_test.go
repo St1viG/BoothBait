@@ -44,6 +44,18 @@ func TestLoadConfigQRSecret(t *testing.T) {
 	}
 }
 
+func TestLoadConfigStaticQR(t *testing.T) {
+	for value, want := range map[string]bool{"": false, "0": false, "false": false, "1": true, "true": true} {
+		config, err := LoadConfig(env(map[string]string{"STATIC_QR": value}))
+		if err != nil || config.StaticQR != want {
+			t.Errorf("STATIC_QR=%q: StaticQR = %t, %v, want %t", value, config.StaticQR, err, want)
+		}
+	}
+	if _, err := LoadConfig(env(map[string]string{"STATIC_QR": "yes please"})); err == nil || !strings.HasPrefix(err.Error(), "STATIC_QR: ") {
+		t.Errorf("error = %v, want one that names STATIC_QR", err)
+	}
+}
+
 func TestLoadConfigFromEnvironment(t *testing.T) {
 	config, err := LoadConfig(env(map[string]string{
 		"ADDR":           "127.0.0.1:9000",

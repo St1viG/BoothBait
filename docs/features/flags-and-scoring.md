@@ -11,7 +11,7 @@
 ## POIs
 
 - Besides our booth, there are points of interest around the venue, each with a flag and a boss.
-- Each POI has a tablet showing a QR code that refreshes every few seconds, so a screenshot of it cannot be used to fight remotely.
+- Each POI has a tablet showing a QR code that refreshes every few seconds, so a screenshot of it cannot be used to fight remotely. For a demo, the server setting `STATIC_QR` makes these codes fixed so they can be printed, which gives that protection up.
 - Our booth's code is fixed and printed, so that nobody is rushed while typing a username.
 
 ## Capturing a flag

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net/url"
+	"strconv"
 	"strings"
 )
 
@@ -34,6 +35,9 @@ type Config struct {
 	AdminPassword string
 	// QRSecret signs the QR codes. Without it they only last until a restart.
 	QRSecret string
+	// StaticQR fixes the codes of all POIs, so that they can be printed. A photo
+	// of a code then starts a fight from anywhere.
+	StaticQR bool
 	// DBPath is the SQLite file the game is saved in. The server creates it, and
 	// its folder.
 	DBPath string
@@ -42,8 +46,8 @@ type Config struct {
 	QuestionsDir string
 }
 
-// LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD, QR_SECRET, DB_PATH and
-// QUESTIONS_DIR through getenv.
+// LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD, QR_SECRET, STATIC_QR,
+// DB_PATH and QUESTIONS_DIR through getenv.
 func LoadConfig(getenv func(string) string) (Config, error) {
 	rawURL := getenv("PUBLIC_URL")
 	if rawURL == "" {
@@ -61,7 +65,12 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 	case len(qrSecret) < minQRSecretLength:
 		return Config{}, fmt.Errorf("QR_SECRET: must be at least %d characters", minQRSecretLength)
 	}
+	staticQR, err := strconv.ParseBool(cmp.Or(getenv("STATIC_QR"), "false"))
+	if err != nil {
+		return Config{}, errors.New("STATIC_QR: must be true or false")
+	}
 	return Config{
+		StaticQR:      staticQR,
 		Addr:          cmp.Or(getenv("ADDR"), defaultAddr),
 		PublicURL:     publicURL,
 		AdminPassword: getenv("ADMIN_PASSWORD"),

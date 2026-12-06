@@ -37,6 +37,7 @@ All in `deploy/.env` (from `.env.example`). The file is ignored by git.
 | `PUBLIC_URL` | backend | Start of the links in QR codes, `https://play.example.com`, no trailing slash. With a tunnel, the tunnel's address |
 | `ADMIN_PASSWORD` | backend | Password of the admin panel. Without it the admin API is off |
 | `QR_SECRET` | backend | Signs the QR codes, at least 16 characters. Keep it: with another one the printed booth code stops working |
+| `STATIC_QR` | backend | `1` fixes the codes of all POIs so they can be printed ([below](#printed-spot-codes)). Default `0`: they rotate |
 | `COMPOSE_PROFILES` | compose | `backup` starts the backup container |
 | `BACKUP_INTERVAL_MIN`, `BACKUP_KEEP` | backup | Minutes between copies (10) and how many copies to keep (36, so six hours) |
 | `HTTP_PORT`, `HTTPS_PORT` | compose | Host ports for Caddy, 80 and 443 |
@@ -149,6 +150,22 @@ Players register by scanning the booth's code, so the booth needs a printed QR c
    Do not paste the link into a website that makes QR codes: it holds the booth's code.
 5. Print it black on white, 8 cm or more across for scanning from a metre away, with the white border kept (at least four squares wide). Matt paper or matt lamination: glossy paper shines under venue lights.
 6. Scan the print with an iPhone and an Android phone, at the distance and in the light of the booth, and check that it opens the registration page. Print a spare.
+
+## Printed spot codes
+
+Spot codes normally rotate, so a photo of one cannot be used to fight from somewhere else. For a demo without tablets, `STATIC_QR=1` makes them fixed. **Anyone with a photo of a fixed code can then start that fight from anywhere.**
+
+1. Settle `PUBLIC_URL` and `QR_SECRET`, as for the booth.
+2. Set `STATIC_QR=1` and restart the server. Create the POIs in the admin panel and start the game.
+3. Print the links, with the server's values and the ids of the POIs:
+
+   `cd backend && PUBLIC_URL=https://your-name QR_SECRET='...' go run ./cmd/spotcodes clion-lab rust-corner`
+
+   The command does not know which POIs exist, so a mistyped id gives a code the server refuses. A paired tablet shows the same link.
+4. The booth's link is the `boothUrl` in the admin panel, as before.
+5. Make and print the pictures as for the booth, and scan each print once.
+
+Setting `STATIC_QR` back to `0` and restarting turns every printed spot code off; the booth's keeps working.
 
 ## Event day checklist
 
