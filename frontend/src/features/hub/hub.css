@@ -138,6 +138,7 @@
 }
 
 .hub__reset strong {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: clamp(0.9375rem, 4cqi, 1.25rem);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -473,6 +474,7 @@
 }
 
 .spot-action__wait strong {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   display: block;
   color: var(--wood-ink);
   font-size: 1.125rem;
@@ -563,6 +565,7 @@
 }
 
 .hub__score {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: clamp(0.9375rem, 4.2vw, 1.0625rem);
   font-variant-numeric: tabular-nums;
   font-weight: 700;

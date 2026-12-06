@@ -269,6 +269,17 @@
   font-weight: 400;
 }
 
+/*
+ * Numbers: in the pixel font a 2 reads as an 8 and a 5 as an S (docs/FINDINGS.md), so scores,
+ * counts and clocks use JetBrains Mono.
+ */
+.wood-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
 .wood-lbl {
   font-size: 13px;
   font-weight: 700;

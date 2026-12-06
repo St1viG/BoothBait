@@ -40,7 +40,7 @@ export function BossHealth({ title, label, value, max }: BossHealthProps) {
       <div className="battle-boss-health__text">
         <h1 className="wood-outline battle__boss-name">{title}</h1>
         <span className="wood-outline battle-boss-health__value" aria-hidden="true">
-          {shown} HP
+          <span className="wood-num">{shown}</span> HP
         </span>
       </div>
     </div>

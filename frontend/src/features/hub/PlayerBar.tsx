@@ -42,14 +42,14 @@ export function PlayerBar({ profile, venue }: { profile: Profile | null; venue: 
         <span className="player-bar__who">
           <strong>{profile.username}</strong>
           <span className="wood-ink2">
-            {mine.score.toLocaleString('en-US')} pts · rank #{mine.rank}
+            <span className="wood-num">{mine.score.toLocaleString('en-US')}</span> pts · rank <span className="wood-num">#{mine.rank}</span>
           </span>
         </span>
       </MenuLink>
       <p className="wood-plank player-bar__flags" aria-label={total === undefined ? `Flags you hold: ${held}` : `Flags you hold: ${held} of ${total}`}>
         <span className="wood-nail" style={{ left: 8, top: 'calc(50% - 5px)' }} />
         <PixelIcon name="flag" size={20} color="var(--wood-gold)" className="player-bar__flag" />
-        <span>
+        <span className="wood-num">
           {held}
           {total !== undefined && <span className="player-bar__of">/{total}</span>}
         </span>
