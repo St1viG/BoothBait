@@ -45,6 +45,19 @@ test('an animation without art borrows the first idle frames, and stays marked a
   assert.deepEqual(reds(sheet, 1, 4), [0, 10, 20, 30])
 })
 
+test('a sprite can change the speed of an animation and add one of its own', (t) => {
+  const dir = tempDir(t)
+  writeFrame(dir, 'clion/idle-0.png', frame(8, 8, [10, 0, 0]))
+  writeFrame(dir, 'clion/special-0.png', frame(8, 8, [90, 0, 0]))
+  const own = { ...config, sprites: [{ ...config.sprites[0], animations: { idle: { fps: 12 }, special: { fps: 8, loop: false } } }] }
+
+  const [sheet] = buildSprites({ framesDir: dir, config: own, placeholder })
+
+  assert.deepEqual(sheet.data.animations.idle, { row: 0, frames: 1, fps: 12, loop: true, placeholder: false })
+  assert.deepEqual(sheet.data.animations.special, { row: 2, frames: 1, fps: 8, loop: false, placeholder: false })
+  assert.deepEqual(reds(sheet, 2, 1), [90])
+})
+
 test('packs one row per animation, with frames in numeric order', (t) => {
   const dir = tempDir(t)
   for (let i = 0; i <= 10; i++) writeFrame(dir, `clion/idle-${i}.png`, frame(8, 8, [i * 10, 0, 0]))

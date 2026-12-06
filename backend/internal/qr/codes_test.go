@@ -258,6 +258,42 @@ func TestChangingThePeriodExpiresCodes(t *testing.T) {
 	}
 }
 
+func TestFixedSpotCodes(t *testing.T) {
+	venue, settings := newVenue(), newSettings()
+	rotating := newCodes(t, venue, settings)
+	fixed := newCodes(t, venue, settings)
+	fixed.FixSpotCodes()
+
+	code := tabletCode(t, fixed, venue, "hall-a", start)
+	later := start.Add(30 * 24 * time.Hour)
+	if got := tabletCode(t, fixed, venue, "hall-a", later); got != code {
+		t.Errorf("the fixed code changed from %q to %q", code, got)
+	}
+	if printed := codeIn(t, rotating.FixedSpotURL("hall-a")); printed != code {
+		t.Errorf("FixedSpotURL holds %q, the tablet shows %q", printed, code)
+	}
+	if got, err := fixed.POI(code, later); err != nil || got != "hall-a" {
+		t.Errorf("POI = %q, %v, want hall-a", got, err)
+	}
+
+	// With rotation back on, printed codes stop working.
+	_, err := rotating.POI(code, start)
+	wantCode(t, err, model.ErrCodeExpired)
+
+	// A rotating code does not become permanent.
+	old := tabletCode(t, rotating, venue, "hall-a", start)
+	_, err = fixed.POI(old, later)
+	wantCode(t, err, model.ErrCodeExpired)
+
+	// The booth keeps its own kind of code.
+	_, err = fixed.POI(codeIn(t, fixed.FixedSpotURL("booth")), start)
+	wantCode(t, err, model.ErrInvalidCode)
+	booth := tabletCode(t, fixed, venue, "booth", start)
+	if got, err := rotating.POI(booth, later); err != nil || got != "booth" {
+		t.Errorf("booth: POI = %q, %v", got, err)
+	}
+}
+
 // The printed booth code has to survive a restart, which makes new Codes.
 func TestKeys(t *testing.T) {
 	venue := newVenue()

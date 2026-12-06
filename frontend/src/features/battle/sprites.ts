@@ -18,6 +18,11 @@ export interface SpriteSheet {
 
 export const bossSheetUrl = (bossId: string) => `/assets/sprites/bosses/${bossId}/sheet.json`
 
+/** What a boss plays for its nth miss, counted from 1: a boss with a `special` attack takes turns. */
+export function bossAttack(sheet: SpriteSheet | null, nth: number): 'attack' | 'special' {
+  return sheet?.animations.special && nth % 2 === 0 ? 'special' : 'attack'
+}
+
 /** The dungeon behind every fight, and its first frame for players who asked for less motion. */
 export const BACKDROP_URL = '/assets/backgrounds/cave.gif'
 export const BACKDROP_STILL_URL = '/assets/backgrounds/cave.png'

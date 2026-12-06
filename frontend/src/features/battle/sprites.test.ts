@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadSheet, peekSheet, sheetImageUrl, type SpriteSheet } from './sprites.ts'
+import { bossAttack, loadSheet, peekSheet, sheetImageUrl, type SpriteSheet } from './sprites.ts'
 
 const sheet: SpriteSheet = {
   image: 'sheet.png',
@@ -15,6 +15,20 @@ afterEach(() => vi.unstubAllGlobals())
 describe('sheetImageUrl', () => {
   it('is next to the frame data', () => {
     expect(sheetImageUrl(sheet, '/assets/sprites/bosses/clion/sheet.json')).toBe('/assets/sprites/bosses/clion/sheet.png')
+  })
+})
+
+describe('bossAttack', () => {
+  const clip = { row: 0, frames: 2, fps: 8, loop: false }
+  const twoAttacks: SpriteSheet = { ...sheet, animations: { ...sheet.animations, attack: clip, special: clip } }
+
+  it('takes turns between the two attacks of a boss that has a special one', () => {
+    expect([1, 2, 3, 4].map((nth) => bossAttack(twoAttacks, nth))).toEqual(['attack', 'special', 'attack', 'special'])
+  })
+
+  it('keeps to the one attack otherwise, also before the sheet has loaded', () => {
+    expect(bossAttack(sheet, 2)).toBe('attack')
+    expect(bossAttack(null, 2)).toBe('attack')
   })
 })
 

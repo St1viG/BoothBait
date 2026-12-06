@@ -11,6 +11,7 @@ Check a box once the feature works end to end. Add `(in progress)` after one tha
 - [x] Email registration after the first fight, whatever the score, with consent to store it (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [x] POIs around the venue, in addition to our booth (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [x] Tablet at each POI with a QR code that refreshes every few seconds (the tablet pairs, draws the QR and the QR rotates, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
+- [x] Server setting `STATIC_QR`: fixed spot codes that can be printed, for a demo (tested on the server; no print scanned yet)
 - [x] Scanning the code starts a fight at that POI, or joins the one forming there (server side checked end to end by `backend/cmd/server/wired_test.go`; not yet tried on a phone)
 - [x] Scanner inside the player app, as an alternative to the phone's camera app: opened from the map behind START, the profile, a refused scan or a failed link (proved in a browser against the mock with a canvas for a camera; not yet tried on a phone)
 - [x] Game state kept on the server, with a local copy on the phone to recover from short connection drops (the server restarts on the same database and the player stays signed in with score and flag, and a dropped connection recovers, proved in a real browser against the real server by `frontend/e2e-real/`; not yet tried on a phone)
@@ -94,7 +95,8 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 - [x] Venue map on the phone, behind START: every spot with its hint, boss and flag, and where the player last scanned (checked in headless browsers on the mock; not yet tried on a phone)
 - [ ] Picture of the venue behind the pins: the app draws `public/assets/maps/venue.png`, which is not made yet
 - [ ] Art style (to be made later; placeholders until then)
-- [ ] Sprites and animations for bosses, players and flags (in progress): placeholder sheets and packer ready, real art to come
+- [ ] Sprites and animations for bosses, players and flags (in progress): packer ready; WebStorm has its idle art, IntelliJ IDEA its twin dragons (idle, hurt, fire and laser attacks); the rest are placeholders
+- [x] The boss attacks on the phone fight screen when the player answers wrong or too late; a boss with two attacks takes turns. The venue display does not play attacks
 - [x] Particle effects in the player app: hit and crit on the boss, stack and damage on the player, death and capture on the result; none with reduced motion
 - [x] Sound effects in the player app, made with the Web Audio API (no files): correct, wrong, crit, boss hit, death, victory, countdown ticks; a sound button on the join, battle and result screens, saved as `bb.sound`
 - [x] A short vibration on a wrong answer and on death, where the phone allows it
