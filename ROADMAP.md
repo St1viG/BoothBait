@@ -130,6 +130,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **MAP-HERE.** The map on the phone: where the player last scanned, every spot with a hint, and tap-to-place for the admin. The picture of the venue is not made yet. (St1viG)
 - [ ] **MAP-ARROW.** A compass arrow on that map, pointing from the last scanned spot to a chosen one. (in progress, St1viG)
 - [x] **FLAG-PAGE.** The "Flag captured" page after the team's design mockup, shown after a capture; not yet tried on a real phone. (St1viG)
+- [x] **UI-FIGHT-2.** The fight screen after the updated design mockup. (St1viG)
 
 ## Phase 3: event and demo
 

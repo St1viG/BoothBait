@@ -425,3 +425,9 @@
 - Browser tests that leave a result use `continueButton`, which matches "Continue" and "To the hub"; after the latter the title menu is one "Main menu" tap away.
 - `npm run e2e:real` is flaky: runs fail in different tests, also on `main` without this change. The last scan test of `journey.e2e.ts` failed in the one run that reached it, and its cause is not known.
 - Not tried on a real phone.
+
+## 2026-12-06 (UI-FIGHT-2, the updated fight mockup)
+
+- Branch `feat/fight-layout-v2` follows the second export of the fight design; `bossTitle` calls IntelliJ IDEA the Twin Dragons.
+- No browser test was added: `frontend/e2e/` is held by MAP-ARROW. The timer's new place is covered by a unit test.
+- Still missing: the victory screen the mockup links to is not in the export, PyCharm and RustRover have no art, and the layout was not tried on a real phone or Safari.

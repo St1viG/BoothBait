@@ -3,17 +3,23 @@ import { cellFills } from './meters.ts'
 
 export const BOSS_SEGMENTS = 10
 
-/** The boss's health: the number, and a bar cut into ten segments. */
-export function BossHealth({ label, value, max }: { label: string; value: number; max: number }) {
+interface BossHealthProps {
+  /** The name written on the bar. */
+  title: string
+  /** Whose health the meter is, for screen readers. */
+  label: string
+  value: number
+  max: number
+}
+
+/** The boss's name and health in one bar: ten segments, with the name and the number written over them. */
+export function BossHealth({ title, label, value, max }: BossHealthProps) {
   const health = healthState(value, max)
   // Rounded up, so a boss that is barely alive never reads 0.
   const shown = Math.ceil(health.current)
 
   return (
     <div className="battle-boss-health">
-      <span className="battle-boss-health__value" aria-hidden="true">
-        {shown} HP
-      </span>
       <div
         className="battle-boss-health__bar"
         role="meter"
@@ -27,6 +33,13 @@ export function BossHealth({ label, value, max }: { label: string; value: number
             <div className="battle-boss-health__fill" style={{ width: `${fill * 100}%` }} />
           </div>
         ))}
+      </div>
+      {/* Beside the meter, not inside it: a meter's children are not read out. */}
+      <div className="battle-boss-health__text">
+        <h1 className="battle__boss-name">{title}</h1>
+        <span className="battle-boss-health__value" aria-hidden="true">
+          {shown} HP
+        </span>
       </div>
     </div>
   )

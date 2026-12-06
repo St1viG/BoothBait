@@ -15,6 +15,7 @@ import {
   useGameActions,
   useServerNow,
 } from '../../store/index.ts'
+import type { Question } from '../../types/index.ts'
 import './battle.css'
 import { BossHealth } from './BossHealth.tsx'
 import { answerFeel, centerWithin } from './feel.ts'
@@ -22,16 +23,22 @@ import { answerFeedback, LEAVE_WARNING } from './feedback.ts'
 import { Hearts } from './Hearts.tsx'
 import { warmAfterBattle } from './preload.ts'
 import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
+import { QuestionTimer } from './QuestionTimer.tsx'
 import { Sprite } from './Sprite.tsx'
 import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
 /**
- * The question with its running timer. The clock ticks here and nowhere else: if the whole
+ * The question and its timer, running. The clock ticks in these two and nowhere else: if the whole
  * screen followed it, the bars, sprites and rivals would be redrawn ten times a second for nothing.
  */
 function LiveQuestionCard(props: Omit<QuestionCardProps, 'now'>) {
   const now = useServerNow(100)
   return <QuestionCard {...props} now={now} />
+}
+
+function LiveQuestionTimer({ question }: { question: Question | null }) {
+  const now = useServerNow(100)
+  return <QuestionTimer question={question} now={now} />
 }
 
 /**
@@ -130,11 +137,7 @@ export function BattleScreen() {
       </picture>
 
       <header className="battle__header">
-        <div className="battle__title">
-          <p className="battle__dungeon">{boss} dungeon</p>
-          <h1 className="battle__boss-name">{bossTitle(round.bossId)}</h1>
-        </div>
-        <BossHealth label={boss} value={me.bossHealth} max={me.bossMaxHealth} />
+        <BossHealth title={bossTitle(round.bossId)} label={boss} value={me.bossHealth} max={me.bossMaxHealth} />
       </header>
 
       <div className="battle__arena">
@@ -169,13 +172,17 @@ export function BattleScreen() {
         <div className="battle__health" key={playerHit ? answerKey : 'calm'} data-hit={playerHit}>
           <Hearts ref={heartsRef} label={me.username} value={me.health} max={me.maxHealth} />
         </div>
+        <LiveQuestionTimer question={question ?? null} />
         <p className="battle__count">
           {me.stacks > 0 && (
             <span className="battle__stacks">
               <Icon name="flame" /> x{me.stacks}
             </span>
           )}
-          {question && <span>Question {question.seq}</span>}
+          {/* The question itself is named by its number, for screen readers. */}
+          <span className="battle__number" aria-hidden="true">
+            {question && `Q${question.seq}`}
+          </span>
         </p>
       </div>
 

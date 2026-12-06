@@ -1,6 +1,7 @@
 /*
- * The fight, after the boss fight design mockup (a 540 x 960 artboard): the boss in its cave, its
- * health above it, the player's hearts below, then the question with the answers two to a row.
+ * The fight, after the boss fight design mockup (a 540 x 960 artboard): the boss in its cave under a
+ * bar with its name and health, a row with the player's hearts and the timer, then the question with
+ * the answers two to a row.
  * The cave is dark whatever the theme, so the screen keeps its own colours.
  */
 .battle {
@@ -12,11 +13,12 @@
   --battle-text: #e9ecf5;
   --battle-soft: #c8cfe0;
   --battle-faint: #8d95b3;
-  --battle-sky: #9fc6ff;
   --battle-gold: #fccd67;
   --battle-glow: #fff1b8;
   --battle-red: #e0506a;
   --battle-red-shade: #8f2236;
+  --battle-blood: #c93d57;
+  --battle-blood-shade: #7d1f33;
   --battle-bad: #ff8fa3;
   --battle-ember: #f58c3f;
   --battle-ember-shade: #b3531f;
@@ -53,68 +55,81 @@
   image-rendering: pixelated;
 }
 
-/* Darkens the cave so the text on it reads. */
+/* Shades the cave: lightest around the boss, nearly dark behind the question. */
 .battle__backdrop::after {
   position: absolute;
   inset: 0;
-  background: #05060cb8;
+  background: linear-gradient(#05060c8f 0, #05060c4d 52%, #05060cf0 66%);
   content: '';
 }
 
-.battle__header {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.battle__dungeon {
-  margin: 0 0 4px;
-  color: var(--battle-sky);
-  font-family: var(--battle-small);
-  font-size: 0.75rem;
-}
-
-.battle__boss-name {
-  margin: 0;
-  /* Room for the health number on the same line. */
-  padding-right: 5.5rem;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
+/* One bar for the boss: its health in segments, with its name and the number written over them. */
 .battle-boss-health {
   position: relative;
-}
-
-.battle-boss-health__value {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 10px);
-  color: var(--battle-soft);
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.battle-boss-health__bar {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px;
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0 2px;
   padding: 4px;
   background: var(--battle-night);
   box-shadow: 0 0 0 2px var(--battle-edge);
 }
 
+.battle-boss-health__bar {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  height: 100%;
+}
+
 .battle-boss-health__segment {
-  height: 16px;
   background: #1a1e30;
   box-shadow: inset 0 -4px 0 #12152a;
 }
 
 .battle-boss-health__fill {
   height: 100%;
-  background: var(--battle-red);
-  box-shadow: inset 0 -4px 0 var(--battle-red-shade);
+  background: var(--battle-blood);
+  box-shadow: inset 0 -4px 0 var(--battle-blood-shade);
+}
+
+.battle-boss-health__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 0 10px;
+  color: #ffffff;
+  /* An outline, so the words read on a full segment and on an empty one. */
+  text-shadow:
+    0 2px 0 var(--battle-night),
+    2px 0 0 var(--battle-night),
+    -2px 0 0 var(--battle-night),
+    0 -2px 0 var(--battle-night);
+}
+
+.battle__boss-name {
+  min-width: 0;
+  margin: 0;
+  /* Room for the outline, which hiding the overflow would cut off. */
+  padding: 3px 2px;
+  overflow: hidden;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.battle-boss-health__value {
+  flex: none;
+  font-family: var(--battle-small);
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
 /* The boss takes the height the rest leaves over, and stays square inside it. */
@@ -125,19 +140,52 @@
   align-items: center;
   justify-content: center;
   min-height: 150px;
+  /* Its frame has empty room around the figure, so it may reach under the bars and to the screen's edges. */
+  margin: -8px -8px -6px;
   container-type: size;
 }
 
 .battle__boss {
+  position: relative;
   width: min(100cqw, 100cqh);
 }
 
-.battle__bob {
-  animation: battle-bob 2s steps(6) infinite;
+/* The shadow on the cave floor. It stays put while the boss bobs above it. */
+.battle__boss::before,
+.battle__boss::after {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--battle-night);
+  content: '';
 }
 
-.battle__boss[data-hit='true'] {
-  animation: battle-hit 0.45s steps(5) both;
+.battle__boss::before {
+  top: 88.7%;
+  left: 16%;
+  width: 68%;
+  height: 7.8%;
+  opacity: 0.55;
+}
+
+.battle__boss::after {
+  top: 90.2%;
+  left: 24.6%;
+  width: 50.8%;
+  height: 4.7%;
+  opacity: 0.6;
+}
+
+.battle__bob {
+  position: relative;
+  /* Above both shadows. */
+  z-index: 1;
+  animation: battle-bob 2s steps(8) infinite;
+}
+
+.battle__boss[data-hit='true'] .battle__bob {
+  animation:
+    battle-hit 0.5s steps(10) 1,
+    battle-bob 2s steps(8) 0.5s infinite;
 }
 
 @keyframes battle-bob {
@@ -146,34 +194,40 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-8px);
   }
 }
 
 @keyframes battle-hit {
   0% {
-    filter: brightness(2.6) saturate(0.4);
-    transform: translateX(10px);
+    filter: brightness(2.2);
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-10px);
   }
   40% {
-    transform: translateX(-8px);
+    filter: brightness(1.4);
+    transform: translateX(8px);
   }
-  70% {
-    filter: brightness(1.5);
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
     transform: translateX(4px);
   }
   100% {
     filter: none;
-    transform: none;
+    transform: translateX(0);
   }
 }
 
 .battle__rivals {
   position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0;
-  left: 0;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  left: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -193,21 +247,24 @@
   color: var(--battle-soft);
 }
 
+/* One row: the player's hearts, the time left, and the number of the question. */
 .battle__status {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
+  margin-bottom: 4px;
+  /* In line with the question box below. */
+  padding: 0 4px;
 }
 
 .battle-hearts {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .battle-heart {
-  width: 30px;
-  height: 26px;
+  width: 20px;
+  height: 18px;
 }
 
 .battle-heart__empty {
@@ -219,7 +276,26 @@
 }
 
 .battle__health[data-hit='true'] {
-  animation: battle-hit 0.45s steps(5) both;
+  animation: battle-hit 0.5s steps(10) both;
+}
+
+.battle-timer {
+  flex: 1;
+  min-width: 40px;
+  height: 6px;
+  background: var(--battle-night);
+  box-shadow: 0 0 0 2px var(--battle-edge);
+}
+
+.battle-timer__fill {
+  height: 100%;
+  background: var(--battle-ember);
+  box-shadow: inset 0 -2px 0 var(--battle-ember-shade);
+}
+
+.battle-timer[data-urgent='true'] .battle-timer__fill {
+  background: var(--battle-red);
+  box-shadow: inset 0 -2px 0 var(--battle-red-shade);
 }
 
 .battle__count {
@@ -229,7 +305,17 @@
   margin: 0;
   color: var(--battle-soft);
   font-family: var(--battle-small);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  /* The row sits on the cave, which is not dark everywhere. */
+  text-shadow:
+    0 1px 0 var(--battle-night),
+    0 0 4px var(--battle-night);
+}
+
+/* Keeps its place between questions, so the timer bar does not change length. */
+.battle__number {
+  min-width: 3ch;
+  text-align: right;
 }
 
 .battle__stacks {
@@ -244,7 +330,7 @@
  * boss and the buttons below do not jump (and are not under a thumb that has just moved) each time.
  */
 .battle__slot {
-  min-height: 256px;
+  min-height: 230px;
 }
 
 .battle__waiting {
@@ -262,23 +348,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.battle-question__timer {
-  height: 10px;
-  background: var(--battle-night);
-  box-shadow: 0 0 0 2px var(--battle-edge);
-}
-
-.battle-question__timer-fill {
-  height: 100%;
-  background: var(--battle-ember);
-  box-shadow: inset 0 -3px 0 var(--battle-ember-shade);
-}
-
-.battle-question__timer[data-urgent='true'] .battle-question__timer-fill {
-  background: var(--battle-red);
-  box-shadow: inset 0 -3px 0 var(--battle-red-shade);
+  /* Room for the box's border, which is drawn outside it. */
+  padding-top: 4px;
 }
 
 .battle-question__box {
@@ -475,12 +546,12 @@
     gap: 8px;
   }
 
-  .battle__boss-name {
-    font-size: 1.375rem;
+  .battle-boss-health {
+    height: 32px;
   }
 
-  .battle-boss-health__segment {
-    height: 12px;
+  .battle__boss-name {
+    font-size: 1.125rem;
   }
 
   .battle__arena {
@@ -488,7 +559,7 @@
   }
 
   .battle-question {
-    gap: 10px;
+    gap: 12px;
   }
 
   .battle-question__prompt {
@@ -505,13 +576,27 @@
   }
 
   .battle__slot {
-    min-height: 220px;
+    min-height: 200px;
+  }
+}
+
+/* A narrow phone: less room around the letter, so a word like "TypeError" stays whole. */
+@media (max-width: 340px) {
+  .battle-answer {
+    gap: 7px;
+    padding: 8px 6px;
+    font-size: 0.875rem;
+  }
+
+  .battle-question__letter {
+    width: 24px;
+    height: 24px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .battle__bob,
-  .battle__boss[data-hit='true'],
+  .battle__boss[data-hit='true'] .battle__bob,
   .battle__health[data-hit='true'],
   .battle__feedback {
     animation: none;
