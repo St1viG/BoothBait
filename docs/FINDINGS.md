@@ -600,3 +600,8 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **With "reduce motion" on, a still first frame** (`title-still.png`) replaces the animated GIF (270x480, 272 kB). Its cost on a slow network was not measured.
 - **Silkscreen is served from our own files**, not from Google Fonts as in the mockup, like the other fonts. It is a third family, for the menu's small print only (the scanner had left it out; its hint still uses Pixelify Sans).
 - **The scanner's button is on the map screen** since the welcome page is gone. START still opens the map.
+
+## IntelliJ IDEA sprites (2026-12-06)
+
+- **The 48 frame attacks are packed as every third frame at 8 fps,** so they last 2 seconds instead of 4. A sheet holds at most 16 frames a row (4096 px wide), and the next answer would cut a 4 second attack off anyway. The full 48 frame sheets are not in the repo.
+- **The PNG library's default settings are bad for sprite sheets.** `encodePng` now writes without a row filter and with the full deflate search: the IntelliJ sheet went from 3.8 MB to 0.65 MB with the same pixels. The packer compares pixels, so sheets that did not change keep their old bytes; deleting WebStorm's `sheet.png` and rebuilding would shrink it from 1.2 MB to about 0.2 MB.

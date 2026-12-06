@@ -79,7 +79,8 @@ const PAINTERS = { boss: drawBoss, player: drawPlayer, flag: drawFlag }
 
 /** The frames of one placeholder animation. */
 export function drawPlaceholder(sprite, animation) {
-  const frames = MOTION[sprite.kind]?.[animation]
+  // A boss's second attack looks like its first one until it has art.
+  const frames = MOTION[sprite.kind]?.[animation === 'special' ? 'attack' : animation]
   if (!frames) throw new Error(`No placeholder for the "${animation}" animation of a ${sprite.kind}`)
   return frames.map((frame) => PAINTERS[sprite.kind](sprite, frame))
 }

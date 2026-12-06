@@ -20,7 +20,9 @@ export function decodePng(buffer) {
 export function encodePng(image) {
   const png = new PNG({ width: image.width, height: image.height })
   image.data.copy(png.data)
-  return PNG.sync.write(png)
+  // Sprites repeat whole runs of pixels. No row filter and the full deflate
+  // search make their sheets several times smaller than the library's defaults.
+  return PNG.sync.write(png, { filterType: 0, deflateStrategy: 0, deflateLevel: 9 })
 }
 
 /** Copies `source` over `target` with its top left corner at (x, y). */

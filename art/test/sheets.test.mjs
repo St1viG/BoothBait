@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { test } from 'node:test'
 import { crop, decodePng, isFullyTransparent } from '../lib/image.mjs'
-import { buildSprites, SHEET_DATA, SHEET_IMAGE } from '../lib/pack.mjs'
+import { animationsOf, buildSprites, SHEET_DATA, SHEET_IMAGE } from '../lib/pack.mjs'
 import { FRAMES_DIR, SPRITES_DIR } from '../lib/paths.mjs'
 import { drawPlaceholder } from '../lib/placeholder.mjs'
 import config from '../sprites.config.mjs'
@@ -69,7 +69,7 @@ for (const sprite of config.sprites) {
     const animations = Object.entries(data.animations)
     assert.deepEqual(
       animations.map(([name]) => name),
-      Object.keys(kind.animations),
+      Object.keys(animationsOf(sprite, kind)),
     )
     assert.deepEqual(
       animations.map(([, animation]) => animation.row),

@@ -38,13 +38,25 @@ export const KINDS = {
 
 // `name` is the folder under `frames/`, `output` the folder under
 // `frontend/public/assets/sprites/`. `color`, `label` and `feature` are only
-// used to draw placeholders. A boss is named by its boss id, as listed in
+// used to draw placeholders. `animations` changes the settings of the kind for
+// one sprite, or adds an animation that only this sprite has. A boss is named by its boss id, as listed in
 // `backend/data/questions/README.md`, so the app finds its sprite by that id.
 export const SPRITES = [
   { name: 'clion', kind: 'boss', output: 'bosses/clion', color: '#12b5a6', label: 'CL', feature: 'mane' },
   { name: 'rustrover', kind: 'boss', output: 'bosses/rustrover', color: '#f26522', label: 'RR', feature: 'claws' },
   { name: 'pycharm', kind: 'boss', output: 'bosses/pycharm', color: '#2fbf62', label: 'PC', feature: 'tail' },
-  { name: 'intellij-idea', kind: 'boss', output: 'bosses/intellij-idea', color: '#fe2857', label: 'IJ', feature: 'bulb' },
+  {
+    name: 'intellij-idea', kind: 'boss', output: 'bosses/intellij-idea', color: '#fe2857', label: 'IJ', feature: 'bulb',
+    // The twin dragons: idle and hurt are drawn for 12 fps. The attacks are every
+    // third frame of 4 second ones, played in 2 seconds. `special` is the second
+    // dragon's attack.
+    animations: {
+      idle: { fps: 12 },
+      attack: { fps: 8 },
+      special: { fps: 8, loop: false },
+      hurt: { fps: 12 },
+    },
+  },
   { name: 'webstorm', kind: 'boss', output: 'bosses/webstorm', color: '#087cfa', label: 'WS', feature: 'cloud' },
   { name: 'red', kind: 'player', output: 'player/red', color: '#e5484d' },
   { name: 'blue', kind: 'player', output: 'player/blue', color: '#3e63dd' },
