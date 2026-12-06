@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { bossHurt } from '../../lib/bosses.ts'
 import { animationMs, bossSheetUrl, frameAt, framePosition, isSpriteSheet, sheetImageUrl, type SpriteSheet } from './sprite.ts'
 
 export interface BossSpriteProps {
@@ -58,13 +59,14 @@ export function BossSprite({ bossId, name, hitKey, dead = false, scale = 1 }: Bo
   if (!sheet) return <div className="bb-boss bb-boss--text">{name}</div>
 
   const { animations } = sheet
+  const hurt = animations[bossHurt(animations, String(hitAt.key ?? ''))]
   let animation = animations.idle
   let started = 0
   if (deadAt !== null && animations.death) {
     animation = animations.death
     started = deadAt
-  } else if (animations.hurt && now - hitAt.at < animationMs(animations.hurt)) {
-    animation = animations.hurt
+  } else if (hurt && now - hitAt.at < animationMs(hurt)) {
+    animation = hurt
     started = hitAt.at
   }
   if (!animation) return <div className="bb-boss bb-boss--text">{name}</div>

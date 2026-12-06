@@ -4,7 +4,7 @@ import { Button, Icon, Panel } from '../../components/ui/index.ts'
 import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
 import { REDUCED_MOTION } from '../../hooks/useMediaQuery.ts'
 import '../../lib/app-ui.css'
-import { bossName, bossTitle } from '../../lib/bosses.ts'
+import { bossFlashesItself, bossHurt, bossName, bossTitle } from '../../lib/bosses.ts'
 import { vibrate } from '../../lib/haptics.ts'
 import { playSound } from '../../lib/sound.ts'
 import { SoundToggle } from '../../lib/SoundToggle.tsx'
@@ -101,7 +101,9 @@ export function BattleScreen() {
   // The boss flinches when it is hit; when the player is, it attacks and the hearts shake.
   const bossHit = feedbackFor?.outcome === 'correct'
   const playerHit = feedbackFor !== null && !bossHit
-  const attack = bossAttack(peekSheet(bossSheetUrl(round.bossId)), attacks.count)
+  const sheet = peekSheet(bossSheetUrl(round.bossId))
+  const attack = bossAttack(sheet, attacks.count)
+  const hurt = bossHurt(sheet?.animations, answerKey ?? '')
 
   async function choose(index: number) {
     if (!question || chosen?.seq === question.seq) return
@@ -156,11 +158,17 @@ export function BattleScreen() {
           </ul>
         )}
         {/* A new key for each hit, so its flash plays again. */}
-        <div className="battle__boss" ref={bossRef} key={bossHit ? answerKey : 'calm'} data-hit={bossHit}>
+        <div
+          className="battle__boss"
+          ref={bossRef}
+          key={bossHit ? answerKey : 'calm'}
+          data-hit={bossHit}
+          data-own-flash={bossFlashesItself(round.bossId)}
+        >
           <div className="battle__bob">
             <Sprite
               sheetUrl={bossSheetUrl(round.bossId)}
-              animation={bossHit ? 'hurt' : playerHit ? attack : 'idle'}
+              animation={bossHit ? hurt : playerHit ? attack : 'idle'}
               playKey={answerKey ?? undefined}
               label={bossTitle(round.bossId)}
             />
