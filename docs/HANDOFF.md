@@ -449,11 +449,13 @@
 
 - Branch `feat/defeat-page`: a death now shows its own page (`features/result/Defeated.tsx`).
 - Not done: no `death` art for any drawn boss is used here (the page shows the winner), and the page was not tried on a real phone or Safari.
+
 ## 2026-12-06 (UI-FIGHT-3, a bigger boss)
 
 - Branch `feat/bigger-boss`: the boss on the phone fight screen is about as large as in the design. The venue display was not changed.
 - Checked in headless Chromium in test mode from 320 x 568 to 540 x 960. Not tried on a real phone or Safari.
 - `feat/random-hurt` (#36) edits the same two files in other places.
+
 ## 2026-12-06 (DOOR-OPENING, the title menu's doors)
 
 - Done on branch `feat/door-opening`: START opens the doors and walks through them to the map (`frontend/src/features/menu/doorEntry.ts`).
@@ -467,6 +469,7 @@
 - Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
 - RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
 - Not tried on a real phone or in Safari.
+
 ## 2026-12-06 (DA5, wizard, cobra, dragon death; RustRover shelved)
 
 - Branch `feat/wizard-art-shelve-rustrover`.
@@ -483,6 +486,12 @@
 
 - Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
 - Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.
+
+## 2026-12-06 (SPEECH-BUBBLES)
+
+- Branch `feat/speech-bubbles`: bubbles from `speech-bubbles.zip`, lines for the four playable bosses, and a plain set for the rest (`frontend/src/lib/taunts.ts`).
+- Edit the lines freely, but keep each under 80 characters: `lib/taunts.test.ts` checks it. RustRover has no voice of its own.
+- Not tried on a real phone. Look at how long a bubble stays and whether it covers the boss's face too often.
 
 ## 2026-12-06 (pre-demo review, issue #41)
 

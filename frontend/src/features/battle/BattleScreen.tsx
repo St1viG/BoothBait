@@ -17,6 +17,7 @@ import {
 } from '../../store/index.ts'
 import type { Question } from '../../types/index.ts'
 import './battle.css'
+import { BossBubble } from './BossBubble.tsx'
 import { BossHealth } from './BossHealth.tsx'
 import { answerFeel, centerWithin } from './feel.ts'
 import { answerFeedback, LEAVE_WARNING } from './feedback.ts'
@@ -26,6 +27,7 @@ import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
 import { QuestionTimer } from './QuestionTimer.tsx'
 import { ScreenEffects } from './ScreenEffects.tsx'
 import { Sprite } from './Sprite.tsx'
+import { tauntCue } from './taunts.ts'
 import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
 /**
@@ -105,6 +107,7 @@ export function BattleScreen() {
   const sheet = peekSheet(bossSheetUrl(round.bossId))
   const attack = bossAttack(sheet, attacks.count)
   const hurt = bossHurt(sheet?.animations, answerKey ?? '')
+  const cue = tauntCue(round.id, question?.seq === 1, feedbackFor)
 
   async function choose(index: number) {
     if (!question || chosen?.seq === question.seq) return
@@ -180,6 +183,7 @@ export function BattleScreen() {
             />
           </div>
         </div>
+        <BossBubble bossId={round.bossId} cue={cue} />
         {/* On the cave floor, so that no row of its own takes height from the boss. */}
         <div className="battle__corners">
           <SoundToggle />

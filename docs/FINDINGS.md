@@ -671,12 +671,14 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Both pages share `OutcomePage.tsx` and `outcome.css`.** What is their own is in `captured.css` and `defeated.css`.
 - **The buttons are "Leaderboard" and "To the hub"** like after a capture, so a browser test that goes on from a death lands on the map, not on the title menu.
 - **The boss attacks again every 3.5 s,** taking turns with `special` where it has one. A boss without attack art borrows idle frames, so the Storm Wizard barely moves differently.
+
 ## UI-FIGHT-3: the boss was small on phones (2026-12-06)
 
 - **Cause:** the boss takes the height the rest leaves over, and the row with the sound and leave buttons, which the mockup does not have, took 60 px of it. At 375 x 667 the boss was 298 px wide; the mockup's proportion is about 357.
 - **Fix:** that row is gone (the buttons are icons in the bottom corners of the boss area, the last answer's line is between them), and the square frame may be 15% taller than the room, since the idle art leaves at least 10% empty above and below. The hearts row is drawn over it, because some attacks reach the bottom of the frame.
 - **Then a bit bigger than the mockup** (St1viG asked): the boss area reaches the screen's edges and the frame may be 12% wider than it and 28% taller. The idle figures stay on screen, since the drawn bosses leave at least 8% empty on each side; an attack that fills the frame is cut off at the sides.
 - **Still smaller** on very short windows and while a long code question is open.
+
 ## Decisions (2026-12-06, DOOR-OPENING: the doors of the title menu)
 
 - **The picture is the design's own 48 frames as a lossless animated WebP** (`title.webp`, 197 kB), not its 1 MB frame sheet. It replaces `title.gif`: that GIF is pixel for pixel these frames with the closed doors (frame 0 of `title-door.png`) drawn in.
@@ -694,6 +696,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The Hub reads the public display snapshot every 10 s** (store action `venue()`), so it needed no new endpoint. "LIVE n players" counts registered players, not who is online, and the news line cannot say that a flag was taken from you: the feed names only who captured it.
 - **The chosen boss is drawn from its fight sheet,** so new art shows up by itself, but the Hub then downloads that sheet (up to 1.6 MB for CLion). The code splitting test lets `features/hub/` import the sprite player.
 - **Numbers are in JetBrains Mono** (see the display's finding: a 2 reads as an 8 in Pixelify Sans). Names stay in the pixel font as in the mockup, where the C of "CLion" looks much like an O.
+
 ## RustRover shelved (2026-12-06)
 
 - **RustRover is out of the playable game, and may come back** (St1viG). Its pool moved to `backend/data/questions/shelved/`, which neither the server nor test mode reads, and no mock spot has it as its boss. To bring it back, move the file up one folder and give a spot the boss. The contract, the question README and its sprite folder still list it, because an art test compares them.
@@ -718,3 +721,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The cobra's overlays are rows of its own sheet** (`bitefx`, `spitfx`), so they load with the boss. They cover the screen without being squashed, so a tall phone loses their sides.
 - **The spit covers part of the question for about a second.** Taps pass through it.
 - **Not used:** the effects listed for the wizard's death (deaths show only on the venue display, which has no screen effects), and its last frame as a victory backdrop.
+
+## Speech bubbles (2026-12-06)
+
+- **The boss speaks at four moments:** the greeting while the first question is open, each wrong or missed answer, each miss that leaves the player on their last heart (20% of health or less), and a right answer that takes the boss under 30% or 10% of its health. Not at every hit, which would be too much talk.
+- **The pick of a line comes from a hash of the answer** (`pickIndex` in `lib/bosses.ts`, shared with the hit reactions), so a line does not change when the screen redraws.
+- **The style follows the mood:** speech bubble for the greeting and taunts, cloud for the threat to the player, spiky shout for the boss's cry.
+- **A bubble is the smallest of the art's sizes that holds the line.** Every line of the pools was checked to fit on a 390 px phone; the test caps a line at 80 characters. A longer line needs a size larger than the screen has room for.
+- **Bubbles are hidden from screen readers and take no tap.** They only decorate; the question stays the one thing read out.
+- **Not done:** the venue display, sound, and a line for when the player nearly runs out of time.

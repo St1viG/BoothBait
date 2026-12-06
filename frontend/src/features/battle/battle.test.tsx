@@ -153,6 +153,14 @@ describe('BattleScreen', () => {
     expect(renderWithState(<BattleScreen />, dragons)).toContain('data-own-flash="false"')
   })
 
+  it('lets the boss greet the player while the first question is open, and only then', () => {
+    const lion = readyState({ round: round({ bossId: 'clion' }), question: question(1) })
+    const html = renderWithState(<BattleScreen />, lion)
+    expect(html).toContain('battle-bubble__text')
+    expect(html).toMatch(/\/assets\/bubbles\/bubble-speech-[SML]+-bottom-(left|right)\.png/)
+    expect(renderWithState(<BattleScreen />, readyState({ round: round({ bossId: 'clion' }), question: question(3) }))).not.toContain('battle-bubble')
+  })
+
   it('titles a boss without a character name by its product', () => {
     const html = renderWithState(<BattleScreen />, fighting)
     expect(html).toContain('>PyCharm</h1>')

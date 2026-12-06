@@ -31,10 +31,15 @@ export function bossTitle(bossId: string): string {
 export function bossHurt(animations: object | undefined, hitKey: string): string {
   const reactions = Object.keys(animations ?? {}).filter((name) => name.startsWith('hurt'))
   if (reactions.length < 2) return 'hurt'
+  return reactions[pickIndex(hitKey, reactions.length)]!
+}
+
+/** A number from 0 to `count - 1` that depends only on `key`, spread evenly over many keys. */
+export function pickIndex(key: string, count: number): number {
   let hash = 0x811c9dc5
-  for (const char of hitKey) hash = Math.imul(hash ^ char.charCodeAt(0), 0x01000193)
+  for (const char of key) hash = Math.imul(hash ^ char.charCodeAt(0), 0x01000193)
   hash = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b)
-  return reactions[((hash ^ (hash >>> 16)) >>> 0) % reactions.length]!
+  return ((hash ^ (hash >>> 16)) >>> 0) % count
 }
 
 /** Bosses whose hit art starts with a flash of its own, so a screen must not add one. */
