@@ -638,6 +638,10 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **In test mode the map path shows the test menu,** which is where the next fight is picked there.
 - **The result screen imports the fight's sprite player** (`Sprite.tsx`, `sprites.ts`). Both screens load late, and `lazyScreens.test.ts` allows just that.
 
+## Merging the notes files (2026-12-06)
+
+- **`.gitattributes` merges the append-only logs by keeping both sides** (`merge=union`), because every branch appends to them and each merged pull request made the other open ones conflict. It works when git merges locally: if GitHub still calls a pull request conflicting, merge `origin/main` into the branch and push. Read the result when both sides edited the same line, as union keeps both versions. It can also drop the blank line between two added sections.
+
 ## The updated fight mockup (UI-FIGHT-2)
 
 The second export of the design (St1viG) changes the layout and shows both drawn bosses. Its art was already in the repo: the cave, every second frame of the Storm Wizard and all 16 dragon frames match the export pixel for pixel.
