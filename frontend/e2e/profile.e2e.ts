@@ -31,6 +31,8 @@ test.describe('email and profile after the first fight', () => {
     await continueButton(page).click()
 
     await page.getByRole('button', { name: 'Later' }).click()
+    // "To the hub" led to the map; the profile is reached from the main menu.
+    await page.getByRole('button', { name: 'Main menu' }).click()
     await openProfile(page)
     await expect(page.getByRole('heading', { name: 'Ada' })).toBeVisible()
     // The player has not given an address yet, so the profile carries the form.

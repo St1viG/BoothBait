@@ -84,6 +84,9 @@ test.describe('a fight', () => {
 
     await loseFight(page)
     await expect(page.getByRole('heading', { name: 'The boss got you' })).toBeVisible()
+    await expect(page.getByText('Points lost')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Leaderboard' })).toBeInViewport()
+    await expect(page.getByRole('button', { name: 'To the hub' })).toBeInViewport()
     await expect(page.getByText(/cannot fight at .* for a while/)).toBeVisible()
     await expect(page.getByText('Fight here again in')).toBeVisible()
     await continueButton(page).click()

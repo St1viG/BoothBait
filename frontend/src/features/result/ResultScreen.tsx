@@ -8,6 +8,7 @@ import { BUZZ_DEATH, vibrate } from '../../lib/haptics.ts'
 import { playSound } from '../../lib/sound.ts'
 import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectSpotName, useGame, useGameActions } from '../../store/index.ts'
+import { Defeated } from './Defeated.tsx'
 import { describeResult } from './describeResult.ts'
 import { FlagCaptured } from './FlagCaptured.tsx'
 import './result.css'
@@ -46,6 +47,10 @@ export function ResultScreen() {
   // A captured flag has a page of its own.
   if (result.capture === 'captured') {
     return <FlagCaptured result={result} message={message} spot={spot} cooldown={cooldown} particles={particles} />
+  }
+  // So has a player the boss killed.
+  if (result.outcome === 'died') {
+    return <Defeated result={result} message={message} spot={spot} cooldown={cooldown} particles={particles} />
   }
   return (
     <>

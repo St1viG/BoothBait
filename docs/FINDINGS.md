@@ -665,6 +665,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The headless test phone reports a screen turned by 90 degrees and refuses the compass.** `e2e/map.e2e.ts` sets both.
 - **A browser test that leaves a fight must pass the result and the email prompt** before it opens another page. The first version of the map test did not and passed only by timing.
 
+## Defeat page (DEFEAT-PAGE)
+
+- **Designed without a mockup** (St1viG chose that over exporting one): the shape of the "Flag captured" page in red, with the boss that won as the picture. Only a death gets it; leaving, being beaten by another player and a cancelled fight keep the plain panel.
+- **Both pages share `OutcomePage.tsx` and `outcome.css`.** What is their own is in `captured.css` and `defeated.css`.
+- **The buttons are "Leaderboard" and "To the hub"** like after a capture, so a browser test that goes on from a death lands on the map, not on the title menu.
+- **The boss attacks again every 3.5 s,** taking turns with `special` where it has one. A boss without attack art borrows idle frames, so the Storm Wizard barely moves differently.
 ## UI-FIGHT-3: the boss was small on phones (2026-12-06)
 
 - **Cause:** the boss takes the height the rest leaves over, and the row with the sound and leave buttons, which the mockup does not have, took 60 px of it. At 375 x 667 the boss was 298 px wide; the mockup's proportion is about 357.
