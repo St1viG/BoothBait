@@ -172,8 +172,12 @@ func (v *Venue) Attach(links Links) {
 	v.links.Store(&links)
 }
 
-// defaultBooth is the booth of a new server: it hosts the first boss that has a
-// pool, and its flag can be captured. Our booth is where players register and
+// boothBoss is the boss of a new server's booth when it has a pool: the twin
+// dragons stand at our booth.
+const boothBoss model.BossID = "intellij-idea"
+
+// defaultBooth is the booth of a new server: it hosts the twin dragons, or the
+// first boss that has a pool when they have none, and its flag can be captured. Our booth is where players register and
 // have their first fight, and the contract leaves open whether it also has a
 // flag; capturable is the choice that gives the booth a part in the game.
 func (v *Venue) defaultBooth() entry {
@@ -185,10 +189,18 @@ func (v *Venue) defaultBooth() entry {
 		mapX:       0.5,
 		mapY:       0.85,
 	}
-	if summaries := v.pools.Summaries(); len(summaries) > 0 {
-		e.bossID = new(summaries[0].BossID)
-		e.boss = &model.Boss{ID: summaries[0].BossID, Name: summaries[0].BossName}
+	summaries := v.pools.Summaries()
+	if len(summaries) == 0 {
+		return e
 	}
+	pick := summaries[0]
+	for _, s := range summaries {
+		if s.BossID == boothBoss {
+			pick = s
+		}
+	}
+	e.bossID = new(pick.BossID)
+	e.boss = &model.Boss{ID: pick.BossID, Name: pick.BossName}
 	return e
 }
 

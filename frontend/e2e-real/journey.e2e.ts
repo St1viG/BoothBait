@@ -164,7 +164,7 @@ test('a player registers, scans the booth link and wins the first fight', async 
   await expect(page.getByText('+100', { exact: true })).toBeVisible()
   await expect(page.getByText('Fight here again in')).toBeVisible()
   // The feed names the boss of the flag, not the spot.
-  await expect(display.locator('.bb-feed__event', { hasText: 'Ada captured the CLion flag' })).toHaveCount(1)
+  await expect(display.locator('.bb-feed__event', { hasText: 'Ada captured the IntelliJ IDEA flag' })).toHaveCount(1)
 })
 
 test('Ada sees her profile, with the email from registration', async () => {
@@ -176,7 +176,7 @@ test('Ada sees her profile, with the email from registration', async () => {
   await expect(profileStat(page, 'Score')).toHaveText('100')
   await expect(profileStat(page, 'Rank')).toHaveText('#1')
   await expect(profileStat(page, 'Flags')).toHaveText('1')
-  await expect(page.getByRole('listitem').filter({ hasText: 'JetBrains booth · CLion' })).toContainText('+10/min')
+  await expect(page.getByRole('listitem').filter({ hasText: 'JetBrains booth · IntelliJ IDEA' })).toContainText('+10/min')
 })
 
 test('Ada scans the stage tablet, fights while the tablet and the display watch, and captures the flag', async () => {
@@ -199,7 +199,7 @@ test('Ada scans the stage tablet, fights while the tablet and the display watch,
 
   // The flag shows on the tablet, and the feed of the display says so.
   await expect(tablet.getByText('Held by')).toContainText('Ada')
-  await expect(display.locator('.bb-feed__event', { hasText: 'Ada captured the CLion flag' })).toHaveCount(2)
+  await expect(display.locator('.bb-feed__event', { hasText: 'Ada captured the CLion flag' })).toHaveCount(1)
   // The display keeps the ended fight on screen for a few seconds, then it is idle again.
   await expect(display.getByText('No fight right now. Find a boss and scan its QR code!')).toBeVisible({ timeout: 15_000 })
 
@@ -221,7 +221,7 @@ test('a second player loses on purpose and sees the death result', async ({ brow
   await expect(page.getByRole('heading', { name: 'The boss got you' })).toBeVisible()
   await expect(page.getByText(/JetBrains booth for a while/)).toBeVisible()
   await expect(page.getByText('Fight here again in')).toBeVisible()
-  await expect(display.locator('.bb-feed__event', { hasText: 'Bea was beaten by CLion' })).toBeVisible()
+  await expect(display.locator('.bb-feed__event', { hasText: 'Bea was beaten by IntelliJ IDEA' })).toBeVisible()
 
   await continueButton(page).click()
   // "To the hub" leads to the Hub, whose player card opens the profile.
