@@ -798,3 +798,11 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A new server seeds those four spots** (`venue.NewWithStones`, used by the server only; `venue.New` still starts with the booth alone, which the venue tests rely on). A server that already has saved POIs is left as it is: create `spot-1` to `spot-4` in the admin panel, with those bosses. A stone whose POI is missing, or has become the booth, is refused as an invalid code.
 
 - **The server pushes no display snapshot when a player registers.** It refreshes the displays when a fight ends and on clock events, so a newcomer's line on the leaderboard waited for the next fight. The booth screen (`features/booth/BoothPage.tsx`) fetches `GET /api/display` itself on a `player_registered` feed event; `/display` does not yet. A push from the backend on registration would fix both.
+
+## Motion rules (2026-12-06, `motion.css`)
+
+- **Entrances use `translate`, `scale` and `opacity`, never `transform`.** The map pins, stamps and centred backdrops already carry a `transform`, and an animation of `transform` would replace it for the length of the animation.
+- **A screen's root only fades.** The camp, the result and the battle have a `position: fixed` backdrop inside; a moved or scaled root becomes its containing block and the backdrop would jump while it animates.
+- **Selectors are inside `:where()`**, so a piece with an animation of its own (title menu, hub, scanner, battle) keeps it. Everything is inside `prefers-reduced-motion: no-preference`.
+- **`CountUp` shows only the final number to screen readers**, and the plain number once it has settled, so tests and text searches see `+120`, not the steps.
+
