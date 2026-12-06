@@ -1,5 +1,7 @@
 /**
- * Short sound effects made with the Web Audio API: there are no audio files to download.
+ * Short sound effects. Most are recorded clips (CC0, see `public/assets/audio/CREDITS.md`) that load
+ * after the first tap; the rest, and every clip that is not loaded yet or failed to load, are made
+ * with the Web Audio API, so a sound is never missing.
  *
  * Phones refuse to make sound before the player has touched the page, so the audio context is
  * made inside the first tap or key press and not before. Anything asked for earlier is dropped,
@@ -78,6 +80,22 @@ const VOICES: Record<SoundName, Voice> = {
   },
 }
 
+/** The recorded clips of a sound, under `/assets/audio/sfx/`; one is picked at random each time. */
+export const SAMPLE_FILES: Partial<Record<SoundName, string[]>> = {
+  correct: ['correct'],
+  crit: ['crit'],
+  bossHit: ['hit-1', 'hit-2', 'hit-3'],
+  wrong: ['hurt-1', 'hurt-2', 'hurt-3'],
+  death: ['defeat'],
+  victory: ['clear'],
+  tick: ['click'],
+}
+
+/** How loud a clip is next to the made sounds. The clips are all normalised to the same peak, so quiet ones (a click) are turned down. */
+const SAMPLE_GAIN: Partial<Record<SoundName, number>> = { tick: 0.5, correct: 0.5 }
+
+export const SAMPLE_BASE = '/assets/audio/sfx/'
+
 /** The loudness of everything, low: this is a phone held in a crowded hall. */
 const MASTER_VOLUME = 0.18
 
@@ -108,6 +126,8 @@ let context: AudioContext | null = null
 let master: GainNode | null = null
 let noise: AudioBuffer | null = null
 const lastStarted = new Map<SoundName, number>()
+const samples = new Map<SoundName, AudioBuffer[]>()
+let samplesRequested = false
 const listeners = new Set<() => void>()
 
 /** Makes the audio context. Only called from a gesture, or after one. */
@@ -127,10 +147,26 @@ function ensureContext(): AudioContext | null {
   return context
 }
 
+/** Fetches and decodes the clips once, in the background. A clip that fails stays on its made sound. */
+function loadSamples(ready: AudioContext): void {
+  if (samplesRequested || typeof fetch === 'undefined') return
+  samplesRequested = true
+  for (const [name, files] of Object.entries(SAMPLE_FILES) as [SoundName, string[]][]) {
+    for (const file of files) {
+      fetch(`${SAMPLE_BASE}${file}.wav`)
+        .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(String(response.status)))))
+        .then((bytes) => ready.decodeAudioData(bytes))
+        .then((buffer) => samples.set(name, [...(samples.get(name) ?? []), buffer]))
+        .catch(() => {})
+    }
+  }
+}
+
 function wake(): AudioContext | null {
   const ready = ensureContext()
   // A phone suspends the context when the page is hidden or a call comes in.
   if (ready && ready.state !== 'running') ready.resume().catch(() => {})
+  if (ready) loadSamples(ready)
   return ready
 }
 
@@ -178,6 +214,18 @@ export function playSound(name: SoundName): void {
     const previous = lastStarted.get(name)
     if (previous !== undefined && now - previous < MIN_GAP_SECONDS) return
     lastStarted.set(name, now)
+
+    const clips = samples.get(name)
+    if (clips?.length) {
+      const source = ready.createBufferSource()
+      source.buffer = clips[Math.floor(Math.random() * clips.length)]
+      const gain = ready.createGain()
+      gain.gain.value = SAMPLE_GAIN[name] ?? 1
+      source.connect(gain)
+      gain.connect(master)
+      source.start(now)
+      return
+    }
 
     const voice = VOICES[name]
     for (const tone of voice.tones) {

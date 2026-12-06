@@ -616,3 +616,4 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] `Logo` component: pixel tile with the product's initials, as a stamp and as an engraving, with tests
 - [x] Title, fight, result pages, Dungeons and Camp
 - [x] Browser tests, screenshots at phone size, session notes
+| COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
