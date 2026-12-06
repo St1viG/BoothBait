@@ -50,10 +50,10 @@ export const MOCK_COMBAT: CombatConfig = {
   playerHealth: 100,
   bossHealth: 130,
   bossHealthByBoss: {},
-  correctDamage: 10,
+  correctDamage: 15,
   critTiers: [
-    { minStacks: 3, damage: 15 },
-    { minStacks: 6, damage: 20 },
+    { minStacks: 3, damage: 25 },
+    { minStacks: 6, damage: 35 },
   ],
   wrongDamage: 20,
   missedDamage: 10,

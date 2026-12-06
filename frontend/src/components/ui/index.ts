@@ -1,4 +1,5 @@
 export { Button, type ButtonProps } from './Button.tsx'
+export { CountUp, type CountUpProps } from './CountUp.tsx'
 export { HealthBar, type HealthBarProps } from './HealthBar.tsx'
 export { Icon, type IconProps } from './Icon.tsx'
 export { type IconName, iconUrls } from './icons.ts'

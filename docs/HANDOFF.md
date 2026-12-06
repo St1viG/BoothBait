@@ -147,7 +147,7 @@
 - BE5 is done on branch `feat/be5-combat-math`, which goes into `main` through a pull request. The code is `backend/internal/boss/`.
 - For BE6: call `boss.Prepare` for each fighter with the settings the round started with, then `boss.Resolve` for every answered or missed question. Pass the time since the round's `startsAt`: when the answer arrived, or the question's deadline for a miss.
 - `Resolve` changes only health and stacks. The fighter's status and fight time stay with the round, and so does making sure one fighter is not resolved from two goroutines at once.
-- The values are still placeholders. With them, an unbroken chain kills a 130 health boss in at most 9 answers.
+- The values are still placeholders. With them, an unbroken chain kills a 130 health boss in 6 answers.
 
 ## 2026-12-05 (DA3, admin panel)
 

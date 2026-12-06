@@ -9,7 +9,7 @@
  * Sound never carries information that is not also on the screen.
  */
 
-export type SoundName = 'correct' | 'wrong' | 'crit' | 'bossHit' | 'death' | 'victory' | 'tick' | 'start'
+export type SoundName = 'correct' | 'wrong' | 'crit' | 'bossHit' | 'death' | 'victory' | 'tick' | 'start' | 'spit'
 
 /** A pitched beep: `from` Hz, sliding to `to` Hz if given. Times are seconds after the start. */
 interface Tone {
@@ -83,6 +83,18 @@ const VOICES: Record<SoundName, Voice> = {
   },
   tick: {
     tones: [{ at: 0, duration: 0.05, from: NOTE.a5, type: 'sine', volume: 0.6 }],
+  },
+  // The cobra's spit: a long rattling "hawk" in the throat, then the wet "tuah" that lands.
+  spit: {
+    tones: [
+      { at: 0, duration: 0.4, from: 90, to: 150, type: 'sawtooth', volume: 0.45 },
+      { at: 0.08, duration: 0.3, from: 70, to: 120, type: 'square', volume: 0.25 },
+      { at: 0.46, duration: 0.14, from: 700, to: 140, type: 'sine', volume: 0.7 },
+    ],
+    noises: [
+      { at: 0, duration: 0.4, volume: 0.3 },
+      { at: 0.46, duration: 0.12, volume: 0.7 },
+    ],
   },
 }
 

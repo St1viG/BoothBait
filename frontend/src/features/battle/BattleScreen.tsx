@@ -27,7 +27,7 @@ import { QuestionCard, type QuestionCardProps } from './QuestionCard.tsx'
 import { QuestionTimer } from './QuestionTimer.tsx'
 import { ScreenEffects } from './ScreenEffects.tsx'
 import { Sprite } from './Sprite.tsx'
-import { tauntCue } from './taunts.ts'
+import { spitCue, spits, tauntCue } from './taunts.ts'
 import { BACKDROP_STILL_URL, BACKDROP_URL, attackSide, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
 /** The round whose horn has started, so a screen that remounts during a fight does not play it again. */
@@ -105,6 +105,16 @@ export function BattleScreen() {
   const [attacks, setAttacks] = useState<{ key: string | null; count: number }>({ key: null, count: 0 })
   if (missKey !== null && missKey !== attacks.key) setAttacks({ key: missKey, count: attacks.count + 1 })
 
+  // The cobra's spit comes with a sound of its own, on top of the thud.
+  const spatFor = useRef<string | null>(null)
+  const bossId = round?.bossId
+  const spitting = bossId !== undefined && spits(bossId, bossAttack(peekSheet(bossSheetUrl(bossId)), attacks.count))
+  useEffect(() => {
+    if (missKey === null || missKey === spatFor.current || !spitting) return
+    spatFor.current = missKey
+    playSound('spit')
+  }, [missKey, spitting])
+
   if (!round || !me) return null
 
   const feedbackFor = lastAnswer && lastAnswer.roundId === round.id ? lastAnswer : null
@@ -118,7 +128,7 @@ export function BattleScreen() {
   const sheet = peekSheet(bossSheetUrl(round.bossId))
   const attack = bossAttack(sheet, attacks.count)
   const hurt = bossHurt(sheet?.animations, answerKey ?? '')
-  const cue = tauntCue(round.id, question?.seq === 1, feedbackFor)
+  const cue = spitCue(tauntCue(round.id, question?.seq === 1, feedbackFor), round.bossId, playerHit ? attack : 'attack')
 
   async function choose(index: number) {
     if (!question || chosen?.seq === question.seq) return

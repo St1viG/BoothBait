@@ -6,7 +6,7 @@ export function LoadingScreen() {
   const hint = useGame((state) => state.hint)
   return (
     <Panel heading="Connecting">
-      <p className="app__lead" role="status">
+      <p className="app__lead app-busy" role="status">
         {hint ? 'Going back to your fight…' : 'Loading the game…'}
       </p>
     </Panel>

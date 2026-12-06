@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { AnswerResult } from '../../types/index.ts'
 import { bubbleFor } from './bubble.ts'
 import { attackSide } from './sprites.ts'
-import { tauntCue } from './taunts.ts'
+import { spitCue, spits, tauntCue } from './taunts.ts'
+import { lineFor } from '../../lib/taunts.ts'
 
 function answer(over: Partial<AnswerResult> & { health?: number; bossHealth?: number } = {}): AnswerResult {
   const { health = 100, bossHealth = 100, ...rest } = over
@@ -78,5 +79,29 @@ describe('attackSide', () => {
   it('is the fire dragon on the left and the special attack on the right', () => {
     expect(attackSide('attack')).toBe('left')
     expect(attackSide('special')).toBe('right')
+  })
+})
+
+describe('the cobra spit', () => {
+  const miss = { key: 'r1:2', kind: 'miss' } as const
+
+  it('is only the cobra special attack', () => {
+    expect(spits('pycharm', 'special')).toBe(true)
+    expect(spits('pycharm', 'attack')).toBe(false)
+    expect(spits('clion', 'special')).toBe(false)
+  })
+
+  it('shouts HAWK TUAH in place of the miss line, in a shout bubble', () => {
+    const cue = spitCue(miss, 'pycharm', 'special')
+    expect(cue).toEqual({ key: 'r1:2', kind: 'spit' })
+    expect(lineFor('pycharm', 'spit', 'r1:2').text).toBe('HAWK TUAH!')
+    expect(bubbleFor('spit', 'HAWK TUAH!', 'r1:2').src).toContain('bubble-shout-')
+    expect(spitCue({ key: 'r1:2', kind: 'playerLow' }, 'pycharm', 'special')?.kind).toBe('spit')
+  })
+
+  it('leaves every other cue and attack alone', () => {
+    expect(spitCue(miss, 'pycharm', 'attack')).toBe(miss)
+    expect(spitCue(miss, 'webstorm', 'special')).toBe(miss)
+    expect(spitCue(null, 'pycharm', 'special')).toBeNull()
   })
 })
