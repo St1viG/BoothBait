@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { bossName } from './bosses.ts'
-import { taunts, tauntFor, VOICED_BOSSES, type TauntKind } from './taunts.ts'
+import { lineFor, speakers, taunts, tauntFor, VOICED_BOSSES, type TauntKind } from './taunts.ts'
 
 const KINDS: TauntKind[] = ['start', 'miss', 'playerLow', 'bossLow']
 
@@ -43,5 +43,30 @@ describe('tauntFor', () => {
     expect(tauntFor('clion', 'miss', 'round-1:4')).toBe(tauntFor('clion', 'miss', 'round-1:4'))
     const seen = new Set(Array.from({ length: 200 }, (_, seq) => tauntFor('clion', 'miss', `round-1:${seq}`)))
     expect(seen.size).toBe(taunts('clion', 'miss').length)
+  })
+})
+
+describe('the twin dragons', () => {
+  it('both speak at every moment, the fire dragon on the left and the storm dragon on the right', () => {
+    for (const kind of KINDS) {
+      const sides = new Set(speakers('intellij-idea', kind))
+      expect([...sides].sort(), kind).toEqual(['left', 'right'])
+    }
+  })
+
+  it('give a line its speaker, and the same one for the same moment', () => {
+    for (let seq = 0; seq < 50; seq++) {
+      const line = lineFor('intellij-idea', 'miss', `r1:${seq}`)
+      expect(line).toEqual(lineFor('intellij-idea', 'miss', `r1:${seq}`))
+      expect(line.side).toBeDefined()
+    }
+    const seen = new Set(Array.from({ length: 100 }, (_, seq) => lineFor('intellij-idea', 'miss', `r1:${seq}`).side))
+    expect(seen.size).toBe(2)
+  })
+
+  it('leave the single headed bosses without a side', () => {
+    for (const boss of ['clion', 'pycharm', 'webstorm']) {
+      for (const kind of KINDS) expect(speakers(boss, kind).every((side) => side === null), boss).toBe(true)
+    }
   })
 })

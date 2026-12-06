@@ -1,6 +1,6 @@
 import layout from '../../assets/bubbles/bubbles.json'
 import { pickIndex } from '../../lib/bosses.ts'
-import type { TauntKind } from '../../lib/taunts.ts'
+import type { Side, TauntKind } from '../../lib/taunts.ts'
 
 interface Picture {
   size: [number, number]
@@ -30,7 +30,7 @@ export interface Bubble {
   box: [number, number, number, number]
   font: number
   /** Which side of the boss area it stands on, its tail pointing in towards the boss. */
-  side: 'left' | 'right'
+  side: Side
   /** How long it stays, in milliseconds. */
   ms: number
 }
@@ -40,9 +40,9 @@ function fits(text: string, box: Picture['text_box']): boolean {
   return Math.ceil(text.length / perLine) * FONT * LINE <= box[3]
 }
 
-/** The smallest bubble of the kind's style that holds the text. */
-export function bubbleFor(kind: TauntKind, text: string, key: string): Bubble {
-  const side = pickIndex(`${key}:side`, 2) === 0 ? 'left' : 'right'
+/** The smallest bubble of the kind's style that holds the text, on the speaker's side or a random one. */
+export function bubbleFor(kind: TauntKind, text: string, key: string, speaker?: Side): Bubble {
+  const side = speaker ?? (pickIndex(`${key}:side`, 2) === 0 ? 'left' : 'right')
   const tail = side === 'left' ? 'bottom-right' : 'bottom-left'
   const name = (size: string) => `bubble-${STYLES[kind]}-${size}-${tail}`
   const size = ['S', 'M', 'L', 'XL'].find((candidate) => fits(text, PICTURES[name(candidate)]!.text_box)) ?? 'XL'

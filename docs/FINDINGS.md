@@ -784,3 +784,8 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Loudness:** every clip peaks at -3 dBFS, so `tick` and `correct` are halved (the set's own -6 dB for UI cues); the rest go through the same `MASTER_VOLUME`.
 - **Not heard:** only built, linted and tested (the test checks every listed clip exists and is credited). Nobody has listened to the clips in the app; the set itself says the defeat and clear jingles were picked by pitch, not by ear.
 
+
+## Twin dragons speak in turn (2026-12-06)
+
+- **A line can name its speaker.** In `frontend/src/lib/taunts.ts` a line is a string or `{ text, side }`; `fire()` is the left (orange) dragon and `storm()` the right (purple) one, matching the boss icon. The bubble stands on that side with its tail pointing in at the boss. Lines without a side keep the old random side, so the other bosses are unchanged.
+- **Lines alternate fire, storm, fire, storm in each pool,** so both dragons speak at every moment, whichever line the key picks. A speaker's side is fixed by its line; it does not follow the dragon's attack animation.
