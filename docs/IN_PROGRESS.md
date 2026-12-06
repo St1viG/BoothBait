@@ -96,6 +96,7 @@ Why this split:
 | SCANNER-SHADE. The scanner dims the camera outside the ring, so its text reads in a bright room | St1viG | done | `frontend/src/features/scanner/scanner.css` |
 | FASTER-DOORS. A quicker way through the title menu's doors: about 2.7 s from START to the Hub, down from 4.4 s | St1viG | done | `frontend/src/features/menu/` (`doorEntry.ts`, `menu.css`, `menu.test.tsx`), `docs/FINDINGS.md` |
 | JB-LOGOS. JetBrains product logos as ink stamps on paper and engravings on wood | St1viG | done | `frontend/src/components/logo/` (new), and a line or two in `frontend/src/features/{menu,battle,result,dungeons,camp}/` (components and their CSS), `docs/` notes and `ROADMAP.md` |
+| BOOTH-SCREEN. The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard | Mihailo Mitrovic | in progress | `frontend/src/features/booth/` (new), `frontend/public/assets/brand/jetbrains.png` (new: JetBrains' logo, given by the team for the hackathon), `frontend/src/main.tsx` (held by DA1, DA2 and DA3, all Mihailo Mitrovic's) for the `/booth` route, `frontend/src/pages/lazyScreens.test.ts` (FE2 is done: one word, so that the booth may show bosses with the fight's sprite player), `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -616,3 +617,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] `Logo` component: pixel tile with the product's initials, as a stamp and as an engraving, with tests
 - [x] Title, fight, result pages, Dungeons and Camp
 - [x] Browser tests, screenshots at phone size, session notes
+
+### BOOTH-SCREEN
+
+- [x] `/booth` page: the code to scan with its address and three steps, the drawn map with each spot's boss, flag, holder and fight, the flag reset and the latest news, and the top ten; `?mock=1` and `?url=`
+- [x] Arcade look: HUD panels, pixel title with the bosses' heads, scanner sights around the code, high-score table, sparks; still in the wood world of the player app
+- [x] Unit tests, screenshots at 1920 x 1080 and 1280 x 720 against the mock, ten lines of scores fit, and the code decodes with the scanner beam over it
+- [x] Battle log under the high scores: each hit, critical hit and blow taken from the live answers, the fight's start, the boss beaten, deaths and flags, newest on top; the scores show the top six to make room
+- [ ] Tried on the booth's TV against the real server

@@ -1,0 +1,1140 @@
+/*
+ * The booth's big screen: a landscape TV read from a few steps away, with no one to scroll it.
+ * An arcade cabinet in the game's dungeon: the wood wall of the player app behind, dark HUD panels
+ * with gold frames in front, pixel type, and a little motion to draw people in.
+ * Everything fits one screen and is sized from the screen's height, so 720p, 1080p and 4K look the
+ * same: `em` here is 1.85% of it, and the wood takes the scale a 960 px tall artboard would have.
+ */
+.booth {
+  --wood-u: calc(100vh / 960);
+  --g-ink: #0a0612;
+  --g-panel: #1a1229;
+  --g-panel-deep: #120c1d;
+  --g-line: #4a3570;
+  --g-text: #f6e7c4;
+  --g-soft: #b9a7d6;
+  --g-gold: #ffd77a;
+  --g-amber: #f2b04c;
+  --g-cyan: #5fe1ff;
+  --g-green: #7fe3b4;
+  --g-red: #ff5a4a;
+  --g-head: 'Silkscreen', 'Pixelify Sans', monospace;
+  --g-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.55fr) minmax(0, 0.97fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'top top top'
+    'join map ranks';
+  gap: 2.2em 2.2em;
+  height: 100vh;
+  overflow: hidden;
+  padding: 1.3em 2.4em 2.2em;
+  color: var(--g-text);
+  font-family: var(--wood-font);
+  font-size: clamp(12px, 1.85vh, 48px);
+}
+
+/* The wall goes dark and violet towards the edges, so the panels glow in front of it. */
+.booth::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 45%, #0a061233 0%, #0a0612b3 70%, #0a0612f2 100%),
+    linear-gradient(180deg, #1b0f2e80, #0a061266);
+  box-shadow: inset 0 0 0 6px var(--wood-dark);
+  content: '';
+  pointer-events: none;
+}
+
+.booth > * {
+  position: relative;
+  z-index: 1;
+}
+
+.booth--idle,
+.booth--idle * {
+  cursor: none;
+}
+
+:where(.booth) :where(h1, h2, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Sparks rising from the bottom of the screen. */
+.booth > .booth__embers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.booth__ember {
+  position: absolute;
+  bottom: -12px;
+  width: 4px;
+  height: 4px;
+  background: #ffb347;
+  box-shadow: 0 0 6px 2px #ff8a1c99;
+  opacity: 0;
+  animation: booth-rise 10s linear infinite;
+}
+
+.booth__ember:nth-child(3n) {
+  width: 6px;
+  height: 6px;
+  background: #ffd77a;
+}
+
+/* Waiting for the first snapshot. */
+.booth--wait {
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+}
+
+.booth__wait {
+  padding: 0.8em 1.6em;
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+/* A HUD panel: dark glass with scan lines, in a gold frame, with its name on a tab. */
+.booth-panel {
+  position: relative;
+  box-sizing: border-box;
+  padding: 2.2em 1.3em 1.2em;
+  background:
+    repeating-linear-gradient(0deg, #ffffff07 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #241838 0%, var(--g-panel-deep) 100%);
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    0 0 0 6px #b8782c,
+    0 0 0 8px #ffd77a55,
+    0 0 0 11px var(--g-ink),
+    inset 0 0 0 2px #ffffff12,
+    inset 0 -8px 0 #00000059,
+    0 14px 0 8px #00000080,
+    0 0 48px 10px #f2b04c24;
+}
+
+.booth-panel__tab {
+  position: absolute;
+  top: -1em;
+  left: 50%;
+  z-index: 2;
+  padding: 0.35em 1.2em 0.45em;
+  background: linear-gradient(180deg, #ffe08a 0%, var(--g-amber) 55%, #c8741c 100%);
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    inset 0 3px 0 #fff3c4,
+    inset 0 -4px 0 #8a4a0e,
+    0 6px 0 3px #00000080;
+  color: #2a1305;
+  font-family: var(--g-head);
+  font-size: 1.15em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 0 #ffe9a8;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* The top: the booth's tag, the game's name between the bosses' heads, and the live numbers. */
+.booth__top {
+  grid-area: top;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2em;
+}
+
+/*
+ * JetBrains' logo on a white plate in a HUD frame: its name is black, so it needs the white behind
+ * it, as the company shows it, and is not recoloured.
+ */
+.booth__brand {
+  justify-self: start;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.7em 1em;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    0 0 0 5px var(--g-line),
+    0 0 0 8px var(--g-ink),
+    0 11px 0 6px #00000080,
+    0 0 30px 6px #f2b04c26;
+}
+
+.booth__brand-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 2.3em;
+}
+
+.booth__title {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+
+.booth__heads {
+  display: flex;
+  gap: 0.5em;
+}
+
+.booth__head {
+  width: 3.6em;
+  height: 3.6em;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 0 #000000a6) drop-shadow(0 0 10px #f2b04c40);
+  animation: booth-bob 1.6s steps(4) infinite;
+}
+
+/* The name in gold pixel letters with a dark outline, a drop and a glow, like a game's title screen. */
+.booth__logo {
+  background: linear-gradient(180deg, #fff6c8 0 34%, #ffc94d 34% 64%, #e07b1f 64% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(3px 0 0 #1a0a03) drop-shadow(-3px 0 0 #1a0a03) drop-shadow(0 -3px 0 #1a0a03) drop-shadow(0 5px 0 #1a0a03)
+    drop-shadow(0 0 22px #f2b04c80);
+  font-family: var(--g-head);
+  font-size: 3.7em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.booth__hud {
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1em;
+  max-width: 100%;
+}
+
+/* A HUD counter: a dot or an icon, a big number and its word. */
+.booth-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.4em 0.9em 0.5em;
+  background: #160f24eb;
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    0 0 0 5px var(--g-line),
+    0 7px 0 5px #00000080;
+  color: var(--g-soft);
+  font-family: var(--g-head);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.booth-chip strong {
+  color: #fff;
+  font-family: var(--g-mono);
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.booth-chip__dot {
+  width: 0.75em;
+  height: 0.75em;
+  background: var(--g-green);
+  box-shadow: 0 0 8px 2px #7fe3b499;
+  animation: booth-blink 1.2s steps(2) infinite;
+}
+
+.booth-chip[data-tone='live'] strong {
+  color: var(--g-green);
+  text-shadow: 0 0 12px #7fe3b480;
+}
+
+.booth-chip[data-tone='off'] .booth-chip__dot {
+  background: #8a7f70;
+  box-shadow: none;
+  animation: none;
+}
+
+.booth-chip[data-tone='fight'] svg {
+  color: var(--g-red);
+  filter: drop-shadow(0 0 4px #ff5a4a99);
+}
+
+.booth-chip[data-tone='fight'] strong {
+  color: #ffb0a0;
+  text-shadow: 0 0 12px #ff5a4a80;
+}
+
+/* A sentence instead of the numbers: the game is paused, over, or about to break. */
+.booth-chip[data-tone='alert'] {
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    0 0 0 5px var(--g-red),
+    0 7px 0 5px #00000080,
+    0 0 20px 4px #ff5a4a40;
+  color: #ffd0c4;
+  font-family: var(--wood-font);
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Player join: the code in a scanner's sights. */
+.booth-join {
+  grid-area: join;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+  max-height: 100%;
+  text-align: center;
+}
+
+.booth-join__call {
+  color: var(--g-gold);
+  font-family: var(--g-head);
+  font-size: 2.2em;
+  line-height: 1;
+  text-shadow:
+    0 4px 0 #8a4a0e,
+    0 0 20px #f2b04c99;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: booth-press 1.1s steps(2) infinite;
+}
+
+.booth-join__sights {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 17.5em, 39vh);
+  padding: 0.9em;
+}
+
+.booth-join__qr {
+  padding: 0.35em;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    0 0 28px 4px #5fe1ff4d;
+}
+
+.booth-join__code {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.booth-join__corner {
+  --dx: -3px;
+  --dy: -3px;
+
+  position: absolute;
+  width: 1.5em;
+  height: 1.5em;
+  border: 0 solid var(--g-cyan);
+  filter: drop-shadow(0 0 6px var(--g-cyan));
+  animation: booth-aim 1.6s steps(2) infinite;
+}
+
+.booth-join__corner[data-at='tl'] {
+  top: 0;
+  left: 0;
+  border-width: 5px 0 0 5px;
+}
+
+.booth-join__corner[data-at='tr'] {
+  --dx: 3px;
+
+  top: 0;
+  right: 0;
+  border-width: 5px 5px 0 0;
+}
+
+.booth-join__corner[data-at='bl'] {
+  --dy: 3px;
+
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 5px 5px;
+}
+
+.booth-join__corner[data-at='br'] {
+  --dx: 3px;
+  --dy: 3px;
+
+  right: 0;
+  bottom: 0;
+  border-width: 0 5px 5px 0;
+}
+
+/*
+ * The scanner's beam. It multiplies with the code, so the dark modules stay black and the white ones
+ * only turn faintly cyan: phones read the code through it.
+ */
+.booth-join__laser {
+  position: absolute;
+  top: 1.25em;
+  right: 1.25em;
+  left: 1.25em;
+  height: 3px;
+  background: var(--g-cyan);
+  box-shadow: 0 0 10px 2px #5fe1ff80;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  animation: booth-scan 2.6s ease-in-out infinite alternate;
+}
+
+.booth-join__url {
+  color: #9fefff;
+  font-family: var(--g-mono);
+  font-size: 1.05em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 10px #5fe1ff66;
+}
+
+.booth-join__steps {
+  display: grid;
+  gap: 0.6em;
+  width: 100%;
+  list-style: none;
+  text-align: left;
+}
+
+.booth-join__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  line-height: 1.2;
+}
+
+.booth-join__steps strong {
+  display: block;
+  color: var(--g-text);
+  font-family: var(--g-head);
+  font-size: 0.95em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.booth-join__text {
+  color: var(--g-soft);
+  font-size: 0.9em;
+}
+
+.booth-join__num {
+  display: grid;
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  place-items: center;
+  background: linear-gradient(180deg, #ffe08a, #c8741c);
+  box-shadow:
+    0 0 0 2px var(--g-ink),
+    inset 0 2px 0 #fff3c4,
+    inset 0 -3px 0 #8a4a0e;
+  color: #2a1305;
+  font-family: var(--g-mono);
+  font-size: 1.05em;
+  font-weight: 800;
+}
+
+/*
+ * The world map's panel grows as far as the map's shape allows in its column, and no further, so it
+ * never has empty space around the map. The panel's padding: 1.9em above, 1em on the other sides.
+ */
+.booth__map {
+  grid-area: map;
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  container-type: size;
+}
+
+.booth__map-panel {
+  width: min(100cqw, calc((100cqh - 2.9em) * 500 / 420 + 2em));
+  padding: 1.9em 1em 1em;
+}
+
+/* The drawn map. Its `cqi` is a share of its width: 1cqi is 5px of the picture. */
+.booth-map__art {
+  position: relative;
+  aspect-ratio: 500 / 420;
+  overflow: hidden;
+  background: var(--wood-night);
+  box-shadow:
+    0 0 0 3px var(--g-ink),
+    0 0 0 5px var(--g-line);
+  container-type: inline-size;
+}
+
+.booth-map__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 500 / 440;
+  image-rendering: pixelated;
+}
+
+.booth-map__live,
+.booth-map__reset {
+  position: absolute;
+  z-index: 3;
+  top: 2cqi;
+  background: #160f24eb;
+  box-shadow:
+    0 0 0 2px var(--g-ink),
+    0 0 0 4px var(--g-line),
+    0 5px 0 4px #00000080;
+  font-size: clamp(12px, 2.3cqi, 22px);
+}
+
+.booth-map__live {
+  left: 2cqi;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.7em;
+  color: #ff9a8c;
+  font-family: var(--g-head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.booth-map__dot {
+  width: 0.65em;
+  height: 0.65em;
+  background: var(--g-red);
+  box-shadow: 0 0 8px 2px #ff5a4a99;
+  animation: booth-blink 1.2s steps(2) infinite;
+}
+
+.booth-map__live[data-stale='true'] {
+  color: #b0a6a0;
+}
+
+.booth-map__live[data-stale='true'] .booth-map__dot {
+  background: #8a7f70;
+  box-shadow: none;
+  animation: none;
+}
+
+.booth-map__reset {
+  right: 2cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 0.35em 0.8em 0.45em;
+}
+
+.booth-map__reset span {
+  color: var(--g-soft);
+  font-family: var(--g-head);
+  font-size: 0.62em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.booth-map__reset strong {
+  color: var(--g-gold);
+  font-family: var(--g-mono);
+  font-size: 1.4em;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 10px #f2b04c80;
+}
+
+.booth-map__spots {
+  list-style: none;
+}
+
+/* A dungeon is a box around its room: the flag stands on the room's floor, at 70 of 96. Sizes follow the Hub's. */
+.booth-spot {
+  --holder: #8a7f70;
+  --edge: var(--g-line);
+
+  position: absolute;
+  width: 17.6cqi;
+  height: 19.2cqi;
+  margin: -14cqi 0 0 -8.8cqi;
+}
+
+.booth-spot[data-held='true'] {
+  --edge: var(--holder);
+}
+
+.booth-spot[data-fight='running'] {
+  --edge: var(--g-red);
+}
+
+.booth-spot__ring {
+  position: absolute;
+  top: 9.2cqi;
+  left: 1.2cqi;
+  box-sizing: border-box;
+  width: 15.2cqi;
+  height: 9.6cqi;
+  border: 3px solid var(--holder);
+  border-radius: 50%;
+  animation: booth-ring 1.3s steps(7) 3 both;
+}
+
+.booth-spot__art {
+  position: absolute;
+  top: 4cqi;
+  left: -0.4cqi;
+  width: 12.8cqi;
+  filter: drop-shadow(0 2px 0 var(--wood-dark));
+}
+
+.booth-spot[data-fight='running'] .booth-spot__art {
+  filter: drop-shadow(0 2px 0 var(--wood-dark)) drop-shadow(0 0 6px #ff5a4acc);
+}
+
+.booth .booth-spot__seal {
+  position: absolute;
+  top: 8cqi;
+  left: 0.4cqi;
+  width: 7.2cqi;
+  height: 7.2cqi;
+  font-size: 4cqi;
+}
+
+.booth-spot__pole {
+  position: absolute;
+  top: 3.6cqi;
+  left: 8cqi;
+  width: 0.8cqi;
+  height: 10.4cqi;
+  background: #b88a54;
+  box-shadow: inset -2px 0 0 #6b4325;
+}
+
+.booth-spot__cloth {
+  position: absolute;
+  top: 4cqi;
+  left: 8.8cqi;
+  display: grid;
+  width: 6.8cqi;
+  height: 4.8cqi;
+  place-items: center;
+  background: #d9c094;
+  box-shadow:
+    inset 0 0 0 2px #8a6232,
+    0 0 0 2px var(--wood-dark);
+  color: var(--wood-ink);
+  font-size: 3.4cqi;
+  font-weight: 700;
+  line-height: 1;
+  transform-origin: 0 50%;
+  animation: booth-wave 1.2s steps(4) infinite;
+}
+
+.booth-spot[data-held='true'] .booth-spot__cloth {
+  background: var(--holder);
+  box-shadow:
+    inset 0 -4px 0 #00000047,
+    0 0 0 2px var(--wood-dark),
+    0 0 10px 1px var(--holder);
+  color: #1c0f06;
+}
+
+/* A dark tag under (or beside) a room, framed in the holder's colour, or red while a fight is on. */
+.booth-spot__label {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.7cqi 1.4cqi 0.9cqi;
+  background: #160f24f2;
+  box-shadow:
+    0 0 0 2px var(--g-ink),
+    0 0 0 4px var(--edge),
+    0 5px 0 4px #00000080;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.booth-spot[data-label='below'] .booth-spot__label {
+  top: 18cqi;
+  left: 8.8cqi;
+  transform: translateX(-50%);
+}
+
+/* Beside the room, its bottom on the room's floor, so that it grows upwards and stays clear of the news. */
+.booth-spot[data-label='left'] .booth-spot__label {
+  right: 14.4cqi;
+  bottom: 5.2cqi;
+}
+
+.booth-spot__label strong {
+  color: var(--g-gold);
+  font-family: var(--g-head);
+  font-size: clamp(11px, 2.4cqi, 22px);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.booth-spot__place,
+.booth-spot__holder,
+.booth-spot__fight {
+  font-size: clamp(10px, 2.1cqi, 20px);
+  font-weight: 600;
+}
+
+.booth-spot__place {
+  color: var(--g-soft);
+}
+
+.booth-spot__holder,
+.booth-spot__fight {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 700;
+}
+
+.booth-spot__holder {
+  color: #cfc3e6;
+}
+
+.booth-spot[data-held='true'] .booth-spot__holder {
+  color: var(--holder);
+}
+
+.booth-spot__fight {
+  color: #ff8a7c;
+  font-family: var(--g-head);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  animation: booth-blink 0.9s steps(2) infinite;
+}
+
+/* The newest news, running along the bottom of the map. */
+.booth-map__feed {
+  position: absolute;
+  z-index: 3;
+  right: 2cqi;
+  bottom: 2cqi;
+  left: 2cqi;
+  display: flex;
+  min-height: 7cqi;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0 0.9em 0 0;
+  background: #160f24f2;
+  box-shadow:
+    0 0 0 2px var(--g-ink),
+    0 0 0 4px var(--g-line),
+    0 5px 0 4px #00000080;
+  font-size: clamp(12px, 2.5cqi, 24px);
+}
+
+.booth-map__news {
+  display: grid;
+  flex: none;
+  align-self: stretch;
+  place-items: center;
+  padding: 0 0.8em;
+  background: var(--g-red);
+  box-shadow: inset 0 -3px 0 #8a1f17;
+  color: #fff;
+  font-family: var(--g-head);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.booth-map__feed p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--g-text);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* High scores. */
+.booth__side {
+  grid-area: ranks;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.4em;
+}
+
+.booth-ranks {
+  display: flex;
+  min-height: 0;
+  max-height: 100%;
+  flex-direction: column;
+  padding: 2.3em 1.1em 1.1em;
+}
+
+/*
+ * Room above the first line for the leader's crown. The list is not clipped, so the crown shows:
+ * ten lines fit the panel at any screen size, since everything scales with the screen's height.
+ */
+.booth .booth-ranks__list {
+  display: grid;
+  gap: 0.4em;
+  padding-top: 0.7em;
+  list-style: none;
+}
+
+.booth-ranks__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.3em minmax(0, 1fr) 2.6em 4.6em;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.4em 0.7em 0.45em;
+  background: #ffffff0b;
+  box-shadow: inset 4px 0 0 var(--player);
+  font-size: 1.02em;
+}
+
+.booth-ranks__row:nth-child(even) {
+  background: #ffffff06;
+}
+
+/* The first three: a bigger line, lit in their medal's colour. */
+.booth-ranks__row[data-place] {
+  --medal: var(--g-gold);
+
+  padding-block: 0.55em 0.6em;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--medal) 22%, transparent), #ffffff08 70%);
+  box-shadow:
+    inset 4px 0 0 var(--player),
+    inset 0 0 0 2px color-mix(in srgb, var(--medal) 55%, transparent);
+  font-size: 1.12em;
+}
+
+.booth-ranks__row[data-place='1'] {
+  box-shadow:
+    inset 4px 0 0 var(--player),
+    inset 0 0 0 2px var(--g-amber),
+    0 0 18px 2px #f2b04c40;
+}
+
+.booth-ranks__row[data-place='2'] {
+  --medal: #d6dde8;
+}
+
+.booth-ranks__row[data-place='3'] {
+  --medal: #e0955a;
+}
+
+.booth-ranks__rank {
+  position: relative;
+  color: #8f7fb0;
+  font-family: var(--g-head);
+  font-size: 1em;
+  text-transform: uppercase;
+}
+
+.booth-ranks__row[data-place] .booth-ranks__rank {
+  color: var(--medal);
+  font-size: 1.2em;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--medal) 60%, transparent);
+}
+
+/* The leader's crown, tipped onto the top left corner of the line. */
+.booth-ranks__crown {
+  position: absolute;
+  top: -0.65em;
+  left: -0.35em;
+  rotate: -14deg;
+  color: var(--g-gold);
+  filter: drop-shadow(0 2px 0 #000000a6) drop-shadow(0 0 6px #f2b04c);
+  animation: booth-bob 1.6s steps(4) infinite;
+}
+
+.booth-ranks__who {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.booth-ranks__name {
+  overflow: hidden;
+  color: var(--g-text);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The score against the leader's, in the player's colour. */
+.booth-ranks__bar {
+  position: relative;
+  height: 0.32em;
+  background: var(--g-ink);
+  box-shadow: 0 0 0 1px var(--g-line);
+}
+
+.booth-ranks__bar::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--share) * 100%);
+  background: var(--player);
+  box-shadow: 0 0 8px var(--player);
+  content: '';
+}
+
+.booth-ranks__flags {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35em;
+  color: #cfc3e6;
+  font-family: var(--g-mono);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+/* A small flag in the player's colour, as on the map. */
+.booth-ranks__cloth {
+  width: 0.95em;
+  height: 0.7em;
+  background: var(--player);
+  box-shadow:
+    inset 0 -2px 0 #00000047,
+    0 0 0 2px var(--g-ink);
+}
+
+.booth-ranks__score {
+  color: var(--g-gold);
+  font-family: var(--g-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: right;
+  text-shadow: 0 0 10px #f2b04c66;
+}
+
+.booth-ranks__empty {
+  padding: 1em 0;
+  color: var(--g-soft);
+  font-family: var(--g-head);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes booth-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* "Press start": off for a beat, then on again. */
+@keyframes booth-press {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes booth-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes booth-aim {
+  50% {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@keyframes booth-scan {
+  from {
+    top: 1.25em;
+  }
+
+  to {
+    top: calc(100% - 1.25em - 3px);
+  }
+}
+
+@keyframes booth-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translate(18px, -50vh);
+  }
+
+  100% {
+    transform: translate(-12px, -105vh);
+    opacity: 0;
+  }
+}
+
+@keyframes booth-wave {
+  0%,
+  100% {
+    transform: skewY(0);
+  }
+
+  50% {
+    transform: skewY(-6deg);
+  }
+}
+
+@keyframes booth-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booth__ember,
+  .booth__head,
+  .booth-chip__dot,
+  .booth-join__call,
+  .booth-join__corner,
+  .booth-join__laser,
+  .booth-map__dot,
+  .booth-spot__cloth,
+  .booth-spot__ring,
+  .booth-spot__fight,
+  .booth-ranks__crown {
+    animation: none;
+  }
+
+  .booth__ember,
+  .booth-join__laser {
+    display: none;
+  }
+}
+
+/* The battle log: the fights blow by blow, newest on top and brightest, older lines fading. */
+.booth-log {
+  display: flex;
+  height: 11.5em;
+  flex: none;
+  flex-direction: column;
+  padding: 2em 1em 0.9em;
+}
+
+.booth-log__empty {
+  margin: auto;
+  color: var(--g-soft);
+  text-align: center;
+}
+
+.booth .booth-log__list {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0.3em 0 0;
+  list-style: none;
+  font-size: 0.82em;
+}
+
+.booth-log__line {
+  display: grid;
+  grid-template-columns: 0.9em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.45em;
+  color: var(--g-soft);
+}
+
+.booth-log__line:nth-child(n + 4) {
+  opacity: 0.65;
+}
+
+.booth-log__line:first-child {
+  animation: booth-log-in 0.4s steps(4);
+}
+
+.booth-log__mark {
+  color: var(--g-line);
+}
+
+.booth-log__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.booth-log__when {
+  color: #8f7fb0;
+  font-size: 0.85em;
+}
+
+.booth-log__line[data-tone='hit'] .booth-log__text {
+  color: var(--g-cyan);
+}
+
+.booth-log__line[data-tone='crit'] .booth-log__text {
+  color: var(--g-gold);
+  font-weight: 700;
+  text-shadow: 0 0 8px #f2b04c80;
+}
+
+.booth-log__line[data-tone='hurt'] .booth-log__text,
+.booth-log__line[data-tone='down'] .booth-log__text {
+  color: var(--g-red);
+}
+
+.booth-log__line[data-tone='win'] .booth-log__text {
+  color: var(--g-green);
+  font-weight: 700;
+}
+
+.booth-log__line[data-tone='start'] .booth-log__text {
+  color: var(--g-text);
+}
+
+@keyframes booth-log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booth-log__line:first-child {
+    animation: none;
+  }
+}
