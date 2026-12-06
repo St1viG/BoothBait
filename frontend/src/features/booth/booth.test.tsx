@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { DisplaySnapshot, LeaderboardEntry, POI, Round } from '../../types/index.ts'
+import type { DisplaySnapshot, FeedEvent, LeaderboardEntry, POI, Round, ServerMessage } from '../../types/index.ts'
 import { BoothPage } from './BoothPage.tsx'
 import { BoothRanks } from './BoothRanks.tsx'
 import { BoothView } from './BoothView.tsx'
 import { joinUrl, shownAddress } from './boothLink.ts'
-import { barShare, bossesOnShow, fightAt, placeName } from './boothView.ts'
+import { barShare, bossesOnShow, fightAt, needsFreshBoard, placeName } from './boothView.ts'
 
 const NOW = 1_000_000
 
@@ -65,8 +65,8 @@ function snapshot(extra: Partial<DisplaySnapshot> = {}): DisplaySnapshot {
 }
 
 describe('joinUrl', () => {
-  it('opens the player app by default', () => {
-    expect(joinUrl('', 'https://boothbait.example')).toBe('https://boothbait.example/')
+  it('opens the registration page of the player app by default', () => {
+    expect(joinUrl('', 'https://boothbait.example')).toBe('https://boothbait.example/register')
   })
 
   it('takes a web address from ?url=', () => {
@@ -74,12 +74,13 @@ describe('joinUrl', () => {
   })
 
   it('ignores ?url= that is not a web address', () => {
-    expect(joinUrl('?url=javascript:alert(1)', 'https://boothbait.example')).toBe('https://boothbait.example/')
-    expect(joinUrl('?url=nonsense', 'https://boothbait.example')).toBe('https://boothbait.example/')
+    expect(joinUrl('?url=javascript:alert(1)', 'https://boothbait.example')).toBe('https://boothbait.example/register')
+    expect(joinUrl('?url=nonsense', 'https://boothbait.example')).toBe('https://boothbait.example/register')
   })
 
   it('prints the address without its scheme and last slash', () => {
     expect(shownAddress('https://boothbait.example/')).toBe('boothbait.example')
+    expect(shownAddress('https://boothbait.example/register')).toBe('boothbait.example/register')
   })
 })
 
@@ -150,6 +151,15 @@ describe('fightAt', () => {
     expect(fightAt('a', [round('b', 'running')])).toBe('idle')
     expect(fightAt('a', [round('a', 'forming')])).toBe('forming')
     expect(fightAt('a', [round('a', 'forming'), round('a', 'running')])).toBe('running')
+  })
+})
+
+describe('needsFreshBoard', () => {
+  it('asks for the board when someone registers, which the server pushes no snapshot for', () => {
+    const feed = (kind: FeedEvent['kind']) => ({ type: 'feed.event', at: NOW, data: { id: kind, at: NOW, kind, message: '', poiId: null, username: 'Ana' } }) as ServerMessage
+    expect(needsFreshBoard(feed('player_registered'))).toBe(true)
+    expect(needsFreshBoard(feed('flag_captured'))).toBe(false)
+    expect(needsFreshBoard({ type: 'game.updated', at: NOW, data: snapshot().game })).toBe(false)
   })
 })
 
