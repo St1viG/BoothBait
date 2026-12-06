@@ -1,6 +1,7 @@
 import type { ReactNode, Ref } from 'react'
 import { Logo, type LogoKind } from '../../components/logo/index.ts'
 import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
+import { CountUp } from '../../components/ui/CountUp.tsx'
 import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { REDUCED_MOTION } from '../../hooks/useMediaQuery.ts'
 import { useMuted } from '../../hooks/useSound.ts'
@@ -109,7 +110,7 @@ export function OutcomePage({ tone, backdrop, kicker, title, lines, seal, childr
           ))}
           <div className="outcome__total">
             <dt className="wood-hd">{totalLabel}</dt>
-            <dd className={`wood-hd ${points > 0 ? 'app-points--gain' : points < 0 ? 'app-points--loss' : ''}`}>{formatPoints(points)}</dd>
+            <dd className={`wood-hd ${points > 0 ? 'app-points--gain' : points < 0 ? 'app-points--loss' : ''}`}><CountUp value={points} from={0} format={formatPoints} /></dd>
           </div>
         </dl>
       </section>

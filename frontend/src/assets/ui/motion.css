@@ -1,0 +1,216 @@
+/*
+ * Motion for the whole app: how screens arrive, how lists fill in, how things open and answer a
+ * touch. One file, so the feel can be tuned in one place.
+ *
+ * Rules of the house:
+ * - Selectors sit inside `:where()`, so they have no weight: a piece that has an animation of its
+ *   own (the title menu, the battle, the hub) keeps it.
+ * - Entrances use `translate` and `scale`, never `transform`, so they add to the transform a piece
+ *   already has (the map pins and the stamps are rotated, the backdrops are centred) instead of
+ *   replacing it.
+ * - A screen's own root only fades. A moved root would carry its `position: fixed` backdrop with
+ *   it for the length of the animation.
+ * - Every animation is inside `no-preference`, so nothing moves for a player who asked for less.
+ *   The pixel pieces (the hub, the scanner, the battle) keep their stepped, frame-by-frame look and
+ *   are not touched here.
+ */
+:root {
+  --bb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bb-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bb-dur-fast: 120ms;
+  --bb-dur: 240ms;
+  --bb-dur-slow: 480ms;
+}
+
+/* The tap highlight and the text selection use the game's gold instead of the browser's blue. */
+::selection {
+  background: #f2b04c;
+  color: #1a0f07;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bb-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes bb-rise-in {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+
+  @keyframes bb-pop-in {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  /* A refusal: the piece shakes once, sideways. */
+  @keyframes bb-shake {
+    0%,
+    100% {
+      translate: 0;
+    }
+
+    20%,
+    60% {
+      translate: -5px 0;
+    }
+
+    40%,
+    80% {
+      translate: 5px 0;
+    }
+  }
+
+  @keyframes bb-breathe {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  /* A new screen fades in. The title menu has its door and the battle its own entrance. */
+  :where(.app > :not(.app__banner, .battle)) {
+    animation: bb-fade-in var(--bb-dur-slow) var(--bb-ease-out) backwards;
+  }
+
+  /*
+   * Lists fill in one row after the other. The first ten rows are staggered and the rest come
+   * with the tenth, so a long list does not make anyone wait. A row that stays in place while the
+   * list refreshes is not animated again.
+   */
+  :where(
+    .dungeons__list,
+    .map-page__spots,
+    .how-to-play__rules,
+    .camp-ranks__list,
+    .camp-tiles,
+    .camp-list,
+    .camp-chronicle,
+    .camp-shelf__row,
+    .outcome__rows,
+    .scan-roster,
+    .bb-leaderboard,
+    .app-list
+  ) {
+    > * {
+      animation: bb-rise-in var(--bb-dur-slow) var(--bb-ease-out) calc(var(--bb-i, 0) * 55ms + 80ms) backwards;
+    }
+
+    > :nth-child(2) {
+      --bb-i: 1;
+    }
+
+    > :nth-child(3) {
+      --bb-i: 2;
+    }
+
+    > :nth-child(4) {
+      --bb-i: 3;
+    }
+
+    > :nth-child(5) {
+      --bb-i: 4;
+    }
+
+    > :nth-child(6) {
+      --bb-i: 5;
+    }
+
+    > :nth-child(7) {
+      --bb-i: 6;
+    }
+
+    > :nth-child(8) {
+      --bb-i: 7;
+    }
+
+    > :nth-child(9) {
+      --bb-i: 8;
+    }
+
+    > :nth-child(n + 10) {
+      --bb-i: 9;
+    }
+  }
+
+  /* The parts of a result page arrive in the order they are read: the verdict, the ledger, the ways on. */
+  :where(.outcome > .outcome__header) {
+    animation: bb-rise-in var(--bb-dur-slow) var(--bb-ease-out) 60ms backwards;
+  }
+
+  :where(.outcome > .outcome__ledger) {
+    animation: bb-rise-in var(--bb-dur-slow) var(--bb-ease-out) 260ms backwards;
+  }
+
+  :where(.outcome > .outcome__actions) {
+    animation: bb-rise-in var(--bb-dur-slow) var(--bb-ease-out) 520ms backwards;
+  }
+
+  /* The ledger's rows come after the ledger itself. */
+  :where(.outcome__rows) > * {
+    animation-delay: calc(var(--bb-i, 0) * 70ms + 380ms);
+  }
+
+  /* A card, a form or a dialog opens with a small pop. */
+  :where(.scan-card, .bb-tablet__qr-box, .bb-fight__result) {
+    animation: bb-pop-in var(--bb-dur-slow) var(--bb-ease-spring) backwards;
+  }
+
+  :where(.camp-flex) {
+    animation: bb-fade-in var(--bb-dur) ease-out backwards;
+  }
+
+  /* The tab's section is a new element for each tab, so it comes in again each time. */
+  :where(.camp__panel) {
+    animation: bb-rise-in var(--bb-dur-slow) var(--bb-ease-out) backwards;
+  }
+
+  /* A message that appears on its own: a toast, a note under a form, a state of the tablet. */
+  :where(.camp-flex__toast, .bb-admin__ok, .bb-tablet__message, .bb-tablet__error, .bb-display__offline) {
+    animation: bb-rise-in var(--bb-dur) var(--bb-ease-out) backwards;
+  }
+
+  /* An error shakes once so that it is noticed. */
+  :where(.app__error, .bb-admin__error) {
+    animation:
+      bb-fade-in var(--bb-dur) ease-out backwards,
+      bb-shake 360ms ease-in-out 60ms;
+  }
+
+  /* A screen that waits breathes, so it does not look stuck. */
+  :where(.app-busy) {
+    animation: bb-breathe 1.6s ease-in-out infinite;
+  }
+
+  /* Admin tabs and the camp's tabs answer a touch softly. */
+  :where(.bb-admin__tab, .camp__tab) {
+    transition:
+      background-color var(--bb-dur-fast),
+      color var(--bb-dur-fast),
+      filter var(--bb-dur-fast),
+      transform 160ms var(--bb-ease-spring);
+  }
+
+  /* A parchment card that is a link lifts under a pointer and settles when pressed. */
+  :where(.player-bar__card, .map-page__spot) {
+    transition:
+      filter var(--bb-dur-fast),
+      transform 160ms var(--bb-ease-spring);
+  }
+
+  @media (hover: hover) {
+    :where(.player-bar__card, .map-page__spot):hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  :where(.player-bar__card, .map-page__spot):active {
+    transform: translateY(1px);
+    transition-duration: 40ms;
+  }
+}

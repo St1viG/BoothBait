@@ -4,6 +4,7 @@
  */
 @import './fonts.css';
 @import './wood.css';
+@import './motion.css';
 
 :root {
   --bb-color-bg: #14161d;

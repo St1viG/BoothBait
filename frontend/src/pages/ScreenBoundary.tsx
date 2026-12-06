@@ -9,7 +9,7 @@ export function ScreenPending({ onPending }: { onPending: (pending: boolean) => 
   }, [onPending])
   return (
     <Panel heading="Loading">
-      <p className="app__lead" role="status">
+      <p className="app__lead app-busy" role="status">
         One moment…
       </p>
     </Panel>
