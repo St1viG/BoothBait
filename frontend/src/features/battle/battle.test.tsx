@@ -4,7 +4,7 @@ import { answerResult, fighter, question, round } from '../../store/fixtures.ts'
 import { readyState, renderWithState } from '../../store/testing.tsx'
 import { BattleScreen } from './BattleScreen.tsx'
 import { centerWithin } from './feel.ts'
-import { answerFeedback, timeFraction } from './feedback.ts'
+import { answerFeedback, answerState, timeFraction } from './feedback.ts'
 import { cellFills } from './meters.ts'
 import { QuestionTimer } from './QuestionTimer.tsx'
 import { frameStyle, type SpriteSheet } from './sprites.ts'
@@ -15,6 +15,19 @@ describe('answerFeedback', () => {
     expect(answerFeedback(answerResult({ crit: true, bossDamage: 15 }))).toEqual({ text: 'Critical hit! Boss −15', tone: 'good' })
     expect(answerFeedback(answerResult({ outcome: 'wrong', bossDamage: 0, playerDamage: 20 }))).toEqual({ text: 'Wrong! You −20', tone: 'bad' })
     expect(answerFeedback(answerResult({ outcome: 'missed', bossDamage: 0, playerDamage: 10 }))).toEqual({ text: 'Too slow! You −10', tone: 'bad' })
+  })
+})
+
+describe('answerState', () => {
+  it('marks only the tapped card, gold on its way and then right or wrong', () => {
+    expect(answerState(1, null, null)).toBe('open')
+    expect(answerState(1, 1, null)).toBe('sent')
+    expect(answerState(1, 1, 'correct')).toBe('right')
+    expect(answerState(1, 1, 'wrong')).toBe('wrong')
+    // The server never says which answer was right, so the others are only spent.
+    expect(answerState(0, 1, 'wrong')).toBe('spent')
+    // A missed question, or one judged before this screen was opened: every card is spent.
+    expect(answerState(2, null, 'missed')).toBe('spent')
   })
 })
 
@@ -216,6 +229,22 @@ describe('BattleScreen', () => {
     const html = renderWithState(<BattleScreen />, state)
     expect(html).toContain('ben')
     expect(html).toContain('boss 50%')
+  })
+
+  it('puts the boss on a plank, the question on a scroll and each answer on parchment with a wax seal', () => {
+    const html = renderWithState(<BattleScreen />, fighting)
+    expect(html).toContain('class="wood-plank battle-boss-health"')
+    expect(html).toContain('class="wood-paper wood-scroll battle-question__box"')
+    expect(html.match(/class="wood-paper battle-answer"/g)).toHaveLength(question(3).choices.length)
+    expect(html.match(/class="wood-seal battle-question__letter"/g)).toHaveLength(question(3).choices.length)
+    expect(html).toContain('data-state="open"')
+  })
+
+  it('spends every answer of a question the server has already judged', () => {
+    const judged = readyState({ round: round(), question: question(3), lastAnswer: answerResult({ seq: 3, outcome: 'missed', choice: null }) })
+    const html = renderWithState(<BattleScreen />, judged)
+    expect(html).not.toContain('data-state="open"')
+    expect(html.match(/data-state="spent"/g)).toHaveLength(question(3).choices.length)
   })
 
   it('draws nothing for a player who is out of the round', () => {

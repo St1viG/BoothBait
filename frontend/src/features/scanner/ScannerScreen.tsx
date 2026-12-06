@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { navigate } from '../../pages/router.ts'
 import { type CameraProblem, startCamera } from './camera.ts'
 import { frameReader } from './decodeFrame.ts'
+import { RuneCircle } from './RuneCircle.tsx'
 import { readScanLink } from './scanLink.ts'
 import './scanner.css'
 
@@ -73,35 +75,51 @@ export function ScannerScreen() {
   return (
     <div className="scanner">
       <video className="scanner__video" ref={video} data-live={live} muted playsInline aria-hidden="true" />
+      {!live && (
+        <p className="scanner__feed" aria-hidden="true">
+          Camera feed
+        </p>
+      )}
 
       <header className="scanner__header">
-        <button className="scanner__back" type="button" aria-label="Back" onClick={() => navigate('/hub', { replace: true })}>
-          <svg width="18" height="22" viewBox="0 0 5 6" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
-            <path d="M3 0h2v1H4v1H3v2h1v1h1v1H3V5H2V4H1V2h1V1h1z" />
-          </svg>
+        <button className="wood-btn wood-plank scanner__back" type="button" aria-label="Back to the hub" onClick={() => navigate('/hub', { replace: true })}>
+          <PixelIcon name="back" size={18} />
         </button>
-        <h1 className="scanner__title">Scan a rune stone</h1>
+        <h1 className="wood-paper wood-scroll wood-hd scanner__title">Scan a rune stone</h1>
       </header>
 
       <div className="scanner__middle">
         {problem ? (
-          <div className="scanner__card scanner__problem">
-            <p className="scanner__text" role="alert">
+          <div className="wood-paper wood-dog scanner__problem">
+            <span className="wood-nail" style={{ left: 10, top: 10 }} />
+            <span className="wood-nail" style={{ right: 10, top: 10 }} />
+            <p className="scanner__text scanner__alert" role="alert">
               {PROBLEMS[problem]}
             </p>
             <p className="scanner__text">A code on a screen can also be scanned with your phone&apos;s camera app. Printed rune stones only work here.</p>
-            <button className="scanner__retry" type="button" onClick={() => setAttempt((count) => count + 1)}>
+            <button className="wood-btn wood-sign scanner__retry" type="button" onClick={() => setAttempt((count) => count + 1)}>
               Try again
             </button>
           </div>
         ) : (
           <>
-            <div className="scanner__frame" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-              {live && <div className="scanner__beam" />}
+            <div className="scanner__ring">
+              <RuneCircle />
+              <div className="scanner__frame" aria-hidden="true">
+                <span className="wood-plank scanner__bar scanner__bar--h" style={{ left: 0, top: 0, backgroundPosition: '-10px -10px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--v" style={{ left: 0, top: 0, backgroundPosition: '-80px -40px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--h" style={{ right: 0, top: 0, backgroundPosition: '-200px -90px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--v" style={{ right: 0, top: 0, backgroundPosition: '-320px -20px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--h" style={{ left: 0, bottom: 0, backgroundPosition: '-400px -200px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--v" style={{ left: 0, bottom: 0, backgroundPosition: '-30px -240px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--h" style={{ right: 0, bottom: 0, backgroundPosition: '-150px -280px' }} />
+                <span className="wood-plank scanner__bar scanner__bar--v" style={{ right: 0, bottom: 0, backgroundPosition: '-500px -130px' }} />
+                <span className="wood-nail" style={{ left: 3, top: 3 }} />
+                <span className="wood-nail" style={{ right: 3, top: 3 }} />
+                <span className="wood-nail" style={{ left: 3, bottom: 3 }} />
+                <span className="wood-nail" style={{ right: 3, bottom: 3 }} />
+                {live && <div className="scanner__beam" />}
+              </div>
             </div>
             <p className="scanner__hint" role="status">
               {foreign ? 'That is not a BoothBait code' : live ? 'Hold the code inside the frame' : 'Opening the camera…'}
@@ -110,16 +128,19 @@ export function ScannerScreen() {
         )}
       </div>
 
-      <div className="scanner__card scanner__about">
-        <div className="scanner__rune" aria-hidden="true">
-          <svg width="26" height="34" viewBox="0 0 6 8" fill="#c99bff" shapeRendering="crispEdges">
-            <path d="M2 0h2v1h1v6H4v1H2V7H1V1h1zM2 2v1h1v1h1V3H3V2zM2 5v1h2V5z" />
-          </svg>
+      <div className="scanner__bottom">
+        <div className="wood-paper wood-dog scanner__about">
+          <span className="wood-tack" style={{ left: 22, top: 6 }} />
+          <span className="wood-tack wood-tack--blue" style={{ right: 22, top: 6 }} />
+          <div className="scanner__rune" aria-hidden="true">
+            <PixelIcon name="rune" size={26} color="#8fe3d6" />
+          </div>
+          <div>
+            <p className="wood-hd scanner__card-title">Rune stones are QR codes</p>
+            <p className="scanner__text">Each one hides a dungeon. Scan it to wake the boss and start the fight.</p>
+          </div>
         </div>
-        <div>
-          <p className="scanner__card-title">Rune stones are QR codes</p>
-          <p className="scanner__text">Each one hides a dungeon. Scan it to wake the boss and start the fight.</p>
-        </div>
+        <p className="scanner__tip">The code on a spot&apos;s tablet also opens the game from your phone&apos;s own camera app.</p>
       </div>
     </div>
   )
