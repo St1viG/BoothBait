@@ -1,43 +1,63 @@
 import type { ReactNode, Ref } from 'react'
 import { ParticleCanvas, type ParticleCanvasHandle } from '../../components/particles/index.ts'
+import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { REDUCED_MOTION } from '../../hooks/useMediaQuery.ts'
-import { formatClock, formatPoints } from '../../lib/format.ts'
-import { SoundToggle } from '../../lib/SoundToggle.tsx'
+import { useMuted } from '../../hooks/useSound.ts'
+import { formatPoints } from '../../lib/format.ts'
+import { soundSupported } from '../../lib/sound.ts'
 import { navigate } from '../../pages/router.ts'
 import { useGameActions } from '../../store/index.ts'
-import type { FightResult } from '../../types/index.ts'
 import './outcome.css'
 
+/** One line of the ledger: a name, dots, and a number. */
+export interface LedgerRow {
+  label: string
+  value: ReactNode
+}
+
 export interface OutcomePageProps {
-  /** Which colours the page takes. */
-  tone: 'captured' | 'defeat'
+  /** Which colours the page takes: the dusk of a capture, the red of a death, or the cave of anything else. */
+  tone: 'captured' | 'defeat' | 'plain'
   /** The picture behind the page, and its still frame for players who asked for less motion. */
   backdrop: { moving: string; still: string }
-  /** The heading and what stands around it. */
-  header: ReactNode
+  kicker?: string
+  title: string
+  /** The lines under the title: the first in bold, the rest smaller. */
+  lines: string[]
+  /** The seal pinned under the scroll. */
+  seal?: ReactNode
   /** The picture in the middle, which takes the height the rest leaves over. */
-  children: ReactNode
-  /** Anything between the picture and the numbers. */
+  children?: ReactNode
+  /** A button over the top right of the picture. */
+  tool?: ReactNode
+  /** Anything between the picture and the ledger. */
   below?: ReactNode
-  result: FightResult
-  spot: string
-  /** Time left until the player can fight at this spot again, or null when no cooldown started. */
-  cooldown: number | null
-  /** Rows between the spot and the score, each a `div` with a `dt` and a `dd`. */
-  facts?: ReactNode
-  pointsLabel: string
+  ledgerTitle: string
+  rows: LedgerRow[]
+  totalLabel: string
+  points: number
+  /** The buttons at the bottom. */
+  actions: ReactNode
   particles: Ref<ParticleCanvasHandle>
 }
 
-/** A whole page for the end of a fight: the heading, the boss, what the fight was worth, and where to go next. */
-export function OutcomePage({ tone, backdrop, header, children, below, result, spot, cooldown, facts, pointsLabel, particles }: OutcomePageProps) {
-  const actions = useGameActions()
+/** Turns the game's sound effects on and off, as a plank. */
+function SoundPlank() {
+  const [muted, toggle] = useMuted()
+  if (!soundSupported()) return null
+  return (
+    <button type="button" className="wood-btn wood-plank outcome__sound" aria-label="Sound effects" aria-pressed={!muted} onClick={toggle}>
+      <PixelIcon name={muted ? 'mute' : 'sound'} size={20} />
+    </button>
+  )
+}
 
-  function leaveFor(path: string) {
-    navigate(path)
-    actions.acknowledgeResult()
-  }
-
+/**
+ * A whole page for the end of a fight, after the "Flag captured" wood mockup: a scroll with the
+ * heading, the boss, a parchment ledger of what the fight was worth, and the ways on.
+ */
+export function OutcomePage({ tone, backdrop, kicker, title, lines, seal, children, tool, below, ledgerTitle, rows, totalLabel, points, actions, particles }: OutcomePageProps) {
+  const [first, ...rest] = lines
   return (
     <div className="outcome" data-tone={tone}>
       <picture className="outcome__backdrop">
@@ -45,48 +65,73 @@ export function OutcomePage({ tone, backdrop, header, children, below, result, s
         <img src={backdrop.moving} alt="" />
       </picture>
 
-      <div className="outcome__sound">
-        <SoundToggle />
+      <header className="outcome__header">
+        <div className="wood-paper wood-scroll outcome__scroll">
+          {kicker && <p className="wood-lbl wood-red outcome__kicker">{kicker}</p>}
+          <h1 className="wood-hd outcome__title">{title}</h1>
+          {first && <p className="outcome__line">{first}</p>}
+          {rest.map((line) => (
+            <p className="wood-ink2 outcome__note" key={line}>
+              {line}
+            </p>
+          ))}
+        </div>
+        {seal && (
+          <div className="wood-seal outcome__seal" aria-hidden="true">
+            {seal}
+          </div>
+        )}
+        <SoundPlank />
+      </header>
+
+      <div className="outcome__arena">
+        {children}
+        {tool}
       </div>
-
-      <header className="outcome__header">{header}</header>
-
-      <div className="outcome__arena">{children}</div>
 
       {below}
 
-      <dl className="outcome__stats">
-        <div>
-          <dt>Spot</dt>
-          <dd>{spot}</dd>
-        </div>
-        {facts}
-        <div>
-          <dt>Your score</dt>
-          <dd>{result.score}</dd>
-        </div>
-        {cooldown !== null && cooldown > 0 && (
-          <div>
-            <dt>Fight here again in</dt>
-            <dd>{formatClock(cooldown)}</dd>
+      <section className="wood-paper wood-dog outcome__ledger" aria-label={ledgerTitle}>
+        <span className="wood-nail" style={{ left: 10, top: 10 }} />
+        <span className="wood-nail" style={{ right: 10, top: 10 }} />
+        <h2 className="wood-hd outcome__ledger-title">{ledgerTitle}</h2>
+        <dl className="outcome__rows">
+          {rows.map((row) => (
+            <div className="outcome__row" key={row.label}>
+              <dt>{row.label}</dt>
+              <i aria-hidden="true" />
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+          <div className="outcome__total">
+            <dt className="wood-hd">{totalLabel}</dt>
+            <dd className={`wood-hd ${points > 0 ? 'app-points--gain' : points < 0 ? 'app-points--loss' : ''}`}>{formatPoints(points)}</dd>
           </div>
-        )}
-        <div className="outcome__points">
-          <dt>{pointsLabel}</dt>
-          <dd>{formatPoints(result.pointsDelta)}</dd>
-        </div>
-      </dl>
+        </dl>
+      </section>
 
-      <div className="outcome__actions">
-        <button type="button" className="outcome__button" onClick={() => leaveFor('/leaderboard')}>
-          Leaderboard
-        </button>
-        <button type="button" className="outcome__button outcome__button--hub" onClick={() => leaveFor('/hub')}>
-          To the hub
-        </button>
-      </div>
+      <div className="outcome__actions">{actions}</div>
 
       <ParticleCanvas ref={particles} />
     </div>
+  )
+}
+
+/** "Leaderboard" and "To the hub": both put the result away on the way. */
+export function OnwardButtons() {
+  const actions = useGameActions()
+  function leaveFor(path: string) {
+    navigate(path)
+    actions.acknowledgeResult()
+  }
+  return (
+    <>
+      <button type="button" className="wood-btn wood-plank outcome__button" onClick={() => leaveFor('/leaderboard')}>
+        Leaderboard
+      </button>
+      <button type="button" className="wood-btn wood-sign outcome__button outcome__button--main" onClick={() => leaveFor('/hub')}>
+        To the hub
+      </button>
+    </>
   )
 }

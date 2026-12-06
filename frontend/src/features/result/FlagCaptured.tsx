@@ -1,12 +1,13 @@
-import type { Ref } from 'react'
+import { type Ref, useState } from 'react'
 import type { ParticleCanvasHandle } from '../../components/particles/index.ts'
+import { PixelIcon } from '../../components/ui/PixelIcon.tsx'
 import { bossTitle } from '../../lib/bosses.ts'
-import { formatFightTime } from '../../lib/format.ts'
 import type { FightResult } from '../../types/index.ts'
-import { Sprite } from '../battle/Sprite.tsx'
 import { bossSheetUrl, VICTORY_BACKDROP_STILL_URL, VICTORY_BACKDROP_URL } from '../battle/sprites.ts'
+import { BossDeath } from './BossDeath.tsx'
 import type { ResultMessage } from './describeResult.ts'
-import { OutcomePage } from './OutcomePage.tsx'
+import { OnwardButtons, OutcomePage } from './OutcomePage.tsx'
+import { spoils } from './spoils.ts'
 import './captured.css'
 
 export interface FlagCapturedProps {
@@ -18,50 +19,38 @@ export interface FlagCapturedProps {
   particles: Ref<ParticleCanvasHandle>
 }
 
-/** The page of a captured flag: the new flag, the fallen boss, what the fight was worth, and where to go next. */
+/** The page of a captured flag: the scroll, the boss falling apart, the spoils, and where to go next. */
 export function FlagCaptured({ result, message, spot, cooldown, particles }: FlagCapturedProps) {
-  const [fallen, flag] = message.lines
+  const [replays, setReplays] = useState(0)
+  const name = bossTitle(result.bossId)
 
   return (
     <OutcomePage
       tone="captured"
       backdrop={{ moving: VICTORY_BACKDROP_URL, still: VICTORY_BACKDROP_STILL_URL }}
-      result={result}
-      spot={spot}
-      cooldown={cooldown}
+      kicker="Dungeon cleared"
+      title={message.title}
+      lines={message.lines}
+      seal={
+        <span className="captured__flag">
+          <span className="captured__pole" />
+          <span className="captured__cloth" />
+        </span>
+      }
+      tool={
+        <button type="button" className="wood-btn wood-plank outcome__replay" aria-label={`Replay the fall of ${name}`} onClick={() => setReplays((count) => count + 1)}>
+          <PixelIcon name="replay" size={20} />
+        </button>
+      }
+      ledgerTitle="Spoils of battle"
+      rows={spoils(result, spot, cooldown)}
+      totalLabel="Total"
+      points={result.pointsDelta}
+      actions={<OnwardButtons />}
       particles={particles}
-      pointsLabel="Points won"
-      header={
-        <>
-          <div className="captured__flag" aria-hidden="true">
-            <div className="captured__pole" />
-            <div className="captured__cloth" />
-          </div>
-          <p className="outcome__kicker">Dungeon cleared</p>
-          <h1 className="outcome__title">{message.title}</h1>
-          <p className="outcome__line">{fallen}</p>
-          <p className="outcome__note">{flag}</p>
-        </>
-      }
-      facts={
-        <>
-          {result.timeMs !== null && (
-            <div>
-              <dt>Your fight time</dt>
-              <dd>{formatFightTime(result.timeMs)}</dd>
-            </div>
-          )}
-          {result.holderTimeMs !== null && (
-            <div>
-              <dt>Time to beat was</dt>
-              <dd>{formatFightTime(result.holderTimeMs)}</dd>
-            </div>
-          )}
-        </>
-      }
     >
       <div className="captured__boss">
-        <Sprite sheetUrl={bossSheetUrl(result.bossId)} animation="idle" label={`${bossTitle(result.bossId)}, defeated`} />
+        <BossDeath key={replays} sheetUrl={bossSheetUrl(result.bossId)} label={`${name}, defeated`} />
       </div>
     </OutcomePage>
   )
