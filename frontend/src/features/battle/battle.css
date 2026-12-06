@@ -1,15 +1,13 @@
 /*
- * The fight, after the boss fight design mockup (a 540 x 960 artboard): the boss in its cave under a
- * bar with its name and health, a row with the player's hearts and the timer, then the question with
- * the answers two to a row.
- * The cave is dark whatever the theme, so the screen keeps its own colours.
+ * The fight, after the "Boss fight" wood design mockup (a 540 x 960 artboard): the boss in its cave
+ * under a plank with its name and health, a row with the player's hearts and the timer, then the
+ * question on a scroll with the answers on parchment cards, two to a row. Built on the wood kit
+ * (`assets/ui/wood.css`). The cave is dark whatever the theme, so the screen keeps its own colours.
  */
 .battle {
-  --battle-night: #05060c;
-  --battle-panel: #121629;
+  --battle-night: #0a0910;
   --battle-button: #1a2038;
   --battle-spent: #11152a;
-  --battle-edge: #39405e;
   --battle-text: #e9ecf5;
   --battle-soft: #c8cfe0;
   --battle-faint: #8d95b3;
@@ -17,12 +15,12 @@
   --battle-glow: #fff1b8;
   --battle-red: #e0506a;
   --battle-red-shade: #8f2236;
+  --battle-heart-empty: #3a2a22;
   --battle-blood: #c93d57;
   --battle-blood-shade: #7d1f33;
   --battle-bad: #ff8fa3;
-  --battle-ember: #f58c3f;
-  --battle-ember-shade: #b3531f;
-  --battle-small: 'Silkscreen', var(--bb-font-display);
+  --battle-ember: #f2b04c;
+  --battle-ember-shade: #c4581c;
 
   position: relative;
   /* Keeps the backdrop's negative layer inside the screen. */
@@ -33,7 +31,7 @@
   gap: 12px;
   min-width: 0;
   color: var(--battle-text);
-  font-family: var(--bb-font-display);
+  font-family: var(--wood-font);
 }
 
 /* The cave fills the phone, and on a wide screen the same column as the game. */
@@ -59,56 +57,55 @@
 .battle__backdrop::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#05060c8f 0, #05060c4d 52%, #05060cf0 66%);
+  background: linear-gradient(#0a09108f 0, #0a09104d 52%, #0a0910f0 66%);
   content: '';
 }
 
-/* One bar for the boss: its health in segments, with its name and the number written over them. */
+/* The boss's plank: its health in segments, with its name and the number written over them. */
 .battle-boss-health {
   position: relative;
   /* Over the boss, whose frame reaches up under this bar. */
   z-index: 2;
   box-sizing: border-box;
-  height: 36px;
-  margin: 0 2px;
-  padding: 4px;
-  background: var(--battle-night);
-  box-shadow: 0 0 0 2px var(--battle-edge);
+  height: 48px;
+  margin: 2px 2px 0;
+  padding: 9px 24px 11px;
+  background-position: calc(-30 * var(--wood-u)) calc(-170 * var(--wood-u));
 }
 
 .battle-boss-health__bar {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 3px;
+  box-sizing: border-box;
   height: 100%;
+  padding: 2px;
+  background: var(--wood-dark);
+  box-shadow: 0 0 0 2px var(--wood-dark);
 }
 
 .battle-boss-health__segment {
-  background: #1a1e30;
-  box-shadow: inset 0 -4px 0 #12152a;
+  background: #2a1a10;
+  box-shadow: inset 0 -4px 0 var(--wood-dark);
 }
 
 .battle-boss-health__fill {
   height: 100%;
   background: var(--battle-blood);
-  box-shadow: inset 0 -4px 0 var(--battle-blood-shade);
+  box-shadow:
+    inset 0 -4px 0 var(--battle-blood-shade),
+    inset 0 2px 0 #ef7a8e;
 }
 
 .battle-boss-health__text {
   position: absolute;
-  inset: 0;
+  inset: 0 24px 2px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 12px 0 10px;
-  color: #ffffff;
-  /* An outline, so the words read on a full segment and on an empty one. */
-  text-shadow:
-    0 2px 0 var(--battle-night),
-    2px 0 0 var(--battle-night),
-    -2px 0 0 var(--battle-night),
-    0 -2px 0 var(--battle-night);
+  padding: 0 10px;
+  color: #fff4dc;
 }
 
 .battle__boss-name {
@@ -121,7 +118,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -129,8 +126,7 @@
 
 .battle-boss-health__value {
   flex: none;
-  font-family: var(--battle-small);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 
@@ -254,10 +250,13 @@
   display: flex;
   gap: 8px;
   max-width: 100%;
-  padding: 2px 8px;
-  background: #05060cd9;
-  box-shadow: 0 0 0 1px var(--battle-edge);
-  color: var(--battle-soft);
+  padding: 3px 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.battle__rivals li span + span {
+  color: var(--wood-ink-soft);
 }
 
 /* One row: the player's hearts, the time left, and the number of the question. */
@@ -279,12 +278,13 @@
 }
 
 .battle-heart {
-  width: 20px;
-  height: 18px;
+  width: 22px;
+  height: 20px;
+  filter: drop-shadow(0 2px 0 var(--wood-dark));
 }
 
 .battle-heart__empty {
-  fill: #2a2f45;
+  fill: var(--battle-heart-empty);
 }
 
 .battle-heart__full {
@@ -295,18 +295,24 @@
   animation: battle-hit 0.5s steps(10) both;
 }
 
+/* A plank with the time left burning down in it. */
 .battle-timer {
   flex: 1;
   min-width: 40px;
-  height: 6px;
-  background: var(--battle-night);
-  box-shadow: 0 0 0 2px var(--battle-edge);
+  box-sizing: border-box;
+  height: 14px;
+  padding: 3px;
+  background: url('/assets/ui/wood/plank.png') calc(-300 * var(--wood-u)) calc(-10 * var(--wood-u)) / calc(600 * var(--wood-u)) calc(320 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 3px 0 3px var(--wood-dark);
+  image-rendering: pixelated;
 }
 
 .battle-timer__fill {
   height: 100%;
   background: var(--battle-ember);
-  box-shadow: inset 0 -2px 0 var(--battle-ember-shade);
+  box-shadow: inset 0 -3px 0 var(--battle-ember-shade);
 }
 
 .battle-timer[data-urgent='true'] .battle-timer__fill {
@@ -319,9 +325,9 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: var(--battle-soft);
-  font-family: var(--battle-small);
-  font-size: 0.75rem;
+  color: #e8d6b4;
+  font-size: 0.9375rem;
+  font-weight: 700;
   /* The row sits on the cave, which is not dark everywhere. */
   text-shadow:
     0 1px 0 var(--battle-night),
@@ -350,14 +356,13 @@
 }
 
 .battle__waiting {
-  margin: 0;
-  padding: 24px 16px;
-  background: var(--battle-panel);
-  box-shadow:
-    0 0 0 2px var(--battle-night),
-    0 0 0 4px var(--battle-edge);
-  color: var(--battle-soft);
+  margin: 4px 16px 0;
+  padding: 6px 10px;
+  color: var(--wood-ink-soft);
+  font-size: 1.125rem;
+  font-weight: 700;
   text-align: center;
+  background-position: calc(-150 * var(--wood-u)) calc(-60 * var(--wood-u));
 }
 
 .battle-question {
@@ -368,20 +373,19 @@
   padding-top: 4px;
 }
 
+/* The question on a scroll. Its rollers reach out past its sides. */
 .battle-question__box {
-  /* The border is drawn outside the box, as shadows: the margin makes room for it. */
-  margin: 0 4px;
-  padding: 12px 14px;
-  background: var(--battle-panel);
-  box-shadow:
-    0 0 0 2px var(--battle-night),
-    0 0 0 4px var(--battle-edge);
+  margin: 4px 14px 0;
+  padding: 2px 10px;
+  background-position: calc(-150 * var(--wood-u)) calc(-60 * var(--wood-u));
+  text-align: center;
 }
 
 .battle-question__prompt {
   margin: 0;
+  color: var(--wood-ink);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -389,8 +393,11 @@
 .battle-question__code {
   margin: 10px 0 0;
   padding: 10px 12px;
-  background: var(--battle-night);
+  background: var(--wood-dark);
+  box-shadow: 0 0 0 2px #24140a;
+  color: var(--wood-cream);
   font-family: var(--bb-font-body);
+  text-align: left;
   font-size: 0.875rem;
   line-height: 1.4;
   tab-size: 2;
@@ -413,24 +420,21 @@
   padding: 0 5px;
 }
 
+/* An answer: a card of parchment with a wax seal for its letter. The card leans (set inline). */
 .battle-answer {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
-  min-height: 62px;
-  padding: 8px 10px;
+  min-height: 56px;
+  margin: 0;
+  padding: 8px 12px;
   border: 0;
-  background: var(--battle-button);
-  box-shadow:
-    0 0 0 3px var(--battle-night),
-    0 0 0 5px var(--battle-edge),
-    inset 0 -4px 0 #00000055;
-  color: var(--battle-text);
+  color: var(--wood-ink);
   /* Not the pixel font of the mockup: an answer is often code, and there "println" reads as "printIn". */
   font-family: var(--bb-font-body);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-ligatures: none;
   line-height: 1.25;
   text-align: left;
@@ -439,49 +443,62 @@
 }
 
 .battle-answer:hover:not(:disabled) {
-  filter: brightness(1.12);
+  filter: brightness(1.06);
 }
 
 .battle-answer:active:not(:disabled) {
-  transform: translateY(1px);
+  translate: 0 1px;
 }
 
+/* The parchment's torn edge cuts off anything drawn outside it, so the focus ring is inside. */
 .battle-answer:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 6px;
+  outline: none;
+  box-shadow:
+    inset 0 0 0 3px var(--wood-dark),
+    inset 0 0 0 6px var(--wood-focus);
 }
 
 .battle-answer:disabled {
-  background: var(--battle-spent);
-  color: var(--battle-faint);
   cursor: default;
 }
 
 /* The tapped answer, while it is on its way. Gold marks the choice, not that it was right. */
-.battle-answer[aria-pressed='true']:disabled {
-  background: var(--battle-gold);
+.battle-answer[data-state='sent'] {
   box-shadow:
-    0 0 0 3px var(--battle-night),
-    0 0 0 5px var(--battle-glow),
-    inset 0 -4px 0 #00000055;
-  color: #1a0d06;
+    inset 0 0 0 4px #9a5a14,
+    inset 0 0 0 200px #f2b04c40;
+}
+
+.battle-answer[data-state='right'] {
+  box-shadow:
+    inset 0 0 0 4px var(--wood-green),
+    inset 0 0 0 7px #b8d6a6;
+  color: #1f5230;
+}
+
+.battle-answer[data-state='right'] .battle-question__letter {
+  background: var(--wood-green);
+}
+
+.battle-answer[data-state='wrong'] {
+  box-shadow:
+    inset 0 0 0 4px var(--wood-red),
+    inset 0 0 0 200px #9e2b2526;
+  color: #7d1f1a;
+}
+
+.battle-answer[data-state='spent'] {
+  opacity: 0.55;
+}
+
+.battle-answer[data-state='spent'] .battle-question__letter {
+  background: #6b5a48;
 }
 
 .battle-question__letter {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  background: var(--battle-night);
-  color: var(--battle-gold);
-  font-family: var(--battle-small);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.battle-answer:disabled:not([aria-pressed='true']) .battle-question__letter {
-  color: var(--battle-faint);
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
 }
 
 .battle-question__choice {
@@ -503,12 +520,29 @@
   pointer-events: none;
 }
 
-.battle__corners .bb-button {
+/* Small planks. The sound button is the app's own, so the plank is drawn here over its look. */
+.battle__corners .battle__corner {
   flex: none;
+  width: 44px;
   min-width: 44px;
+  height: 44px;
   min-height: 44px;
   padding: 0;
+  border: 0;
+  background: url('/assets/ui/wood/plank.png') calc(-460 * var(--wood-u)) calc(-100 * var(--wood-u)) / calc(600 * var(--wood-u)) calc(320 * var(--wood-u));
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 4px 0 3px var(--wood-dark),
+    inset 0 3px 0 #ffffff2e,
+    inset 0 -5px 0 #0000008c;
+  color: var(--wood-cream);
+  image-rendering: pixelated;
   pointer-events: auto;
+}
+
+.battle__corners .battle__corner:focus-visible {
+  outline: 3px solid var(--wood-focus);
+  outline-offset: 4px;
 }
 
 .battle__verdict {
@@ -520,18 +554,15 @@
 
 .battle__feedback {
   margin: 0;
-  padding: 4px 10px;
-  /* The cave is behind it, and sometimes the boss. */
-  background: #05060cd9;
-  box-shadow: 0 0 0 1px var(--battle-edge);
+  padding: 4px 6px;
   text-align: center;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   animation: battle-pop 0.9s ease-out both;
 }
 
 .battle__feedback[data-tone='good'] {
-  color: var(--battle-gold);
+  color: #ffcf7a;
 }
 
 .battle__feedback[data-tone='bad'] {
@@ -564,8 +595,39 @@
   max-height: 100dvh;
   overflow-y: auto;
   padding: var(--bb-space-3) var(--bb-space-3) max(var(--bb-space-3), env(safe-area-inset-bottom));
-  background: #05060ce6;
+  background: #0a0910e6;
   transform: translateX(-50%);
+}
+
+.battle__confirm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 22px 22px;
+  background-position: calc(-300 * var(--wood-u)) calc(-40 * var(--wood-u));
+}
+
+.battle__confirm-card h2 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.battle__confirm-card p {
+  margin: 0 0 4px;
+  color: var(--wood-ink-soft);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.battle__confirm-card .wood-btn {
+  min-height: 56px;
+  font-size: 1.125rem;
+}
+
+.battle__confirm-leave {
+  color: #ffb3a8;
 }
 
 /* A short phone: the answers have to fit under the boss without scrolling. */
@@ -575,7 +637,8 @@
   }
 
   .battle-boss-health {
-    height: 32px;
+    height: 42px;
+    padding-block: 7px 9px;
   }
 
   .battle__boss-name {
@@ -595,11 +658,11 @@
   }
 
   .battle-question__box {
-    padding: 8px 12px;
+    padding: 0 8px;
   }
 
   .battle-answer {
-    min-height: 52px;
+    min-height: 50px;
     font-size: 0.9375rem;
   }
 
@@ -617,8 +680,9 @@
   }
 
   .battle-question__letter {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
+    font-size: 17px;
   }
 }
 
