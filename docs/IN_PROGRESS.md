@@ -80,6 +80,7 @@ Why this split:
 | STATIC-QR. Printable spot codes | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go` and `config_test.go`, `backend/cmd/server/app.go`, `backend/cmd/spotcodes/` (new), `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
 | MAP-HERE. Phone map: where the player last scanned, the other spots with a hint, tap-to-place in the admin | St1viG | done | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/` (C0, St1viG's own), `backend/internal/venue/`, `backend/internal/store/`, `frontend/src/features/{map,menu,admin}/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/public/assets/maps/`, `frontend/e2e/`, mock data that builds a `POI` (`features/{display,tablet}/`), `docs/` notes and `ROADMAP.md` |
 | MAP-ARROW. Compass arrow from the last scanned spot to a chosen one (after MAP-HERE) | St1viG | in progress | `frontend/src/features/{map,menu}/`, `frontend/public/assets/maps/`, `frontend/e2e/`, `docs/` notes and `ROADMAP.md` |
+| FLAG-PAGE. "Flag captured" page after the design mockup | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/` (`sprites.ts`, `preload.ts`), `frontend/src/pages/AppScreen.tsx` and `lazyScreens.test.ts`, `frontend/public/assets/backgrounds/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -516,3 +517,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [ ] Phone compass, with the permission iPhones ask for
 - [ ] Arrow on the phone map
 - [ ] Tests, and session notes
+
+### FLAG-PAGE
+
+- [x] "Flag captured" page from the design mockup, with the real fight data
+- [x] Wired in: shown after a capture, "Leaderboard" and "To the hub" (the map) buttons
+- [x] Unit and browser tests, and checked in a browser at phone size
+- [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`

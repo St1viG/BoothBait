@@ -1,6 +1,6 @@
 import { loadParticleAssets } from '../../components/particles/loadParticleAssets.ts'
 import { loadBattleChunk, loadProfileChunk, loadResultChunk, warm } from '../../lib/screenChunks.ts'
-import { BACKDROP_URL, bossSheetUrl, loadSheet, sheetImageUrl } from './sprites.ts'
+import { BACKDROP_URL, bossSheetUrl, loadSheet, sheetImageUrl, VICTORY_BACKDROP_URL } from './sprites.ts'
 
 const started = new Set<string>()
 
@@ -45,4 +45,5 @@ export function warmBattle(bossId: string) {
 export function warmAfterBattle() {
   once('result-chunk', () => warm(loadResultChunk))
   once('profile-chunk', () => warm(loadProfileChunk))
+  once(VICTORY_BACKDROP_URL, () => void loadImage(VICTORY_BACKDROP_URL))
 }

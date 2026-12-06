@@ -630,3 +630,10 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 - **The lion's frames are committed already fitted to 256 px.** The export is 1280 x 1152, about 21 MB for the frames used; the sheet only needs 256. The originals are not in the repo. After the smooth shrink each pixel was snapped back to the nearest color of its source frame: the same look, and the sheet is 1.6 MB instead of 4.0 MB. Do the same for other large pixel art, or the packer's smooth shrink will bloat it.
 - **The whole export frame is kept, not cropped,** because the scream and the stomp's shockwave reach its edges. The lion stands about 10% smaller than the IntelliJ dragons.
 - **Stomp (34 frames) and scream (40) are thinned to 16 evenly spread frames at 8 fps,** keeping the first and last, which are the rest pose.
+
+## Flag captured page (2026-12-06)
+
+- **The mockup's score breakdown (correct answers, speed bonus, lives kept) is not in the game.** St1viG chose to show what the server sends: spot, fight time, the time that was beaten, score, cooldown and points won.
+- **"To the hub" opens the map** (St1viG). The email prompt of the first fight still comes first, and saving an email there opens the profile instead.
+- **In test mode the map path shows the test menu,** which is where the next fight is picked there.
+- **The result screen imports the fight's sprite player** (`Sprite.tsx`, `sprites.ts`). Both screens load late, and `lazyScreens.test.ts` allows just that.
