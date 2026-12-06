@@ -166,10 +166,15 @@ export function taunts(bossId: string, kind: TauntKind): readonly string[] {
   return (POOLS[bossId] ?? GENERIC)[kind].map((line) => asLine(line).text)
 }
 
-/** One of them, picked by `key` so that it stays the same however often the screen redraws. */
-export function lineFor(bossId: string, kind: TauntKind, key: string): Line {
-  const lines = (POOLS[bossId] ?? GENERIC)[kind]
-  return asLine(lines[pickIndex(`${key}:${kind}`, lines.length)]!)
+/**
+ * One of them, picked by `key` so that it stays the same however often the screen redraws. With a
+ * `speaker`, only the lines said from that side are kept, if the boss has any.
+ */
+export function lineFor(bossId: string, kind: TauntKind, key: string, speaker?: Side): Line {
+  const all = (POOLS[bossId] ?? GENERIC)[kind].map(asLine)
+  const own = speaker ? all.filter((line) => line.side === speaker) : []
+  const lines = own.length > 0 ? own : all
+  return lines[pickIndex(`${key}:${kind}`, lines.length)]!
 }
 
 export function tauntFor(bossId: string, kind: TauntKind, key: string): string {

@@ -46,6 +46,12 @@ describe('tauntFor', () => {
   })
 })
 
+describe('lineFor with a speaker', () => {
+  it('falls back to any line for a boss that has none from that side', () => {
+    expect(lineFor('clion', 'miss', 'r:1', 'left')).toEqual(lineFor('clion', 'miss', 'r:1'))
+  })
+})
+
 describe('the twin dragons', () => {
   it('both speak at every moment, the fire dragon on the left and the storm dragon on the right', () => {
     for (const kind of KINDS) {
@@ -62,6 +68,15 @@ describe('the twin dragons', () => {
     }
     const seen = new Set(Array.from({ length: 100 }, (_, seq) => lineFor('intellij-idea', 'miss', `r1:${seq}`).side))
     expect(seen.size).toBe(2)
+  })
+
+  it('let the dragon that is asked to speak do so, for every line of a moment', () => {
+    for (const kind of KINDS) {
+      for (let seq = 0; seq < 30; seq++) {
+        expect(lineFor('intellij-idea', kind, `r:${seq}`, 'left').side).toBe('left')
+        expect(lineFor('intellij-idea', kind, `r:${seq}`, 'right').side).toBe('right')
+      }
+    }
   })
 
   it('leave the single headed bosses without a side', () => {

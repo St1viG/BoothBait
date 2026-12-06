@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { AnswerResult } from '../../types/index.ts'
 import { bubbleFor } from './bubble.ts'
+import { attackSide } from './sprites.ts'
 import { tauntCue } from './taunts.ts'
 
 function answer(over: Partial<AnswerResult> & { health?: number; bossHealth?: number } = {}): AnswerResult {
@@ -70,5 +71,12 @@ describe('bubbleFor', () => {
     expect(bubbleFor('bossLow', 'Impossible!', 'k').src).toContain('bubble-shout-')
     expect(bubbleFor('playerLow', 'Careful now!', 'k').src).toContain('bubble-cloud-')
     expect(bubbleFor('start', 'Hi', 'k').ms).toBeLessThan(bubbleFor('start', 'Hi, a much longer line of words', 'k').ms)
+  })
+})
+
+describe('attackSide', () => {
+  it('is the fire dragon on the left and the special attack on the right', () => {
+    expect(attackSide('attack')).toBe('left')
+    expect(attackSide('special')).toBe('right')
   })
 })
