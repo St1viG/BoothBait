@@ -413,6 +413,12 @@
 - Nobody has tried the map on a real phone.
 - C0 files changed (`docs/API.md`, `backend/internal/model/`, `frontend/src/types/`): `POI`, `AdminPOI`, `POIRequest` and `POIRecord` have `hint`.
 
+## 2026-12-06 (DA5, CLion art)
+
+- Branch `feat/clion-sprites` packs the lion: idle, stomp (`attack`), scream (`special`), and `hurt`, `hurtleft`, `hurtright`. Art and notes only.
+- Next, once UI-FIGHT-2 has merged: pick one of the animations starting with `hurt` at random on each hit, in `features/battle/` (and `features/display/BossSprite.tsx` if wanted). Frame 0 of each lion hit is a baked white flash, so the screen's own hit flash should be skipped for CLion.
+- Still missing: death of both CLion and IntelliJ IDEA, and character names.
+
 ## 2026-12-06 (MAP-ARROW, the compass arrow)
 
 - Done on branch `feat/map-arrow`; MAP-HERE is merged (#30).
