@@ -36,7 +36,7 @@ test.describe('the hub', () => {
     await expect(page.getByLabel('Flags you hold: 1 of 5')).toBeVisible()
     // The card opens on the spot that was scanned last: the booth, whose boss is CLion.
     const card = page.getByRole('region', { name: 'Chosen dungeon' })
-    await expect(card.getByRole('heading', { name: /^(CLion|Our booth)$/ })).toBeVisible()
+    await expect(card.getByRole('heading', { name: 'CLion', exact: true })).toBeVisible()
     await expect(card).toContainText('You hold it')
     await expect(page.getByRole('button', { name: /flag held by you, you are here/ })).toBeVisible()
     await expect(page.locator('.hub__feed')).toContainText('Ada')

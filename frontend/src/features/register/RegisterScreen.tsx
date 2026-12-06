@@ -45,7 +45,7 @@ export function RegisterScreen() {
     setError(null)
     try {
       await actions.register(username.username, address.email, consent)
-      navigate('/map', { replace: true })
+      navigate('/hub', { replace: true })
     } catch (failure) {
       fail(describeError(failure), fieldOf(failure))
       setBusy(false)

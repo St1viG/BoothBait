@@ -24,7 +24,7 @@ test.describe('registration', () => {
 
     await page.getByRole('checkbox').check()
     await play.click()
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(hub(page)).toBeVisible()
     // No fight yet: that takes a scan.
     await expect(page.getByRole('timer')).toHaveCount(0)
   })
@@ -32,7 +32,7 @@ test.describe('registration', () => {
   test('is also what an unregistered scan of the booth stone leads to', async ({ page }) => {
     await page.goto(scanLink('booth'))
     await fillRegistration(page, 'Ada')
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+    await expect(hub(page)).toBeVisible()
   })
 
   test('is followed by a fight once a boss is scanned', async ({ page }) => {

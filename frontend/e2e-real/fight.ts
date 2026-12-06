@@ -91,7 +91,7 @@ export async function fillRegistration(page: Page, name: string): Promise<void> 
 export async function registerAndScan(page: Page, boothLink: string, name: string): Promise<void> {
   await page.goto('/register')
   await fillRegistration(page, name)
-  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hub' })).toBeVisible()
   const url = new URL(boothLink)
   await page.goto(`${url.pathname}${url.search}`)
 }
