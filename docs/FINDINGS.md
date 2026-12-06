@@ -696,3 +696,8 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Long animations are thinned to at most 16 frames,** keeping the hits and flashes. The wizard's idle in the repo already was every second frame of the 24 frame export.
 - **The cobra's frames are committed fitted to 256 px and snapped to their source palette,** like the lion's.
 - **Not packed: the screen effects.** The wizard's attack expects a screen flash, shake and dimming (see its atlas), and the cobra's bite and spit come with full screen overlays (fangs and cracks, venom goo). They need work in the fight screen.
+## Decisions (2026-12-06, BARE-CODES: prints without a web address)
+
+- **A fixed code may be printed on its own, without a link** (St1viG), because the prints had to be made before the game had an address. The server already ignores the address: a code is signed over the POI id and slot only. Only the scanner's reading changed.
+- **Only `booth` and `static` codes are read bare.** A rotating code is shown on a screen, which can hold the whole link.
+- **A camera app cannot open such a print,** so a separate QR code of the app's address is the way in, and players without a working camera on the page cannot use the stones.

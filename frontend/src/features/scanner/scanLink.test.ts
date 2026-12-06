@@ -8,8 +8,17 @@ describe('readScanLink', () => {
     expect(readScanLink('https://example.com/game/scan?code=a&x=1')).toBe('a')
   })
 
+  it('takes a fixed code printed on its own', () => {
+    const signature = 'AbC-_0123456789abcdefg'
+    expect(readScanLink(`spot-1.static.${signature}`)).toBe(`spot-1.static.${signature}`)
+    expect(readScanLink(` booth.booth.${signature}\n`)).toBe(`booth.booth.${signature}`)
+  })
+
   it.each([
     'hello',
+    'spot-1.static.tooshort',
+    'spot-1.123456.AbC-_0123456789abcdefg',
+    'www.static.example.com',
     '/scan?code=a',
     'https://example.com/scan',
     'https://example.com/scan?code=',

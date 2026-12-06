@@ -79,6 +79,7 @@ Why this split:
 | UI-FIGHT. Boss fight screen after the design mockup: cave backdrop, Storm Wizard art, hearts and segmented boss health | St1viG | done | `frontend/src/features/battle/`, `frontend/src/lib/` (`bosses.ts`), `frontend/src/features/register/RegisterScreen.tsx` and `frontend/src/features/scan/JoinScreen.tsx` (the fight warm-up call), `frontend/public/assets/` (`backgrounds/`, `fonts/silkscreen/`, `sprites/`), `frontend/src/assets/ui/fonts.css`, `frontend/src/hooks/useMediaQuery.ts`, `frontend/tests/` (the two font checks), `frontend/e2e-real/restart.e2e.ts` (the health check of one test; I1-E2E is stopped), `art/`, `docs/` notes |
 | TITLE-MENU. Title menu as the home screen of the phone app | St1viG | done | `frontend/src/features/menu/`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/features/profile/EmailScreen.tsx`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a leaderboard request), `frontend/src/assets/ui/fonts.css`, `frontend/public/assets/backgrounds/`, `frontend/public/assets/fonts/`, `frontend/e2e/`, `frontend/e2e-real/`, `frontend/tests/`, `frontend/src/store/gameStore.restart.test.ts`, `docs/` notes and `ROADMAP.md` |
 | STATIC-QR. Printable spot codes | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go` and `config_test.go`, `backend/cmd/server/app.go`, `backend/cmd/spotcodes/` (new), `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
+| BARE-CODES. Fixed codes printed without a web address | St1viG | done | `frontend/src/features/scanner/`, `frontend/e2e/scanner.e2e.ts`, `docs/` notes and `ROADMAP.md` |
 | MAP-HERE. Phone map: where the player last scanned, the other spots with a hint, tap-to-place in the admin | St1viG | done | `docs/API.md`, `backend/internal/model/`, `frontend/src/types/` (C0, St1viG's own), `backend/internal/venue/`, `backend/internal/store/`, `frontend/src/features/{map,menu,admin}/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/public/assets/maps/`, `frontend/e2e/`, mock data that builds a `POI` (`features/{display,tablet}/`), `docs/` notes and `ROADMAP.md` |
 | MAP-ARROW. Compass arrow from the last scanned spot to a chosen one (after MAP-HERE) | St1viG | done | `frontend/src/features/{map,menu}/`, `frontend/public/assets/maps/`, `frontend/e2e/`, `docs/` notes and `ROADMAP.md` |
 | FLAG-PAGE. "Flag captured" page after the design mockup | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/` (`sprites.ts`, `preload.ts`), `frontend/src/pages/AppScreen.tsx` and `lazyScreens.test.ts`, `frontend/public/assets/backgrounds/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
@@ -558,3 +559,8 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Shown after a death, with "Leaderboard" and "To the hub"
 - [x] Unit and browser tests, and checked in a browser at phone size
 - [x] Session notes
+
+### BARE-CODES
+
+- [x] The scanner reads a fixed code on its own, with tests
+- [x] Docs and session notes

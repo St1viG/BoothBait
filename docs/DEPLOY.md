@@ -167,6 +167,14 @@ Spot codes normally rotate, so a photo of one cannot be used to fight from somew
 
 Setting `STATIC_QR` back to `0` and restarting turns every printed spot code off; the booth's keeps working.
 
+### Codes without a web address
+
+A print can hold the code alone, the part of the link after `code=`, for example `spot-1.static.Xy...`. The in-app scanner reads it; a phone's camera app only shows the text. Such a print can be made before the game has an address, and stays good if the address changes. It depends on `QR_SECRET`, the POI's id and, for a spot, `STATIC_QR=1`.
+
+- Print `PUBLIC_URL=http://unused QR_SECRET='...' go run ./cmd/spotcodes spot-1 spot-2` and keep what follows `code=`. The booth's code is the same part of its `boothUrl`.
+- Players need a way into the app: a QR code of `PUBLIC_URL` itself, shown on a screen or printed once the address is settled. From there they open the scanner and scan the booth's code to register.
+- The scanner needs HTTPS and camera permission. There is no other way to enter such a code.
+
 ## Event day checklist
 
 Days before:

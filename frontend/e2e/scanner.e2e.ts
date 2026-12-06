@@ -56,6 +56,6 @@ test('a blocked camera is explained, with the way around it', async ({ page }) =
   })
   await page.goto('/scanner')
   await expect(page.getByRole('alert')).toContainText('The camera is blocked')
-  await expect(page.getByText("scan the code with your phone's camera app")).toBeVisible()
+  await expect(page.getByText("can also be scanned with your phone's camera app")).toBeVisible()
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
 })
