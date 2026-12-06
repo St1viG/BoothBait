@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 5198
+// E2E_PORT lets two checkouts run their tests at the same time without sharing a dev server.
+const PORT = Number(process.env.E2E_PORT ?? 5198)
 
 // The player app against the mock server, which runs inside the page: every test has its own
 // browser context, so its own mock, and the tests can run side by side.
