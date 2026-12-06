@@ -82,6 +82,7 @@ Why this split:
 | MAP-ARROW. Compass arrow from the last scanned spot to a chosen one (after MAP-HERE) | St1viG | done | `frontend/src/features/{map,menu}/`, `frontend/public/assets/maps/`, `frontend/e2e/`, `docs/` notes and `ROADMAP.md` |
 | FLAG-PAGE. "Flag captured" page after the design mockup | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/` (`sprites.ts`, `preload.ts`), `frontend/src/pages/AppScreen.tsx` and `lazyScreens.test.ts`, `frontend/public/assets/backgrounds/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | UI-FIGHT-2. The fight screen after the updated design mockup | St1viG | done | `frontend/src/features/battle/` (also listed under DA5, same owner), `frontend/src/lib/bosses.ts` and its test, `docs/` notes and `ROADMAP.md` (`frontend/e2e/` is held by MAP-ARROW and left alone) |
+| UI-FIGHT-3. A bigger boss on the fight screen, as large as in the design | St1viG | done | `frontend/src/features/battle/` (`BattleScreen.tsx`, `battle.css`, `battle.test.tsx`; also listed under DA5, same owner), `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -532,3 +533,9 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] A bigger boss with its shadow, and the new shading of the cave
 - [x] The IntelliJ IDEA boss called Twin Dragons
 - [x] Tests and session notes
+
+### UI-FIGHT-3
+
+- [x] No row under the answers: the sound and leave buttons and the last answer sit in the boss area
+- [x] The boss frame may be taller than the room left for it, using the empty space around the figure
+- [x] Tests, checked in headless Chromium at phone sizes, and session notes

@@ -132,7 +132,10 @@
   font-weight: 700;
 }
 
-/* The boss takes the height the rest leaves over, and stays square inside it. */
+/*
+ * The boss takes the height the rest leaves over. Its frame is square and has empty room above and
+ * below the figure, so it may be a little taller than that height.
+ */
 .battle__arena {
   position: relative;
   display: flex;
@@ -147,7 +150,8 @@
 
 .battle__boss {
   position: relative;
-  width: min(100cqw, 100cqh);
+  flex: none;
+  width: min(100cqw, 115cqh);
 }
 
 /* The shadow on the cave floor. It stays put while the boss bobs above it. */
@@ -249,6 +253,9 @@
 
 /* One row: the player's hearts, the time left, and the number of the question. */
 .battle__status {
+  /* Over the boss, whose attacks reach the bottom of its frame. */
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -473,20 +480,42 @@
   overflow-wrap: anywhere;
 }
 
-.battle__footer {
+/* The sound and leave buttons in the bottom corners of the boss area, and how the last answer went between them. */
+.battle__corners {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
+  align-items: flex-end;
+  gap: 8px;
+  /* Only the buttons take taps. */
+  pointer-events: none;
+}
+
+.battle__corners .bb-button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  pointer-events: auto;
 }
 
 .battle__verdict {
+  display: flex;
   flex: 1;
+  justify-content: center;
   min-width: 0;
 }
 
 .battle__feedback {
   margin: 0;
+  padding: 4px 10px;
+  /* The cave is behind it, and sometimes the boss. */
+  background: #05060cd9;
+  box-shadow: 0 0 0 1px var(--battle-edge);
+  text-align: center;
   font-size: 1.125rem;
   font-weight: 700;
   animation: battle-pop 0.9s ease-out both;
@@ -513,16 +542,6 @@
     /* Stays fully opaque, so the text keeps its contrast. */
     opacity: 1;
   }
-}
-
-.battle__footer .bb-button {
-  flex: none;
-  min-height: 44px;
-}
-
-.battle__leave {
-  padding: 0 12px;
-  font-size: 1rem;
 }
 
 /* The warning before leaving rises from the bottom, so it is seen wherever the page is scrolled. */

@@ -660,3 +660,9 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Only `webkitCompassHeading` (iPhones) or an event with `absolute: true` knows north;** a relative `alpha` starts wherever the phone pointed.
 - **The headless test phone reports a screen turned by 90 degrees and refuses the compass.** `e2e/map.e2e.ts` sets both.
 - **A browser test that leaves a fight must pass the result and the email prompt** before it opens another page. The first version of the map test did not and passed only by timing.
+
+## UI-FIGHT-3: the boss was small on phones (2026-12-06)
+
+- **Cause:** the boss takes the height the rest leaves over, and the row with the sound and leave buttons, which the mockup does not have, took 60 px of it. At 375 x 667 the boss was 298 px wide; the mockup's proportion is about 357.
+- **Fix:** that row is gone (the buttons are icons in the bottom corners of the boss area, the last answer's line is between them), and the square frame may be 15% taller than the room, since the idle art leaves at least 10% empty above and below. The hearts row is drawn over it, because some attacks reach the bottom of the frame.
+- **Still smaller** on very short windows (266 px at 375 x 548) and while a long code question is open.
