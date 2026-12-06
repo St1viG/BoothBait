@@ -28,7 +28,7 @@ import { QuestionTimer } from './QuestionTimer.tsx'
 import { ScreenEffects } from './ScreenEffects.tsx'
 import { Sprite } from './Sprite.tsx'
 import { tauntCue } from './taunts.ts'
-import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
+import { BACKDROP_STILL_URL, BACKDROP_URL, attackSide, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
 /** The round whose horn has sounded, so a screen that remounts during a fight does not blow it again. */
 let hornRound: string | null = null
@@ -194,7 +194,7 @@ export function BattleScreen() {
             />
           </div>
         </div>
-        <BossBubble bossId={round.bossId} cue={cue} />
+        <BossBubble bossId={round.bossId} cue={cue} speaker={playerHit ? attackSide(attack) : undefined} />
         {/* On the cave floor, so that no row of its own takes height from the boss. */}
         <div className="battle__corners">
           <SoundToggle className="battle__corner" />
