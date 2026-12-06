@@ -756,3 +756,11 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 ## The browser tests' time limit in CI (2026-12-06)
 
 - **The `e2e` job had 5 minutes, and the 74 browser tests take 4.5 on their own.** With `npm ci` and the Playwright install, the job passed every test of #54 and was still cancelled at 5:01. The limit is now 10 minutes. The tests run on one worker; more workers would be the next step if they grow again.
+
+## Boss icons (2026-12-06)
+
+- **An icon is cut from the first `idle` frame, not drawn separately,** so it follows the art when a frame changes: `npm run build` in `art/` makes `icon.png` (the head) and `icon-dark.png` (the silhouette) next to each boss's sheet. The box to cut for each boss is in `art/icons.config.mjs`.
+- **The silhouette is black with a one pixel violet edge,** the look the sealed bosses already have on the Hub (`#c39bff`), with hard edges and no holes, so a face shows no features. The edge is baked in so the silhouette still shows on a dark background.
+- **Bits of what stands next to a head are dropped** (clouds and bolts around the wizard, sparks between the dragons): any piece smaller than 10% of the biggest is cleared. The wizard's bust also ends in a curve (`round`), because a straight cut through the shoulders looked like a box.
+- **CLion and IntelliJ IDEA are wide heads in a square icon:** three lion heads side by side and two dragons facing each other, so the head fills the width and about half the height. A single centre head for CLion would be larger; say if that is wanted.
+- **Not wired into a screen:** the Hub, Dungeons and Trophy shelf still draw the whole sprite or a cut of it. `bossIconUrl(bossId, dark)` in `lib/bosses.ts` gives the URL. RustRover has no icon until it has art.

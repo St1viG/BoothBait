@@ -23,6 +23,15 @@ The art can arrive piece by piece. An animation without frames keeps its placeho
 - `neutral` is an uncaptured flag, `capture` raises a new flag, `held` is a flag someone else holds and `own` is the player's own.
 - Frame sizes, animations and speeds (`fps`) are set in `sprites.config.mjs`.
 
+## Boss icons
+
+Every boss with art also gets two 128 x 128 icons next to its sheet, cut from the first `idle` frame by `npm run build`:
+
+- `icon.png`: the head alone.
+- `icon-dark.png`: its silhouette, black with a one pixel violet edge, for a boss the player has not met yet.
+
+`icons.config.mjs` holds the box to cut for each boss, `[x, y, width, height]` in the 256 x 256 frame. To change an icon, change its box (or `round: true`, which ends a bust in a curve), rebuild, and look at the two PNGs. A boss with no entry has no icon, and a boss whose first idle frame is missing is skipped. The app gets the URL from `bossIconUrl` in `frontend/src/lib/bosses.ts`.
+
 ## Rules for frames
 
 - PNG with a transparent background.

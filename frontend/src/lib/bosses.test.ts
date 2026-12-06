@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bossFlashesItself, bossHurt, bossName, bossTitle } from './bosses.ts'
+import { bossFlashesItself, bossHurt, bossIconUrl, bossName, bossTitle } from './bosses.ts'
 
 describe('bossName', () => {
   it('names every boss id of the contract', () => {
@@ -54,5 +54,12 @@ describe('bossFlashesItself', () => {
     expect(bossFlashesItself('pycharm')).toBe(true)
     expect(bossFlashesItself('webstorm')).toBe(true)
     expect(bossFlashesItself('rustrover')).toBe(false)
+  })
+})
+
+describe('bossIconUrl', () => {
+  it('points at the head, or at the silhouette', () => {
+    expect(bossIconUrl('clion')).toBe('/assets/sprites/bosses/clion/icon.png')
+    expect(bossIconUrl('intellij-idea', true)).toBe('/assets/sprites/bosses/intellij-idea/icon-dark.png')
   })
 })
