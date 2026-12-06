@@ -125,7 +125,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **TEST-MODE.** Play on the dev server without signing up, scanning or waiting: `?test=1`. (St1viG)
 - [x] **STATIC-QR.** A server setting for spot codes that never change, so they can be printed for a demo; no print scanned yet. (St1viG)
 - [x] **REGISTER-QR.** Registration from its own QR code with a name and an email, apart from the booth's boss; not yet tried on a phone. (St1viG)
-- [ ] **WOOD.** The player app in the wood and parchment look of the seven "wood" design mockups, with the Camp page and player stats on the server. (in progress, St1viG)
+- [x] **WOOD.** The player app in the wood and parchment look of the seven "wood" design mockups, with the Dungeons and Camp pages and player stats on the server; not yet tried on a real phone. (St1viG)
 - [x] **BARE-CODES.** The in-app scanner reads fixed codes printed without a web address; no print scanned yet. (St1viG)
 - [x] **SCANNER.** Scan a spot's QR code from inside the player app on a phone; not yet tried on a real one. (St1viG)
 - [x] **UI-FIGHT.** The fight screen after the team's design mockup, with the Storm Wizard art for WebStorm. (St1viG)

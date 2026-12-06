@@ -488,3 +488,11 @@
 
 - Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
 - Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.
+
+## 2026-12-06 (WOOD)
+
+- Branch `feat/wood-redesign`, stacked on `feat/hub` (#43) with `feat/bare-codes` merged in: merge those first, then this pull request.
+- Every screen of the player app has the wood look. New pages: `/dungeons` and `/camp` (`/leaderboard` and `/profile` are Camp tabs). A new player lands on the Hub after registering.
+- The profile carries `stats` (`docs/API.md`, `GET /api/me`). The server's save is at schema version 3.
+- Not tried on a real phone: look at the parchment masks and SVG filters on a mid-range phone (the fight browser tests got slow when several agents ran at once), the Flex card's share sheet, and the scanner's rune circle over the live camera.
+- The tablet, the venue display and the admin panel keep their old look.

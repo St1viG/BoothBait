@@ -317,3 +317,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** build the Hub screen of the design export on live data, in its own git worktree.
 - **Result:** the Hub with unit and browser tests, on branch `feat/hub`. Screenshots in headless Chromium showed numbers misread in the pixel font and colliding labels on small phones, which were fixed.
 - **Review:** St1viG chose the Hub in front of the venue map, and the mockup's map until their own is made. Pull request review is still open.
+
+### 2026-12-06, WOOD, Claude (Opus 5.5) in Claude Code
+
+- **Task:** bring the player app to the seven "wood" design exports, keeping or dropping features the mockups did not show, in its own git worktree.
+- **Result:** the wood kit, title menu, stats contract and integration by the lead agent; four agents in parallel worktrees built the server stats, the Hub with the Dungeons and the venue map, the scanner and the fight with the join and refusal screens, and the results with the Camp and How to play. Merged on `feat/wood-redesign`: Go checks, frontend build, lint, 697 unit tests, 74 browser tests on the mock and 12 against the real server passed; screenshots were checked against the mockups at phone sizes.
+- **Review:** St1viG decided the base branch, server stats, keeping the hints and compass, building Flex and dropping manual code entry. Pull request review is still open.
