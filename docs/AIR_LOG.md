@@ -282,3 +282,9 @@ Each heading reads `date, task, agent`. Entries follow the order in which the ag
 - **Task:** let players find the spots: a map on the phone that shows where they are, and an easier way for the admin to place spots.
 - **Result:** after discussing GPS and motion tracking, a hint per spot, tap-to-place in the admin panel and the map behind START with the last scanned spot, on branch `feat/player-map`. Backend checks, frontend build, lint, 608 unit tests, 55 browser tests on the mock and 12 against the real server passed.
 - **Review:** St1viG chose a text hint, tap-to-place without upload, and the order: this first, then a compass arrow. The numbered pins and the list under the map are the agent's own; not yet reviewed.
+
+### 2026-12-06, MAP-ARROW, Claude (Sonnet 5.5) in Air
+
+- **Task:** an arrow on the phone map from the last scanned spot to a chosen one, turning with the phone's compass.
+- **Result:** the arrow with words and the spot's hint, the compass on a tap, `venue.json` for the map's heading and `/map?calibrate`, on branch `feat/map-arrow`. The browser tests use made-up compass readings; no real phone was tried. Repeating the map tests showed that a test of the previous pull request passed only by timing, and it was fixed.
+- **Review:** St1viG asked for this after the map. The heading file and the calibration address are the agent's own choices; not yet reviewed.
