@@ -21,8 +21,8 @@ npx playwright test --config e2e/playwright.config.ts --ui    # watch it work
 
 | File | Covers |
 |---|---|
-| `scan.e2e.ts` | A scan from an unregistered player (far spot: go to the booth, expired and unknown codes, no code); every `x-*` refusal of the mock |
-| `fight.e2e.ts` | Registration at `/scan?code=booth`, the real 15 s join countdown, leaving the join window, a won fight (the "Flag captured" page and both of its buttons), a lost one (the defeat page), leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
+| `scan.e2e.ts` | A scan from an unregistered player (a spot: asked to register, expired and unknown codes, no code); every `x-*` refusal of the mock |
+| `fight.e2e.ts` | Registration at `/register` (name, email, consent) that starts no fight, the booth stone leading to it, the real 15 s join countdown, leaving the join window, a won fight (the "Flag captured" page and both of its buttons), a lost one (the defeat page), leaving a fight with the warning, a dropped connection ("Connection lost" banner), a pause during a fight (cancelled result) |
 | `scanner.e2e.ts` | The in-app scanner at `/scanner`, with a camera that is a canvas showing a QR code: a booth code leads to registration, a foreign code is ignored, a blocked camera is explained |
 | `profile.e2e.ts` | The profile on the Camp's stats: the email from registration, the score, rank and flags, the address `/profile` |
 | `camp.e2e.ts` | The Camp: its tabs and their address, the arrow keys, the Flex card saved as a picture, a visitor's ranks |

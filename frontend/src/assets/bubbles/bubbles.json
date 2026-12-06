@@ -1,0 +1,722 @@
+{
+ "bubble-speech-S-bottom-left": {
+  "size": [
+   292,
+   160
+  ],
+  "text_box": [
+   24,
+   24,
+   240,
+   56
+  ]
+ },
+ "bubble-speech-S-bottom-right": {
+  "size": [
+   292,
+   160
+  ],
+  "text_box": [
+   24,
+   24,
+   240,
+   56
+  ]
+ },
+ "bubble-speech-S-top-left": {
+  "size": [
+   292,
+   160
+  ],
+  "text_box": [
+   24,
+   72,
+   240,
+   56
+  ]
+ },
+ "bubble-speech-S-top-right": {
+  "size": [
+   292,
+   160
+  ],
+  "text_box": [
+   24,
+   72,
+   240,
+   56
+  ]
+ },
+ "bubble-speech-S-notail": {
+  "size": [
+   292,
+   112
+  ],
+  "text_box": [
+   24,
+   24,
+   240,
+   56
+  ]
+ },
+ "bubble-speech-M-bottom-left": {
+  "size": [
+   452,
+   208
+  ],
+  "text_box": [
+   24,
+   24,
+   400,
+   104
+  ]
+ },
+ "bubble-speech-M-bottom-right": {
+  "size": [
+   452,
+   208
+  ],
+  "text_box": [
+   24,
+   24,
+   400,
+   104
+  ]
+ },
+ "bubble-speech-M-top-left": {
+  "size": [
+   452,
+   208
+  ],
+  "text_box": [
+   24,
+   72,
+   400,
+   104
+  ]
+ },
+ "bubble-speech-M-top-right": {
+  "size": [
+   452,
+   208
+  ],
+  "text_box": [
+   24,
+   72,
+   400,
+   104
+  ]
+ },
+ "bubble-speech-M-notail": {
+  "size": [
+   452,
+   160
+  ],
+  "text_box": [
+   24,
+   24,
+   400,
+   104
+  ]
+ },
+ "bubble-speech-L-bottom-left": {
+  "size": [
+   612,
+   264
+  ],
+  "text_box": [
+   24,
+   24,
+   560,
+   160
+  ]
+ },
+ "bubble-speech-L-bottom-right": {
+  "size": [
+   612,
+   264
+  ],
+  "text_box": [
+   24,
+   24,
+   560,
+   160
+  ]
+ },
+ "bubble-speech-L-top-left": {
+  "size": [
+   612,
+   264
+  ],
+  "text_box": [
+   24,
+   72,
+   560,
+   160
+  ]
+ },
+ "bubble-speech-L-top-right": {
+  "size": [
+   612,
+   264
+  ],
+  "text_box": [
+   24,
+   72,
+   560,
+   160
+  ]
+ },
+ "bubble-speech-L-notail": {
+  "size": [
+   612,
+   216
+  ],
+  "text_box": [
+   24,
+   24,
+   560,
+   160
+  ]
+ },
+ "bubble-speech-XL-bottom-left": {
+  "size": [
+   788,
+   312
+  ],
+  "text_box": [
+   24,
+   24,
+   736,
+   208
+  ]
+ },
+ "bubble-speech-XL-bottom-right": {
+  "size": [
+   788,
+   312
+  ],
+  "text_box": [
+   24,
+   24,
+   736,
+   208
+  ]
+ },
+ "bubble-speech-XL-top-left": {
+  "size": [
+   788,
+   312
+  ],
+  "text_box": [
+   24,
+   72,
+   736,
+   208
+  ]
+ },
+ "bubble-speech-XL-top-right": {
+  "size": [
+   788,
+   312
+  ],
+  "text_box": [
+   24,
+   72,
+   736,
+   208
+  ]
+ },
+ "bubble-speech-XL-notail": {
+  "size": [
+   788,
+   264
+  ],
+  "text_box": [
+   24,
+   24,
+   736,
+   208
+  ]
+ },
+ "bubble-shout-S-bottom-left": {
+  "size": [
+   340,
+   208
+  ],
+  "text_box": [
+   40,
+   40,
+   256,
+   72
+  ]
+ },
+ "bubble-shout-S-bottom-right": {
+  "size": [
+   340,
+   208
+  ],
+  "text_box": [
+   40,
+   40,
+   256,
+   72
+  ]
+ },
+ "bubble-shout-S-top-left": {
+  "size": [
+   340,
+   208
+  ],
+  "text_box": [
+   40,
+   88,
+   256,
+   72
+  ]
+ },
+ "bubble-shout-S-top-right": {
+  "size": [
+   340,
+   208
+  ],
+  "text_box": [
+   40,
+   88,
+   256,
+   72
+  ]
+ },
+ "bubble-shout-S-notail": {
+  "size": [
+   340,
+   160
+  ],
+  "text_box": [
+   40,
+   40,
+   256,
+   72
+  ]
+ },
+ "bubble-shout-M-bottom-left": {
+  "size": [
+   500,
+   256
+  ],
+  "text_box": [
+   40,
+   40,
+   416,
+   120
+  ]
+ },
+ "bubble-shout-M-bottom-right": {
+  "size": [
+   500,
+   256
+  ],
+  "text_box": [
+   40,
+   40,
+   416,
+   120
+  ]
+ },
+ "bubble-shout-M-top-left": {
+  "size": [
+   500,
+   256
+  ],
+  "text_box": [
+   40,
+   88,
+   416,
+   120
+  ]
+ },
+ "bubble-shout-M-top-right": {
+  "size": [
+   500,
+   256
+  ],
+  "text_box": [
+   40,
+   88,
+   416,
+   120
+  ]
+ },
+ "bubble-shout-M-notail": {
+  "size": [
+   500,
+   208
+  ],
+  "text_box": [
+   40,
+   40,
+   416,
+   120
+  ]
+ },
+ "bubble-shout-L-bottom-left": {
+  "size": [
+   660,
+   312
+  ],
+  "text_box": [
+   40,
+   40,
+   576,
+   176
+  ]
+ },
+ "bubble-shout-L-bottom-right": {
+  "size": [
+   660,
+   312
+  ],
+  "text_box": [
+   40,
+   40,
+   576,
+   176
+  ]
+ },
+ "bubble-shout-L-top-left": {
+  "size": [
+   660,
+   312
+  ],
+  "text_box": [
+   40,
+   88,
+   576,
+   176
+  ]
+ },
+ "bubble-shout-L-top-right": {
+  "size": [
+   660,
+   312
+  ],
+  "text_box": [
+   40,
+   88,
+   576,
+   176
+  ]
+ },
+ "bubble-shout-L-notail": {
+  "size": [
+   660,
+   264
+  ],
+  "text_box": [
+   40,
+   40,
+   576,
+   176
+  ]
+ },
+ "bubble-shout-XL-bottom-left": {
+  "size": [
+   836,
+   360
+  ],
+  "text_box": [
+   40,
+   40,
+   752,
+   224
+  ]
+ },
+ "bubble-shout-XL-bottom-right": {
+  "size": [
+   836,
+   360
+  ],
+  "text_box": [
+   40,
+   40,
+   752,
+   224
+  ]
+ },
+ "bubble-shout-XL-top-left": {
+  "size": [
+   836,
+   360
+  ],
+  "text_box": [
+   40,
+   88,
+   752,
+   224
+  ]
+ },
+ "bubble-shout-XL-top-right": {
+  "size": [
+   836,
+   360
+  ],
+  "text_box": [
+   40,
+   88,
+   752,
+   224
+  ]
+ },
+ "bubble-shout-XL-notail": {
+  "size": [
+   836,
+   312
+  ],
+  "text_box": [
+   40,
+   40,
+   752,
+   224
+  ]
+ },
+ "bubble-cloud-S-bottom-left": {
+  "size": [
+   296,
+   232
+  ],
+  "text_box": [
+   40,
+   36,
+   216,
+   32
+  ]
+ },
+ "bubble-cloud-S-bottom-right": {
+  "size": [
+   296,
+   232
+  ],
+  "text_box": [
+   36,
+   36,
+   216,
+   32
+  ]
+ },
+ "bubble-cloud-S-top-left": {
+  "size": [
+   296,
+   228
+  ],
+  "text_box": [
+   40,
+   152,
+   216,
+   32
+  ]
+ },
+ "bubble-cloud-S-top-right": {
+  "size": [
+   296,
+   228
+  ],
+  "text_box": [
+   36,
+   152,
+   216,
+   32
+  ]
+ },
+ "bubble-cloud-S-notail": {
+  "size": [
+   292,
+   112
+  ],
+  "text_box": [
+   36,
+   36,
+   216,
+   32
+  ]
+ },
+ "bubble-cloud-M-bottom-left": {
+  "size": [
+   452,
+   280
+  ],
+  "text_box": [
+   28,
+   28,
+   392,
+   96
+  ]
+ },
+ "bubble-cloud-M-bottom-right": {
+  "size": [
+   452,
+   280
+  ],
+  "text_box": [
+   28,
+   28,
+   392,
+   96
+  ]
+ },
+ "bubble-cloud-M-top-left": {
+  "size": [
+   452,
+   276
+  ],
+  "text_box": [
+   28,
+   144,
+   392,
+   96
+  ]
+ },
+ "bubble-cloud-M-top-right": {
+  "size": [
+   452,
+   276
+  ],
+  "text_box": [
+   28,
+   144,
+   392,
+   96
+  ]
+ },
+ "bubble-cloud-M-notail": {
+  "size": [
+   452,
+   160
+  ],
+  "text_box": [
+   28,
+   28,
+   392,
+   96
+  ]
+ },
+ "bubble-cloud-L-bottom-left": {
+  "size": [
+   612,
+   336
+  ],
+  "text_box": [
+   32,
+   32,
+   544,
+   144
+  ]
+ },
+ "bubble-cloud-L-bottom-right": {
+  "size": [
+   612,
+   336
+  ],
+  "text_box": [
+   32,
+   32,
+   544,
+   144
+  ]
+ },
+ "bubble-cloud-L-top-left": {
+  "size": [
+   612,
+   332
+  ],
+  "text_box": [
+   32,
+   148,
+   544,
+   144
+  ]
+ },
+ "bubble-cloud-L-top-right": {
+  "size": [
+   612,
+   332
+  ],
+  "text_box": [
+   32,
+   148,
+   544,
+   144
+  ]
+ },
+ "bubble-cloud-L-notail": {
+  "size": [
+   612,
+   216
+  ],
+  "text_box": [
+   32,
+   32,
+   544,
+   144
+  ]
+ },
+ "bubble-cloud-XL-bottom-left": {
+  "size": [
+   788,
+   384
+  ],
+  "text_box": [
+   36,
+   36,
+   712,
+   184
+  ]
+ },
+ "bubble-cloud-XL-bottom-right": {
+  "size": [
+   788,
+   384
+  ],
+  "text_box": [
+   36,
+   36,
+   712,
+   184
+  ]
+ },
+ "bubble-cloud-XL-top-left": {
+  "size": [
+   788,
+   380
+  ],
+  "text_box": [
+   36,
+   152,
+   712,
+   184
+  ]
+ },
+ "bubble-cloud-XL-top-right": {
+  "size": [
+   788,
+   380
+  ],
+  "text_box": [
+   36,
+   152,
+   712,
+   184
+  ]
+ },
+ "bubble-cloud-XL-notail": {
+  "size": [
+   788,
+   264
+  ],
+  "text_box": [
+   36,
+   36,
+   712,
+   184
+  ]
+ }
+}

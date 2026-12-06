@@ -2,12 +2,12 @@
 
 Planned work, split so the three team members, and several Air agents for each of them, can work at the same time. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
-## Where things stand (2026-12-05, with BE8)
+## Where things stand (2026-12-06, before the demo)
 
-- **Done:** C1; BE1 to BE12, BE11a and BE-WIRE (all of it served by `cmd/server`); FE1 to FE7; DA1 to DA4 and DA6; I2-DA, I3-DA; E3.
-- **In progress:** C0 (waits for review) and DA5 (St1viG).
-- **Unclaimed:** no backend task.
-- **Connected:** the server serves every service (BE-WIRE). The screens have been tried against it only with requests and the Vite proxy, not in a browser; I1 waits for an HTTPS address for the phones.
+- **Done:** C1; BE1 to BE12, BE11a and BE-WIRE (all served by `cmd/server`); FE1 to FE8 and the screens after the design mockups, the Hub (#43) and DA5's screen effects with the CLion and PyCharm deaths (#42); DA1 to DA4 and DA6; I2-DA, I3-DA; E3 (out of date). E1 has files only, nothing is deployed.
+- **In progress:** C0 (waits for review), DA5 (art), I1-E2E (stopped), I6 (load), BUG-START (stopped, not fixed). Work not on `main` yet: BARE-CODES (PR #45) and email registration.
+- **Not started:** E2 (venue picture, spots, printed codes), I5 (balance).
+- **Not tried:** anything on a real phone, and the Docker stack. What is left before the demo, and what to cut, is in `docs/PRE_DEMO_REVIEW.md`.
 
 ## How to work in parallel
 
@@ -134,6 +134,7 @@ Added along the way; files and points are in `docs/IN_PROGRESS.md`.
 - [x] **MAP-ARROW.** A compass arrow on that map, pointing from the last scanned spot to a chosen one; not yet tried on a phone. (St1viG)
 - [x] **FLAG-PAGE.** The "Flag captured" page after the team's design mockup, shown after a capture; not yet tried on a real phone. (St1viG)
 - [x] **DEFEAT-PAGE.** A page of its own for a player the boss killed; not yet tried on a real phone. (St1viG)
+- [x] **SAVER-PILEUP.** Slow saves of the game no longer queue up behind each other, which failed the backend load test in CI now and then. (St1viG)
 - [x] **UI-FIGHT-2.** The fight screen after the updated design mockup. (St1viG)
 - [x] **UI-FIGHT-3.** A bigger boss on the fight screen, as large as in the design; not tried on a real phone. (St1viG)
 - [x] **DOOR-OPENING.** START on the title menu opens the dungeon's doors and walks through them to the map; not yet tried on a real phone. (St1viG)

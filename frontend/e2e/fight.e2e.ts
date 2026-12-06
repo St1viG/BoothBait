@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { continueButton, fillRegistration, hub, loseFight, question, register, scanLink, startFight, winFight } from './support.ts'
 
 test.describe('registration', () => {
-  test('asks for a name, an email and consent, and then shows the map', async ({ page }) => {
+  test('asks for a name, an email and consent, and then shows the hub', async ({ page }) => {
     await page.goto('/register?mock=1')
     await expect(page.getByRole('heading', { name: 'Welcome to BoothBait' })).toBeVisible()
     const play = page.getByRole('button', { name: 'Play' })

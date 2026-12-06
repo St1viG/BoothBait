@@ -69,6 +69,8 @@ Why this split:
 | BE11. Admin API and auth | dejooo23 | done | `backend/internal/api/admin*.go` |
 | BE-WIRE. Wire the services into the server | dejooo23 | done | `backend/cmd/server/`, `backend/internal/api/config.go`, `backend/internal/api/config_test.go`, `deploy/.env.example`, `deploy/docker-compose.yml` |
 | I6. Load test of the server | dejooo23 | in progress | `backend/cmd/loadtest/`, `backend/cmd/server/load_test.go`, `docs/LOAD.md` (fixes only in the owning package, with a regression test) |
+| SPEECH-BUBBLES. The boss speaks in the fight: bubbles, lines for each boss, when it speaks | St1viG | done | `frontend/src/features/battle/` (`BossBubble.tsx`, `bubble.ts`, `taunts.ts`, `BattleScreen.tsx`, `battle.css`), `frontend/src/lib/taunts.ts`, `frontend/src/lib/bosses.ts`, `frontend/public/assets/bubbles/`, `frontend/src/assets/bubbles/` |
+| DA4b. Question pools of 200 per boss (120 easy, 60 medium, 20 hard), short enough for a few seconds | St1viG | done | `backend/data/questions/clion.json`, `pycharm.json`, `intellij-idea.json`, `webstorm.json` (four pull requests, one per boss), `backend/data/questions/README.md`, `docs/FEATURES.md`, `docs/DEMO.md` |
 | SHELVE-ROVER. RustRover out of the playable game | St1viG | done | `backend/data/questions/shelved/`, `backend/internal/venue/wired_test.go`, `frontend/src/api/mock/`, `frontend/src/features/admin/mockAdmin*.ts`, `frontend/src/features/display/mockDisplay.ts` |
 | I1-E2E. Browser end-to-end against the real backend (Playwright) | dejooo23 | stopped (part done, see `docs/HANDOFF.md`) | `frontend/e2e-real/`, `frontend/package.json` + lockfile (scripts only), `frontend/tsconfig.json` (one reference), `.github/workflows/ci.yml` (a new job only), `docs/` notes; bug fixes found by it may touch the FE*/DA* frontend code (said in the commit) and minimal backend fixes with a test |
 | FE8. Game feel of the player app: particles and sound | dejooo23 | done | `frontend/src/features/battle/`, `frontend/src/features/result/`, `frontend/src/features/scan/` (only where a screen needs it), `frontend/src/lib/`, `frontend/src/hooks/`, `frontend/src/store/` (a sound setting only), `frontend/src/components/ui/icons.ts` and `frontend/src/assets/ui/icons/` (two icons: sound, mute), `docs/` |
@@ -90,6 +92,7 @@ Why this split:
 | DEFEAT-PAGE. A page of its own for a player the boss killed | St1viG | done | `frontend/src/features/result/`, `frontend/src/features/battle/Hearts.tsx`, `frontend/src/lib/heart.ts` (new), `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | HUB. The Hub screen behind the title menu's doors, after the design export | St1viG | done | `frontend/src/features/hub/` (new), `frontend/src/features/menu/`, `frontend/src/features/result/OutcomePage.tsx`, `frontend/src/features/scanner/ScannerScreen.tsx`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/hooks/usePolled.ts`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a venue request), `frontend/public/assets/maps/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 | WOOD. The player app in the wood and parchment look of the seven "wood" design mockups, with player stats on the server for the Camp | St1viG | done | `frontend/src/assets/ui/` (`wood.css`, `fonts.css`, `theme.css`), `frontend/src/components/ui/`, `frontend/public/assets/ui/wood/` (new), `frontend/public/assets/fonts/`, `frontend/tests/`, `frontend/src/features/{menu,hub,dungeons,map,scanner,battle,result,camp,profile}/` (`dungeons/` and `camp/` new), `frontend/src/pages/`, `frontend/src/lib/`, `frontend/src/store/`, `frontend/src/api/mock/`, `frontend/e2e/`, `frontend/e2e-real/`; the stats: `backend/internal/model/` and `frontend/src/types/` (C0, St1viG's own), `docs/API.md`, `backend/internal/{player,game,store}/`; `docs/` notes and `ROADMAP.md` |
+| SAVER-PILEUP. Slow saves queue up behind each other, which fails the backend load test in CI | St1viG | done | `backend/internal/store/saver.go` and `saver_test.go` (BE2 is done; `backend/cmd/server/load_test.go` is I6's and is left alone), `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -187,7 +190,11 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 
 ### DA4
 
-About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`).
+About 90 questions per boss, 30 per difficulty, about 80% on the language and 20% on IDE features (`topic: ide`). DA4b then grew the four playable pools to 200 each (120 easy, 60 medium, 20 hard; #49 to #52).
+
+- [x] CLion, PyCharm, IntelliJ IDEA, WebStorm: 200 each, 160 language and 40 `ide`, prompts up to 80 characters, choices up to 25, code up to 4 lines of 30
+- [x] Code snippets run (clang, python 3.12, java, node, tsc) and compared with the answers; Kotlin snippets (about 15 in IntelliJ IDEA) checked by hand, `kotlinc` was not installed
+- [x] `go test -count=1 ./internal/model -run ShippedQuestionPools`
 
 - [x] CLion (`clion`)
 - [x] RustRover (`rustrover`)
@@ -206,15 +213,6 @@ About 90 questions per boss, 30 per difficulty, about 80% on the language and 20
 - [x] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
 - [x] Game status: paused, time of peace, next flag reset, live stats
 - [x] Route `/display`
-- [x] Tests
-
-- [ ] Display data: WebSocket snapshot and every display message, with fake data for working without the backend
-- [ ] Leaderboard
-- [ ] Venue map with POIs, bosses, flag holders and running rounds
-- [ ] Message feed
-- [ ] Live view of a fight: boss sprite, fighters' health and stacks, the open question, particles
-- [ ] Game status: paused, time of peace, next flag reset, live stats
-- [ ] Route `/display`
 - [x] Tests
 
 ### FE-QA
@@ -571,6 +569,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] Unit and browser tests, and checked with screenshots in headless Chromium at phone sizes
 - [x] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`)
 - [ ] The map made for the demo in place of the mockup's (St1viG, planned for 2026-12-07)
+
+### SAVER-PILEUP
+
+- [x] Cause found in CI's failure and reproduced locally
+- [x] Fix in the saver, with a regression test
+- [x] Session notes
 
 ### BARE-CODES
 

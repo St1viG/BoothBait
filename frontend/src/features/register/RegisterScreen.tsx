@@ -18,7 +18,7 @@ function fieldOf(failure: unknown): Field | null {
 
 /**
  * Where a new player creates an account, with a name and an email. It starts no fight:
- * from here they go to the map and scan a boss.
+ * from here they go to the hub and scan a boss.
  */
 export function RegisterScreen() {
   const actions = useGameActions()

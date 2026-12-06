@@ -449,11 +449,13 @@
 
 - Branch `feat/defeat-page`: a death now shows its own page (`features/result/Defeated.tsx`).
 - Not done: no `death` art for any drawn boss is used here (the page shows the winner), and the page was not tried on a real phone or Safari.
+
 ## 2026-12-06 (UI-FIGHT-3, a bigger boss)
 
 - Branch `feat/bigger-boss`: the boss on the phone fight screen is about as large as in the design. The venue display was not changed.
 - Checked in headless Chromium in test mode from 320 x 568 to 540 x 960. Not tried on a real phone or Safari.
 - `feat/random-hurt` (#36) edits the same two files in other places.
+
 ## 2026-12-06 (DOOR-OPENING, the title menu's doors)
 
 - Done on branch `feat/door-opening`: START opens the doors and walks through them to the map (`frontend/src/features/menu/doorEntry.ts`).
@@ -467,6 +469,7 @@
 - Next: St1viG makes the demo's own map (planned for 2026-12-07). Put it in `frontend/public/assets/maps/` and set its size and rooms in `features/hub/hubMap.ts` (see the README beside the picture).
 - RustRover has a room on the mockup's map; give that room to another boss or drop it with the new map.
 - Not tried on a real phone or in Safari.
+
 ## 2026-12-06 (DA5, wizard, cobra, dragon death; RustRover shelved)
 
 - Branch `feat/wizard-art-shelve-rustrover`.
@@ -484,6 +487,11 @@
 - Branch `feat/bare-codes`, with BARE-CODES: registration moved to `<address>/register`. The booth stone is now only the CLion boss.
 - Not tried on a real phone.
 
+## 2026-12-06 (SAVER-PILEUP, the flaky load test)
+
+- Branch `fix/saver-pileup`: `Saver.fire` no longer lets saves queue up (see `docs/FINDINGS.md`), with a regression test in `internal/store/saver_test.go`.
+- To check the cause again: `GOMAXPROCS=2 go test -race -count=1 -run TestSmallCrowd -v ./cmd/server` in `backend/` (or `go test -race -c`, then run the binary with `-test.timeout 75s` for a dump of every goroutine).
+- For I6 (dejooo23): the 1500 setting saves of `load_test.go` take 16 to 77 s on 2 cores; consider a smaller `cfg.Flood` there. Not changed here.
 ## 2026-12-06 (DA5, screen effects)
 
 - Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
@@ -496,3 +504,19 @@
 - The profile carries `stats` (`docs/API.md`, `GET /api/me`). The server's save is at schema version 3.
 - Not tried on a real phone: look at the parchment masks and SVG filters on a mid-range phone (the fight browser tests got slow when several agents ran at once), the Flex card's share sheet, and the scanner's rune circle over the live camera.
 - The tablet, the venue display and the admin panel keep their old look.
+## 2026-12-06 (SPEECH-BUBBLES)
+
+- Branch `feat/speech-bubbles`: bubbles from `speech-bubbles.zip`, lines for the four playable bosses, and a plain set for the rest (`frontend/src/lib/taunts.ts`).
+- Edit the lines freely, but keep each under 80 characters: `lib/taunts.test.ts` checks it. RustRover has no voice of its own.
+- Not tried on a real phone. Look at how long a bubble stays and whether it covers the boss's face too often.
+
+## 2026-12-06 (pre-demo review, issue #41)
+
+- `docs/PRE_DEMO_REVIEW.md` checks the issue's list against the repo and says what to do first and what to cut. Found: `feat/hub` and `feat/screen-effects` (CLion and PyCharm deaths) were on the remote, unmerged and unclaimed (merged since, #42 and #43); BARE-CODES and email registration are on no remote branch.
+- Next: push the local work, run the Docker stack behind a tunnel on two phones, then venue setup and the `DEMO.md` rewrite.
+
+## 2026-12-06 (DA4b, question pools of 200)
+
+- The four playable pools (`clion`, `pycharm`, `intellij-idea`, `webstorm`) have 200 questions each: 120 easy, 60 medium, 20 hard, 160 language and 40 `ide`. Short on purpose: prompt up to 80 characters, choices up to 25, code up to 4 lines of 30 (easy up to 2). Written by one agent per boss, snippets run and compared with the answers; the Kotlin ones in IntelliJ IDEA were checked by hand.
+- Still open: a person should play rounds of each pool to find ambiguous questions.
+- A fight asks `questionsPerDifficulty` (4 by default) questions per level and then stays on hard, so a fight uses about 4 easy and 4 medium questions and then only hard ones; most of the 120 easy ones are rarely seen, and the 20 hard ones repeat after 20 answers. Raise `questionsPerDifficulty` in the admin settings, or change the ramp, if rounds should use more of the easy and medium questions.
