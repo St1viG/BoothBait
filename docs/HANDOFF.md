@@ -467,3 +467,8 @@
 - Art still missing: death of CLion and PyCharm, players, flags.
 - Next: the wizard's screen effects and the cobra's overlays in `features/battle/`, after #37. The exports are in St1viG's downloads, not in the repo.
 - Rename the mock spot "Rust corner" once `frontend/e2e/` is free.
+
+## 2026-12-06 (DA5, screen effects)
+
+- Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
+- Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.
