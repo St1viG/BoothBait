@@ -4,7 +4,8 @@ import { questionKey } from './api.ts'
 /** The question on screen, `seq` being its number in the round. */
 export const question = (page: Page, seq: number): Locator => page.getByRole('region', { name: `Question ${seq}`, exact: true })
 
-export const continueButton = (page: Page): Locator => page.getByRole('button', { name: 'Continue' })
+/** The button that moves on from a fight result. After a capture it is "To the hub". */
+export const continueButton = (page: Page): Locator => page.getByRole('button', { name: /^(Continue|To the hub)$/ })
 
 /** From the title menu to the player's own page. */
 export async function openProfile(page: Page): Promise<void> {
@@ -26,7 +27,7 @@ interface Screen {
 function readScreen(page: Page): Promise<Screen> {
   return page.evaluate((): Screen => {
     const none = { name: '', prompt: '', code: null, choices: [] }
-    const done = [...document.querySelectorAll('button')].some((button) => button.textContent?.trim() === 'Continue')
+    const done = [...document.querySelectorAll('button')].some((button) => ['Continue', 'To the hub'].includes(button.textContent?.trim() ?? ''))
     if (done) return { kind: 'result', ...none }
     const region = document.querySelector('section.battle-question')
     if (!region) return { kind: 'waiting', ...none }

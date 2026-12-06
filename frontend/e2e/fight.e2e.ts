@@ -56,13 +56,27 @@ test.describe('a fight', () => {
 
     await winFight(page)
     await expect(page.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
-    await expect(page.getByText(/You beat CLion in .* and captured the flag at /)).toBeVisible()
+    await expect(page.getByText('CLion has fallen')).toBeVisible()
+    await expect(page.getByText(/Yours until someone steals it\./)).toBeVisible()
+    await expect(page.getByRole('img', { name: 'CLion, defeated' })).toBeVisible()
+    await expect(page.getByText('Your fight time')).toBeVisible()
     await expect(page.getByText('+100', { exact: true })).toBeVisible()
     // The cooldown of the spot starts at once.
     await expect(page.getByText('Fight here again in')).toBeVisible()
 
-    await continueButton(page).click()
+    // The email prompt of the first fight comes first, then the map the button asked for.
+    await page.getByRole('button', { name: 'To the hub' }).click()
     await expect(page.getByRole('heading', { name: 'Nice first fight, Ada!' })).toBeVisible()
+    await page.getByRole('button', { name: 'Later' }).click()
+    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
+  })
+
+  test('captured leads to the leaderboard too', async ({ page }) => {
+    await startFight(page, 'Ada')
+    await winFight(page)
+    await page.getByRole('button', { name: 'Leaderboard' }).click()
+    await page.getByRole('button', { name: 'Later' }).click()
+    await expect(page.getByRole('heading', { name: 'Leaderboard' })).toBeVisible()
   })
 
   test('lost with wrong answers ends in death and costs points', async ({ page }) => {

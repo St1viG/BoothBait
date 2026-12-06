@@ -62,6 +62,7 @@ test('a signed-in player keeps the score and the flag through a restart of the s
   await expect(ada.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
   await continueButton(ada).click()
   await ada.getByRole('button', { name: 'Later' }).click()
+  await ada.getByRole('button', { name: 'Main menu' }).click()
   await openProfile(ada)
   await expect(profileStat(ada, 'Score')).toHaveText('100')
   await expect(profileStat(ada, 'Flags')).toHaveText('1')

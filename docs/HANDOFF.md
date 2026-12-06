@@ -419,6 +419,13 @@
 - Next, once UI-FIGHT-2 has merged: pick one of the animations starting with `hurt` at random on each hit, in `features/battle/` (and `features/display/BossSprite.tsx` if wanted). Frame 0 of each lion hit is a baked white flash, so the screen's own hit flash should be skipped for CLion.
 - Still missing: death of both CLion and IntelliJ IDEA, and character names.
 
+## 2026-12-06 (flag captured page)
+
+- Branch `feat/flag-captured`: a capture now shows its own page (`features/result/FlagCaptured.tsx`) with "Leaderboard" and "To the hub" (the map). Every other result keeps the old panel.
+- Browser tests that leave a result use `continueButton`, which matches "Continue" and "To the hub"; after the latter the title menu is one "Main menu" tap away.
+- `npm run e2e:real` is flaky: runs fail in different tests, also on `main` without this change. The last scan test of `journey.e2e.ts` failed in the one run that reached it, and its cause is not known.
+- Not tried on a real phone.
+
 ## 2026-12-06 (MAP-ARROW, the compass arrow)
 
 - Done on branch `feat/map-arrow`; MAP-HERE is merged (#30).
