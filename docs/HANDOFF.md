@@ -478,3 +478,9 @@
 
 - Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
 - Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.
+
+## 2026-12-06 (SPEECH-BUBBLES)
+
+- Branch `feat/speech-bubbles`: bubbles from `speech-bubbles.zip`, lines for the four playable bosses, and a plain set for the rest (`frontend/src/lib/taunts.ts`).
+- Edit the lines freely, but keep each under 80 characters: `lib/taunts.test.ts` checks it. RustRover has no voice of its own.
+- Not tried on a real phone. Look at how long a bubble stays and whether it covers the boss's face too often.

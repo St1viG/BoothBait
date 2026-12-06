@@ -712,3 +712,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The cobra's overlays are rows of its own sheet** (`bitefx`, `spitfx`), so they load with the boss. They cover the screen without being squashed, so a tall phone loses their sides.
 - **The spit covers part of the question for about a second.** Taps pass through it.
 - **Not used:** the effects listed for the wizard's death (deaths show only on the venue display, which has no screen effects), and its last frame as a victory backdrop.
+
+## Speech bubbles (2026-12-06)
+
+- **The boss speaks at four moments:** the greeting while the first question is open, each wrong or missed answer, each miss that leaves the player on their last heart (20% of health or less), and a right answer that takes the boss under 30% or 10% of its health. Not at every hit, which would be too much talk.
+- **The pick of a line comes from a hash of the answer** (`pickIndex` in `lib/bosses.ts`, shared with the hit reactions), so a line does not change when the screen redraws.
+- **The style follows the mood:** speech bubble for the greeting and taunts, cloud for the threat to the player, spiky shout for the boss's cry.
+- **A bubble is the smallest of the art's sizes that holds the line.** Every line of the pools was checked to fit on a 390 px phone; the test caps a line at 80 characters. A longer line needs a size larger than the screen has room for.
+- **Bubbles are hidden from screen readers and take no tap.** They only decorate; the question stays the one thing read out.
+- **Not done:** the venue display, sound, and a line for when the player nearly runs out of time.
