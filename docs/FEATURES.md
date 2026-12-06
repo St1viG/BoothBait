@@ -95,7 +95,7 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 - [x] Venue map on the phone, behind START: every spot with its hint, boss and flag, and where the player last scanned (checked in headless browsers on the mock; not yet tried on a phone)
 - [ ] Picture of the venue behind the pins: the app draws `public/assets/maps/venue.png`, which is not made yet
 - [ ] Art style (to be made later; placeholders until then)
-- [ ] Sprites and animations for bosses, players and flags (in progress): packer ready; WebStorm has its idle art, IntelliJ IDEA its twin dragons (idle, hurt, fire and laser attacks); the rest are placeholders
+- [ ] Sprites and animations for bosses, players and flags (in progress): packer ready; WebStorm has its idle art, IntelliJ IDEA its twin dragons (idle, hurt, fire and laser attacks), CLion its three headed lion (idle, stomp and scream attacks, and three hit reactions of which only the centre one plays yet); the rest are placeholders
 - [x] The boss attacks on the phone fight screen when the player answers wrong or too late; a boss with two attacks takes turns. The venue display does not play attacks
 - [x] Particle effects in the player app: hit and crit on the boss, stack and damage on the player, death and capture on the result; none with reduced motion
 - [x] Sound effects in the player app, made with the Web Audio API (no files): correct, wrong, crit, boss hit, death, victory, countdown ticks; a sound button on the join, battle and result screens, saved as `bb.sound`

@@ -624,3 +624,9 @@ The mockup (a 540 x 960 artboard with the "Storm Wizard") shows a few things the
 ## Gotchas (2026-12-06, MAP-HERE)
 
 - **Playwright's click `position` is measured from inside the border,** so a test of the placement map uses `clientWidth`, not the bounding box.
+
+## CLion sprites (2026-12-06)
+
+- **The lion's frames are committed already fitted to 256 px.** The export is 1280 x 1152, about 21 MB for the frames used; the sheet only needs 256. The originals are not in the repo. After the smooth shrink each pixel was snapped back to the nearest color of its source frame: the same look, and the sheet is 1.6 MB instead of 4.0 MB. Do the same for other large pixel art, or the packer's smooth shrink will bloat it.
+- **The whole export frame is kept, not cropped,** because the scream and the stomp's shockwave reach its edges. The lion stands about 10% smaller than the IntelliJ dragons.
+- **Stomp (34 frames) and scream (40) are thinned to 16 evenly spread frames at 8 fps,** keeping the first and last, which are the rest pose.
