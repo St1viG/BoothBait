@@ -708,3 +708,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **The server still takes a booth code at registration** and then behaves as before, so the load test and the Go tests did not have to change their flow. The player app never sends one.
 - **The prompt for an email after the first fight stays** for players who have none.
 - **`TestPlayersAnsweringAtOnce` in `internal/game` failed twice and then passed** on 2026-12-06, in code this task did not touch.
+
+## Screen effects of the attacks (2026-12-06)
+
+- **Effects are a table in `features/battle/effects.ts`, counted in packed attack frames.** A re-cut attack needs the table updated; its test reads the shipped sheets.
+- **The cobra's overlays are rows of its own sheet** (`bitefx`, `spitfx`), so they load with the boss. They cover the screen without being squashed, so a tall phone loses their sides.
+- **The spit covers part of the question for about a second.** Taps pass through it.
+- **Not used:** the effects listed for the wizard's death (deaths show only on the venue display, which has no screen effects), and its last frame as a victory backdrop.

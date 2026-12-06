@@ -79,8 +79,9 @@ const PAINTERS = { boss: drawBoss, player: drawPlayer, flag: drawFlag }
 
 /** The frames of one placeholder animation. */
 export function drawPlaceholder(sprite, animation) {
-  // A boss's second attack and its further hit reactions look like the first ones until they have art.
-  const like = animation === 'special' ? 'attack' : animation.startsWith('hurt') ? 'hurt' : animation
+  // A boss's second attack, its further hit reactions and its screen overlays (`...fx`) look like the
+  // first attack and hit until they have art.
+  const like = animation === 'special' || animation.endsWith('fx') ? 'attack' : animation.startsWith('hurt') ? 'hurt' : animation
   const frames = MOTION[sprite.kind]?.[like]
   if (!frames) throw new Error(`No placeholder for the "${animation}" animation of a ${sprite.kind}`)
   return frames.map((frame) => PAINTERS[sprite.kind](sprite, frame))

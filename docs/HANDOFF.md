@@ -477,3 +477,8 @@
 
 - Branch `feat/bare-codes`, with BARE-CODES: registration moved to `<address>/register`. The booth stone is now only the CLion boss.
 - Not tried on a real phone.
+
+## 2026-12-06 (DA5, screen effects)
+
+- Branch `feat/screen-effects`: wizard flash, shake and dimming, cobra fang and venom overlays, new wizard death, and the deaths of CLion and PyCharm. Every playable boss has all its art now.
+- Not tried on a real phone. Look there at the white flash, and whether the venom hides the question for too long.
