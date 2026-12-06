@@ -52,9 +52,9 @@ Unknown fields, repeated fields and anything after the closing brace are errors.
 ## Writing questions
 
 - The server shuffles the choices, so never refer to their order ("all of the above", "the first one").
-- A player has a few seconds (8 by default) and reads on a phone. Aim for a prompt of at most 120 characters, choices of at most 40, and code of at most 6 lines of 35 characters.
+- A player has a few seconds (8 by default) and reads on a phone, so a question must be understood and answered at a glance. Aim for a prompt of at most 80 characters, choices of at most 25, and code of at most 4 lines of 30 characters (easy: one or two lines). A question that needs tracing a long snippet, or reading four long choices, is too slow even when it is correct.
 - Exactly one choice must be right.
-- A fight starts with difficulty 1 and moves up as it goes, so write plenty at every level. About 30 per level is a good target.
+- A fight starts with difficulty 1 and moves up as it goes. The target is 200 per boss: 120 easy (`1`), 60 medium (`2`) and 20 hard (`3`), about 80% on the language and 20% on IDE features. Easy ones should be answerable in about 3 seconds.
 
 ## Checking a file
 
