@@ -56,10 +56,10 @@
   padding: 8px;
 }
 
-/* The drawn map. Its `cqi` is a share of its width: 1cqi is 5px of the mockup. */
+/* The drawn map. Its `cqi` is a share of its width. */
 .hub__map {
   position: relative;
-  aspect-ratio: 500 / 420;
+  aspect-ratio: 1200 / 896;
   overflow: hidden;
   background: var(--wood-night);
   box-shadow: 0 0 0 2px var(--wood-ink-soft);
@@ -71,8 +71,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  aspect-ratio: 500 / 440;
-  image-rendering: pixelated;
+  height: 100%;
 }
 
 .hub__live {
