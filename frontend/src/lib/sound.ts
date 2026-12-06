@@ -9,7 +9,7 @@
  * Sound never carries information that is not also on the screen.
  */
 
-export type SoundName = 'correct' | 'wrong' | 'crit' | 'bossHit' | 'death' | 'victory' | 'tick'
+export type SoundName = 'correct' | 'wrong' | 'crit' | 'bossHit' | 'death' | 'victory' | 'tick' | 'start'
 
 /** A pitched beep: `from` Hz, sliding to `to` Hz if given. Times are seconds after the start. */
 interface Tone {
@@ -75,6 +75,12 @@ const VOICES: Record<SoundName, Voice> = {
       { at: 0.36, duration: 0.45, from: NOTE.c6, type: 'triangle', volume: 0.8 },
     ],
   },
+  start: {
+    tones: [
+      { at: 0, duration: 0.5, from: 196, type: 'sawtooth', volume: 0.5 },
+      { at: 0.45, duration: 0.7, from: 261.6, type: 'sawtooth', volume: 0.6 },
+    ],
+  },
   tick: {
     tones: [{ at: 0, duration: 0.05, from: NOTE.a5, type: 'sine', volume: 0.6 }],
   },
@@ -89,10 +95,11 @@ export const SAMPLE_FILES: Partial<Record<SoundName, string[]>> = {
   death: ['defeat'],
   victory: ['clear'],
   tick: ['click'],
+  start: ['horn'],
 }
 
 /** How loud a clip is next to the made sounds. The clips are all normalised to the same peak, so quiet ones (a click) are turned down. */
-const SAMPLE_GAIN: Partial<Record<SoundName, number>> = { tick: 0.5, correct: 0.5 }
+const SAMPLE_GAIN: Partial<Record<SoundName, number>> = { tick: 0.5, correct: 0.5, start: 0.6 }
 
 export const SAMPLE_BASE = '/assets/audio/sfx/'
 

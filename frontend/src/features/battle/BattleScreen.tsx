@@ -30,6 +30,9 @@ import { Sprite } from './Sprite.tsx'
 import { tauntCue } from './taunts.ts'
 import { BACKDROP_STILL_URL, BACKDROP_URL, bossAttack, bossSheetUrl, peekSheet } from './sprites.ts'
 
+/** The round whose horn has sounded, so a screen that remounts during a fight does not blow it again. */
+let hornRound: string | null = null
+
 /**
  * The question and its timer, running. The clock ticks in these two and nowhere else: if the whole
  * screen followed it, the bars, sprites and rivals would be redrawn ten times a second for nothing.
@@ -64,6 +67,14 @@ export function BattleScreen() {
   const [confirmLeave, setConfirmLeave] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [leaving, setLeaving] = useState(false)
+
+  // The fight begins: one horn per round.
+  const roundId = round?.id ?? null
+  useEffect(() => {
+    if (roundId === null || roundId === hornRound) return
+    hornRound = roundId
+    playSound('start')
+  }, [roundId])
 
   // The result and the profile come next: fetch them now, while the fight is on.
   useEffect(() => warmAfterBattle(), [])
