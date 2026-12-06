@@ -27,8 +27,8 @@ export function placeName(rank: number): string {
 }
 
 /**
- * How full a player's bar is: their score against the leader's, never below a sliver. Scores can go
- * below zero, so a player at zero or under keeps the sliver too.
+ * How full a player's bar is: their score against the leader's, never below a sliver, so a player
+ * at zero still shows one.
  */
 export function barShare(score: number, top: number): number {
   if (top <= 0) return 0.04
