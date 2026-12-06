@@ -775,3 +775,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 ## Parchment empty on iPhone (2026-12-06)
 
 - **On Safari the parchment panels showed only their torn rim, and the text inside was cut away.** The paper's mask (`paper-mask.png`, a nine-slice) had no `fill`, and WebKit paints the middle slice of a mask border only with it. The desktop tests run in Chromium, which fills it anyway, so nothing caught it. Both mask declarations in `wood.css` now say `14 fill`. Checked in Playwright's WebKit (`npx playwright install webkit`) and in Chromium.
+
+## Recorded sounds (2026-12-06)
+
+- **The seven sounds now play CC0 clips, with the made ones as the fallback.** The clips come from the `combat-sounds` release of moritzbrantner/asset-tooling (35 clips, Kenney packs; its recipe needs Git LFS, bun and FFmpeg, so the app copies 12 finished WAVs from the release tar instead). They sit in `frontend/public/assets/audio/sfx/` (about 520 kB), with the sources in `CREDITS.md` next to them. This replaces "Sound is made, not shipped" above.
+- **Mapping:** boss hit = `combat.hit` (three variants, one at random), crit = `combat.counterUsed`, correct = `ui.confirm`, wrong = `combat.hurt` (three variants), death = `combat.defeat`, victory = `encounter.clear`, tick = `ui.click`. The set's other cues (swing, blocked, arrows, gold, doors) have no event in a quiz fight; `encounter.start` (a 1.5 s horn) plays when the battle screen opens for a round (a new `start` sound; once per round id, so a remount mid-fight stays quiet).
+- **Loading:** the clips are fetched and decoded the first time a tap wakes the audio context, not at page load. Until a clip is decoded, or if its fetch fails, `playSound` makes the old oscillator sound, so a sound is never missing. WAV, not OGG or MP3, because it needs no encoder and every browser decodes it; the cost is size.
+- **Loudness:** every clip peaks at -3 dBFS, so `tick` and `correct` are halved (the set's own -6 dB for UI cues); the rest go through the same `MASTER_VOLUME`.
+- **Not heard:** only built, linted and tested (the test checks every listed clip exists and is credited). Nobody has listened to the clips in the app; the set itself says the defeat and clear jingles were picked by pitch, not by ear.
+

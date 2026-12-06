@@ -96,6 +96,7 @@ Why this split:
 | SCANNER-SHADE. The scanner dims the camera outside the ring, so its text reads in a bright room | St1viG | done | `frontend/src/features/scanner/scanner.css` |
 | FASTER-DOORS. A quicker way through the title menu's doors: about 2.7 s from START to the Hub, down from 4.4 s | St1viG | done | `frontend/src/features/menu/` (`doorEntry.ts`, `menu.css`, `menu.test.tsx`), `docs/FINDINGS.md` |
 | JB-LOGOS. JetBrains product logos as ink stamps on paper and engravings on wood | St1viG | done | `frontend/src/components/logo/` (new), and a line or two in `frontend/src/features/{menu,battle,result,dungeons,camp}/` (components and their CSS), `docs/` notes and `ROADMAP.md` |
+| COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
 | BOOTH-SCREEN. The booth's big screen at `/booth`, in the wood look: the code that opens the game, the map of the dungeons and the leaderboard | Mihailo Mitrovic | in progress | `frontend/src/features/booth/` (new), `frontend/public/assets/brand/jetbrains.png` (new: JetBrains' logo, given by the team for the hackathon), `frontend/src/main.tsx` (held by DA1, DA2 and DA3, all Mihailo Mitrovic's) for the `/booth` route, `frontend/src/pages/lazyScreens.test.ts` (FE2 is done: one word, so that the booth may show bosses with the fight's sprite player), `docs/` notes and `ROADMAP.md` |
 
 ## Points
@@ -617,6 +618,12 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] `Logo` component: pixel tile with the product's initials, as a stamp and as an engraving, with tests
 - [x] Title, fight, result pages, Dungeons and Camp
 - [x] Browser tests, screenshots at phone size, session notes
+
+### COMBAT-SOUNDS
+
+- [x] Seven sounds play recorded CC0 clips, with the made sounds as a fallback until they load
+- [x] Test that every clip exists, is a WAV and is credited; `FINDINGS` and `FEATURES` updated
+- [x] A horn when a fight begins (`start`, once per round)
 
 ### BOOTH-SCREEN
 
