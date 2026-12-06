@@ -78,6 +78,7 @@ Why this split:
 | UI-FIGHT. Boss fight screen after the design mockup: cave backdrop, Storm Wizard art, hearts and segmented boss health | St1viG | done | `frontend/src/features/battle/`, `frontend/src/lib/` (`bosses.ts`), `frontend/src/features/register/RegisterScreen.tsx` and `frontend/src/features/scan/JoinScreen.tsx` (the fight warm-up call), `frontend/public/assets/` (`backgrounds/`, `fonts/silkscreen/`, `sprites/`), `frontend/src/assets/ui/fonts.css`, `frontend/src/hooks/useMediaQuery.ts`, `frontend/tests/` (the two font checks), `frontend/e2e-real/restart.e2e.ts` (the health check of one test; I1-E2E is stopped), `art/`, `docs/` notes |
 | TITLE-MENU. Title menu as the home screen of the phone app | St1viG | done | `frontend/src/features/menu/`, `frontend/src/pages/`, `frontend/src/App.tsx`, `frontend/src/features/profile/EmailScreen.tsx`, `frontend/src/store/gameStore.ts` and `testing.tsx` (a leaderboard request), `frontend/src/assets/ui/fonts.css`, `frontend/public/assets/backgrounds/`, `frontend/public/assets/fonts/`, `frontend/e2e/`, `frontend/e2e-real/`, `frontend/tests/`, `frontend/src/store/gameStore.restart.test.ts`, `docs/` notes and `ROADMAP.md` |
 | STATIC-QR. Printable spot codes | St1viG | done | `backend/internal/qr/`, `backend/internal/api/config.go` and `config_test.go`, `backend/cmd/server/app.go`, `backend/cmd/spotcodes/` (new), `deploy/.env.example`, `deploy/docker-compose.yml`, `docs/DEPLOY.md` |
+| FLAG-PAGE. "Flag captured" page after the design mockup | St1viG | in progress | `frontend/src/features/result/`, `frontend/src/features/battle/` (`sprites.ts`, `preload.ts`), `frontend/src/pages/AppScreen.tsx`, `frontend/public/assets/backgrounds/`, `frontend/e2e/`, `frontend/e2e-real/`, `docs/` notes and `ROADMAP.md` |
 
 ## Points
 
@@ -496,3 +497,10 @@ Started while C0 waits for its review: every C0 point is done, so the contract i
 - [x] `STATIC_QR` server setting: spot codes that never change, with tests
 - [x] `go run ./cmd/spotcodes`: the links to print, with tests
 - [x] Deployment settings, docs and session notes
+
+### FLAG-PAGE
+
+- [ ] "Flag captured" page from the design mockup, with the real fight data
+- [ ] Wired in: shown after a capture, "Leaderboard" and "To the hub" (the map) buttons
+- [ ] Unit and browser tests, and checked in a browser at phone size
+- [ ] Session notes (`AIR_LOG`, `HANDOFF`, `FINDINGS`, `FEATURES`) and `ROADMAP.md`
