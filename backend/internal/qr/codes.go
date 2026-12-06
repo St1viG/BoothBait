@@ -54,7 +54,8 @@ type Settings interface {
 // A code reads "<poi>.<slot>.<signature>". The slot counts the periods of
 // rounds.qrRefreshMs since 1970, so that a code changes every period. The
 // booth's code has no slot: it never changes, and can be printed. After
-// FixSpotCodes the same goes for the codes of the other POIs.
+// FixSpotCodes the same goes for the codes of the other POIs. The four codes of
+// the stones (stones.go) are always accepted.
 type Codes struct {
 	key       []byte
 	publicURL *url.URL
@@ -95,6 +96,9 @@ func Key(secret string) []byte {
 // code of this period or of the one before, the booth's, or a spot's fixed one
 // while spot codes are fixed.
 func (c *Codes) POI(code string, at time.Time) (model.POIID, error) {
+	if id, isStone, err := c.stonePOI(code); isStone {
+		return id, err
+	}
 	body, signature, ok := cutLast(code, ".")
 	// Comparing the text and not the decoded bytes accepts one spelling of a
 	// signature only.

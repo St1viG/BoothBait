@@ -790,3 +790,10 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A line can name its speaker.** In `frontend/src/lib/taunts.ts` a line is a string or `{ text, side }`; `fire()` is the left (orange) dragon and `storm()` the right (purple) one, matching the boss icon. The bubble stands on that side with its tail pointing in at the boss. Lines without a side keep the old random side, so the other bosses are unchanged.
 - **Lines alternate fire, storm, fire, storm in each pool,** so both dragons speak at every moment.
 - **The speaker follows the attack.** At a wrong or missed answer (the lines `miss` and `playerLow`) `BattleScreen` passes the side of the attack that plays (`attackSide`: `attack` is the fire dragon on the left, `special` the laser dragon on the right) and `lineFor` keeps only that dragon's lines. The greeting and the cry at low boss health have no attack, so either dragon may speak. A boss with no lines from that side gets any line.
+
+## Decisions (2026-12-06, STONE-CODES: the four printed stones)
+
+- **The four stone codes are written into the backend** (`internal/qr/stones.go`), and `Codes.POI` accepts them before it checks any signature (St1viG). The stones were printed with a `QR_SECRET` that is not in the repo or on the machine, so the signatures could not be recomputed. The cost is the one `STATIC_QR` already has: a photo of a stone starts that fight from anywhere. The signed codes still work as before; `spot-5` and the booth are untouched.
+- **Mapping:** `spot-1` Twin Dragons (`intellij-idea`), `spot-2` Storm Wizard (`webstorm`), `spot-3` CLion, `spot-4` PyCharm. The code names the POI, not the boss, so an admin who gives `spot-1` another boss changes what the stone opens.
+- **A new server seeds those four spots** (`venue.NewWithStones`, used by the server only; `venue.New` still starts with the booth alone, which the venue tests rely on). A server that already has saved POIs is left as it is: create `spot-1` to `spot-4` in the admin panel, with those bosses. A stone whose POI is missing, or has become the booth, is refused as an invalid code.
+

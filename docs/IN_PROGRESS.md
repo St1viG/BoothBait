@@ -98,6 +98,7 @@ Why this split:
 | FASTER-DOORS. A quicker way through the title menu's doors: about 2.7 s from START to the Hub, down from 4.4 s | St1viG | done | `frontend/src/features/menu/` (`doorEntry.ts`, `menu.css`, `menu.test.tsx`), `docs/FINDINGS.md` |
 | JB-LOGOS. JetBrains product logos as ink stamps on paper and engravings on wood | St1viG | done | `frontend/src/components/logo/` (new), and a line or two in `frontend/src/features/{menu,battle,result,dungeons,camp}/` (components and their CSS), `docs/` notes and `ROADMAP.md` |
 | COMBAT-SOUNDS. Recorded CC0 clips for the seven sounds, from the `combat-sounds` set of moritzbrantner/asset-tooling | St1viG | done | `frontend/src/lib/sound.ts` and its test, `frontend/public/assets/audio/` |
+| STONE-CODES. The four printed stones open Twin Dragons, Storm Wizard, CLion and PyCharm | St1viG | done | `backend/internal/qr/` (`stones.go` new, `codes.go`), `backend/internal/venue/venue.go` and `venue_test.go`, `backend/cmd/server/app.go` and `wired_test.go`, `docs/` notes |
 
 ## Points
 

@@ -3,6 +3,7 @@ package venue
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"math"
 	"reflect"
 	"strings"
@@ -774,5 +775,54 @@ func TestHintsSurviveARestart(t *testing.T) {
 	}
 	if poi, _ := restored.POI("hall"); poi.Hint != req.Hint {
 		t.Errorf("hint after a restart = %q", poi.Hint)
+	}
+}
+
+func TestNewWithStonesSeedsFourSpotsOnANewServer(t *testing.T) {
+	pools := newPools()
+	pools.set("intellij-idea", "IntelliJ IDEA")
+	pools.set("webstorm", "WebStorm")
+	v, err := NewWithStones(nil, pools)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[model.POIID]model.BossID{
+		"spot-1": "intellij-idea", "spot-2": "webstorm", "spot-3": "clion", "spot-4": "pycharm",
+	}
+	got := map[model.POIID]model.BossID{}
+	for _, poi := range v.POIs() {
+		if poi.Kind == model.POISpot && poi.Boss != nil {
+			got[poi.ID] = poi.Boss.ID
+		}
+	}
+	if !maps.Equal(got, want) {
+		t.Errorf("spots = %v, want %v", got, want)
+	}
+	if _, ok := v.POI(BoothID); !ok {
+		t.Error("the booth is gone")
+	}
+}
+
+func TestNewWithStonesKeepsSavedPOIs(t *testing.T) {
+	saved := []model.POIRecord{{ID: BoothID, Name: "Booth", Kind: model.POIBooth}}
+	v, err := NewWithStones(saved, newPools())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := len(v.POIs()); got != 1 {
+		t.Errorf("%d POIs, want only the saved booth", got)
+	}
+}
+
+func TestNewWithStonesSkipsABossWithoutAPool(t *testing.T) {
+	v, err := NewWithStones(nil, newPools()) // no webstorm, no intellij-idea
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := v.POI("spot-2"); ok {
+		t.Error("spot-2 exists although webstorm has no pool")
+	}
+	if _, ok := v.POI("spot-3"); !ok {
+		t.Error("spot-3 is missing")
 	}
 }

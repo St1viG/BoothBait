@@ -90,7 +90,7 @@ func newApp(ctx context.Context, config api.Config, st *store.Store, opts option
 	if err != nil {
 		return nil, err
 	}
-	places, err := venue.New(saved.POIs, library)
+	places, err := venue.NewWithStones(saved.POIs, library)
 	if err != nil {
 		return nil, fmt.Errorf("the saved POIs: %w", err)
 	}

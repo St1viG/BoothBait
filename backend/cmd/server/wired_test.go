@@ -217,9 +217,10 @@ func TestWholeGameThroughTheServerAndARestart(t *testing.T) {
 	dbPath := filepath.Join(t.TempDir(), "data", "boothbait.db")
 	in := openInstance(t, dbPath)
 
-	// Before the game starts: a new game with the booth, and no players.
+	// Before the game starts: a new game with the booth and the four spots of the
+	// printed stones, and no players.
 	before := in.display()
-	if before.Game.Status != model.GameNotStarted || len(before.POIs) != 1 || before.POIs[0].ID != "booth" {
+	if before.Game.Status != model.GameNotStarted || len(before.POIs) != 5 || before.POIs[0].ID != "booth" {
 		t.Fatalf("a new game: status %q, POIs %+v", before.Game.Status, before.POIs)
 	}
 	if len(before.Leaderboard) != 0 || len(before.Feed) != 0 {
@@ -401,8 +402,8 @@ func TestWholeGameThroughTheServerAndARestart(t *testing.T) {
 	}
 	var places model.AdminPOIList
 	again.call("GET", "/api/admin/pois", again.admin, nil, 200, &places)
-	if len(places.POIs) != 2 {
-		t.Errorf("after a restart there are %d POIs, want 2", len(places.POIs))
+	if len(places.POIs) != 6 {
+		t.Errorf("after a restart there are %d POIs, want 6", len(places.POIs))
 	}
 	// The name is still taken, and a wrong token is still refused.
 	again.call("GET", "/api/me", "not-a-token", nil, 401, nil)
