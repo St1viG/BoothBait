@@ -1,16 +1,17 @@
 /**
  * What happens between START and the Hub: the dungeon's doors swing open, the view walks in
- * through them and fades to black, and the Hub fades in. The timing is that of the design mockup.
+ * through them and fades to black, and the Hub fades in. It follows the design mockup, played
+ * faster so a player is not kept waiting: about 2.7 s from START to the Hub.
  */
 import { useEffect, useState } from 'react'
 import { navigate } from '../../pages/router.ts'
 
-/** The doors move at 12 frames a second. */
-export const DOOR_TICK_MS = 1000 / 12
+/** The doors move at 16 frames a second. */
+export const DOOR_TICK_MS = 1000 / 16
 /** The tick at which the doors have been open long enough and the walk in starts. */
-export const ENTER_TICK = 25
-/** The walk in: a 1.2 s zoom and a fade to black (`menu.css`), then a moment of black. */
-export const ENTER_MS = 1500
+export const ENTER_TICK = 20
+/** The walk in: a 0.9 s zoom and a fade to black (`menu.css`), then a moment of black. */
+export const ENTER_MS = 1000
 
 /** The sheet `title-door.png` has 5 columns and 4 rows. */
 const COLUMNS = 5

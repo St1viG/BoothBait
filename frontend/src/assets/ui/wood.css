@@ -47,8 +47,8 @@
   color: var(--wood-ink);
   background-image: url('/assets/ui/wood/parchment.png');
   background-size: calc(540 * var(--wood-u)) calc(600 * var(--wood-u));
-  -webkit-mask-box-image: url('/assets/ui/wood/paper-mask.png') 14 / 14px round;
-  mask-border: url('/assets/ui/wood/paper-mask.png') 14 / 14px round;
+  -webkit-mask-box-image: url('/assets/ui/wood/paper-mask.png') 14 fill / 14px round;
+  mask-border: url('/assets/ui/wood/paper-mask.png') 14 fill / 14px round;
 }
 
 .wood-paper::before,

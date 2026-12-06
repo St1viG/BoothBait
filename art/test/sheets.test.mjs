@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { test } from 'node:test'
+import { ICONS } from '../icons.config.mjs'
 import { crop, decodePng, isFullyTransparent } from '../lib/image.mjs'
+import { ICON_FILE, SILHOUETTE_FILE } from '../lib/icons.mjs'
 import { animationsOf, buildSprites, SHEET_DATA, SHEET_IMAGE } from '../lib/pack.mjs'
 import { FRAMES_DIR, SPRITES_DIR } from '../lib/paths.mjs'
 import { drawPlaceholder } from '../lib/placeholder.mjs'
@@ -43,12 +45,16 @@ test('every sprite has a folder to drop its frames in', () => {
   for (const { name } of config.sprites) assert.ok(existsSync(join(FRAMES_DIR, name)), `art/frames/${name} is missing`)
 })
 
-test('the sprite folder holds exactly one sheet and its data for each sprite', () => {
+test('the sprite folder holds one sheet and its data for each sprite, and two icons for each boss with an icon', () => {
   const files = readdirSync(SPRITES_DIR, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name !== '.DS_Store')
     .map((entry) => relative(SPRITES_DIR, join(entry.parentPath, entry.name)).split(sep).join('/'))
 
-  const expected = config.sprites.flatMap((sprite) => [`${sprite.output}/${SHEET_DATA}`, `${sprite.output}/${SHEET_IMAGE}`])
+  const expected = config.sprites.flatMap((sprite) => [
+    `${sprite.output}/${SHEET_DATA}`,
+    `${sprite.output}/${SHEET_IMAGE}`,
+    ...(sprite.name in ICONS ? [`${sprite.output}/${ICON_FILE}`, `${sprite.output}/${SILHOUETTE_FILE}`] : []),
+  ])
   assert.deepEqual(files.sort(), expected.sort())
 })
 

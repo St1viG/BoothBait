@@ -526,3 +526,7 @@
 - `<Logo kind material size tilt />` from `components/logo/` is the one way to put a JetBrains tile on a screen; `logoForBoss(bossId)` gives the kind of a boss. Use `material="stamp"` on parchment and `"engraved"` on wood.
 - Next: the Flex card and a PWA manifest were discussed, not built. Real JetBrains artwork would replace `logoPath` if the team wants the gradients.
 
+## 2026-12-06 (boss icons)
+
+- Each boss has `icon.png` and `icon-dark.png` (128 x 128) under `frontend/public/assets/sprites/bosses/<id>/`, built by `npm run build` in `art/`; see `art/README.md`. No screen uses them yet.
+- Next: swap `BossPortrait` (Hub, Dungeons), `BossHead` (Trophy shelf) and the Hub marker to `bossIconUrl` where a head fits better than the cut sprite; those files belong to the wood redesign's screens, so check `docs/IN_PROGRESS.md` first.

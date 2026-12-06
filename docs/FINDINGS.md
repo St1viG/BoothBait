@@ -683,7 +683,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 
 - **The picture is the design's own 48 frames as a lossless animated WebP** (`title.webp`, 197 kB), not its 1 MB frame sheet. It replaces `title.gif`: that GIF is pixel for pixel these frames with the closed doors (frame 0 of `title-door.png`) drawn in.
 - **GIF was tried and dropped:** the optimised GIFs from ImageMagick and ffmpeg changed pixels, and the unoptimised one was 2.5 MB.
-- **Only the doors are driven by code** (`features/menu/doorEntry.ts`, 12 frames a second); the zoom and the fades are CSS. The background keeps its own loop.
+- **Only the doors are driven by code** (`features/menu/doorEntry.ts`, 16 frames a second, sped up from the mockup's 12 so START reaches the Hub in about 2.7 s rather than 4.4 s); the zoom and the fades are CSS. The background keeps its own loop.
 - **The whole way takes about 3.6 s on every press of START** and cannot be skipped, as in the mockup. With reduced motion START goes straight to the map. "To the hub" after a fight does not pass the doors.
 - **The export's `Hub.dc.html` was not built:** the request was the door animation, and the doors lead to the existing map.
 
@@ -764,3 +764,14 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **A groove does not show on dark.** On the Camp's dark mounts the engraving vanished, so there it is inlaid in gold instead (`.camp-trophy__logo`). A plate with a long name ("IntelliJ IDEA") has no room for a logo.
 - **Not done:** the Flex card (a canvas, so it would need the path drawn on it), and the small company tile on the title chip is too small to read its letters; it reads as a mark.
 
+## Boss icons (2026-12-06)
+
+- **An icon is cut from the first `idle` frame, not drawn separately,** so it follows the art when a frame changes: `npm run build` in `art/` makes `icon.png` (the head) and `icon-dark.png` (the silhouette) next to each boss's sheet. The box to cut for each boss is in `art/icons.config.mjs`.
+- **The silhouette is black with a one pixel violet edge,** the look the sealed bosses already have on the Hub (`#c39bff`), with hard edges and no holes, so a face shows no features. The edge is baked in so the silhouette still shows on a dark background.
+- **Bits of what stands next to a head are dropped** (clouds and bolts around the wizard, sparks between the dragons): any piece smaller than 10% of the biggest is cleared. The wizard's bust also ends in a curve (`round`), because a straight cut through the shoulders looked like a box.
+- **CLion and IntelliJ IDEA are wide heads in a square icon:** three lion heads side by side and two dragons facing each other, so the head fills the width and about half the height. A single centre head for CLion would be larger; say if that is wanted.
+- **Not wired into a screen:** the Hub, Dungeons and Trophy shelf still draw the whole sprite or a cut of it. `bossIconUrl(bossId, dark)` in `lib/bosses.ts` gives the URL. RustRover has no icon until it has art.
+
+## Parchment empty on iPhone (2026-12-06)
+
+- **On Safari the parchment panels showed only their torn rim, and the text inside was cut away.** The paper's mask (`paper-mask.png`, a nine-slice) had no `fill`, and WebKit paints the middle slice of a mask border only with it. The desktop tests run in Chromium, which fills it anyway, so nothing caught it. Both mask declarations in `wood.css` now say `14 fill`. Checked in Playwright's WebKit (`npx playwright install webkit`) and in Chromium.

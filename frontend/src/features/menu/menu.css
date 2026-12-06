@@ -36,7 +36,7 @@
   transform: translateX(-50%);
   /* The middle of the doorway, which the view walks into. */
   transform-origin: 50.19% 55.42%;
-  transition: transform 1.2s cubic-bezier(0.55, 0, 0.8, 0.3);
+  transition: transform 0.9s cubic-bezier(0.55, 0, 0.8, 0.3);
   container-type: inline-size;
 }
 
@@ -193,7 +193,7 @@
 /* After START the buttons leave, the view walks in through the doors and everything goes black. */
 .title-menu__top,
 .title-menu__bottom {
-  transition: opacity 0.35s;
+  transition: opacity 0.25s;
 }
 
 .title-menu:not([data-door='closed']) :is(.title-menu__top, .title-menu__bottom) {
@@ -210,7 +210,7 @@
   background: #000;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.9s 0.3s;
+  transition: opacity 0.6s 0.2s;
 }
 
 .title-menu[data-door='entering'] .title-menu__fade {
@@ -224,7 +224,7 @@
   inset: 0;
   background: #000;
   pointer-events: none;
-  animation: menu-arrival 0.8s steps(8) both;
+  animation: menu-arrival 0.5s steps(5) both;
 }
 
 @keyframes menu-arrival {
