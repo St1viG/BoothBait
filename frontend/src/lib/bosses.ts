@@ -22,3 +22,24 @@ const BOSS_TITLES: Record<string, string> = {
 export function bossTitle(bossId: string): string {
   return BOSS_TITLES[bossId] ?? bossName(bossId)
 }
+
+/**
+ * The reaction a boss plays for one hit: any of its sheet's animations named `hurt...`. The pick
+ * comes from a hash of the hit's key, not from dice, so it stays the same however often a screen
+ * redraws.
+ */
+export function bossHurt(animations: object | undefined, hitKey: string): string {
+  const reactions = Object.keys(animations ?? {}).filter((name) => name.startsWith('hurt'))
+  if (reactions.length < 2) return 'hurt'
+  let hash = 0x811c9dc5
+  for (const char of hitKey) hash = Math.imul(hash ^ char.charCodeAt(0), 0x01000193)
+  hash = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b)
+  return reactions[((hash ^ (hash >>> 16)) >>> 0) % reactions.length]!
+}
+
+/** Bosses whose hit art starts with a flash of its own, so a screen must not add one. */
+const OWN_HIT_FLASH = new Set(['clion'])
+
+export function bossFlashesItself(bossId: string): boolean {
+  return OWN_HIT_FLASH.has(bossId)
+}
