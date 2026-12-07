@@ -4,6 +4,8 @@ import { formatClock } from '../../lib/format.ts'
 import type { DisplaySnapshot, POI, POIRoundStatus, UnixMs } from '../../types/index.ts'
 import { Sprite } from '../battle/Sprite.tsx'
 import { bossSheetUrl } from '../battle/sprites.ts'
+import { FlagTicks } from '../hub/FlagTicks.tsx'
+import { type FlagTick, useFlagTicks } from '../hub/flagTicks.ts'
 import { HUB_MAP, type Room } from '../hub/hubMap.ts'
 import { dungeonName, dungeonPlace, freshCaptures, placeSpots, playerColour } from '../hub/hubView.ts'
 import { BoothIcon } from './BoothIcon.tsx'
@@ -44,10 +46,12 @@ interface SpotProps {
   fight: POIRoundStatus
   /** Its flag changed hands a moment ago. */
   fresh: boolean
+  /** The points its flag is bringing its holder. */
+  ticks: FlagTick[]
 }
 
 /** A dungeon on the map: its boss in the room, its flag, and a tag with who holds it. */
-function Spot({ poi, room, fight: status, fresh }: SpotProps) {
+function Spot({ poi, room, fight: status, fresh, ticks }: SpotProps) {
   const colour = poi.holder ? playerColour(poi.holder.playerId, undefined) : null
   const style = { ...placeOf(room) } as CSSProperties & Record<string, string>
   if (colour) style['--holder'] = colour
@@ -71,6 +75,7 @@ function Spot({ poi, room, fight: status, fresh }: SpotProps) {
           {poi.holder ? poi.holder.username.charAt(0).toUpperCase() : '?'}
         </span>
       )}
+      <FlagTicks ticks={ticks} poiId={poi.id} />
       <span className="booth-spot__label">
         <strong>{dungeonName(poi)}</strong>
         <span className="booth-spot__place">{dungeonPlace(poi)}</span>
@@ -106,6 +111,7 @@ export function BoothMap({ venue, serverNow, offline = false }: BoothMapProps) {
   const fresh = freshCaptures(venue.feed, serverNow)
   const spots = placeSpots(venue.pois)
   const latest = venue.feed[0]
+  const ticks = useFlagTicks(venue)
 
   return (
     <div className="booth-map">
@@ -121,7 +127,7 @@ export function BoothMap({ venue, serverNow, offline = false }: BoothMapProps) {
 
         <ul className="booth-map__spots" aria-label="Dungeons">
           {spots.map(({ poi, room }) => (
-            <Spot key={poi.id} poi={poi} room={room} fight={fightAt(poi.id, venue.rounds)} fresh={fresh.has(poi.id)} />
+            <Spot key={poi.id} poi={poi} room={room} fight={fightAt(poi.id, venue.rounds)} fresh={fresh.has(poi.id)} ticks={ticks} />
           ))}
         </ul>
 

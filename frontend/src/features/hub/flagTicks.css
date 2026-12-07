@@ -1,0 +1,58 @@
+/*
+ * The "+N" rising from a flag when its holder scores, on the Hub's map and the booth's. It sits
+ * in a spot's marker, beside the flag's cloth (top 4cqi, left 8.8cqi, 6.8cqi wide on both maps).
+ * Its animation is TICK_MS long, in `flagTicks.ts`.
+ */
+.flag-tick {
+  position: absolute;
+  z-index: 3;
+  top: 3cqi;
+  left: 16.4cqi;
+  color: #ffd76a;
+  font-family: var(--wood-font, 'JetBrains Mono', monospace);
+  font-size: 3.6cqi;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow:
+    1px 0 0 #1a0f07,
+    -1px 0 0 #1a0f07,
+    0 1px 0 #1a0f07,
+    0 -1px 0 #1a0f07,
+    0 2px 0 #1a0f07;
+  white-space: nowrap;
+  animation: flag-tick 1.8s ease-out forwards;
+}
+
+@keyframes flag-tick {
+  0% {
+    opacity: 0;
+    transform: translateY(1cqi) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  25% {
+    transform: translateY(-0.5cqi) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6cqi);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag-tick {
+    animation: flag-tick-still 1.8s steps(1, end) forwards;
+  }
+}
+
+@keyframes flag-tick-still {
+  100% {
+    opacity: 0;
+  }
+}

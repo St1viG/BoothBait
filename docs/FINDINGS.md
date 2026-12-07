@@ -822,6 +822,12 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Gotcha:** these are defaults. Settings the server has saved win over them (`NewSettings`), so a server with an existing database keeps the old damage until it is changed in the admin panel or the database is wiped.
 - Still a placeholder, not the balance task I5: it has not been tried against real players.
 
+## Score ticks by the flags (2026-12-06, FLAG-TICKS)
+
+- **Decision:** the "+N" by a flag is worked out on the client, by comparing each holder's score in two snapshots of the venue (`flagGains` in `frontend/src/features/hub/flagTicks.ts`). Nothing new on the server or in the contract: the server already pays the flags every 10 s (`payEvery`) and refreshes the displays when it does.
+- **Who gets which points:** a holder's gain goes to the flags they took since the last snapshot (the capture points), or else is shared between the flags they kept by `passivePointsPerMinute`. So a capture reads "+100" or "+102" (a payout landing in the same snapshot), and a kept flag "+2" at the default rate.
+- **Gotchas:** only players in the snapshot's leaderboard (the top 20) can show a tick, and a loss shows nothing. The Hub polls every 10 s, so on a phone a tick shows at most once a poll, and the first snapshot after opening the Hub shows none. The player app's mock pays no passive points, so in mock mode the Hub shows no ticks; the booth's `?mock=1` does, since its mock now pays them.
+- Ticks are removed by their own timer, not the effect's cleanup: the booth gets snapshots more often than a tick lasts (1.8 s), and a cleanup on the next snapshot would have left them on the map.
 ## Music (2026-12-06)
 
 - **One looped track in the player app,** started from `main.tsx` for the player app only, so the booth TV and the other pages stay silent. It shares the `bb.sound` button with the effects; there is no separate music setting.

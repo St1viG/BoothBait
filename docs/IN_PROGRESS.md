@@ -105,6 +105,7 @@ Why this split:
 | STRONGER-HITS. Player damage up by half (defaults only) | St1viG | done | `backend/internal/model/config.go` (the combat defaults), the tests that assumed them, `docs/API.md` (defaults table), `docs/DEMO.md`, `docs/HANDOFF.md`, `docs/FINDINGS.md` |
 | README. A root `README.md`: how the game plays, the bosses, the mechanics, the app pages and the architecture, with Mermaid diagrams | St1viG | done | `README.md` (new) |
 | Hawk tuah: the cobra's spit shouts and sounds it | St1viG | done | `frontend/src/lib/taunts.ts`, `frontend/src/lib/sound.ts`, `frontend/src/features/battle/` (`BattleScreen.tsx`, `bubble.ts`, `taunts.ts`, `taunts.test.ts`), `docs/FEATURES.md` |
+| FLAG-TICKS. A "+N" rises beside a flag on the Hub's and the booth's map when its holder scores (capture and passive points) | St1viG | done | `frontend/src/features/hub/` (`flagTicks.ts`, `FlagTicks.tsx`, `flagTicks.css`, `flagTicks.test.tsx`, all new; `HubMap.tsx`), `frontend/src/features/booth/BoothMap.tsx` (BOOTH-SCREEN, Mihailo Mitrovic's: a hook call and one line, with the team's OK), `frontend/src/features/display/mockDisplay.ts` and its test (DA2 is done: the mock pays passive points), `docs/` notes |
 
 ## Points
 

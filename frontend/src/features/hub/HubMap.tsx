@@ -5,6 +5,8 @@ import { formatClock } from '../../lib/format.ts'
 import type { DisplaySnapshot, POI, Profile } from '../../types/index.ts'
 import { Sprite } from '../battle/Sprite.tsx'
 import { bossSheetUrl } from '../battle/sprites.ts'
+import { FlagTicks } from './FlagTicks.tsx'
+import { useFlagTicks } from './flagTicks.ts'
 import { HUB_MAP, type Room } from './hubMap.ts'
 import { countOf, feedLine, freshCaptures, isSealed, markerHolder, placeSpots, playerColour, playerInk, sandRows, shownName } from './hubView.ts'
 
@@ -77,6 +79,7 @@ function MarkerArt({ poi, sealed }: { poi: POI; sealed: boolean }) {
 /** The drawn map in its parchment frame: a flag in each dungeon's room, how many play, when flags reset, and the newest news. */
 export function HubMap({ venue, error, me, hereId, chosenId, onChoose, stolen }: HubMapProps) {
   const fresh = venue ? freshCaptures(venue.feed, venue.serverTime) : null
+  const ticks = useFlagTicks(venue)
   const news = venue ? feedLine(venue.feed, venue.serverTime, venue.stats.players, me?.username, stolen) : null
   return (
     <div className="wood-paper hub__frame" style={{ backgroundPosition: 'calc(-10 * var(--wood-u)) calc(-60 * var(--wood-u))' }}>
@@ -126,6 +129,7 @@ export function HubMap({ venue, error, me, hereId, chosenId, onChoose, stolen }:
                     {poi.holder ? poi.holder.username.charAt(0).toUpperCase() : '?'}
                   </span>
                 )}
+                <FlagTicks ticks={ticks} poiId={poi.id} />
                 <span
                   className="hub__label"
                   aria-hidden="true"
