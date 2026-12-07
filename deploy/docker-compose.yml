@@ -44,6 +44,7 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in deploy/.env}
       QR_SECRET: ${QR_SECRET:?set QR_SECRET in deploy/.env (openssl rand -base64 32)}
       STATIC_QR: ${STATIC_QR:-0}
+      GAME_MODE: ${GAME_MODE:-venue}
       DB_PATH: /data/boothbait.db
       QUESTIONS_DIR: /data/questions
     volumes:

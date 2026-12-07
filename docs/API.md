@@ -67,6 +67,7 @@ Any endpoint can answer `bad_request` or `internal`, and any endpoint that needs
 | `not_in_round` | 409 | The player is not in the round, or is already out |
 | `question_closed` | 409 | The question is not the open one, or its time is up |
 | `invalid_choice` | 400 | Not an index into the choices |
+| `online_only` | 403 | Only the online demo starts a fight from a tap; at the venue, scan the spot's code |
 | `invalid_pairing_code` | 400 | Unknown, used or expired pairing code |
 | `wrong_password` | 401 | Wrong admin password |
 | `admin_disabled` | 503 | The server has no admin password |
@@ -89,6 +90,7 @@ Registers a player. No token.
 - Answer: `201` with `RegisterResponse`: the token, the profile, and `scan`, which is null without a code. With one it is the result of scanning the booth as the new player, normally `joined`.
 - Errors: `invalid_username`, `username_taken`, `invalid_code`, `code_expired`, `not_booth_code`, `invalid_email`, `consent_required`.
 - Registration is open at any time. Before the game starts or during a pause, a scan in the answer says so.
+- On an online demo server (`GAME_MODE=online`) the username alone is enough: the email is optional, and `profile.needsEmail` is never true.
 
 ### `POST /api/scan`
 
@@ -159,6 +161,14 @@ Leaves a forming or running round. In a running round it costs the same points a
 - No body.
 - Answer: `FightResult` with outcome `left`.
 - Errors: `round_not_found`, `not_in_round`.
+
+### `POST /api/pois/{poiId}/fight`
+
+The online demo's scan: the player taps a spot in the app instead of scanning its code. Only a server with `GAME_MODE=online` serves it.
+
+- No body. A token is needed: an online player registers first, with a name alone.
+- Answer: `ScanResult`, with the same outcomes in the same order as [`POST /api/scan`](#post-apiscan). `register` and `go_to_booth` never come back, since the player has a token.
+- Errors: `online_only` at the venue, where a fight starts only from a scanned code; `not_found` for a POI that does not exist.
 
 ## Display and tablet endpoints
 
@@ -294,6 +304,8 @@ How the settings in `Config.combat` apply:
 | `prizes` | `[]` |
 
 The number of players in a round, 5, is a rule and not a setting. `rounds.fightCutoffMs` of 0 turns the cutoff off.
+
+A new online demo (`GAME_MODE=online`, an empty database) starts from `OnlineConfig()` instead: the same settings with `rounds.joinWindowMs` 5000, `rounds.cooldownMs` 60000 and `rounds.flagResetIntervalMs` 86400000 (a day), since a visitor plays for a few minutes, mostly alone. The admin can change them like any other. A saved config always wins.
 
 ## Not decided yet
 
