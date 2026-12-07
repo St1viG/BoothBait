@@ -188,7 +188,7 @@ export interface Envelope<Type extends MessageType, Data> {
 }
 
 /** ErrorCode names why a request failed. */
-export type ErrorCode = 'bad_request' | 'unauthorized' | 'not_found' | 'too_many_requests' | 'internal' | 'invalid_username' | 'username_taken' | 'invalid_code' | 'code_expired' | 'not_booth_code' | 'invalid_email' | 'consent_required' | 'round_not_found' | 'not_in_round' | 'question_closed' | 'invalid_choice' | 'online_only' | 'invalid_pairing_code' | 'wrong_password' | 'admin_disabled' | 'invalid_config' | 'invalid_state' | 'confirmation_required' | 'invalid_poi' | 'unknown_boss' | 'booth_exists' | 'poi_busy' | 'invalid_pool'
+export type ErrorCode = 'bad_request' | 'unauthorized' | 'not_found' | 'too_many_requests' | 'internal' | 'invalid_username' | 'username_taken' | 'invalid_code' | 'code_expired' | 'not_booth_code' | 'invalid_email' | 'consent_required' | 'round_not_found' | 'not_in_round' | 'question_closed' | 'invalid_choice' | 'online_only' | 'google_disabled' | 'google_invalid' | 'google_taken' | 'already_saved' | 'account_not_found' | 'invalid_pairing_code' | 'wrong_password' | 'admin_disabled' | 'invalid_config' | 'invalid_state' | 'confirmation_required' | 'invalid_poi' | 'unknown_boss' | 'booth_exists' | 'poi_busy' | 'invalid_pool'
 
 export type EventID = string
 
@@ -294,6 +294,15 @@ export interface GameReset {
 
 /** GameStatus is the state of the whole game. */
 export type GameStatus = 'not_started' | 'running' | 'paused' | 'ended'
+
+/**
+ * GoogleRequest carries what Google's sign-in button gave the page: an ID token,
+ * which the server checks with Google's keys. Only its subject, the account's
+ * stable id, is kept.
+ */
+export interface GoogleRequest {
+  credential: string
+}
 
 /** Hello is the first message of a client. */
 export interface Hello {
@@ -532,6 +541,11 @@ export interface Profile {
    * email is registered.
    */
   needsEmail: boolean
+  /**
+   * Saved is true once the player has saved their account with Google, in the
+   * online demo, so that they can sign in again on another device.
+   */
+  saved: boolean
   /** Flags are the POIs whose flag the player holds. */
   flags: POI[]
   /** Stats count what the player has done in the game. */

@@ -36,7 +36,14 @@ type PlayerRecord struct {
 	Username string
 	// TokenHash is the SHA-256 of the player's token. The token itself is not
 	// kept.
-	TokenHash      []byte
+	TokenHash []byte
+	// ExtraTokenHashes are the hashes of the tokens of later sign-ins, on other
+	// devices, in the online demo. The oldest goes first when there are too many.
+	ExtraTokenHashes [][]byte
+	// GoogleSub is the Google account the player saved their account with, in the
+	// online demo, or empty. It is the subject of Google's ID token: an id, not an
+	// address.
+	GoogleSub      string
 	Email          *string
 	EmailConsentAt *UnixMs
 	EmailStatus    EmailStatus

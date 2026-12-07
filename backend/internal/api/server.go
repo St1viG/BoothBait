@@ -17,6 +17,10 @@ import (
 const (
 	pairingAttempts = 10
 	pairingWindow   = time.Minute
+	// A sign-in with Google cannot be guessed, but each failed one asks Google's
+	// keys: a client that keeps failing is slowed down.
+	googleAttempts = 20
+	googleWindow   = time.Minute
 )
 
 // Server serves the API.
@@ -31,6 +35,7 @@ type Server struct {
 	display     *displayAPI
 
 	pairingLimit *rateLimiter
+	googleLimit  *rateLimiter
 	mux          *http.ServeMux
 
 	// helloTimeout and pingInterval are the contract's, shortened by tests.
@@ -52,6 +57,7 @@ func New(config Config, deps Deps) *Server {
 		playerViews:  cmp.Or(deps.PlayerViews, PlayerViews(noViews{})),
 		tabletViews:  cmp.Or(deps.TabletViews, TabletViews(noViews{})),
 		pairingLimit: newRateLimiter(pairingAttempts, pairingWindow),
+		googleLimit:  newRateLimiter(googleAttempts, googleWindow),
 		mux:          http.NewServeMux(),
 		helloTimeout: model.HelloTimeout,
 		pingInterval: model.PingInterval,

@@ -40,7 +40,7 @@ func wireRoots() []any {
 	roots := []any{
 		Envelope{}, Hello{}, APIError{},
 		RegisterRequest{}, RegisterResponse{}, ScanRequest{}, ScanResult{},
-		PlayerSnapshot{}, EmailRequest{}, Profile{}, AnswerRequest{}, AnswerResult{}, FightResult{},
+		PlayerSnapshot{}, EmailRequest{}, GoogleRequest{}, Profile{}, AnswerRequest{}, AnswerResult{}, FightResult{},
 		DisplaySnapshot{}, PairRequest{}, PairResponse{}, TabletSnapshot{},
 		LoginRequest{}, LoginResponse{}, Config{}, Game{}, WipeRequest{},
 		AdminPOIList{}, POIRequest{}, AdminPOI{}, PairingCodeResponse{},

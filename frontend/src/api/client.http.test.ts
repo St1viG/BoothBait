@@ -158,6 +158,8 @@ describe('every route of the Go server', () => {
     [(api) => api.answer('R1', { seq: 1, choice: 0 })],
     [(api) => api.leave('R1')],
     [(api) => api.fight('P1')],
+    [(api) => api.saveWithGoogle({ credential: 'c' })],
+    [(api) => api.signInWithGoogle({ credential: 'c' })],
     [(api) => api.display()],
     [(api) => api.pair({ pairingCode: 'p' })],
     [(api) => api.tablet()],
@@ -197,7 +199,7 @@ describe('every route of the Go server', () => {
 
   it('sends the token to every endpoint that takes one, and to no other', async () => {
     const api = client()
-    const withoutToken = new Set(['POST /api/players', 'GET /api/display', 'POST /api/tablet/pair', 'POST /api/admin/login'])
+    const withoutToken = new Set(['POST /api/players', 'GET /api/display', 'POST /api/tablet/pair', 'POST /api/admin/login', 'POST /api/login/google'])
     for (const [call] of calls) {
       received = []
       await call(api)

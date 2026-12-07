@@ -25,6 +25,12 @@ type Players interface {
 	Authenticate(ctx context.Context, token string) (model.PlayerID, error)
 	// SetEmail stores a player's email.
 	SetEmail(ctx context.Context, player model.PlayerID, request model.EmailRequest) (model.Profile, error)
+	// SaveWithGoogle saves a player's account with a Google account, in the online
+	// demo.
+	SaveWithGoogle(ctx context.Context, player model.PlayerID, request model.GoogleRequest) (model.Profile, error)
+	// SignInWithGoogle signs in the player saved with a Google account, with a new
+	// token for this device.
+	SignInWithGoogle(ctx context.Context, request model.GoogleRequest) (model.RegisterResponse, error)
 }
 
 // Rounds runs the fights.
@@ -90,6 +96,14 @@ func (noPlayers) Authenticate(context.Context, string) (model.PlayerID, error) {
 
 func (noPlayers) SetEmail(context.Context, model.PlayerID, model.EmailRequest) (model.Profile, error) {
 	return model.Profile{}, errUnavailable
+}
+
+func (noPlayers) SaveWithGoogle(context.Context, model.PlayerID, model.GoogleRequest) (model.Profile, error) {
+	return model.Profile{}, errUnavailable
+}
+
+func (noPlayers) SignInWithGoogle(context.Context, model.GoogleRequest) (model.RegisterResponse, error) {
+	return model.RegisterResponse{}, errUnavailable
 }
 
 type noRounds struct{}

@@ -125,3 +125,13 @@ func TestLoadConfigGameMode(t *testing.T) {
 		t.Errorf("an unknown mode: error = %v, want one that names GAME_MODE", err)
 	}
 }
+
+func TestLoadConfigGoogleClientID(t *testing.T) {
+	config, err := LoadConfig(env(map[string]string{"GOOGLE_CLIENT_ID": " client.apps.googleusercontent.com "}))
+	if err != nil || config.GoogleClientID != "client.apps.googleusercontent.com" {
+		t.Errorf("GoogleClientID = %q, %v", config.GoogleClientID, err)
+	}
+	if config, _ := LoadConfig(env(nil)); config.GoogleClientID != "" {
+		t.Errorf("GoogleClientID = %q without the variable, want none", config.GoogleClientID)
+	}
+}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"log/slog"
@@ -33,6 +34,8 @@ type options struct {
 	saveDelay    time.Duration
 	observeEvery time.Duration
 	logger       *slog.Logger
+	// google, if set, checks Google sign-ins in place of Google's keys, for tests.
+	google player.GoogleVerifier
 }
 
 func (o options) withDefaults() options {
@@ -120,6 +123,7 @@ func newApp(ctx context.Context, config api.Config, st *store.Store, opts option
 	service := player.NewService(registry, player.Parts{
 		Codes: codes, Venue: places, Fights: rounds, Game: standings{rounds: rounds},
 		Online: config.Online(),
+		Google: cmp.Or(opts.google, googleVerifier(config, opts.logger)),
 	})
 	board := game.NewLeaderboard(game.LeaderboardDeps{Roster: registry, Game: clock, Fights: rounds}, saved.PlaceTimes)
 	places.Attach(venue.Links{Busy: venue.BusyFromRounds(rounds), Tablets: tablets, Booth: codes})
@@ -326,4 +330,16 @@ func (c *changeSink) Changed() {
 	if saver != nil {
 		saver.Changed()
 	}
+}
+
+// googleVerifier checks the Google sign-ins of the online demo, which has one when
+// GOOGLE_CLIENT_ID is set. The venue game has none.
+func googleVerifier(config api.Config, logger *slog.Logger) player.GoogleVerifier {
+	if !config.Online() || config.GoogleClientID == "" {
+		if config.Online() {
+			logger.Info("GOOGLE_CLIENT_ID is not set: players cannot save their accounts with Google")
+		}
+		return nil
+	}
+	return player.NewGoogleVerifier(config.GoogleClientID)
 }

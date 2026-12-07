@@ -98,6 +98,11 @@ The game playable from anywhere, as a portfolio piece: the frontend on Vercel, t
   - no scanner anywhere, and the words of every screen say tap instead of scan
   - the game starts by itself, with short join windows and cooldowns and flags kept a day on a new database
   - a note on the title menu that the game is not an official JetBrains product
+- [x] Save the account with Google (`GOOGLE_CLIENT_ID` and `VITE_GOOGLE_CLIENT_ID`), and sign in with it on another device, while the others stay signed in. Only the Google account's id is kept. The server side is checked end to end with a stand-in for Google by `backend/cmd/server/online_test.go`, including a restart. The UI is checked on the mock's stand-in button by `frontend/e2e/online.e2e.ts`. Not yet tried with a real Google client:
+  - an offer to save after the first fight, and a card in the Camp
+  - "Played before?" on the register screen
+  - a Google account that already saves another player is offered as a sign-in instead
+  - a privacy page at `/privacy.html`
 
 ## Building with JetBrains Air
 

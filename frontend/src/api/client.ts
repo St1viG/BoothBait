@@ -71,6 +71,8 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     answer: (roundId, body) => request('POST', `${round(roundId)}/answer`, { body }),
     leave: (roundId) => request('POST', `${round(roundId)}/leave`),
     fight: (poiId) => request('POST', `/api/pois/${encodeURIComponent(poiId)}/fight`),
+    saveWithGoogle: (body) => request('POST', '/api/me/google', { body }),
+    signInWithGoogle: (body) => request('POST', '/api/login/google', { body, auth: false }),
 
     display: () => request('GET', '/api/display', { auth: false }),
 

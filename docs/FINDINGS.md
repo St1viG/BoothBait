@@ -860,3 +860,13 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Gotcha:** sealed rows of the Dungeons had no action at all, since at the venue a player finds a sealed spot by walking to it. Online that left no way to fight it from the list, so sealed rows get the button there and keep their boss hidden.
 - **Gotcha:** Vite refuses a second dev server of the same project (`vite:command-lock`). The online Playwright project runs its own server on `E2E_PORT + 1` with `--bypass-lock`, as `e2e-real/stack.ts` already does.
 
+## Saving with Google (2026-12-07, online demo)
+
+- **Decision:** Google sign-in rather than email and password. Visitors to a portfolio demo will not make a password, and the server stores none. A forgotten password would need email sending to recover.
+- **Decision:** the server keeps only the ID token's subject (`PlayerRecord.GoogleSub`). It keeps no email, name or picture, so the privacy page has little to say and the database little to lose. The frontend sends Google's credential, and the server checks it with `github.com/coreos/go-oidc/v3`: Google's keys, issuer, audience = `GOOGLE_CLIENT_ID`, and expiry. That library is smaller than `google.golang.org/api/idtoken`.
+- **Decision:** a sign-in adds a token (`PlayerRecord.ExtraTokenHashes`, at most 10, the oldest dropped), so other devices stay signed in. The first token keeps its own column. The extra ones are JSON in `players.extra_token_hashes` (migration 4), as the stats are.
+- **Decision:** the post-fight prompt to save reuses the email prompt's "Later" (`emailSkippedFor`). The online demo never shows the email prompt, so the two cannot clash. It shows once `profile.stats.bossesFought` is not empty, and not on `needsEmail`. The client sets `needsEmail` after every fight, and the server's next snapshot unsets it in online mode.
+- **Gotcha:** a store that signs a guest device in as a saved player signs the guest out first. Otherwise the guest's round, result and cooldowns would show as the saved player's.
+- **Gotcha:** the mock's live socket looked players up by their first token only, so a mock sign-in was dropped as soon as the socket said hello. Both the REST calls and the socket now go through `playerWithToken`.
+- **Not checked:** a real Google client. Every test uses a stand-in, on the server (`fakeGoogle`) and in the app (`mock:` credentials). The first deploy is the check: the consent screen, a sign-in on a phone, and the server reaching Google's keys.
+

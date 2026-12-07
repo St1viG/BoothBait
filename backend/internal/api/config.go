@@ -57,13 +57,16 @@ type Config struct {
 	QuestionsDir string
 	// Mode is the venue game, the default, or the online demo.
 	Mode Mode
+	// GoogleClientID is the OAuth client of Google's sign-in button, with which an
+	// online player saves their account. Empty turns that off.
+	GoogleClientID string
 }
 
 // Online is true for the online demo.
 func (c Config) Online() bool { return c.Mode == ModeOnline }
 
 // LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD, QR_SECRET, STATIC_QR,
-// DB_PATH, QUESTIONS_DIR and GAME_MODE through getenv.
+// DB_PATH, QUESTIONS_DIR, GAME_MODE and GOOGLE_CLIENT_ID through getenv.
 func LoadConfig(getenv func(string) string) (Config, error) {
 	rawURL := getenv("PUBLIC_URL")
 	if rawURL == "" {
@@ -90,14 +93,15 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 		return Config{}, fmt.Errorf("GAME_MODE: must be %s or %s", ModeVenue, ModeOnline)
 	}
 	return Config{
-		Mode:          mode,
-		StaticQR:      staticQR,
-		Addr:          cmp.Or(getenv("ADDR"), defaultAddr),
-		PublicURL:     publicURL,
-		AdminPassword: getenv("ADMIN_PASSWORD"),
-		QRSecret:      qrSecret,
-		DBPath:        cmp.Or(getenv("DB_PATH"), defaultDBPath),
-		QuestionsDir:  cmp.Or(getenv("QUESTIONS_DIR"), defaultQuestionsDir),
+		Mode:           mode,
+		GoogleClientID: strings.TrimSpace(getenv("GOOGLE_CLIENT_ID")),
+		StaticQR:       staticQR,
+		Addr:           cmp.Or(getenv("ADDR"), defaultAddr),
+		PublicURL:      publicURL,
+		AdminPassword:  getenv("ADMIN_PASSWORD"),
+		QRSecret:       qrSecret,
+		DBPath:         cmp.Or(getenv("DB_PATH"), defaultDBPath),
+		QuestionsDir:   cmp.Or(getenv("QUESTIONS_DIR"), defaultQuestionsDir),
 	}, nil
 }
 

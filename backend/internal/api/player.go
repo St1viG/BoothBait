@@ -14,11 +14,13 @@ func (s *Server) playerRoutes() {
 	s.mux.HandleFunc(model.RouteAnswer, withToken(s.players.Authenticate, s.handleAnswer))
 	s.mux.HandleFunc(model.RouteLeave, withToken(s.players.Authenticate, s.handleLeave))
 	s.mux.HandleFunc(model.RouteFight, withToken(s.players.Authenticate, s.handleFight))
+	s.mux.HandleFunc(model.RouteSaveGoogle, withToken(s.players.Authenticate, s.handleSaveGoogle))
+	s.mux.HandleFunc(model.RouteSignInGoogle, s.handleSignInGoogle)
 }
 
 // errOnlineOnly answers a tap on a spot at the venue, where only a scan of its
 // code starts a fight.
-var errOnlineOnly = model.APIError{Code: model.ErrOnlineOnly, Message: "here a fight starts by scanning the spot's code"}
+var errOnlineOnly = model.APIError{Code: model.ErrOnlineOnly, Message: "only the online demo does this"}
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	var request model.RegisterRequest
@@ -92,6 +94,46 @@ func (s *Server) handleFight(w http.ResponseWriter, r *http.Request, player mode
 	}
 	result, err := s.rounds.Fight(r.Context(), player, model.POIID(r.PathValue("poiId")))
 	respond(w, r, http.StatusOK, result, err)
+}
+
+// handleSaveGoogle saves the player's account with the Google account they signed
+// in with on the page.
+func (s *Server) handleSaveGoogle(w http.ResponseWriter, r *http.Request, player model.PlayerID) {
+	if !s.config.Online() {
+		writeError(w, r, errOnlineOnly)
+		return
+	}
+	var request model.GoogleRequest
+	if err := readJSON(w, r, &request, maxBodyBytes); err != nil {
+		writeError(w, r, err)
+		return
+	}
+	profile, err := s.players.SaveWithGoogle(r.Context(), player, request)
+	if err == nil {
+		s.hub.RefreshPlayer(player)
+	}
+	respond(w, r, http.StatusOK, profile, err)
+}
+
+// handleSignInGoogle signs in a saved player on a new device. It needs no token:
+// the Google credential is the proof.
+func (s *Server) handleSignInGoogle(w http.ResponseWriter, r *http.Request) {
+	if !s.config.Online() {
+		writeError(w, r, errOnlineOnly)
+		return
+	}
+	var request model.GoogleRequest
+	if err := readJSON(w, r, &request, maxBodyBytes); err != nil {
+		writeError(w, r, err)
+		return
+	}
+	var response model.RegisterResponse
+	err := s.googleLimit.attempt(r, func() error {
+		var err error
+		response, err = s.players.SignInWithGoogle(r.Context(), request)
+		return err
+	})
+	respond(w, r, http.StatusOK, response, err)
 }
 
 func (s *Server) handleLeave(w http.ResponseWriter, r *http.Request, player model.PlayerID) {

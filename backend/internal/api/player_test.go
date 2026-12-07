@@ -262,3 +262,56 @@ func TestFightByTappingASpot(t *testing.T) {
 		}
 	})
 }
+
+func TestGoogleRoutes(t *testing.T) {
+	online := testConfig(t)
+	online.Mode = ModeOnline
+
+	t.Run("saving, with a token", func(t *testing.T) {
+		players := newFakePlayers()
+		handler := New(online, Deps{Players: players}).Handler()
+
+		response := send(handler, http.MethodPost, "/api/me/google", "ana", `{"credential":"id-token"}`)
+
+		if got := decode[model.Profile](t, response, http.StatusOK); !got.Saved || got.ID != "p1" {
+			t.Errorf("profile = %+v, want p1 saved", got)
+		}
+		if len(players.saved) != 1 || players.saved[0].Credential != "id-token" {
+			t.Errorf("saved %+v, want the credential passed on", players.saved)
+		}
+		wantError(t, send(handler, http.MethodPost, "/api/me/google", "", `{"credential":"id-token"}`), model.ErrUnauthorized)
+	})
+
+	t.Run("signing in, without a token", func(t *testing.T) {
+		players := newFakePlayers()
+		handler := New(online, Deps{Players: players}).Handler()
+
+		response := send(handler, http.MethodPost, "/api/login/google", "", `{"credential":"id-token"}`)
+
+		if got := decode[model.RegisterResponse](t, response, http.StatusOK); got.Token != "signed-in-token" {
+			t.Errorf("token = %q, want the new one", got.Token)
+		}
+	})
+
+	t.Run("failed sign-ins are limited", func(t *testing.T) {
+		players := newFakePlayers()
+		players.err = model.APIError{Code: model.ErrAccountNotFound, Message: "no player"}
+		handler := New(online, Deps{Players: players}).Handler()
+
+		for range googleAttempts {
+			wantError(t, send(handler, http.MethodPost, "/api/login/google", "", `{"credential":"x"}`), model.ErrAccountNotFound)
+		}
+		wantError(t, send(handler, http.MethodPost, "/api/login/google", "", `{"credential":"x"}`), model.ErrTooManyRequests)
+	})
+
+	t.Run("at the venue", func(t *testing.T) {
+		players := newFakePlayers()
+		handler := New(testConfig(t), Deps{Players: players}).Handler()
+
+		wantError(t, send(handler, http.MethodPost, "/api/me/google", "ana", `{"credential":"x"}`), model.ErrOnlineOnly)
+		wantError(t, send(handler, http.MethodPost, "/api/login/google", "", `{"credential":"x"}`), model.ErrOnlineOnly)
+		if len(players.saved)+len(players.signedIn) != 0 {
+			t.Error("the venue server passed a Google request on")
+		}
+	})
+}

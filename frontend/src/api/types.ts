@@ -7,6 +7,7 @@ import type {
   DisplaySnapshot,
   EmailRequest,
   FightResult,
+  GoogleRequest,
   Game,
   Hello,
   LoginRequest,
@@ -42,6 +43,10 @@ export interface PlayerApi {
   leave(roundId: string): Promise<FightResult>
   /** The online demo's scan: the player taps a spot instead of scanning its code. Needs a token. */
   fight(poiId: string): Promise<ScanResult>
+  /** The online demo: saves the account with the Google account of a credential from Google's button. */
+  saveWithGoogle(request: GoogleRequest): Promise<Profile>
+  /** The online demo: signs in the player saved with that Google account, on this device. No token. */
+  signInWithGoogle(request: GoogleRequest): Promise<RegisterResponse>
 }
 
 /** The venue display's endpoint. It needs no token. */

@@ -21,6 +21,7 @@ import (
 
 	"BoothBait/internal/api"
 	"BoothBait/internal/model"
+	"BoothBait/internal/player"
 	"BoothBait/internal/quiz"
 	"BoothBait/internal/store"
 )
@@ -36,11 +37,12 @@ type instance struct {
 
 func openInstance(t *testing.T, dbPath string) *instance {
 	t.Helper()
-	return openInstanceWith(t, dbPath, nil)
+	return openInstanceWith(t, dbPath, nil, nil)
 }
 
-// openInstanceWith is openInstance with more environment, such as GAME_MODE.
-func openInstanceWith(t *testing.T, dbPath string, extra map[string]string) *instance {
+// openInstanceWith is openInstance with more environment, such as GAME_MODE, and
+// a stand-in for Google's sign-in if google is not nil.
+func openInstanceWith(t *testing.T, dbPath string, extra map[string]string, google player.GoogleVerifier) *instance {
 	t.Helper()
 	environment := map[string]string{
 		"PUBLIC_URL":     "https://boothbait.test",
@@ -58,7 +60,7 @@ func openInstanceWith(t *testing.T, dbPath string, extra map[string]string) *ins
 	if err != nil {
 		t.Fatal(err)
 	}
-	a, err := newApp(t.Context(), config, st, options{saveDelay: 20 * time.Millisecond, observeEvery: 50 * time.Millisecond})
+	a, err := newApp(t.Context(), config, st, options{saveDelay: 20 * time.Millisecond, observeEvery: 50 * time.Millisecond, google: google})
 	if err != nil {
 		st.Close()
 		t.Fatal(err)

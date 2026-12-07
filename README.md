@@ -396,14 +396,16 @@ Then open:
 | `QR_SECRET` | Signs the QR codes, at least 16 characters. Keep it, or printed codes stop working |
 | `STATIC_QR` | `1` fixes all spot codes so they can be printed |
 | `GAME_MODE` | `venue` (default) or `online`: the online demo, where a tap on a spot starts a fight and a name alone registers |
+| `GOOGLE_CLIENT_ID` | Online demo: the OAuth client id with which players save their accounts with Google. Unset: saving is off |
 | `DB_PATH`, `QUESTIONS_DIR` | Default to `data/boothbait.db` and `data/questions` under `backend/` |
 
-The frontend reads two build-time settings for the online demo:
+The frontend reads three build-time settings for the online demo:
 
 | Variable | Meaning |
 |---|---|
 | `VITE_API_URL` | The API's origin when the frontend is hosted apart from it, such as `https://boothbait-api.example.com`. Empty: the page's own origin, which the dev server proxies |
 | `VITE_GAME_MODE` | `online` builds the online demo: a Fight button on each spot instead of the scanner, and registration with a name alone. Pair it with `GAME_MODE=online` on the server |
+| `VITE_GOOGLE_CLIENT_ID` | The same client id as the server's `GOOGLE_CLIENT_ID`, for Google's sign-in button. Unset: no saving, except on the mock, whose stand-in button needs none |
 
 ### Checks
 

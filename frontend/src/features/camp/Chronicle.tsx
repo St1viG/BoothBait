@@ -8,6 +8,8 @@ import type { Cooldown, Profile } from '../../types/index.ts'
 import { EmailForm } from '../profile/EmailForm.tsx'
 import { statTiles } from './campView.ts'
 import { isOnline } from '../../lib/mode.ts'
+import { googleEnabled } from '../../lib/google/google.ts'
+import { SaveWithGoogle } from '../profile/SaveWithGoogle.tsx'
 
 function CooldownRow({ cooldown }: { cooldown: Cooldown }) {
   const left = useCountdown(cooldown.endsAt, 500)
@@ -82,7 +84,22 @@ export function Chronicle({ profile }: { profile: Profile }) {
         )}
       </section>
 
-      {/* The online demo asks for no email. */}
+      {/* The online demo asks for no email: a player saves their account with Google instead. */}
+      {isOnline() && googleEnabled() && (
+        <section className="wood-paper camp-card camp-email" aria-labelledby="camp-account">
+          <h3 className="camp-card__sub" id="camp-account">
+            Your account
+          </h3>
+          {profile.saved ? (
+            <p className="wood-ink2">Saved with Google. Sign in with it to play on from another device.</p>
+          ) : (
+            <>
+              <p className="wood-ink2">Save your progress with Google to keep it and to play on from another device.</p>
+              <SaveWithGoogle />
+            </>
+          )}
+        </section>
+      )}
       {!isOnline() && (
         <section className="wood-paper camp-card camp-email" aria-labelledby="camp-email">
           <h3 className="camp-card__sub" id="camp-email">

@@ -37,8 +37,11 @@ test('a visitor picks a name, taps a spot, wins its flag, and never meets a scan
   await expect(question(page, 1)).toBeVisible()
   await winFight(page)
 
-  // No email prompt after the first fight: the result leads back to the Hub.
+  // No email prompt after the first fight: an offer to save the account with Google instead.
   await continueButton(page).click()
+  await expect(page.getByText('Save your progress with Google')).toBeVisible()
+  await expect(page.getByLabel('Email', { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Continue with Google (mock)' }).click()
   await expect(hub(page)).toBeVisible()
   await expect(page.getByRole('region', { name: 'Chosen dungeon' })).toContainText('You hold it')
   await expect(page.getByLabel('Flags you hold: 1 of 5')).toBeVisible()
@@ -50,7 +53,24 @@ test('a visitor picks a name, taps a spot, wins its flag, and never meets a scan
   await expect(page.getByRole('button', { name: /^(Claim|Steal|Fight) / }).first()).toBeVisible()
   await page.goto(`/camp?tab=stats&${mockQuery}`)
   await expect(page.getByRole('heading', { name: 'Your email' })).toHaveCount(0)
+  await expect(page.getByText('Saved with Google')).toBeVisible()
   await expect(page.getByRole('link', { name: /scan|rune/i })).toHaveCount(0)
+
+  // Another device: the app forgets who it was, and the saved player signs back in with Google.
+  // (The mock keeps its players in this browser's storage, so it stands for the same server.)
+  await page.evaluate(() => window.localStorage.removeItem('bb.token'))
+  await page.goto(`/register?${mockQuery}`)
+  await expect(page.getByRole('heading', { name: 'Played before?' })).toBeVisible()
+  await page.getByRole('button', { name: 'Sign in with Google (mock)' }).click()
+  await expect(hub(page)).toBeVisible()
+  await expect(page.getByLabel('Flags you hold: 1 of 5')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Visitor/ }).first()).toBeVisible()
+})
+
+test('signing in with a Google account nobody saved says so', async ({ page }) => {
+  await page.goto(`/register?${mockQuery}`)
+  await page.getByRole('button', { name: 'Sign in with Google (mock)' }).click()
+  await expect(page.getByRole('alert')).toContainText('No player is saved with this Google account yet')
 })
 
 test('the rules tell an online visitor to tap, not to scan', async ({ page }) => {
