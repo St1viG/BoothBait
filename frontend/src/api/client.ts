@@ -1,8 +1,9 @@
+import { apiBase } from './endpoint.ts'
 import { ApiError, errorFromResponse } from './errors.ts'
 import type { ApiClient } from './types.ts'
 
 export interface ApiClientOptions {
-  /** Prefix of every path. Empty means the page's own origin, which the dev server proxies. */
+  /** Prefix of every path. Defaults to `apiBase()`: empty, the page's own origin, unless `VITE_API_URL` is set. */
   baseUrl?: string
   /** The token of whoever is using the client: a player, a tablet or an admin. */
   getToken?: () => string | null
@@ -24,7 +25,7 @@ const DEFAULT_TIMEOUT_MS = 10_000
 
 /** Talks to the Go server over the REST endpoints in `docs/API.md`. */
 export function createApiClient(options: ApiClientOptions = {}): ApiClient {
-  const { baseUrl = '', getToken = () => null, timeoutMs = DEFAULT_TIMEOUT_MS } = options
+  const { baseUrl = apiBase(), getToken = () => null, timeoutMs = DEFAULT_TIMEOUT_MS } = options
 
   async function request<T>(method: Method, path: string, { body, auth = true }: RequestOptions = {}): Promise<T> {
     const headers: Record<string, string> = {}

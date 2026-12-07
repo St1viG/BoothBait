@@ -1,0 +1,48 @@
+# BoothBait's API alone, for the online demo: the frontend is on Vercel, and this
+# machine runs Caddy, the Go server and the backups. Run from this folder:
+#
+#   cp .env.example .env     # then edit it: DOMAIN is the API's host name,
+#                            # PUBLIC_URL the frontend's address
+#   docker compose -f docker-compose.api.yml up -d --build
+#   SMOKE_API_ONLY=1 SMOKE_ORIGIN=https://<frontend> sh smoke.sh https://<api>
+#
+# backend and backup are the services of docker-compose.yml, so both stacks
+# stay in step. Steps: the "Online demo" section of docs/DEPLOY.md.
+name: boothbait
+
+services:
+  # Public entry point: HTTPS certificates and a proxy to the backend. The only
+  # service that publishes ports. Unlike docker-compose.yml, no frontend.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp" # HTTP/3
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env (the API's host name)}
+      BACKEND_UPSTREAM: backend:8080
+    volumes:
+      - ./Caddyfile.api:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificates: keep them, Let's Encrypt limits how many it issues
+      - caddy-config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    extends:
+      file: docker-compose.yml
+      service: backend
+
+  backup:
+    extends:
+      file: docker-compose.yml
+      service: backup
+
+volumes:
+  app-data:
+  backups:
+  caddy-data:
+  caddy-config:

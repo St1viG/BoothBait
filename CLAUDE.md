@@ -2,6 +2,12 @@
 
 2D capture-the-flag booth game for a JetBrains hackathon. Players walk to points of interest around the venue, scan a QR code and fight that spot's JetBrains product boss (CLion, RustRover, PyCharm, ...) in a timed quiz. Rules are in `docs/FEATURES.md` and `docs/features/`.
 
+## Branches
+
+- `main` is the venue game (QR codes at the booth). This branch, `online`, is the online demo built on top of it: frontend on Vercel, API on a server (see "Online demo" in `docs/DEPLOY.md`).
+- Merge `main` into `online`, never `online` into `main`. Pull requests for the demo use `online` as their base.
+- Whatever the demo adds keeps the venue behaviour by default, so the venue tests keep passing here.
+
 ## Rules
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, for example `feat(frontend): add boss health bar`.

@@ -1,0 +1,38 @@
+# Caddy in front of the Go server alone, for the online demo: the frontend is
+# hosted elsewhere (Vercel) and calls this host from its own origin. See the
+# "Online demo" section of docs/DEPLOY.md.
+#
+# Environment (set in deploy/.env, passed in by docker-compose.api.yml):
+#   DOMAIN            the API's host name, e.g. boothbait-api.example.com.
+#   BACKEND_UPSTREAM  where the Go server listens. Defaults to the compose service.
+#
+# CORS is the Go server's job, not Caddy's: it allows the origin of PUBLIC_URL,
+# the frontend's address, and the tests cover it there.
+
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	# One line per request on stdout: `docker compose -f docker-compose.api.yml logs -f caddy`.
+	log
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	# REST, the WebSocket (/api/ws) and the health check, as in ./Caddyfile.
+	# Caddy keeps the browser's Host header and adds X-Forwarded-For, which the
+	# server's rate limits read. flush_interval -1 sends WebSocket data at once.
+	@backend path /api/* /health
+	handle @backend {
+		reverse_proxy {$BACKEND_UPSTREAM:backend:8080} {
+			flush_interval -1
+		}
+	}
+
+	# There is no frontend here.
+	handle {
+		respond "Not found: the game is at its own address." 404
+	}
+}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { apiBase } from '../../api/endpoint.ts'
 import { createApiClient, createLiveTransport, type LiveStatus } from '../../api/index.ts'
 import type { ServerMessage } from '../../types/index.ts'
 import { applyDisplayMessage, type DisplayState } from '../display/displayState.ts'
@@ -45,7 +46,7 @@ export function BoothPage() {
   const resetCooldowns = useCallback(async () => {
     // The mock keeps no cooldowns for the screen to clear.
     if (wantsMock(location.search)) return
-    const response = await fetch(RESET_COOLDOWNS, { method: 'POST' })
+    const response = await fetch(apiBase() + RESET_COOLDOWNS, { method: 'POST' })
     if (!response.ok) throw new Error(`reset cooldowns: HTTP ${response.status}`)
   }, [])
 

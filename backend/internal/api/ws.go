@@ -238,6 +238,5 @@ func closeFailed(conn *websocket.Conn, err error) {
 // originPattern matches the origin of the public URL. The library reads patterns
 // as globs, so characters such as the brackets of an IPv6 address are escaped.
 func originPattern(publicURL *url.URL) string {
-	origin := publicURL.Scheme + "://" + publicURL.Host
-	return strings.NewReplacer(`\`, `\\`, `*`, `\*`, `?`, `\?`, `[`, `\[`).Replace(origin)
+	return strings.NewReplacer(`\`, `\\`, `*`, `\*`, `?`, `\?`, `[`, `\[`).Replace(origin(publicURL))
 }
