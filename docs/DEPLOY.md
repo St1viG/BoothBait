@@ -1,6 +1,6 @@
 # Deploying BoothBait
 
-How to put the game on a public HTTPS address, keep copies of its data, and what to check on the day. Task E1 of `ROADMAP.md`.
+How to put the game on a public HTTPS address, keep copies of its data, and what to check on the day.
 
 Phones need HTTPS for the camera, and a scanned QR code opens a link that must work on mobile data as well as on the venue Wi-Fi. So the game runs on one machine with a public name, behind Caddy, which gets and renews the HTTPS certificate by itself.
 

@@ -447,7 +447,7 @@ BoothBait/
 │   └── e2e-real/       Playwright against the real backend
 ├── art/                source frames and the sprite packer (not shipped)
 ├── deploy/             Docker Compose, Caddy, backups, smoke test
-└── docs/               rules, API contract, deploy guide, session notes
+└── docs/               rules, API contract, deploy guide, findings
 ```
 
 ## Documentation map
@@ -458,9 +458,5 @@ BoothBait/
 | [`docs/features/`](docs/features/) | The rules: [boss fight](docs/features/boss-fight.md), [flags and scoring](docs/features/flags-and-scoring.md), [display and admin](docs/features/display-and-admin.md) |
 | [`docs/API.md`](docs/API.md) | The backend–frontend contract: endpoints, errors, WebSocket messages, settings |
 | [`docs/DEPLOY.md`](docs/DEPLOY.md) | Hosting, backups, printed codes, checklist for the day |
-| [`docs/DEMO.md`](docs/DEMO.md) | The demo script |
-| [`ROADMAP.md`](ROADMAP.md) | Planned work and progress |
-| [`docs/IN_PROGRESS.md`](docs/IN_PROGRESS.md) | Who is working on what, and which files they hold |
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | Discoveries, gotchas and decisions, with reasons |
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Where work stopped and what comes next |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for agents working in this repo |

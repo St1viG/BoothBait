@@ -1,4 +1,6 @@
 .DS_Store
+.idea/
+frontend/.vitest/
 
 # Go build output
 /backend/bin/

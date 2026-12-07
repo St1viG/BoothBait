@@ -1,7 +1,5 @@
 # Logs that every branch appends to. When two branches both add entries, keep
 # both instead of stopping on a conflict. Only for files where lines are added,
-# never edited: ROADMAP.md and docs/IN_PROGRESS.md stay out of this list.
+# never edited.
 docs/AIR_LOG.md   merge=union
 docs/FINDINGS.md  merge=union
-docs/HANDOFF.md   merge=union
-docs/NOTES.md     merge=union
