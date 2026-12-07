@@ -10,6 +10,7 @@ import { PlayerBar } from '../hub/PlayerBar.tsx'
 import { MenuLink } from '../menu/MenuLink.tsx'
 import { rowKind, rowLine, sortRows } from './dungeonsView.ts'
 import './dungeons.css'
+import { isOnline } from '../../lib/mode.ts'
 
 /** Where each row's parchment is cut from, and how it leans, so no two look the same. */
 const PAPER = ['-30px -80px', '-250px -200px', '-60px -300px', '-330px -40px', '-180px -460px', '-120px -140px']
@@ -54,7 +55,10 @@ function DungeonRow({ poi, profile, index, here }: { poi: POI; profile: Profile 
         )}
       </div>
       {kind !== 'sealed' && logoForBoss(poi.boss?.id) && <Logo kind={logoForBoss(poi.boss?.id)!} material="stamp" size={30} tilt={10} className="dungeon__stamp" />}
-      <div className="dungeon__action">{kind === 'sealed' ? <span className="wood-lbl">sealed</span> : <SpotAction poi={poi} playerId={profile?.id} sign />}</div>
+      <div className="dungeon__action">
+        {/* At the venue a sealed dungeon is found by walking to it; online, its boss stays hidden but the button is there. */}
+        {kind === 'sealed' && !isOnline() ? <span className="wood-lbl">sealed</span> : <SpotAction poi={poi} playerId={profile?.id} sign />}
+      </div>
     </li>
   )
 }
@@ -114,13 +118,21 @@ export function DungeonsScreen() {
           </div>
         )}
         <p className="dungeons__tip">
-          {profile ? 'Tap a dungeon to see the way there. Its boss shows once you have faced it.' : 'New here? Scan the registration code at the JetBrains booth, or the first rune stone you find.'}
+          {isOnline()
+            ? profile
+              ? 'Tap a dungeon’s button to fight its boss. Its boss shows once you have faced it.'
+              : 'New here? Pick a name, then tap a dungeon’s button to fight.'
+            : profile
+              ? 'Tap a dungeon to see the way there. Its boss shows once you have faced it.'
+              : 'New here? Scan the registration code at the JetBrains booth, or the first rune stone you find.'}
         </p>
-        <nav className="dungeons__nav" aria-label="Shortcuts">
-          <MenuLink href="/scanner" className="wood-btn wood-sign dungeons__scan" onPointerDown={() => warm(loadScannerChunk)}>
-            <PixelIcon name="qr" size={28} />
-            Scan rune
-          </MenuLink>
+        <nav className="dungeons__nav" data-scanner={!isOnline()} aria-label="Shortcuts">
+          {!isOnline() && (
+            <MenuLink href="/scanner" className="wood-btn wood-sign dungeons__scan" onPointerDown={() => warm(loadScannerChunk)}>
+              <PixelIcon name="qr" size={28} />
+              Scan rune
+            </MenuLink>
+          )}
           <MenuLink href="/hub" className="wood-btn wood-plank dungeons__hub" aria-label="Hub">
             <PixelIcon name="hub" size={34} />
           </MenuLink>

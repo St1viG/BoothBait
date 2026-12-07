@@ -24,6 +24,7 @@ var (
 
 var (
 	errUnknownPOI    = model.APIError{Code: model.ErrInvalidCode, Message: "this code is not of this game"}
+	errNoSuchPOI     = model.APIError{Code: model.ErrNotFound, Message: "there is no such spot"}
 	errUnknownPlayer = model.APIError{Code: model.ErrUnauthorized, Message: "there is no such player"}
 )
 

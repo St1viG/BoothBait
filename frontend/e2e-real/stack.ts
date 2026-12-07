@@ -48,11 +48,22 @@ async function stopProcess(child: ChildProcess): Promise<void> {
   }
 }
 
+export interface StackOptions {
+  /**
+   * The online demo, split as it is deployed: the server with `GAME_MODE=online`, and the app built
+   * with `VITE_GAME_MODE=online` and `VITE_API_URL` pointing straight at the server, with no proxy.
+   * The browser then calls the API from another origin, so CORS and the WebSocket's origin check are
+   * what lets it in.
+   */
+  online?: boolean
+}
+
 /** The real Go server with a database of its own, and a Vite dev server whose proxy points at it. */
 export class Stack {
   /** What the browsers open, and what the server prints in its QR links. */
   readonly url: string
   readonly serverUrl: string
+  readonly online: boolean
   private server: ChildProcess | null = null
   private vite: ChildProcess | null = null
   /** The folder of this stack: the database and the logs. */
@@ -64,7 +75,8 @@ export class Stack {
   private readonly serverPort: number
   private readonly vitePort: number
 
-  private constructor(serverPort: number, vitePort: number, dir: string) {
+  private constructor(serverPort: number, vitePort: number, dir: string, online: boolean) {
+    this.online = online
     this.serverPort = serverPort
     this.vitePort = vitePort
     this.url = `http://127.0.0.1:${vitePort}`
@@ -74,9 +86,14 @@ export class Stack {
     this.viteLog = createWriteStream(join(dir, 'vite.log'))
   }
 
-  static async start(): Promise<Stack> {
+  /** Where the API answers: through the Vite proxy, or the server itself in the online demo. */
+  get apiUrl(): string {
+    return this.online ? this.serverUrl : this.url
+  }
+
+  static async start(options: StackOptions = {}): Promise<Stack> {
     const dir = mkdtempSync(join(tmpdir(), 'bb-real-'))
-    const stack = new Stack(await freePort(), await freePort(), dir)
+    const stack = new Stack(await freePort(), await freePort(), dir, options.online ?? false)
     try {
       await stack.startServer()
       await stack.startVite()
@@ -111,6 +128,7 @@ export class Stack {
         QR_SECRET,
         DB_PATH: join(this.dir, 'game.db'),
         QUESTIONS_DIR: questionsDir,
+        GAME_MODE: this.online ? 'online' : 'venue',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: true,
@@ -134,8 +152,10 @@ export class Stack {
   private async startVite(): Promise<void> {
     const child = spawn(process.execPath, [join(frontendDir, 'node_modules/vite/bin/vite.js'), '--port', String(this.vitePort), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], {
       cwd: frontendDir,
-      // Not VITE_MOCK: these tests are about the real server.
-      env: { ...process.env, BACKEND_URL: this.serverUrl, VITE_MOCK: '' },
+      // Not VITE_MOCK: these tests are about the real server. Online, no proxy: the app calls the server itself.
+      env: this.online
+        ? { ...process.env, BACKEND_URL: '', VITE_MOCK: '', VITE_GAME_MODE: 'online', VITE_API_URL: this.serverUrl }
+        : { ...process.env, BACKEND_URL: this.serverUrl, VITE_MOCK: '' },
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: true,
     })
@@ -147,6 +167,7 @@ export class Stack {
     }
     this.vite = child
     await waitFor(`${this.url}/`, 'Vite', child, () => this.logs())
+    if (this.online) return
     // The proxy reaches the server.
     const health = await fetch(`${this.url}/health`)
     if (!health.ok) throw new Error(`the Vite proxy does not reach the server: ${health.status}`)

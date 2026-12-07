@@ -8,6 +8,8 @@ import { type Action, type Connection, type GameState, initialState, reduce } fr
 export interface GameActions {
   /** Sends a scanned code to the server and keeps the answer in `state.scan`. */
   scan(code: string): Promise<ScanResult>
+  /** The online demo's scan: a tap on a spot. The answer is kept like a scan's, so the same screens follow. */
+  fight(poiId: string): Promise<ScanResult>
   /** Creates the player. It starts no fight: that takes a scan of a boss. */
   register(username: string, email: string, consent: boolean): Promise<void>
   /**
@@ -185,6 +187,12 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     return result
   }
 
+  async function fight(poiId: string): Promise<ScanResult> {
+    const result = await authorized(api.fight(poiId))
+    dispatch({ type: 'scanned', code: poiId, result, receivedAt: now() })
+    return result
+  }
+
   async function register(username: string, email: string, consent: boolean) {
     const response = await api.register({ username, code: '', email: email.trim(), consent })
     dispatch({ type: 'registered', response, receivedAt: now() })
@@ -240,6 +248,7 @@ export function createGameStore(options: GameStoreOptions): GameStore {
       venue: () => api.display(),
 
       scan,
+      fight,
       register,
       answer,
       leave,

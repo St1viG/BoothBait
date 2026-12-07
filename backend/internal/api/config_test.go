@@ -108,3 +108,20 @@ func TestLoadConfigRejectsPublicURL(t *testing.T) {
 		})
 	}
 }
+
+func TestLoadConfigGameMode(t *testing.T) {
+	for value, want := range map[string]Mode{"": ModeVenue, "venue": ModeVenue, "online": ModeOnline} {
+		config, err := LoadConfig(env(map[string]string{"GAME_MODE": value}))
+		if err != nil || config.Mode != want {
+			t.Errorf("GAME_MODE=%q: Mode = %q, %v, want %q", value, config.Mode, err, want)
+		}
+		if config.Online() != (want == ModeOnline) {
+			t.Errorf("GAME_MODE=%q: Online() = %v", value, config.Online())
+		}
+	}
+
+	_, err := LoadConfig(env(map[string]string{"GAME_MODE": "Online"}))
+	if err == nil || !strings.HasPrefix(err.Error(), "GAME_MODE: ") {
+		t.Errorf("an unknown mode: error = %v, want one that names GAME_MODE", err)
+	}
+}

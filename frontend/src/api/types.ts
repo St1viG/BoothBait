@@ -40,6 +40,8 @@ export interface PlayerApi {
   setEmail(request: EmailRequest): Promise<Profile>
   answer(roundId: string, request: AnswerRequest): Promise<AnswerResult>
   leave(roundId: string): Promise<FightResult>
+  /** The online demo's scan: the player taps a spot instead of scanning its code. Needs a token. */
+  fight(poiId: string): Promise<ScanResult>
 }
 
 /** The venue display's endpoint. It needs no token. */

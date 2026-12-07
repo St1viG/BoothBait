@@ -276,3 +276,12 @@
   top: 3px;
   left: 8px;
 }
+
+/* The online demo's note that the game is a fan's, under the hint. */
+.title-menu__credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  opacity: 0.75;
+}

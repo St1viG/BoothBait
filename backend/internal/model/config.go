@@ -160,6 +160,17 @@ func DefaultConfig() Config {
 	}
 }
 
+// OnlineConfig is the settings of a new online demo, which a visitor plays for a
+// few minutes, mostly alone: DefaultConfig with a short join window and cooldown,
+// and flags that stay a day so that the next visitor finds them held.
+func OnlineConfig() Config {
+	config := DefaultConfig()
+	config.Rounds.JoinWindowMs = ToMillis(5 * time.Second)
+	config.Rounds.CooldownMs = ToMillis(time.Minute)
+	config.Rounds.FlagResetIntervalMs = ToMillis(24 * time.Hour)
+	return config
+}
+
 // Validate reports every setting that has a value the game cannot run with. Each
 // problem starts with the JSON path of the setting.
 func (c Config) Validate() error {

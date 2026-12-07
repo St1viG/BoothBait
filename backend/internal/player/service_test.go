@@ -292,3 +292,39 @@ func TestProfileStats(t *testing.T) {
 		t.Errorf("stats = %+v, want the game's", profile.Stats)
 	}
 }
+
+func newOnlineService(game *fakeGame) *Service {
+	parts := game.parts()
+	parts.Online = true
+	return NewService(NewRegistry(nil), parts)
+}
+
+// In the online demo a visitor plays as a guest: a name is enough.
+func TestOnlineRegistrationNeedsOnlyAName(t *testing.T) {
+	game := &fakeGame{fought: map[model.PlayerID]bool{}}
+	service := newOnlineService(game)
+
+	response, err := service.Register(t.Context(), model.RegisterRequest{Username: "Ana"})
+	if err != nil {
+		t.Fatalf("Register with a name alone: %v", err)
+	}
+	if response.Scan != nil || response.Token == "" || response.Profile.EmailStatus != model.EmailNone {
+		t.Errorf("registration = %+v, want a player without an email and no fight", response)
+	}
+	if len(game.joined) != 0 {
+		t.Errorf("joined %v, want no fight", game.joined)
+	}
+
+	game.fought[response.Profile.ID] = true
+	if profile, err := service.Profile(response.Profile.ID); err != nil || profile.NeedsEmail {
+		t.Errorf("after a fight: %+v, %v, want no email asked for", profile, err)
+	}
+}
+
+func TestOnlineRegistrationStillChecksAnEmailThatIsGiven(t *testing.T) {
+	service := newOnlineService(&fakeGame{})
+
+	_, err := service.Register(t.Context(), model.RegisterRequest{Username: "Ana", Email: "ana@example.com"})
+
+	wantCode(t, err, model.ErrConsentRequired)
+}

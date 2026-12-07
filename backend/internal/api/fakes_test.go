@@ -80,6 +80,7 @@ type fakeRounds struct {
 	codes    []string
 	answered []model.AnswerRequest
 	left     []model.RoundID
+	fought   []model.POIID
 	players  []model.PlayerID
 	err      error
 }
@@ -100,6 +101,12 @@ func (f *fakeRounds) Leave(_ context.Context, player model.PlayerID, round model
 	f.players = append(f.players, player)
 	f.left = append(f.left, round)
 	return model.FightResult{RoundID: round, Outcome: model.OutcomeLeft}, f.err
+}
+
+func (f *fakeRounds) Fight(_ context.Context, player model.PlayerID, poi model.POIID) (model.ScanResult, error) {
+	f.players = append(f.players, player)
+	f.fought = append(f.fought, poi)
+	return model.ScanResult{Outcome: model.ScanJoined}, f.err
 }
 
 // fakeTablets holds the token "tablet" for the POI "booth", and pairs the code

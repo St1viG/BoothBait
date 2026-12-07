@@ -7,6 +7,7 @@ import { useGame, useServerNow } from '../../store/index.ts'
 import type { Cooldown, Profile } from '../../types/index.ts'
 import { EmailForm } from '../profile/EmailForm.tsx'
 import { statTiles } from './campView.ts'
+import { isOnline } from '../../lib/mode.ts'
 
 function CooldownRow({ cooldown }: { cooldown: Cooldown }) {
   const left = useCountdown(cooldown.endsAt, 500)
@@ -49,7 +50,11 @@ export function Chronicle({ profile }: { profile: Profile }) {
           <PixelIcon name="flag" size={14} /> Your flags
         </h3>
         {profile.flags.length === 0 ? (
-          <p className="wood-ink2">You hold no flags yet. Scan the QR code at a spot and beat its boss to capture one.</p>
+          <p className="wood-ink2">
+            {isOnline()
+              ? 'You hold no flags yet. Tap a spot on the Hub and beat its boss to capture one.'
+              : 'You hold no flags yet. Scan the QR code at a spot and beat its boss to capture one.'}
+          </p>
         ) : (
           <ul className="camp-list">
             {profile.flags.map((flag) => (
@@ -77,23 +82,26 @@ export function Chronicle({ profile }: { profile: Profile }) {
         )}
       </section>
 
-      <section className="wood-paper camp-card camp-email" aria-labelledby="camp-email">
-        <h3 className="camp-card__sub" id="camp-email">
-          Your email
-        </h3>
-        {profile.emailStatus !== 'none' ? (
-          <p className="wood-ink2">Saved. We will contact you there if you win a prize.</p>
-        ) : editingEmail || profile.needsEmail ? (
-          <EmailForm onSaved={() => setEditingEmail(false)} />
-        ) : (
-          <>
-            <p className="wood-ink2">Add your email to be reachable if you win a prize.</p>
-            <button className="camp-link" type="button" onClick={() => setEditingEmail(true)}>
-              Add my email
-            </button>
-          </>
-        )}
-      </section>
+      {/* The online demo asks for no email. */}
+      {!isOnline() && (
+        <section className="wood-paper camp-card camp-email" aria-labelledby="camp-email">
+          <h3 className="camp-card__sub" id="camp-email">
+            Your email
+          </h3>
+          {profile.emailStatus !== 'none' ? (
+            <p className="wood-ink2">Saved. We will contact you there if you win a prize.</p>
+          ) : editingEmail || profile.needsEmail ? (
+            <EmailForm onSaved={() => setEditingEmail(false)} />
+          ) : (
+            <>
+              <p className="wood-ink2">Add your email to be reachable if you win a prize.</p>
+              <button className="camp-link" type="button" onClick={() => setEditingEmail(true)}>
+                Add my email
+              </button>
+            </>
+          )}
+        </section>
+      )}
     </div>
   )
 }

@@ -1,9 +1,11 @@
 import { Button, Icon } from '../components/ui/index.ts'
+import { isOnline } from './mode.ts'
 import { navigate } from '../pages/router.ts'
 import { loadScannerChunk, warm } from './screenChunks.ts'
 
-/** Opens the in-app scanner. */
+/** Opens the in-app scanner. The online demo has none: a fight starts from a tap on a spot. */
 export function ScanButton() {
+  if (isOnline()) return null
   return (
     <Button
       block

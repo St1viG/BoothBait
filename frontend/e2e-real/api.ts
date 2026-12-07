@@ -1,9 +1,9 @@
 import type { AdminPOIList, Config, Game, PairingCodeResponse, PairResponse, POIRequest, QuestionPool, TabletSnapshot } from '../src/types/index.ts'
 import { ADMIN_PASSWORD, type Stack } from './stack.ts'
 
-/** What the tests do over HTTP, to set a game up or to look behind the screens. Always through the Vite proxy, as the apps do. */
+/** What the tests do over HTTP, to set a game up or to look behind the screens. Where the apps call: through the Vite proxy, or the server itself online. */
 async function call<T>(stack: Stack, method: string, path: string, options: { token?: string; body?: unknown } = {}): Promise<T> {
-  const response = await fetch(`${stack.url}${path}`, {
+  const response = await fetch(`${stack.apiUrl}${path}`, {
     method,
     headers: {
       ...(options.token ? { authorization: `Bearer ${options.token}` } : {}),

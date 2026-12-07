@@ -6,6 +6,7 @@ import { navigate } from '../../pages/router.ts'
 import { doorPosition, useDoorEntry } from './doorEntry.ts'
 import { MenuLink } from './MenuLink.tsx'
 import './menu.css'
+import { isOnline } from '../../lib/mode.ts'
 
 function SoundButton() {
   const [muted, toggle] = useMuted()
@@ -52,7 +53,7 @@ export function TitleMenu() {
         <div className="title-menu__top" inert={leaving}>
           <p className="wood-paper wood-dog title-menu__label">
             <Logo kind="jetbrains" material="stamp" size={26} tilt={-6} className="title-menu__stamp" />
-            JetBrains booth quest
+            {isOnline() ? 'JetBrains dungeon quest' : 'JetBrains booth quest'}
           </p>
           <SoundButton />
         </div>
@@ -85,10 +86,18 @@ export function TitleMenu() {
               Leaderboard
             </MenuLink>
           </nav>
-          <p className="wood-paper wood-scroll title-menu__hint">
-            Find the rune stones around the venue. <br />
-            Scan one to wake its boss.
-          </p>
+          {isOnline() ? (
+            <p className="wood-paper wood-scroll title-menu__hint">
+              Pick a dungeon on the Hub. <br />
+              Tap it to wake its boss.
+              <small className="title-menu__credit">Made for a JetBrains hackathon. Not an official JetBrains product.</small>
+            </p>
+          ) : (
+            <p className="wood-paper wood-scroll title-menu__hint">
+              Find the rune stones around the venue. <br />
+              Scan one to wake its boss.
+            </p>
+          )}
         </div>
 
         <div className="title-menu__fade" />

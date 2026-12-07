@@ -8,6 +8,7 @@ import { PlayerMap, SpotGuide } from '../map/index.ts'
 import { MenuLink } from './MenuLink.tsx'
 import { clockTime, spotOfPath, spotStatus } from './spots.ts'
 import '../map/mapPage.css'
+import { isOnline } from '../../lib/mode.ts'
 
 /**
  * The venue map: every spot with the way to it, and where the player last scanned. The Dungeons open
@@ -55,7 +56,11 @@ export function MapScreen() {
               <PlayerMap pois={pois} hereId={here?.id ?? null} chosenId={chosenId} onChoose={setPicked} />
             </div>
             <p className="map-page__where" role="status">
-              {here && lastSpot ? `You were at ${here.name} (scanned at ${clockTime(lastSpot.at)}).` : 'Scan a spot’s QR code and the map shows where you are.'}
+              {here && lastSpot
+                ? `You were at ${here.name} (${isOnline() ? 'fought' : 'scanned'} at ${clockTime(lastSpot.at)}).`
+                : isOnline()
+                  ? 'Fight at a spot and the map shows where you were.'
+                  : 'Scan a spot’s QR code and the map shows where you are.'}
             </p>
             <SpotGuide from={here ?? null} to={chosen ?? null} calibrating={calibrating} />
           </div>
@@ -103,15 +108,26 @@ export function MapScreen() {
       )}
 
       <p className="map-page__tip">
-        {playerId
-          ? 'Walk to a spot and scan its rune stone to fight its boss.'
-          : 'New here? Scan the registration code at the JetBrains booth, or the first boss you find, and pick a name.'}
+        {isOnline()
+          ? playerId
+            ? 'Fight a spot’s boss from the Hub or the Dungeons.'
+            : 'New here? Pick a name, then fight a spot’s boss from the Hub.'
+          : playerId
+            ? 'Walk to a spot and scan its rune stone to fight its boss.'
+            : 'New here? Scan the registration code at the JetBrains booth, or the first boss you find, and pick a name.'}
       </p>
       <nav className="map-page__nav" aria-label="Shortcuts">
-        <MenuLink href="/scanner" className="wood-btn wood-sign map-page__scan" onPointerDown={() => warm(loadScannerChunk)}>
-          <PixelIcon name="qr" size={26} />
-          Scan a rune stone
-        </MenuLink>
+        {isOnline() ? (
+          <MenuLink href="/hub" className="wood-btn wood-sign map-page__scan">
+            <PixelIcon name="hub" size={26} />
+            To the Hub
+          </MenuLink>
+        ) : (
+          <MenuLink href="/scanner" className="wood-btn wood-sign map-page__scan" onPointerDown={() => warm(loadScannerChunk)}>
+            <PixelIcon name="qr" size={26} />
+            Scan a rune stone
+          </MenuLink>
+        )}
       </nav>
     </div>
   )

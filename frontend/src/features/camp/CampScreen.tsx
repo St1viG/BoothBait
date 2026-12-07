@@ -14,6 +14,7 @@ import { FlexDialog } from './FlexDialog.tsx'
 import { Ranks } from './Ranks.tsx'
 import { TrophyShelf } from './TrophyShelf.tsx'
 import './camp.css'
+import { isOnline } from '../../lib/mode.ts'
 
 const TABS: Record<CampTab, { label: string; icon: PixelIconName }> = {
   ranks: { label: 'Ranks', icon: 'ranks' },
@@ -144,7 +145,11 @@ export function CampScreen() {
           <Tabs tab={tab} />
         </>
       ) : (
-        <p className="wood-paper camp__visitor">Scan the registration code at the JetBrains booth to join the hunt and earn a place here.</p>
+        <p className="wood-paper camp__visitor">
+          {isOnline()
+            ? 'Pick a name to join the hunt and earn a place here.'
+            : 'Scan the registration code at the JetBrains booth to join the hunt and earn a place here.'}
+        </p>
       )}
 
       <div id="camp-panel" role={profile ? 'tabpanel' : undefined} aria-labelledby={profile ? `camp-tab-${tab}` : undefined} className="camp__panel" key={tab}>
@@ -154,10 +159,17 @@ export function CampScreen() {
       </div>
 
       <nav className="camp__bottom" aria-label="Onward">
-        <MenuLink href="/scanner" className="wood-btn wood-sign camp__next" onPointerDown={() => warm(loadScannerChunk)}>
-          <PixelIcon name="qr" size={24} />
-          Next rune
-        </MenuLink>
+        {isOnline() ? (
+          <MenuLink href="/hub" className="wood-btn wood-sign camp__next">
+            <PixelIcon name="hub" size={24} />
+            Next boss
+          </MenuLink>
+        ) : (
+          <MenuLink href="/scanner" className="wood-btn wood-sign camp__next" onPointerDown={() => warm(loadScannerChunk)}>
+            <PixelIcon name="qr" size={24} />
+            Next rune
+          </MenuLink>
+        )}
         {profile && (
           <button type="button" className="wood-btn wood-plank camp__flex" onClick={() => setFlexing(true)}>
             <PixelIcon name="camera" size={24} />

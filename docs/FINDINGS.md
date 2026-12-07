@@ -852,3 +852,11 @@ The second export of the design (St1viG) changes the layout and shows both drawn
   - Why not a rewrite on Vercel: Vercel's rewrites proxy HTTP but not WebSockets, and the game needs one.
 - **Decision:** `deploy/docker-compose.api.yml` takes `backend` and `backup` from `docker-compose.yml` with `extends`, and has its own Caddy without the frontend. A profile on the main file would not work: its Caddy waits for the one-shot frontend build to finish (`depends_on`).
 
+## Online mode (2026-12-07, online demo)
+
+- **Decision:** one flag on each side, `GAME_MODE` on the server and `VITE_GAME_MODE` in the build, both defaulting to the venue. The frontend does not ask the server for its mode: the registration screen has to know before any call, and the two are deployed together anyway. With mismatched settings the server refuses: a venue server answers a tap `online_only`, and asks for the email the online page did not send.
+- **Decision:** a tap is `POST /api/pois/{poiId}/fight`, which runs the existing `Rounds.scan` with a POI id instead of a decoded code (`game.Rounds.Fight`). Every refusal of a scan (holder, cooldown, full, running, paused) applies unchanged, and the app keeps the answer as a scan's (`scanned`), so the join, battle and refusal screens needed no change. An unknown POI is `not_found`, not `invalid_code`.
+- **Decision:** online settings only seed a new database (`model.OnlineConfig()`); a saved config always wins, as with `DefaultConfig()`. The game is started at boot, not on every request, so an admin's pause or wipe holds.
+- **Gotcha:** sealed rows of the Dungeons had no action at all, since at the venue a player finds a sealed spot by walking to it. Online that left no way to fight it from the list, so sealed rows get the button there and keep their boss hidden.
+- **Gotcha:** Vite refuses a second dev server of the same project (`vite:command-lock`). The online Playwright project runs its own server on `E2E_PORT + 1` with `--bypass-lock`, as `e2e-real/stack.ts` already does.
+

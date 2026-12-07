@@ -608,6 +608,11 @@
   background: linear-gradient(#1a0f0700, #1a0f07e6 12px);
 }
 
+/* The online demo has no scanner: two shortcuts. */
+.hub__nav[data-scanner='false'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
 .hub__shortcut {
   min-height: 64px;
   flex-direction: column;

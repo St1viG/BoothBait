@@ -92,6 +92,12 @@ The game playable from anywhere, as a portfolio piece: the frontend on Vercel, t
 
 - [x] Frontend and API on two hosts: the page reads the API's address from `VITE_API_URL`, and the server allows the origin of `PUBLIC_URL` (CORS and the WebSocket). Checked by `backend/internal/api/cors_test.go`, by `frontend/src/api/endpoint.test.ts`, and by `deploy/smoke.sh` against a local server. Not yet deployed
 - [x] API-only stack for the server (`deploy/docker-compose.api.yml`, `deploy/Caddyfile.api`) and the Vercel settings (`frontend/vercel.json`). Compose config validated, not yet run on a server
+- [x] Online mode (`GAME_MODE=online` and `VITE_GAME_MODE=online`; the venue game stays the default). Proved in a real browser against the real server, across origins, by `frontend/e2e-real/online.e2e.ts`; the UI also by `frontend/e2e/online.e2e.ts` on the mock:
+  - a Fight, Claim or Steal button on each spot of the Hub and the Dungeons starts the fight (`POST /api/pois/{poiId}/fight`), with the same rules as a scan
+  - registration with a name alone, and never an email prompt
+  - no scanner anywhere, and the words of every screen say tap instead of scan
+  - the game starts by itself, with short join windows and cooldowns and flags kept a day on a new database
+  - a note on the title menu that the game is not an official JetBrains product
 
 ## Building with JetBrains Air
 

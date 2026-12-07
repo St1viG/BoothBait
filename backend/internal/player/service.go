@@ -53,12 +53,15 @@ type Standing struct {
 }
 
 // Parts are what registration and profiles need from the rest of the game. All
-// are required.
+// are required, except Online.
 type Parts struct {
 	Codes  Codes
 	Venue  Venue
 	Fights Fights
 	Game   Game
+	// Online is the online demo: a player registers with a name alone and is never
+	// asked for an email.
+	Online bool
 }
 
 // Service registers players and answers with their profiles. It is the server's
@@ -103,10 +106,10 @@ func (s *Service) Register(_ context.Context, request model.RegisterRequest) (mo
 	return model.RegisterResponse{Token: token, Profile: profile, Scan: scan}, nil
 }
 
-// begin stores the email a new player gave, which one without a booth has to, and
-// puts one at the booth into their first fight.
+// begin stores the email a new player gave, which one without a booth has to at
+// the venue, and puts one at the booth into their first fight.
 func (s *Service) begin(player model.PlayerID, booth model.POIID, request model.RegisterRequest) (*model.ScanResult, error) {
-	if booth == "" || request.Email != "" {
+	if (booth == "" && !s.parts.Online) || request.Email != "" {
 		if err := s.players.SetEmail(player, model.EmailRequest{Email: request.Email, Consent: request.Consent}); err != nil {
 			return nil, err
 		}
@@ -149,7 +152,7 @@ func (s *Service) Profile(player model.PlayerID) (model.Profile, error) {
 		Score:       standing.Scores[player],
 		Rank:        rank,
 		EmailStatus: record.EmailStatus,
-		NeedsEmail:  standing.Fought && record.Email == nil,
+		NeedsEmail:  !s.parts.Online && standing.Fought && record.Email == nil,
 		Flags:       standing.Flags,
 		Stats:       withEmpties(standing.Stats),
 	}, nil

@@ -17,6 +17,7 @@ export function readyState(overrides: Partial<GameState> = {}): GameState {
 
 const noActions: GameActions = {
   scan: () => Promise.reject(new Error('stub')),
+  fight: () => Promise.reject(new Error('stub')),
   register: () => Promise.resolve(),
   answer: () => Promise.resolve(null),
   leave: () => Promise.resolve(),

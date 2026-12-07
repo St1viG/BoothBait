@@ -3,6 +3,7 @@ import { PixelIcon, type PixelIconName } from '../../components/ui/PixelIcon.tsx
 import { usePolled } from '../../hooks/usePolled.ts'
 import { useCountdown } from '../../hooks/useCountdown.ts'
 import { formatClock } from '../../lib/format.ts'
+import { isOnline } from '../../lib/mode.ts'
 import { loadScannerChunk, warm } from '../../lib/screenChunks.ts'
 import { useGame, useGameActions } from '../../store/index.ts'
 import type { DisplaySnapshot, LeaderboardEntry, POI, Profile } from '../../types/index.ts'
@@ -10,12 +11,16 @@ import { Sprite } from '../battle/Sprite.tsx'
 import { bossSheetUrl } from '../battle/sprites.ts'
 import { useArrival } from '../menu/index.ts'
 import { MenuLink } from '../menu/MenuLink.tsx'
+import { FightButton } from './FightButton.tsx'
 import { HubMap } from './HubMap.tsx'
 import { countOf, defaultSpot, dungeonName, holderLine, isSealed, lostFlags, playerColour, shortRanking, shownName, shownPlace } from './hubView.ts'
 import { PlayerBar } from './PlayerBar.tsx'
 import './hub.css'
 
-/** What the player can do about a spot. A fight always starts with a scan of its code. Shared with the Dungeons. */
+/**
+ * What the player can do about a spot. At the venue a fight starts with a scan of its code; in the
+ * online demo, with a tap on this button. Shared with the Dungeons.
+ */
 export function SpotAction({ poi, playerId, sign = false }: { poi: POI; playerId: string | undefined; sign?: boolean }) {
   const cooldown = useGame((state) => state.cooldowns.find((candidate) => candidate.poiId === poi.id))
   const left = useCountdown(cooldown?.endsAt ?? null, 500)
@@ -31,6 +36,7 @@ export function SpotAction({ poi, playerId, sign = false }: { poi: POI; playerId
     )
   }
   const verb = !poi.capturable ? 'fight' : poi.holder ? 'steal' : 'claim'
+  if (isOnline()) return <FightButton poi={poi} verb={verb} sign={sign} />
   if (sign) {
     return (
       <MenuLink href="/scanner" className="wood-btn wood-sign spot-action__sign" onPointerDown={() => warm(loadScannerChunk)} aria-label={`Scan to ${verb}`}>
@@ -188,13 +194,15 @@ export function HubScreen() {
         </section>
       )}
       <Ranking venue={venue} profile={profile} />
-      <nav className="hub__nav" aria-label="Shortcuts">
+      <nav className="hub__nav" data-scanner={!isOnline()} aria-label="Shortcuts">
         <Shortcut href="/dungeons" icon="dungeons">
           Dungeons
         </Shortcut>
-        <Shortcut href="/scanner" icon="qr" main>
-          Scan rune
-        </Shortcut>
+        {!isOnline() && (
+          <Shortcut href="/scanner" icon="qr" main>
+            Scan rune
+          </Shortcut>
+        )}
         <Shortcut href="/camp" icon="camp">
           Camp
         </Shortcut>

@@ -81,6 +81,10 @@ func newApp(ctx context.Context, config api.Config, st *store.Store, opts option
 	var savedConfig *model.Config
 	if !reflect.DeepEqual(saved.Config, model.Config{}) {
 		savedConfig = &saved.Config
+	} else if config.Online() {
+		// A new online demo starts from its own settings, which the admin can
+		// still change.
+		savedConfig = new(model.OnlineConfig())
 	}
 	settings, err := venue.NewSettings(savedConfig)
 	if err != nil {
@@ -115,6 +119,7 @@ func newApp(ctx context.Context, config api.Config, st *store.Store, opts option
 	tablets := qr.NewTablets(saved.POIs, places, rounds)
 	service := player.NewService(registry, player.Parts{
 		Codes: codes, Venue: places, Fights: rounds, Game: standings{rounds: rounds},
+		Online: config.Online(),
 	})
 	board := game.NewLeaderboard(game.LeaderboardDeps{Roster: registry, Game: clock, Fights: rounds}, saved.PlaceTimes)
 	places.Attach(venue.Links{Busy: venue.BusyFromRounds(rounds), Tablets: tablets, Booth: codes})
@@ -146,6 +151,16 @@ func newApp(ctx context.Context, config api.Config, st *store.Store, opts option
 	a.stop = stop
 	a.run(func() { codes.Rotate(background, hub.RefreshTablets) })
 	a.run(func() { a.watchBoard(background, opts.observeEvery, kick, changes.Changed) })
+
+	// The online demo is always on: nobody is there to press start.
+	if config.Online() && clock.Game().Status == model.GameNotStarted {
+		if _, err := clock.Start(); err != nil {
+			opts.logger.Warn("the online game could not start", "err", err)
+		} else {
+			opts.logger.Info("GAME_MODE is online: the game started by itself")
+			changes.Changed()
+		}
+	}
 
 	players := &savedPlayers{
 		Service: service, feed: feed, saver: a.saver, log: opts.logger,

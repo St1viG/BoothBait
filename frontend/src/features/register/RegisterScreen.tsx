@@ -6,6 +6,7 @@ import { checkEmail } from '../../lib/email.ts'
 import { navigate } from '../../pages/router.ts'
 import { useGameActions } from '../../store/index.ts'
 import { checkUsername, MAX_USERNAME_LENGTH } from './username.ts'
+import { isOnline } from '../../lib/mode.ts'
 
 type Field = 'username' | 'email' | 'consent'
 
@@ -18,9 +19,10 @@ function fieldOf(failure: unknown): Field | null {
 
 /**
  * Where a new player creates an account, with a name and an email. It starts no fight:
- * from here they go to the hub and scan a boss.
+ * from here they go to the hub and scan a boss. In the online demo the name is all it asks.
  */
 export function RegisterScreen() {
+  const online = isOnline()
   const actions = useGameActions()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -39,12 +41,12 @@ export function RegisterScreen() {
     }
     const username = checkUsername(name)
     if (!username.ok) return fail(username.message, 'username')
-    const address = checkEmail(email, consent)
+    const address = online ? ({ ok: true, email: '' } as const) : checkEmail(email, consent)
     if (!address.ok) return fail(address.message, address.field)
     setBusy(true)
     setError(null)
     try {
-      await actions.register(username.username, address.email, consent)
+      await actions.register(username.username, address.email, online ? false : consent)
       navigate('/hub', { replace: true })
     } catch (failure) {
       fail(describeError(failure), fieldOf(failure))
@@ -63,7 +65,9 @@ export function RegisterScreen() {
       <h1 className="app__title">Welcome to BoothBait</h1>
       <Panel heading="Join the game">
         <form className="app__stack" onSubmit={submit} noValidate>
-          <p className="app__lead">Register, then walk to a boss and scan its rune stone to fight.</p>
+          <p className="app__lead">
+            {online ? 'Pick a name, then tap a boss on the Hub to fight it.' : 'Register, then walk to a boss and scan its rune stone to fight.'}
+          </p>
           <div className="app-field">
             <label className="app-field__label" htmlFor="username">
               Your name
@@ -87,36 +91,40 @@ export function RegisterScreen() {
               Everyone sees it on the leaderboard. Up to {MAX_USERNAME_LENGTH} characters, and no two players share a name.
             </p>
           </div>
-          <div className="app-field">
-            <label className="app-field__label" htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              className="app-input"
-              name="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              autoCapitalize="none"
-              spellCheck={false}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              {...marks('email')}
-              readOnly={busy}
-            />
-          </div>
-          <label className="app-check">
-            <input
-              type="checkbox"
-              name="consent"
-              checked={consent}
-              onChange={(event) => setConsent(event.target.checked)}
-              {...marks('consent')}
-              disabled={busy}
-            />
-            <span>I agree that BoothBait stores my email address so the organizers can contact me about the game and prizes.</span>
-          </label>
+          {!online && (
+            <>
+              <div className="app-field">
+                <label className="app-field__label" htmlFor="email">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  className="app-input"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  {...marks('email')}
+                  readOnly={busy}
+                />
+              </div>
+              <label className="app-check">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  checked={consent}
+                  onChange={(event) => setConsent(event.target.checked)}
+                  {...marks('consent')}
+                  disabled={busy}
+                />
+                <span>I agree that BoothBait stores my email address so the organizers can contact me about the game and prizes.</span>
+              </label>
+            </>
+          )}
           {error && (
             <p className="app__error" id="register-error" role="alert">
               {error.message}

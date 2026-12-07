@@ -10,6 +10,7 @@ import { SoundToggle } from '../../lib/SoundToggle.tsx'
 import { selectActiveRound, selectSpotName, useGame, useGameActions } from '../../store/index.ts'
 import { warmBattle } from '../battle/preload.ts'
 import './scan.css'
+import { isOnline } from '../../lib/mode.ts'
 
 /** The join window: a countdown while others can still scan, and who is in the round so far. */
 export function JoinScreen() {
@@ -61,7 +62,7 @@ export function JoinScreen() {
         </p>
         <p className="scan-card__text">
           {alone
-            ? 'Anyone who scans this code before the timer ends joins you. If nobody does, you fight alone.'
+            ? `Anyone who ${isOnline() ? 'taps this spot' : 'scans this code'} before the timer ends joins you. If nobody does, you fight alone.`
             : 'It is a group fight: everyone fights their own boss, and the first to kill it wins.'}
         </p>
         <div className="app-sound-row">

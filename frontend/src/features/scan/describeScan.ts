@@ -1,6 +1,7 @@
 import { describeError, isApiError } from '../../api/index.ts'
 import type { IconName } from '../../components/ui/index.ts'
 import { bossName } from '../../lib/bosses.ts'
+import { isOnline } from '../../lib/mode.ts'
 import type { ScanResult } from '../../types/index.ts'
 
 export interface ScanMessage {
@@ -19,6 +20,10 @@ export interface ScanMessage {
 export function describeScan(result: ScanResult): ScanMessage {
   const spot = result.poi.name
   const boss = result.poi.boss ? bossName(result.poi.boss.id) : 'the boss'
+  // At the venue a fight starts from the spot's code; online, from a tap on the spot.
+  const online = isOnline()
+  const again = online ? 'tap the spot again' : 'scan again'
+  const tryIt = online ? 'Tap the spot to try.' : 'Scan the code to try.'
   const message = (title: string, body: string, icon: IconName): ScanMessage => ({
     title,
     body,
@@ -38,13 +43,13 @@ export function describeScan(result: ScanResult): ScanMessage {
     case 'round_running':
       return message(
         'A fight is in progress here',
-        `Someone is fighting ${boss} at ${spot} right now. There is no queue: wait for the round to end, then scan again.`,
+        `Someone is fighting ${boss} at ${spot} right now. There is no queue: wait for the round to end, then ${again}.`,
         'hourglass',
       )
     case 'round_full':
       return message(
         'This round is full',
-        `Five players are already waiting to fight ${boss} at ${spot}. Wait for the round to end, then scan again.`,
+        `Five players are already waiting to fight ${boss} at ${spot}. Wait for the round to end, then ${again}.`,
         'players',
       )
     case 'cooldown':
@@ -52,7 +57,7 @@ export function describeScan(result: ScanResult): ScanMessage {
         ...message('You are on cooldown here', `You fought ${boss} at ${spot} recently. Other spots are still open.`, 'clock'),
         countdownTo: result.retryAt,
         countdownLabel: 'You can fight here again in',
-        countdownDone: 'The cooldown is over. Scan the code again to fight.',
+        countdownDone: online ? 'The cooldown is over. Tap the spot again to fight.' : 'The cooldown is over. Scan the code again to fight.',
       }
     case 'holder':
       return message(
@@ -65,7 +70,7 @@ export function describeScan(result: ScanResult): ScanMessage {
         ...message('The game is paused', 'The organizers paused the game. No fights start until they resume it.', 'pause'),
         countdownTo: result.retryAt,
         countdownLabel: result.retryAt ? 'Fights reopen in' : null,
-        countdownDone: result.retryAt ? 'Fights should be open again. Scan the code to try.' : null,
+        countdownDone: result.retryAt ? `Fights should be open again. ${tryIt}` : null,
       }
     case 'closing_soon':
       return {
@@ -76,12 +81,12 @@ export function describeScan(result: ScanResult): ScanMessage {
         ),
         countdownTo: result.retryAt,
         countdownLabel: result.retryAt ? 'Fights reopen in' : null,
-        countdownDone: result.retryAt ? 'Fights should be open again. Scan the code to try.' : null,
+        countdownDone: result.retryAt ? `Fights should be open again. ${tryIt}` : null,
       }
     case 'not_started':
-      return message('The game has not started', 'Wait for the organizers to start it, then scan again.', 'hourglass')
+      return message('The game has not started', `Wait for the organizers to start it, then ${again}.`, 'hourglass')
     case 'ended':
-      return message('The game is over', 'Thanks for playing! The final leaderboard is on the venue screens.', 'trophy')
+      return message('The game is over', online ? 'Thanks for playing! The final leaderboard is in the Camp.' : 'Thanks for playing! The final leaderboard is on the venue screens.', 'trophy')
     case 'unavailable':
       return message('No boss here yet', `${spot} has no boss to fight at the moment. Try another spot.`, 'cross')
     case 'already_fighting':

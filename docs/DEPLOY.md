@@ -39,6 +39,7 @@ All in `deploy/.env` (from `.env.example`). The file is ignored by git.
 | `ADMIN_PASSWORD` | backend | Password of the admin panel. Without it the admin API is off |
 | `QR_SECRET` | backend | Signs the QR codes, at least 16 characters. Keep it: with another one the printed booth code stops working |
 | `STATIC_QR` | backend | `1` fixes the codes of all POIs so they can be printed ([below](#printed-spot-codes)). Default `0`: they rotate |
+| `GAME_MODE` | backend | `venue` (default): the game at an event. `online`: the online demo, where a tap on a spot starts a fight, a name alone registers and the game starts by itself ([below](#online-demo-frontend-on-vercel-api-on-a-vps)) |
 | `COMPOSE_PROFILES` | compose | `backup` starts the backup container |
 | `BACKUP_INTERVAL_MIN`, `BACKUP_KEEP` | backup | Minutes between copies (10) and how many copies to keep (36, so six hours) |
 | `HTTP_PORT`, `HTTPS_PORT` | compose | Host ports for Caddy, 80 and 443 |
@@ -140,6 +141,7 @@ As in "Rented server" above, with these changes:
    - `DOMAIN=boothbait-api.example.com`, the API's name.
    - `PUBLIC_URL=https://boothbait.example.com`, the frontend's address, with no trailing slash.
    - `ADMIN_PASSWORD` and `QR_SECRET` as before.
+   - `GAME_MODE=online`.
 3. Start the API stack: `docker compose -f docker-compose.api.yml up -d --build`. Use the same `-f` with every later command (`ps`, `logs`, `pull`).
 4. Check it as the frontend would: `SMOKE_API_ONLY=1 SMOKE_ORIGIN=https://boothbait.example.com sh smoke.sh https://boothbait-api.example.com`. This skips the frontend checks and adds a CORS preflight from that origin.
 
@@ -150,7 +152,7 @@ The project name is `boothbait` in both compose files, so they share volumes. Ru
 1. Import the GitHub repository as a new project.
 2. **Root Directory**: `frontend`. The framework (Vite), the build command and `dist` come from `frontend/vercel.json`.
 3. **Production Branch** (Settings → Git): `online`.
-4. **Environment variables**: `VITE_API_URL=https://boothbait-api.example.com`. It is read at build time, so redeploy after changing it.
+4. **Environment variables**: `VITE_API_URL=https://boothbait-api.example.com` and `VITE_GAME_MODE=online`. They are read at build time, so redeploy after changing them.
 5. Add `boothbait.example.com` under Domains.
 
 `frontend/vercel.json` adds what Caddy adds on main:
@@ -159,14 +161,26 @@ The project name is `boothbait` in both compose files, so they share volumes. Ru
 - `Referrer-Policy: same-origin`
 - caching for `/assets/`
 
+### What the online mode changes
+
+The server with `GAME_MODE=online` and the frontend with `VITE_GAME_MODE=online` go together:
+
+- **Tap to fight.** A spot's card on the Hub and the Dungeons has a Fight, Claim or Steal button. It calls `POST /api/pois/{poiId}/fight`, which follows the same rules as a scan: cooldowns, holders, full rounds and pauses. The venue server refuses that route (`online_only`).
+- **No scanner.** No button or link leads to it. `/scan?code=` still works, so a printed stone could still be used in person.
+- **A name is enough.** There is no email field, no email prompt after the first fight, and no email card in the Camp. The server stores none.
+- **The game is always on.** The server starts it at boot if it has not started. After a wipe in the admin panel, press Start.
+- **Settings for short visits.** On an empty database the server starts from `OnlineConfig()`: a 5 s join window, a 1 minute cooldown and flags that reset daily. Change them in the admin panel (`/admin` on the Vercel address) like any other setting.
+
 ### Local check, two origins
 
 To see the split without deploying:
 
 ```
-cd backend && PUBLIC_URL=http://localhost:5173 go run ./cmd/server
-cd frontend && VITE_API_URL=http://localhost:8080 npm run dev
+cd backend && GAME_MODE=online PUBLIC_URL=http://localhost:5173 ADMIN_PASSWORD=dev go run ./cmd/server
+cd frontend && VITE_API_URL=http://localhost:8080 VITE_GAME_MODE=online npm run dev
 ```
+
+`npm run e2e:real` runs the same split in a real browser (`frontend/e2e-real/online.e2e.ts`).
 
 In the browser's network tab, requests go to `:8080` and answers carry `Access-Control-Allow-Origin: http://localhost:5173`.
 
