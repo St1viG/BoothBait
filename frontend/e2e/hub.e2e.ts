@@ -6,7 +6,7 @@ test.describe('the hub', () => {
     await page.goto('/hub')
     await expect(hub(page)).toBeVisible()
     await expect(page.getByRole('link', { name: /New here/ })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Show details$/ })).toHaveCount(5)
+    await expect(page.getByRole('button', { name: /Show details$/ })).toHaveCount(4)
     await expect(page.getByRole('region', { name: 'Leaderboard' }).getByRole('listitem').first()).toContainText('Ana')
 
     // A visitor has faced no boss: each spot goes by its own name until its boss is fought.
@@ -34,9 +34,9 @@ test.describe('the hub', () => {
     await expect(hub(page)).toBeVisible()
 
     await expect(page.getByLabel('Flags you hold: 1 of 5')).toBeVisible()
-    // The card opens on the spot that was scanned last: the booth, whose boss is CLion.
+    // The card opens on the spot that was scanned last: the booth, whose boss is IntelliJ IDEA, drawn as the Twin Dragons.
     const card = page.getByRole('region', { name: 'Chosen dungeon' })
-    await expect(card.getByRole('heading', { name: 'CLion', exact: true })).toBeVisible()
+    await expect(card.getByRole('heading', { name: 'Twin Dragons', exact: true })).toBeVisible()
     await expect(card).toContainText('You hold it')
     await expect(page.getByRole('button', { name: /flag held by you, you are here/ })).toBeVisible()
     await expect(page.locator('.hub__feed')).toContainText('Ada')
@@ -51,7 +51,7 @@ test.describe('the hub', () => {
     test(`fits a ${size.width}x${size.height} screen`, async ({ page }) => {
       await page.setViewportSize(size)
       await page.goto('/hub')
-      await expect(page.getByRole('button', { name: /Show details$/ })).toHaveCount(5)
+      await expect(page.getByRole('button', { name: /Show details$/ })).toHaveCount(4)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width)
       // The scan shortcut is on screen without scrolling.
       await expect(page.getByRole('link', { name: 'Scan rune' })).toBeInViewport({ ratio: 1 })

@@ -25,7 +25,7 @@ test.describe('the profile after a fight, on the Camp', () => {
     await expect(campNumber(page, 'Flags')).toHaveText('1')
     await expect(page.getByRole('heading', { name: 'Your chronicle' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Your flags' })).toBeVisible()
-    await expect(page.getByRole('listitem').filter({ hasText: 'CLion' })).toBeVisible()
+    await expect(page.getByRole('listitem').filter({ hasText: 'IntelliJ IDEA' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Cooldowns' })).toBeVisible()
   })
 

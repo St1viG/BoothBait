@@ -37,7 +37,7 @@ test.describe('registration', () => {
 
   test('is followed by a fight once a boss is scanned', async ({ page }) => {
     await register(page, 'Ada')
-    await expect(page.getByRole('heading', { name: /CLion at /i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /IntelliJ IDEA at /i })).toBeVisible()
     await expect(page.getByRole('heading', { name: /In this round \(1\/5\)/ })).toBeVisible()
     await expect(page.getByRole('listitem').filter({ hasText: 'Ada' })).toContainText('you')
   })
@@ -77,9 +77,9 @@ test.describe('a fight', () => {
 
     await winFight(page)
     await expect(page.getByRole('heading', { name: 'Flag captured!' })).toBeVisible()
-    await expect(page.getByText('CLion has fallen')).toBeVisible()
+    await expect(page.getByText('Twin Dragons has fallen')).toBeVisible()
     await expect(page.getByText(/Yours until someone steals it\./)).toBeVisible()
-    await expect(page.getByRole('img', { name: 'CLion, defeated' })).toBeVisible()
+    await expect(page.getByRole('img', { name: 'Twin Dragons, defeated' })).toBeVisible()
     await expect(page.getByText('Your fight time')).toBeVisible()
     await expect(page.getByText('+100', { exact: true })).toBeVisible()
     // The cooldown of the spot starts at once.
