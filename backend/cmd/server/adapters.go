@@ -95,6 +95,32 @@ func (p *savedPlayers) SetEmail(ctx context.Context, id model.PlayerID, request 
 	return profile, err
 }
 
+// SaveWithGoogle saves the link at once: it is what lets the player back in on
+// another device.
+func (p *savedPlayers) SaveWithGoogle(ctx context.Context, id model.PlayerID, request model.GoogleRequest) (model.Profile, error) {
+	profile, err := p.Service.SaveWithGoogle(ctx, id, request)
+	if err == nil {
+		p.flush(ctx, "saving a player's Google account")
+	}
+	return profile, err
+}
+
+// SignInWithGoogle saves the new token at once, as a registration does.
+func (p *savedPlayers) SignInWithGoogle(ctx context.Context, request model.GoogleRequest) (model.RegisterResponse, error) {
+	response, err := p.Service.SignInWithGoogle(ctx, request)
+	if err == nil {
+		p.flush(ctx, "saving a sign-in with Google")
+	}
+	return response, err
+}
+
+func (p *savedPlayers) flush(ctx context.Context, what string) {
+	p.saver.Changed()
+	if err := p.saver.Flush(ctx); err != nil {
+		p.log.Error(what, "error", err)
+	}
+}
+
 // savedTablets is the api.Tablets that saves a pairing, whose token hash is part
 // of the saved POIs.
 type savedTablets struct {

@@ -55,6 +55,8 @@ type fakePlayers struct {
 	*tokens[model.PlayerID]
 	registered []model.RegisterRequest
 	emails     []model.EmailRequest
+	saved      []model.GoogleRequest
+	signedIn   []model.GoogleRequest
 	err        error
 }
 
@@ -72,6 +74,16 @@ func (f *fakePlayers) Register(_ context.Context, request model.RegisterRequest)
 func (f *fakePlayers) SetEmail(_ context.Context, player model.PlayerID, request model.EmailRequest) (model.Profile, error) {
 	f.emails = append(f.emails, request)
 	return model.Profile{ID: player}, f.err
+}
+
+func (f *fakePlayers) SaveWithGoogle(_ context.Context, player model.PlayerID, request model.GoogleRequest) (model.Profile, error) {
+	f.saved = append(f.saved, request)
+	return model.Profile{ID: player, Saved: true}, f.err
+}
+
+func (f *fakePlayers) SignInWithGoogle(_ context.Context, request model.GoogleRequest) (model.RegisterResponse, error) {
+	f.signedIn = append(f.signedIn, request)
+	return model.RegisterResponse{Token: "signed-in-token"}, f.err
 }
 
 // fakeRounds records the calls it gets.

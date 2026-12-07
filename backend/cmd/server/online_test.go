@@ -1,8 +1,10 @@
 package main
 
 import (
+	"context"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -13,7 +15,7 @@ import (
 // visitor registers with a name alone, taps a spot, wins and holds its flag, and
 // is never asked for an email.
 func TestOnlineGameThroughTheServer(t *testing.T) {
-	in := openInstanceWith(t, filepath.Join(t.TempDir(), "boothbait.db"), map[string]string{"GAME_MODE": "online"})
+	in := openInstanceWith(t, filepath.Join(t.TempDir(), "boothbait.db"), map[string]string{"GAME_MODE": "online"}, nil)
 
 	if status := in.display().Game.Status; status != model.GameRunning {
 		t.Fatalf("a new online game is %q, want running without an admin", status)
@@ -99,4 +101,70 @@ func TestVenueGameRefusesATap(t *testing.T) {
 	var registered model.RegisterResponse
 	in.call("POST", "/api/players", "", model.RegisterRequest{Username: "Visitor", Email: "v@example.com", Consent: true}, 201, &registered)
 	in.call("POST", "/api/pois/spot-3/fight", registered.Token, nil, 403, nil)
+}
+
+// fakeGoogle vouches for credentials of the form "google:<sub>".
+type fakeGoogle struct{}
+
+func (fakeGoogle) Verify(_ context.Context, credential string) (string, error) {
+	sub, ok := strings.CutPrefix(credential, "google:")
+	if !ok || sub == "" {
+		return "", model.APIError{Code: model.ErrGoogleInvalid, Message: "not vouched for"}
+	}
+	return sub, nil
+}
+
+// A guest saves their account with Google on one device and signs in on another;
+// both stay signed in, through a restart of the server.
+func TestSavingWithGoogleThroughTheServerAndARestart(t *testing.T) {
+	dbPath := filepath.Join(t.TempDir(), "boothbait.db")
+	online := map[string]string{"GAME_MODE": "online"}
+	in := openInstanceWith(t, dbPath, online, fakeGoogle{})
+
+	var guest model.RegisterResponse
+	in.call("POST", "/api/players", "", model.RegisterRequest{Username: "Visitor"}, 201, &guest)
+	phone := guest.Token
+
+	// Signing in before the account is saved finds nobody.
+	in.call("POST", "/api/login/google", "", model.GoogleRequest{Credential: "google:g-1"}, 404, nil)
+	in.call("POST", "/api/me/google", phone, model.GoogleRequest{Credential: "forged"}, 401, nil)
+	var saved model.Profile
+	in.call("POST", "/api/me/google", phone, model.GoogleRequest{Credential: "google:g-1"}, 200, &saved)
+	if !saved.Saved || !in.me(phone).Profile.Saved {
+		t.Fatalf("after saving, the profile is %+v", saved)
+	}
+
+	var laptop model.RegisterResponse
+	in.call("POST", "/api/login/google", "", model.GoogleRequest{Credential: "google:g-1"}, 200, &laptop)
+	if laptop.Token == "" || laptop.Token == phone || laptop.Profile.ID != guest.Profile.ID {
+		t.Fatalf("signing in on a laptop led to %+v", laptop)
+	}
+	for _, token := range []string{phone, laptop.Token} {
+		if got := in.me(token).Profile.Username; got != "Visitor" {
+			t.Errorf("token %q is %q, want Visitor", token, got)
+		}
+	}
+
+	// Another guest cannot take the same Google account.
+	var other model.RegisterResponse
+	in.call("POST", "/api/players", "", model.RegisterRequest{Username: "Other"}, 201, &other)
+	in.call("POST", "/api/me/google", other.Token, model.GoogleRequest{Credential: "google:g-1"}, 409, nil)
+
+	in.close()
+	again := openInstanceWith(t, dbPath, online, fakeGoogle{})
+	for _, token := range []string{phone, laptop.Token} {
+		if got := again.me(token).Profile; got.Username != "Visitor" || !got.Saved {
+			t.Errorf("after a restart, token %q is %+v", token, got)
+		}
+	}
+	again.call("POST", "/api/login/google", "", model.GoogleRequest{Credential: "google:g-1"}, 200, nil)
+}
+
+// Without GOOGLE_CLIENT_ID, saving is off, and the server says so.
+func TestOnlineServerWithoutGoogle(t *testing.T) {
+	in := openInstanceWith(t, filepath.Join(t.TempDir(), "boothbait.db"), map[string]string{"GAME_MODE": "online"}, nil)
+	var guest model.RegisterResponse
+	in.call("POST", "/api/players", "", model.RegisterRequest{Username: "Visitor"}, 201, &guest)
+	in.call("POST", "/api/me/google", guest.Token, model.GoogleRequest{Credential: "google:g-1"}, 503, nil)
+	in.call("POST", "/api/login/google", "", model.GoogleRequest{Credential: "google:g-1"}, 503, nil)
 }

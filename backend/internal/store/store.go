@@ -24,7 +24,7 @@ import (
 
 // SchemaVersion is the schema this build writes. A database with a higher
 // version was made by a newer server, and Open refuses it.
-const SchemaVersion = 3
+const SchemaVersion = 4
 
 // migration moves a database from the schema version equal to its index in the
 // list to the next one. Version 0 is an empty file, and its migration builds
@@ -32,7 +32,7 @@ const SchemaVersion = 3
 // an existing one, and raise SchemaVersion.
 type migration func(ctx context.Context, tx *sql.Tx) error
 
-var migrations = []migration{migrateTo1, migrateTo2, migrateTo3}
+var migrations = []migration{migrateTo1, migrateTo2, migrateTo3, migrateTo4}
 
 // Store is an open database. It is safe for concurrent use.
 type Store struct {
@@ -166,6 +166,21 @@ func (s *Store) Backup(ctx context.Context, destPath string) error {
 	if err := os.Rename(tmp, destPath); err != nil {
 		_ = os.Remove(tmp)
 		return fmt.Errorf("store: put the backup in place: %w", err)
+	}
+	return nil
+}
+
+// migrateTo4 adds what the online demo keeps of a player: the Google account they
+// saved their account with, and the tokens of their later sign-ins, as JSON. A
+// player saved before has neither.
+func migrateTo4(ctx context.Context, tx *sql.Tx) error {
+	for _, statement := range []string{
+		"ALTER TABLE players ADD COLUMN google_sub TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE players ADD COLUMN extra_token_hashes TEXT NOT NULL DEFAULT ''",
+	} {
+		if _, err := tx.ExecContext(ctx, statement); err != nil {
+			return err
+		}
 	}
 	return nil
 }

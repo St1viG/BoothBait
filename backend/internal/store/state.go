@@ -70,8 +70,9 @@ func (s *Store) Save(ctx context.Context, state model.State) (err error) {
 }
 
 const (
-	insertPlayer = `INSERT INTO players (pos, id, username, token_hash, email, email_consent_at, email_status, score, created_at, stats)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+	insertPlayer = `INSERT INTO players (pos, id, username, token_hash, email, email_consent_at, email_status, score, created_at, stats,
+		google_sub, extra_token_hashes)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 	insertPOI = `INSERT INTO pois (pos, id, name, hint, kind, boss_id, capturable, map_x, map_y, tablet_token_hash)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 	insertFlag = `INSERT INTO flags (pos, poi_id, holder_id, time_ms, captured_at, passive_paid_until)
@@ -140,8 +141,17 @@ func playerArgs(p model.PlayerRecord) ([]any, error) {
 	if err != nil {
 		return nil, err
 	}
+	// Most players have no extra token: their column stays empty rather than "null".
+	extra := ""
+	if len(p.ExtraTokenHashes) > 0 {
+		data, err := json.Marshal(p.ExtraTokenHashes)
+		if err != nil {
+			return nil, err
+		}
+		extra = string(data)
+	}
 	return []any{string(p.ID), p.Username, p.TokenHash, nullable(p.Email), nullable(p.EmailConsentAt),
-		string(p.EmailStatus), p.Score, int64(p.CreatedAt), string(stats)}, nil
+		string(p.EmailStatus), p.Score, int64(p.CreatedAt), string(stats), p.GoogleSub, extra}, nil
 }
 
 func poiArgs(p model.POIRecord) ([]any, error) {
@@ -232,7 +242,8 @@ func (s *Store) Load(ctx context.Context) (state model.State, err error) {
 }
 
 const (
-	selectPlayers = `SELECT id, username, token_hash, email, email_consent_at, email_status, score, created_at, stats
+	selectPlayers = `SELECT id, username, token_hash, email, email_consent_at, email_status, score, created_at, stats,
+		google_sub, extra_token_hashes
 		FROM players ORDER BY pos`
 	selectPOIs = `SELECT id, name, hint, kind, boss_id, capturable, map_x, map_y, tablet_token_hash
 		FROM pois ORDER BY pos`
@@ -285,9 +296,15 @@ func scanPlayer(rows *sql.Rows) (p model.PlayerRecord, err error) {
 	var email sql.NullString
 	var consent sql.NullInt64
 	var created int64
-	var stats string
-	if err = rows.Scan(&id, &p.Username, &p.TokenHash, &email, &consent, &status, &p.Score, &created, &stats); err != nil {
+	var stats, extra string
+	if err = rows.Scan(&id, &p.Username, &p.TokenHash, &email, &consent, &status, &p.Score, &created, &stats,
+		&p.GoogleSub, &extra); err != nil {
 		return p, err
+	}
+	if extra != "" {
+		if err = json.Unmarshal([]byte(extra), &p.ExtraTokenHashes); err != nil {
+			return p, err
+		}
 	}
 	p.ID, p.EmailStatus, p.CreatedAt = model.PlayerID(id), model.EmailStatus(status), model.UnixMs(created)
 	p.Email, p.EmailConsentAt = optional[string](email), optionalInt[model.UnixMs](consent)

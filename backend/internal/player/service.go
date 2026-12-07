@@ -9,8 +9,9 @@ import (
 )
 
 var (
-	errInvalidCode  = model.APIError{Code: model.ErrInvalidCode, Message: "this code is not of this game"}
-	errNotBoothCode = model.APIError{Code: model.ErrNotBoothCode, Message: "register by scanning the code at our booth"}
+	errInvalidCode    = model.APIError{Code: model.ErrInvalidCode, Message: "this code is not of this game"}
+	errNotBoothCode   = model.APIError{Code: model.ErrNotBoothCode, Message: "register by scanning the code at our booth"}
+	errGoogleDisabled = model.APIError{Code: model.ErrGoogleDisabled, Message: "this server has no Google sign-in"}
 )
 
 // Codes reads the codes of scanned QR links, as task BE9 does.
@@ -62,6 +63,9 @@ type Parts struct {
 	// Online is the online demo: a player registers with a name alone and is never
 	// asked for an email.
 	Online bool
+	// Google checks the credentials of Google's sign-in button, with which an
+	// online player saves their account. Nil turns that off.
+	Google GoogleVerifier
 }
 
 // Service registers players and answers with their profiles. It is the server's
@@ -124,6 +128,45 @@ func (s *Service) begin(player model.PlayerID, booth model.POIID, request model.
 	return &scan, nil
 }
 
+// SaveWithGoogle saves a player's account with the Google account of a credential,
+// so that they can sign in with it on another device. Only the account's id is
+// kept.
+func (s *Service) SaveWithGoogle(ctx context.Context, player model.PlayerID, request model.GoogleRequest) (model.Profile, error) {
+	sub, err := s.googleAccount(ctx, request)
+	if err != nil {
+		return model.Profile{}, err
+	}
+	if err := s.players.LinkGoogle(player, sub); err != nil {
+		return model.Profile{}, err
+	}
+	return s.Profile(player)
+}
+
+// SignInWithGoogle signs in the player saved with the Google account of a
+// credential: it answers like a registration, with a new token for this device.
+func (s *Service) SignInWithGoogle(ctx context.Context, request model.GoogleRequest) (model.RegisterResponse, error) {
+	sub, err := s.googleAccount(ctx, request)
+	if err != nil {
+		return model.RegisterResponse{}, err
+	}
+	record, token, err := s.players.SignInGoogle(sub)
+	if err != nil {
+		return model.RegisterResponse{}, err
+	}
+	profile, err := s.Profile(record.ID)
+	if err != nil {
+		return model.RegisterResponse{}, err
+	}
+	return model.RegisterResponse{Token: token, Profile: profile}, nil
+}
+
+func (s *Service) googleAccount(ctx context.Context, request model.GoogleRequest) (string, error) {
+	if s.parts.Google == nil {
+		return "", errGoogleDisabled
+	}
+	return s.parts.Google.Verify(ctx, request.Credential)
+}
+
 // Authenticate returns the player a token belongs to.
 func (s *Service) Authenticate(ctx context.Context, token string) (model.PlayerID, error) {
 	return s.players.Authenticate(ctx, token)
@@ -153,6 +196,7 @@ func (s *Service) Profile(player model.PlayerID) (model.Profile, error) {
 		Rank:        rank,
 		EmailStatus: record.EmailStatus,
 		NeedsEmail:  !s.parts.Online && standing.Fought && record.Email == nil,
+		Saved:       record.GoogleSub != "",
 		Flags:       standing.Flags,
 		Stats:       withEmpties(standing.Stats),
 	}, nil

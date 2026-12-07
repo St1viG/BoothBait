@@ -28,6 +28,9 @@ type Profile struct {
 	// NeedsEmail is true once the first fight is over, even a cancelled one, and no
 	// email is registered.
 	NeedsEmail bool `json:"needsEmail"`
+	// Saved is true once the player has saved their account with Google, in the
+	// online demo, so that they can sign in again on another device.
+	Saved bool `json:"saved"`
 	// Flags are the POIs whose flag the player holds.
 	Flags []POI `json:"flags"`
 	// Stats count what the player has done in the game.

@@ -12,6 +12,8 @@ const (
 	RouteAnswer         = "POST /api/rounds/{roundId}/answer"
 	RouteLeave          = "POST /api/rounds/{roundId}/leave"
 	RouteFight          = "POST /api/pois/{poiId}/fight"
+	RouteSaveGoogle     = "POST /api/me/google"
+	RouteSignInGoogle   = "POST /api/login/google"
 	RouteDisplay        = "GET /api/display"
 	RouteTabletPair     = "POST /api/tablet/pair"
 	RouteTablet         = "GET /api/tablet"
@@ -38,6 +40,7 @@ const (
 // Routes lists every route.
 var Routes = []string{
 	RouteRegister, RouteScan, RouteMe, RouteEmail, RouteAnswer, RouteLeave, RouteFight,
+	RouteSaveGoogle, RouteSignInGoogle,
 	RouteDisplay, RouteTabletPair, RouteTablet,
 	RouteAdminLogin, RouteAdminConfig, RouteAdminSetConfig,
 	RouteAdminStart, RouteAdminPause, RouteAdminResume, RouteAdminResetMap, RouteAdminWipe,
@@ -71,6 +74,12 @@ const (
 	ErrInvalidChoice  ErrorCode = "invalid_choice"
 	ErrOnlineOnly     ErrorCode = "online_only"
 
+	ErrGoogleDisabled  ErrorCode = "google_disabled"
+	ErrGoogleInvalid   ErrorCode = "google_invalid"
+	ErrGoogleTaken     ErrorCode = "google_taken"
+	ErrAlreadySaved    ErrorCode = "already_saved"
+	ErrAccountNotFound ErrorCode = "account_not_found"
+
 	ErrInvalidPairingCode ErrorCode = "invalid_pairing_code"
 
 	ErrWrongPassword        ErrorCode = "wrong_password"
@@ -103,6 +112,11 @@ var errorStatuses = map[ErrorCode]int{
 	ErrQuestionClosed:       http.StatusConflict,
 	ErrInvalidChoice:        http.StatusBadRequest,
 	ErrOnlineOnly:           http.StatusForbidden,
+	ErrGoogleDisabled:       http.StatusServiceUnavailable,
+	ErrGoogleInvalid:        http.StatusUnauthorized,
+	ErrGoogleTaken:          http.StatusConflict,
+	ErrAlreadySaved:         http.StatusConflict,
+	ErrAccountNotFound:      http.StatusNotFound,
 	ErrInvalidPairingCode:   http.StatusBadRequest,
 	ErrWrongPassword:        http.StatusUnauthorized,
 	ErrAdminDisabled:        http.StatusServiceUnavailable,
@@ -166,6 +180,13 @@ type EmailRequest struct {
 	Email string `json:"email"`
 	// Consent must be true: the player agrees to the email being stored.
 	Consent bool `json:"consent"`
+}
+
+// GoogleRequest carries what Google's sign-in button gave the page: an ID token,
+// which the server checks with Google's keys. Only its subject, the account's
+// stable id, is kept.
+type GoogleRequest struct {
+	Credential string `json:"credential"`
 }
 
 // AnswerRequest answers the open question.

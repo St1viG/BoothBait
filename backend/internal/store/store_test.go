@@ -39,6 +39,7 @@ func sampleState() model.State {
 			{ID: "p2", Username: "zed", TokenHash: bytes.Repeat([]byte{0xAB}, 32), Email: ptr("zed@example.com"),
 				EmailConsentAt: ptr(model.UnixMs(1_700_000_000_500)), EmailStatus: model.EmailUnverified, Score: -30, CreatedAt: 20},
 			{ID: "p1", Username: "ana", TokenHash: bytes.Repeat([]byte{0x01}, 32), EmailStatus: model.EmailNone, Score: 250, CreatedAt: 10,
+				GoogleSub: "google-123", ExtraTokenHashes: [][]byte{bytes.Repeat([]byte{0x02}, 32), bytes.Repeat([]byte{0x03}, 32)},
 				Stats: model.PlayerStats{BossWins: map[model.BossID]int{"clion": 2}, BossesFought: []model.BossID{"clion", "pycharm"},
 					FlagsCaptured: 2, FlagsLost: 1, AnswersRight: 9, AnswersTotal: 12, BestStreak: 5}},
 		},
@@ -561,5 +562,30 @@ func TestADatabaseFromBeforeStatsLoadsEmptyStats(t *testing.T) {
 	}
 	if stats := state.Players[0].Stats; stats.AnswersTotal != 0 || len(stats.BossWins) != 0 || len(stats.BossesFought) != 0 {
 		t.Fatalf("stats of a player saved before them: %+v", stats)
+	}
+}
+
+func TestADatabaseFromBeforeGoogleLoadsPlayersWithoutIt(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "game.db")
+	dsn := "file:" + filepath.ToSlash(path) + "?" + pragmas("WAL")
+	old, err := open(dsn, migrations[:3])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := old.db.Exec(`
+		INSERT INTO game (id, status, config) VALUES (1, 'running', '{}');
+		INSERT INTO players (pos, id, username, token_hash, email_status, score, created_at)
+			VALUES (0, 'p1', 'ana', x'0101010101010101010101010101010101010101010101010101010101010101', 'none', 40, 10)`); err != nil {
+		t.Fatal(err)
+	}
+	old.Close()
+
+	s := openFile(t, path)
+	state := mustLoad(t, s)
+	if len(state.Players) != 1 {
+		t.Fatalf("players after the upgrade: %+v", state.Players)
+	}
+	if p := state.Players[0]; p.GoogleSub != "" || p.ExtraTokenHashes != nil || len(p.TokenHash) != 32 {
+		t.Fatalf("a player from before the online demo: %+v", p)
 	}
 }
