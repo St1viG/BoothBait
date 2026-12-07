@@ -69,7 +69,7 @@ func New(config Config, deps Deps) *Server {
 
 // Handler is what the HTTP server serves.
 func (s *Server) Handler() http.Handler {
-	return recoverPanics(explainUnknownPaths(s.mux))
+	return recoverPanics(allowPublicOrigin(s.config.PublicURL, explainUnknownPaths(s.mux)))
 }
 
 // explainUnknownPaths answers an unknown path under /api/ with an APIError, like
