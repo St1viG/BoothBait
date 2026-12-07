@@ -1,5 +1,6 @@
 import type { Hello, ServerMessage } from '../types/index.ts'
 import type { LiveConnection, LiveHandlers, LiveStatus, LiveTransport } from './types.ts'
+import { socketUrl } from './endpoint.ts'
 
 /** The part of `WebSocket` the client uses, so a test can stand in for it. */
 export interface SocketLike {
@@ -13,7 +14,7 @@ export interface SocketLike {
 }
 
 export interface LiveOptions {
-  /** Defaults to `/api/ws` on the page's own host. */
+  /** Defaults to `socketUrl()`: `/api/ws` on the API's host, which is the page's own unless `VITE_API_URL` is set. */
   url?: string
   createSocket?: (url: string) => SocketLike
   /** The server pings every 10 s; this long without any message and the connection is replaced. */
@@ -31,11 +32,6 @@ const OPEN = 1
 const CONNECTING = 0
 const CLOSE_BAD_HELLO = 4400
 const CLOSE_BAD_TOKEN = 4401
-
-function defaultUrl(): string {
-  const secure = location.protocol === 'https:'
-  return `${secure ? 'wss' : 'ws'}://${location.host}/api/ws`
-}
 
 function parseMessage(data: unknown): ServerMessage | null {
   if (typeof data !== 'string') return null
@@ -68,7 +64,7 @@ export function createLiveTransport(options: LiveOptions = {}): LiveTransport {
   return {
     connect(hello: Hello, handlers: LiveHandlers): LiveConnection {
       const createSocket = options.createSocket ?? ((url: string) => new WebSocket(url) as SocketLike)
-      const url = options.url ?? defaultUrl()
+      const url = options.url ?? socketUrl()
 
       let socket: SocketLike | null = null
       let stopped = false
