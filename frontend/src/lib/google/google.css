@@ -1,0 +1,22 @@
+/* Google draws its own button inside; this keeps it centred and its height reserved while it loads. */
+.google-button {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.google-button[data-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.google-button__failed {
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* The privacy link under the button reads as part of the hint, on the dark panels. */
+.app-field__hint a {
+  color: inherit;
+  text-decoration: underline;
+}

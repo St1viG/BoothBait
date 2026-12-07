@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly VITE_API_URL?: string
   /** `online` builds the online demo: tap a spot to fight, register with a name, no scanner. */
   readonly VITE_GAME_MODE?: string
+  /** The OAuth client id of Google's sign-in button, in the online demo. Empty: no saving with Google. */
+  readonly VITE_GOOGLE_CLIENT_ID?: string
 }
 
 interface ImportMeta {

@@ -4,7 +4,7 @@ import { HubScreen } from '../features/hub/index.ts'
 import { HowToPlayScreen, MapScreen, TitleMenu } from '../features/menu/index.ts'
 import { RegisterScreen } from '../features/register/index.ts'
 import { JoinScreen, ScanScreen } from '../features/scan/index.ts'
-import { BattleScreen, CampScreen, EmailScreen, ResultScreen, ScannerScreen } from './lazyScreens.ts'
+import { BattleScreen, CampScreen, EmailScreen, ResultScreen, SaveScreen, ScannerScreen } from './lazyScreens.ts'
 import { LoadingScreen } from './LoadingScreen.tsx'
 import { FinishingScreen } from './FinishingScreen.tsx'
 import { OfflineScreen } from './OfflineScreen.tsx'
@@ -77,5 +77,7 @@ function ScreenOf({ screen, home, onSkipEmail }: { screen: Screen; home?: ReactN
       return <ResultScreen />
     case 'email':
       return <EmailScreen onSkip={onSkipEmail} />
+    case 'save':
+      return <SaveScreen onSkip={onSkipEmail} />
   }
 }

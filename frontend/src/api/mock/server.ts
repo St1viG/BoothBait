@@ -157,6 +157,9 @@ interface MockPlayer {
   lastResult: FightResult | null
   /** What the server counts in `profile.stats`. */
   stats: PlayerStats
+  /** The online demo: the Google account the player saved with, and the tokens of later sign-ins. */
+  google?: string
+  extraTokens?: string[]
 }
 
 interface OpenQuestion {
@@ -421,6 +424,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       rank: rankOf(player),
       emailStatus: player.emailStatus,
       needsEmail: !unlimited && !online && player.fought && player.emailStatus === 'none',
+      saved: Boolean(player.google),
       flags: Object.keys(player.holds).map(poiView),
       stats: structuredClone(player.stats),
     }
@@ -490,9 +494,14 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return player
   }
 
+  /** The player a token is of: the one of their registration, or of a later sign-in with Google. */
+  function playerWithToken(token: string): MockPlayer | undefined {
+    return players.find((candidate) => candidate.token === token || candidate.extraTokens?.includes(token))
+  }
+
   function authenticate(): MockPlayer {
     const token = options.getToken()
-    const player = token ? players.find((candidate) => candidate.token === token) : undefined
+    const player = token ? playerWithToken(token) : undefined
     if (!player) throw new ApiError('unauthorized', 'The token is missing or not valid', 401)
     return player
   }
@@ -1021,6 +1030,39 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return email
   }
 
+  /**
+   * The Google account of a credential from the stand-in button (`mock:<account>`), as the server
+   * reads a real one. The mock has no Google, so it is always on in the online demo.
+   */
+  function googleAccount(credential: string): string {
+    if (!online) throw new ApiError('online_only', 'Only the online demo does this', 403)
+    const account = credential.startsWith('mock:') ? credential.slice('mock:'.length) : ''
+    if (!account) throw new ApiError('google_invalid', 'Google did not vouch for this sign-in; try again', 401)
+    return account
+  }
+
+  function saveWithGoogle(credential: string): Profile {
+    const account = googleAccount(credential)
+    const player = authenticate()
+    const owner = players.find((candidate) => candidate.google === account)
+    if (owner && owner !== player) throw new ApiError('google_taken', 'This Google account already saves another player', 409)
+    if (player.google && player.google !== account) throw new ApiError('already_saved', 'Already saved with another Google account', 409)
+    player.google = account
+    save()
+    emitSnapshot(player.id)
+    return profileOf(player)
+  }
+
+  function signInWithGoogle(credential: string): RegisterResponse {
+    const account = googleAccount(credential)
+    const player = players.find((candidate) => candidate.google === account)
+    if (!player) throw new ApiError('account_not_found', 'No player is saved with this Google account', 404)
+    const token = `mock-${hash(account + now())}-${Math.floor(random() * 1e9)}`
+    player.extraTokens = [...(player.extraTokens ?? []), token].slice(-10)
+    save()
+    return { token, profile: profileOf(player), scan: null }
+  }
+
   /** A tap on a spot, in the online demo: the scan of its code by a registered player. */
   function fight(poiId: string): ScanResult {
     if (!online) throw new ApiError('online_only', 'Only the online demo starts a fight from a tap', 403)
@@ -1050,6 +1092,8 @@ export function createMockBackend(options: MockOptions): MockBackend {
     answer: (roundId, request) => respond(() => answer(roundId, request)),
     leave: (roundId) => respond(() => leave(roundId)),
     fight: (poiId) => respond(() => fight(poiId)),
+    saveWithGoogle: (request) => respond(() => saveWithGoogle(request.credential)),
+    signInWithGoogle: (request) => respond(() => signInWithGoogle(request.credential)),
     display: () => respond(displaySnapshot),
 
     pair: notMocked,
@@ -1088,7 +1132,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       connection.handlers.onStatus('connecting')
     }
     const { role, token } = connection.hello
-    const player = role === 'player' && token ? players.find((candidate) => candidate.token === token) : undefined
+    const player = role === 'player' && token ? playerWithToken(token) : undefined
     if (role === 'tablet' || (role === 'player' && !player)) {
       // A bad token closes a real connection with 4401.
       connection.handlers.onStatus('closed')

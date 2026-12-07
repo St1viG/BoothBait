@@ -92,6 +92,13 @@ export function createBackend(options: { getToken: () => string | null }): Backe
   }
 }
 
+/** Whether the player app talks to the mock rather than the real server, as `createBackend` decides it. */
+export function usesMock(): boolean {
+  // Rendering outside a browser, as the tests do, there is no page to ask.
+  if (typeof location === 'undefined') return false
+  return shouldUseMock({ search: location.search, storage: safeStorage(), env: import.meta.env.VITE_MOCK })
+}
+
 function safeStorage(): Storage | null {
   try {
     return window.localStorage

@@ -20,6 +20,7 @@ export const profile: Profile = {
   rank: 1,
   emailStatus: 'none',
   needsEmail: false,
+  saved: false,
   flags: [],
   stats: noStats(),
 }

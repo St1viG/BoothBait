@@ -7,6 +7,8 @@ import { navigate } from '../../pages/router.ts'
 import { useGameActions } from '../../store/index.ts'
 import { checkUsername, MAX_USERNAME_LENGTH } from './username.ts'
 import { isOnline } from '../../lib/mode.ts'
+import { googleEnabled } from '../../lib/google/google.ts'
+import { GoogleButton } from '../../lib/google/GoogleButton.tsx'
 
 type Field = 'username' | 'email' | 'consent'
 
@@ -135,6 +137,47 @@ export function RegisterScreen() {
           </Button>
         </form>
       </Panel>
+      {online && googleEnabled() && <SignInWithGoogle />}
     </>
+  )
+}
+
+/** The online demo's way back in: a player who saved their account with Google signs in with it here. */
+function SignInWithGoogle() {
+  const actions = useGameActions()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function signIn(credential: string) {
+    setBusy(true)
+    setError(null)
+    try {
+      await actions.signInWithGoogle(credential)
+      navigate('/hub', { replace: true })
+    } catch (failure) {
+      setError(
+        isApiError(failure, 'account_not_found')
+          ? 'No player is saved with this Google account yet. Pick a name above to play, and save it after your first fight.'
+          : describeError(failure),
+      )
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Panel heading="Played before?">
+      <div className="app__stack">
+        <p className="app__lead">If you saved your progress with Google, sign in to pick up where you left off.</p>
+        <GoogleButton text="signin_with" onCredential={(credential) => void signIn(credential)} disabled={busy} />
+        {error && (
+          <p className="app__error" role="alert">
+            {error}
+          </p>
+        )}
+        <p className="app-field__hint">
+          <a href="/privacy.html">Privacy</a>: we keep your name and game, and of Google only your account’s id.
+        </p>
+      </div>
+    </Panel>
   )
 }

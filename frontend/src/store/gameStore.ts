@@ -10,6 +10,10 @@ export interface GameActions {
   scan(code: string): Promise<ScanResult>
   /** The online demo's scan: a tap on a spot. The answer is kept like a scan's, so the same screens follow. */
   fight(poiId: string): Promise<ScanResult>
+  /** The online demo: saves the account with the Google account of a credential from Google's button. */
+  saveWithGoogle(credential: string): Promise<void>
+  /** The online demo: signs in as the player saved with that Google account, in place of whoever this device was. */
+  signInWithGoogle(credential: string): Promise<void>
   /** Creates the player. It starts no fight: that takes a scan of a boss. */
   register(username: string, email: string, consent: boolean): Promise<void>
   /**
@@ -193,6 +197,19 @@ export function createGameStore(options: GameStoreOptions): GameStore {
     return result
   }
 
+  async function saveWithGoogle(credential: string) {
+    const profile = await authorized(api.saveWithGoogle({ credential }))
+    dispatch({ type: 'profile', profile })
+  }
+
+  async function signInWithGoogle(credential: string) {
+    const response = await api.signInWithGoogle({ credential })
+    // A guest this device was is left behind: nothing of theirs may show as the saved player's.
+    if (state.token) signOut()
+    dispatch({ type: 'registered', response, receivedAt: now() })
+    connect()
+  }
+
   async function register(username: string, email: string, consent: boolean) {
     const response = await api.register({ username, code: '', email: email.trim(), consent })
     dispatch({ type: 'registered', response, receivedAt: now() })
@@ -249,6 +266,8 @@ export function createGameStore(options: GameStoreOptions): GameStore {
 
       scan,
       fight,
+      saveWithGoogle,
+      signInWithGoogle,
       register,
       answer,
       leave,

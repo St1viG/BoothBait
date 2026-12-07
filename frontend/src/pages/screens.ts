@@ -1,5 +1,6 @@
 import { type GameState, selectActiveRound, selectAwaitingResult } from '../store/index.ts'
 import type { Route } from './router.ts'
+import { googleEnabled } from '../lib/google/google.ts'
 import { isOnline } from '../lib/mode.ts'
 
 /** What the player is looking at. Each name is one screen of the app. */
@@ -21,9 +22,10 @@ export type Screen =
   | { name: 'how-to-play' }
   | { name: 'scanner' }
   | { name: 'email' }
+  | { name: 'save' }
 
 export interface ScreenOptions {
-  /** The player pressed "Later" on the email prompt. */
+  /** The player pressed "Later" on the email prompt, or on the online demo's prompt to save the account. */
   emailSkipped: boolean
 }
 
@@ -62,8 +64,9 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
   if (outcome === 'register') return { name: 'register' }
   if (outcome && outcome !== 'joined' && outcome !== 'already_fighting') return { name: 'scan' }
 
-  // The online demo asks for no email.
+  // The online demo asks for no email. It offers to save the account with Google after the first fight instead.
   if (state.profile?.needsEmail && !options.emailSkipped && !isOnline()) return { name: 'email' }
+  if (offersSave(state, options)) return { name: 'save' }
   // The leaderboard and the profile are tabs of the Camp, which reads its tab from the path.
   if (route.name === 'profile' || route.name === 'leaderboard') return { name: 'camp' }
   if (route.name === 'home') return { name: 'menu' }
@@ -77,3 +80,10 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
 export function focusKey(screen: Screen, pending: boolean): string {
   return pending ? `${screen.name}:pending` : screen.name
 }
+
+/** The online demo offers a guest to save their account once they have fought, until they save it or say later. */
+function offersSave(state: GameState, options: ScreenOptions): boolean {
+  const profile = state.profile
+  return !!profile && !profile.saved && !options.emailSkipped && profile.stats.bossesFought.length > 0 && googleEnabled()
+}
+
