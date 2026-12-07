@@ -67,7 +67,12 @@ Any endpoint can answer `bad_request` or `internal`, and any endpoint that needs
 | `not_in_round` | 409 | The player is not in the round, or is already out |
 | `question_closed` | 409 | The question is not the open one, or its time is up |
 | `invalid_choice` | 400 | Not an index into the choices |
-| `online_only` | 403 | Only the online demo starts a fight from a tap; at the venue, scan the spot's code |
+| `online_only` | 403 | Only the online demo does this: a fight from a tap, or a Google sign-in |
+| `google_disabled` | 503 | The server has no `GOOGLE_CLIENT_ID` |
+| `google_invalid` | 401 | Google did not sign the credential for this client, or it has expired |
+| `google_taken` | 409 | The Google account already saves another player; sign in with it instead |
+| `already_saved` | 409 | The player is already saved with another Google account |
+| `account_not_found` | 404 | No player is saved with this Google account |
 | `invalid_pairing_code` | 400 | Unknown, used or expired pairing code |
 | `wrong_password` | 401 | Wrong admin password |
 | `admin_disabled` | 503 | The server has no admin password |
@@ -169,6 +174,22 @@ The online demo's scan: the player taps a spot in the app instead of scanning it
 - No body. A token is needed: an online player registers first, with a name alone.
 - Answer: `ScanResult`, with the same outcomes in the same order as [`POST /api/scan`](#post-apiscan). `register` and `go_to_booth` never come back, since the player has a token.
 - Errors: `online_only` at the venue, where a fight starts only from a scanned code; `not_found` for a POI that does not exist.
+
+### `POST /api/me/google`
+
+The online demo: saves the player's account with a Google account, so that they can sign in again on another device. Only a server with `GAME_MODE=online` and `GOOGLE_CLIENT_ID` serves it.
+
+- Body: `GoogleRequest`: the `credential` Google's sign-in button gave the page, an ID token. The server checks it with Google's keys and keeps only its subject, the account's id: no email, name or picture.
+- Answer: `Profile`, with `saved` true. Saving again with the same Google account changes nothing.
+- Errors: `google_invalid` for a credential Google did not sign for this client, or that has expired; `google_taken` when the Google account already saves another player (sign in with it instead); `already_saved` when the player is saved with another Google account; `google_disabled` without `GOOGLE_CLIENT_ID`; `online_only` at the venue.
+
+### `POST /api/login/google`
+
+The online demo: signs in the player saved with a Google account, on a new device. No token: the credential is the proof.
+
+- Body: `GoogleRequest`.
+- Answer: `RegisterResponse` with a new token, the profile and a null `scan`. The tokens of the player's other devices go on working; past 10 sign-ins, the oldest one ends.
+- Errors: `account_not_found` when no player is saved with that Google account; `too_many_requests` after 20 failed sign-ins a minute from one address; `google_invalid`, `google_disabled` and `online_only` as above.
 
 ## Display and tablet endpoints
 

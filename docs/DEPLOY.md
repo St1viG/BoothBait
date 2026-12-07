@@ -39,6 +39,7 @@ All in `deploy/.env` (from `.env.example`). The file is ignored by git.
 | `ADMIN_PASSWORD` | backend | Password of the admin panel. Without it the admin API is off |
 | `QR_SECRET` | backend | Signs the QR codes, at least 16 characters. Keep it: with another one the printed booth code stops working |
 | `STATIC_QR` | backend | `1` fixes the codes of all POIs so they can be printed ([below](#printed-spot-codes)). Default `0`: they rotate |
+| `GOOGLE_CLIENT_ID` | backend | Online demo only: the OAuth client id of Google's sign-in button, with which players save their accounts ([below](#google-sign-in)). Unset: saving is off |
 | `GAME_MODE` | backend | `venue` (default): the game at an event. `online`: the online demo, where a tap on a spot starts a fight, a name alone registers and the game starts by itself ([below](#online-demo-frontend-on-vercel-api-on-a-vps)) |
 | `COMPOSE_PROFILES` | compose | `backup` starts the backup container |
 | `BACKUP_INTERVAL_MIN`, `BACKUP_KEEP` | backup | Minutes between copies (10) and how many copies to keep (36, so six hours) |
@@ -68,7 +69,7 @@ As of this task, `backend/cmd/server/main.go` only reads `ADDR` (default `:8080`
 - [x] A WebSocket ping at least every 30 seconds, or the proxy and tunnels (Cloudflare closes idle connections after about 100 seconds) cut quiet connections.
 - [ ] Rate limits (`too_many_requests` on login and pairing) must not be per IP alone. On the venue Wi-Fi many phones share one address, and behind Caddy the server sees only Caddy (use `X-Forwarded-For`); behind a tunnel it sees one address for everybody. Partly done: pairing (BE1) reads `X-Forwarded-For` from a proxy and counts only wrong codes, but clients behind one public address still share a limit. The login is BE11.
 - [x] Logs go to stdout, without the admin password, tokens or emails.
-- [ ] The server runs as a user that can write only `/data`, and does not need root or the network.
+- [ ] The server runs as a user that can write only `/data`, and does not need root or the network. Exception: an online demo with `GOOGLE_CLIENT_ID` fetches Google's signing keys over HTTPS (`www.googleapis.com`).
 
 ## Rented server (the event)
 
@@ -152,7 +153,7 @@ The project name is `boothbait` in both compose files, so they share volumes. Ru
 1. Import the GitHub repository as a new project.
 2. **Root Directory**: `frontend`. The framework (Vite), the build command and `dist` come from `frontend/vercel.json`.
 3. **Production Branch** (Settings → Git): `online`.
-4. **Environment variables**: `VITE_API_URL=https://boothbait-api.example.com` and `VITE_GAME_MODE=online`. They are read at build time, so redeploy after changing them.
+4. **Environment variables**: `VITE_API_URL=https://boothbait-api.example.com`, `VITE_GAME_MODE=online`, and `VITE_GOOGLE_CLIENT_ID` (see below). They are read at build time, so redeploy after changing them.
 5. Add `boothbait.example.com` under Domains.
 
 `frontend/vercel.json` adds what Caddy adds on main:
@@ -170,6 +171,28 @@ The server with `GAME_MODE=online` and the frontend with `VITE_GAME_MODE=online`
 - **A name is enough.** There is no email field, no email prompt after the first fight, and no email card in the Camp. The server stores none.
 - **The game is always on.** The server starts it at boot if it has not started. After a wipe in the admin panel, press Start.
 - **Settings for short visits.** On an empty database the server starts from `OnlineConfig()`: a 5 s join window, a 1 minute cooldown and flags that reset daily. Change them in the admin panel (`/admin` on the Vercel address) like any other setting.
+
+### Google sign-in
+
+Players start as guests with a name. After their first fight, and from the Camp, they can save their account with Google. The register screen's "Played before?" then signs them in on any device. Their other devices stay signed in. Without a client id, the game works the same but nobody can save.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project (or reuse one).
+2. **Google Auth Platform → Branding** (the OAuth consent screen):
+   - user type External
+   - the app's name and a support email
+   - the home page `https://boothbait.example.com`
+   - the privacy policy `https://boothbait.example.com/privacy.html`, served from `frontend/public/privacy.html`
+   - your domain under authorized domains
+3. **Data access**: only the default `openid`, `email` and `profile` scopes. These are not sensitive, so Google does not have to review the app. The server keeps only the account's id.
+4. **Audience**: publish the app. While it is in testing, only the test users you list can sign in.
+5. **Clients → Create client → Web application**. Under authorized JavaScript origins, add `https://boothbait.example.com` and, for local work, `http://localhost:5173`. No redirect URI is needed: the button uses a popup.
+6. Copy the client id (`…apps.googleusercontent.com`):
+   - set `GOOGLE_CLIENT_ID` in `deploy/.env` on the server, then `docker compose -f docker-compose.api.yml up -d`
+   - set `VITE_GOOGLE_CLIENT_ID` in Vercel, then redeploy
+
+The server checks each credential with Google's published keys: signed by Google, for this client id, not expired. It needs outbound HTTPS to `www.googleapis.com` for that.
+
+On the mock (`?mock=1`), the button is a stand-in that needs no Google. That is how `npm run e2e` tests saving and signing in.
 
 ### Local check, two origins
 
