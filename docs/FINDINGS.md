@@ -839,3 +839,16 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 
 - **The seeded booth hosts IntelliJ IDEA, not the first pool (CLion).** With CLion at the booth, the Hub put the booth in CLion's room (north west) and the real CLion spot in the spare hut on the lake, so the map showed two CLions and called the CLion room "JetBrains booth". The team's booth is the dragons, so the booth now takes the lava realm. A server with saved POIs keeps its booth's boss; change it in the admin panel.
 - **The hut on the lake is no longer a room.** It only held whatever spot had no room of its own. The Twin Dragons stone (`spot-1`) shares its boss with the booth, so it has no room on the Hub; the venue map still shows it.
+
+## Frontend and API on two hosts (2026-12-07, online demo)
+
+- **Decision:** the online demo lives on the long-lived `online` branch. `main` stays the venue project and is merged into `online`, never the other way round. Everything the demo adds keeps the venue behaviour by default, so the branch stays a superset of main.
+- **Decision:** CORS allows exactly the origin of `PUBLIC_URL` (`backend/internal/api/cors.go`). There is no list of allowed origins.
+  - Why: `PUBLIC_URL` is already the frontend's address (QR links), and the WebSocket origin check already trusts it (`ws.go`). One setting cannot drift from the other.
+  - At the venue the page and the API share an origin, so the headers change nothing.
+  - No `Allow-Credentials`: auth is a bearer token, never a cookie.
+- **Gotcha:** a request with an `Authorization` header or a JSON body is not "simple", so the browser sends an `OPTIONS` preflight first. The mux answered it 405. The middleware answers preflights from the allowed origin before the mux sees them.
+- **Decision:** the frontend gets the API's address at build time (`VITE_API_URL`, `frontend/src/api/endpoint.ts`). It is the default of both `createApiClient` and `createLiveTransport`, so no page passes it by hand.
+  - Why not a rewrite on Vercel: Vercel's rewrites proxy HTTP but not WebSockets, and the game needs one.
+- **Decision:** `deploy/docker-compose.api.yml` takes `backend` and `backup` from `docker-compose.yml` with `extends`, and has its own Caddy without the frontend. A profile on the main file would not work: its Caddy waits for the one-shot frontend build to finish (`depends_on`).
+

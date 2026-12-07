@@ -86,6 +86,13 @@ Organizers pick the active bosses in the admin panel, so the more bosses are rea
 
 - [x] Test mode on the dev server (`?test=1`): fight any boss from a menu as often as wanted, with no sign-up, QR code, cooldown or email prompt. It runs in the browser on the mock server, never against the real game
 
+## Online demo (`online` branch)
+
+The game playable from anywhere, as a portfolio piece: the frontend on Vercel, the API on a server. See "Online demo" in [DEPLOY.md](DEPLOY.md).
+
+- [x] Frontend and API on two hosts: the page reads the API's address from `VITE_API_URL`, and the server allows the origin of `PUBLIC_URL` (CORS and the WebSocket). Checked by `backend/internal/api/cors_test.go`, by `frontend/src/api/endpoint.test.ts`, and by `deploy/smoke.sh` against a local server. Not yet deployed
+- [x] API-only stack for the server (`deploy/docker-compose.api.yml`, `deploy/Caddyfile.api`) and the Vercel settings (`frontend/vercel.json`). Compose config validated, not yet run on a server
+
 ## Building with JetBrains Air
 
 - [ ] Development done with several Air agents, with Claude as the runner

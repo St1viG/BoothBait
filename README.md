@@ -397,6 +397,12 @@ Then open:
 | `STATIC_QR` | `1` fixes all spot codes so they can be printed |
 | `DB_PATH`, `QUESTIONS_DIR` | Default to `data/boothbait.db` and `data/questions` under `backend/` |
 
+The frontend reads one build-time setting for the online demo:
+
+| Variable | Meaning |
+|---|---|
+| `VITE_API_URL` | The API's origin when the frontend is hosted apart from it, such as `https://boothbait-api.example.com`. Empty: the page's own origin, which the dev server proxies |
+
 ### Checks
 
 ```sh
@@ -419,6 +425,8 @@ sh smoke.sh https://your-name
 ```
 
 The full guide, including tunnels, printed spot codes, backups and a day-of checklist, is in [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+The online demo, on the `online` branch, splits the two: the frontend on Vercel and the API alone on a server (`docker compose -f docker-compose.api.yml up -d --build`). See "Online demo" in [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ### Adding art
 

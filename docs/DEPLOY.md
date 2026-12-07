@@ -16,6 +16,7 @@ Phones need HTTPS for the camera, and a scanned QR code opens a link that must w
 | `smoke.sh` | Checks a running deployment from outside, through the proxy |
 | `backend-entrypoint.sh` | Copies shipped question pools into the data volume (never over a pool the admin replaced), then starts the server |
 | `.env.example` | Every setting; copy it to `deploy/.env` |
+| `docker-compose.api.yml`, `Caddyfile.api` | The online demo: the same `backend` and `backup`, and a Caddy for the API alone, no frontend ([below](#online-demo-frontend-on-vercel-api-on-a-vps)) |
 
 ```
 phone ──HTTPS──> caddy ──/api/*, /health──> backend :8080  (SQLite + pools in volume app-data)
@@ -62,6 +63,7 @@ As of this task, `backend/cmd/server/main.go` only reads `ADDR` (default `:8080`
 - [ ] A restart restores rounds and players from the database (BE2, I4). `backup.sh` and "restore" below depend on the database being the whole state.
 - [x] The server does not serve the frontend: Caddy does. Unknown `/api/` paths answer with an error body, not HTML.
 - [x] WebSocket origin check: compare the `Origin` host with the `Host` header, which Caddy passes on unchanged, or with the host of `PUBLIC_URL`. Behind a tunnel both are the tunnel's name.
+- [x] CORS: the origin of `PUBLIC_URL` may call the API from another host, with a preflight answered `204`. Any other origin gets no CORS headers. Same host, as at the venue, changes nothing.
 - [x] A WebSocket ping at least every 30 seconds, or the proxy and tunnels (Cloudflare closes idle connections after about 100 seconds) cut quiet connections.
 - [ ] Rate limits (`too_many_requests` on login and pairing) must not be per IP alone. On the venue Wi-Fi many phones share one address, and behind Caddy the server sees only Caddy (use `X-Forwarded-For`); behind a tunnel it sees one address for everybody. Partly done: pairing (BE1) reads `X-Forwarded-For` from a proxy and counts only wrong codes, but clients behind one public address still share a limit. The login is BE11.
 - [x] Logs go to stdout, without the admin password, tokens or emails.
@@ -104,6 +106,69 @@ A tunnel gives a public HTTPS address to the Docker stack on your laptop, so pho
 Without Docker, `go run ./cmd/server` and `npm run dev` also work behind a tunnel, but Vite refuses requests whose `Host` is not allowed (it answers "Blocked request"). That setting is `server.allowedHosts` in `frontend/vite.config.ts`, which is not part of this task; the Docker stack is what the event uses, so test that one.
 
 A tunnel from a laptop is for testing. For the event use the rented server: a laptop that sleeps, or a Wi-Fi that drops, ends the game.
+
+## Online demo: frontend on Vercel, API on a VPS
+
+Main's stack serves the frontend and the API from one host. The online demo splits them: Vercel serves the built frontend from its CDN, and a small server runs Caddy, the Go server and the backups. The page then calls the API on another origin.
+
+```
+browser ──HTTPS──> Vercel (boothbait.example.com): the built frontend
+   │
+   └──HTTPS, REST + WebSocket──> caddy (boothbait-api.example.com) ──> backend :8080
+```
+
+- **The frontend learns the API's address at build time** from `VITE_API_URL`. REST calls and the WebSocket go there directly. Vercel's rewrites cannot proxy a WebSocket, so `/api/` cannot simply be forwarded.
+- **The server allows the frontend's origin** (CORS, and the WebSocket's origin check) because `PUBLIC_URL` is set to the frontend's address. There is no separate list of allowed origins.
+
+### Names
+
+Two names under your domain, siblings rather than nested:
+
+| Name | DNS record | Points at |
+|---|---|---|
+| `boothbait.example.com` | `CNAME` | Vercel (Vercel's domain settings show the target) |
+| `boothbait-api.example.com` | `A` (and `AAAA` with IPv6) | the server's IP |
+
+`boothbait-api.` rather than `api.boothbait.`: if the domain is ever proxied by Cloudflare, its free certificate covers one level of subdomain only.
+
+### The server
+
+As in "Rented server" above, with these changes:
+
+1. Check out the demo's branch: `git clone https://github.com/St1viG/BoothBait.git && cd BoothBait && git checkout online && cd deploy`.
+2. In `deploy/.env`:
+   - `DOMAIN=boothbait-api.example.com`, the API's name.
+   - `PUBLIC_URL=https://boothbait.example.com`, the frontend's address, with no trailing slash.
+   - `ADMIN_PASSWORD` and `QR_SECRET` as before.
+3. Start the API stack: `docker compose -f docker-compose.api.yml up -d --build`. Use the same `-f` with every later command (`ps`, `logs`, `pull`).
+4. Check it as the frontend would: `SMOKE_API_ONLY=1 SMOKE_ORIGIN=https://boothbait.example.com sh smoke.sh https://boothbait-api.example.com`. This skips the frontend checks and adds a CORS preflight from that origin.
+
+The project name is `boothbait` in both compose files, so they share volumes. Run one or the other on a machine, not both.
+
+### Vercel
+
+1. Import the GitHub repository as a new project.
+2. **Root Directory**: `frontend`. The framework (Vite), the build command and `dist` come from `frontend/vercel.json`.
+3. **Production Branch** (Settings → Git): `online`.
+4. **Environment variables**: `VITE_API_URL=https://boothbait-api.example.com`. It is read at build time, so redeploy after changing it.
+5. Add `boothbait.example.com` under Domains.
+
+`frontend/vercel.json` adds what Caddy adds on main:
+- every path that is not a file goes to `index.html`, so `/hub`, `/admin` and a reload work
+- a missing `/assets/` file stays a 404
+- `Referrer-Policy: same-origin`
+- caching for `/assets/`
+
+### Local check, two origins
+
+To see the split without deploying:
+
+```
+cd backend && PUBLIC_URL=http://localhost:5173 go run ./cmd/server
+cd frontend && VITE_API_URL=http://localhost:8080 npm run dev
+```
+
+In the browser's network tab, requests go to `:8080` and answers carry `Access-Control-Allow-Origin: http://localhost:5173`.
 
 ## Backups
 
