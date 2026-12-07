@@ -234,6 +234,12 @@
   background: linear-gradient(#1a0f0700, #1a0f07f0 14px);
 }
 
+/* The online demo has no scanner: the Hub button alone, on the right. */
+.dungeons__nav[data-scanner='false'] {
+  grid-template-columns: 76px;
+  justify-content: end;
+}
+
 .dungeons__scan {
   min-height: 70px;
   background-position: calc(-10 * var(--wood-u)) calc(-180 * var(--wood-u));

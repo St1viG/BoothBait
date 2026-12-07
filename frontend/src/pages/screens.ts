@@ -1,5 +1,6 @@
 import { type GameState, selectActiveRound, selectAwaitingResult } from '../store/index.ts'
 import type { Route } from './router.ts'
+import { isOnline } from '../lib/mode.ts'
 
 /** What the player is looking at. Each name is one screen of the app. */
 export type Screen =
@@ -61,7 +62,8 @@ export function pickScreen(state: GameState, route: Route, options: ScreenOption
   if (outcome === 'register') return { name: 'register' }
   if (outcome && outcome !== 'joined' && outcome !== 'already_fighting') return { name: 'scan' }
 
-  if (state.profile?.needsEmail && !options.emailSkipped) return { name: 'email' }
+  // The online demo asks for no email.
+  if (state.profile?.needsEmail && !options.emailSkipped && !isOnline()) return { name: 'email' }
   // The leaderboard and the profile are tabs of the Camp, which reads its tab from the path.
   if (route.name === 'profile' || route.name === 'leaderboard') return { name: 'camp' }
   if (route.name === 'home') return { name: 'menu' }

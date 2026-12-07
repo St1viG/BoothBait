@@ -157,6 +157,7 @@ describe('every route of the Go server', () => {
     [(api) => api.setEmail({ email: 'a@b.c', consent: true })],
     [(api) => api.answer('R1', { seq: 1, choice: 0 })],
     [(api) => api.leave('R1')],
+    [(api) => api.fight('P1')],
     [(api) => api.display()],
     [(api) => api.pair({ pairingCode: 'p' })],
     [(api) => api.tablet()],

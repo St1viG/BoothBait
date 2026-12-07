@@ -68,6 +68,8 @@ export interface MockOptions {
   player?: { username: string; token: string }
   /** Nothing keeps a player waiting: no cooldowns, their own flag can be fought for again, and no email is asked for. */
   unlimited?: boolean
+  /** The online demo's server: a name alone registers, no email is asked for, and a tap on a spot starts a fight. */
+  online?: boolean
   /** The questions of each boss, by boss id. A boss without any gets `MOCK_QUESTIONS`. */
   questions?: Record<string, MockQuestion[]>
   now?: () => number
@@ -220,6 +222,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
   const latencyMs = options.latencyMs ?? 120
   const withBots = options.bots ?? true
   const unlimited = options.unlimited ?? false
+  const online = options.online ?? false
   const storage = options.storage ?? null
   const rounds = { ...MOCK_ROUNDS }
   if (options.joinWindowMs !== undefined) rounds.joinWindowMs = options.joinWindowMs
@@ -417,7 +420,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       score: player.score,
       rank: rankOf(player),
       emailStatus: player.emailStatus,
-      needsEmail: !unlimited && player.fought && player.emailStatus === 'none',
+      needsEmail: !unlimited && !online && player.fought && player.emailStatus === 'none',
       flags: Object.keys(player.holds).map(poiView),
       stats: structuredClone(player.stats),
     }
@@ -965,7 +968,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       if (!poi) throw new ApiError('invalid_code', 'Not a code of this game', 400)
       if (poi.kind !== 'booth') throw new ApiError('not_booth_code', 'Registration needs the booth code', 403)
     }
-    const email = !code || request.email ? checkEmail(request.email, request.consent) : null
+    const email = (!code && !online) || request.email ? checkEmail(request.email, request.consent) : null
 
     const player = addPlayer(username, `mock-${hash(username + now())}-${Math.floor(random() * 1e9)}`)
     if (email) {
@@ -1018,6 +1021,14 @@ export function createMockBackend(options: MockOptions): MockBackend {
     return email
   }
 
+  /** A tap on a spot, in the online demo: the scan of its code by a registered player. */
+  function fight(poiId: string): ScanResult {
+    if (!online) throw new ApiError('online_only', 'Only the online demo starts a fight from a tap', 403)
+    const player = authenticate()
+    if (!MOCK_POIS.some((poi) => poi.id === poiId)) throw new ApiError('not_found', 'There is no such spot', 404)
+    return scanOutcome(player, poiId)
+  }
+
   function setEmail(request: EmailRequest): Profile {
     const player = authenticate()
     player.email = checkEmail(request.email, request.consent)
@@ -1038,6 +1049,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     setEmail: (request) => respond(() => setEmail(request)),
     answer: (roundId, request) => respond(() => answer(roundId, request)),
     leave: (roundId) => respond(() => leave(roundId)),
+    fight: (poiId) => respond(() => fight(poiId)),
     display: () => respond(displaySnapshot),
 
     pair: notMocked,

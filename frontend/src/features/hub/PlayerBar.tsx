@@ -4,6 +4,7 @@ import type { DisplaySnapshot, Profile } from '../../types/index.ts'
 import { MenuLink } from '../menu/MenuLink.tsx'
 import { myEntry } from './hubView.ts'
 import './playerBar.css'
+import { isOnline } from '../../lib/mode.ts'
 
 const formatScore = (score: number) => score.toLocaleString('en-US')
 
@@ -15,14 +16,14 @@ export function PlayerBar({ profile, venue }: { profile: Profile | null; venue: 
   if (!profile) {
     return (
       <header className="player-bar">
-        <MenuLink href="/how-to-play" className="wood-paper wood-dog player-bar__card">
+        <MenuLink href={isOnline() ? '/register' : '/how-to-play'} className="wood-paper wood-dog player-bar__card">
           <span className="wood-nail" style={{ left: 11, top: 'calc(50% - 5px)' }} />
           <span className="wood-seal player-bar__seal" aria-hidden="true">
             ?
           </span>
           <span className="player-bar__who">
             <strong>New here?</strong>
-            <span className="wood-ink2">Scan the booth code to play</span>
+            <span className="wood-ink2">{isOnline() ? 'Pick a name to play' : 'Scan the booth code to play'}</span>
           </span>
         </MenuLink>
       </header>

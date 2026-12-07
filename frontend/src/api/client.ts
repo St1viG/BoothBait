@@ -70,6 +70,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     setEmail: (body) => request('PUT', '/api/me/email', { body }),
     answer: (roundId, body) => request('POST', `${round(roundId)}/answer`, { body }),
     leave: (roundId) => request('POST', `${round(roundId)}/leave`),
+    fight: (poiId) => request('POST', `/api/pois/${encodeURIComponent(poiId)}/fight`),
 
     display: () => request('GET', '/api/display', { auth: false }),
 

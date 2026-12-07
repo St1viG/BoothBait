@@ -3,6 +3,7 @@ import { lazyBackend } from './lazyBackend.ts'
 import type { MockControl, MockOptions } from './mock/server.ts'
 import { createLiveTransport } from './socket.ts'
 import type { Backend } from './types.ts'
+import { isOnline } from '../lib/mode.ts'
 
 export { createApiClient } from './client.ts'
 export { ApiError, describeError, isApiError, type ClientErrorCode } from './errors.ts'
@@ -79,7 +80,7 @@ export function createBackend(options: { getToken: () => string | null }): Backe
   if (shouldUseMock({ search: location.search, storage, env: import.meta.env.VITE_MOCK })) {
     const mockOptions = mockOptionsFromSearch(location.search)
     return lazyBackend(
-      () => import('./mock/server.ts').then(({ createMockBackend }) => createMockBackend({ getToken: options.getToken, storage, ...mockOptions })),
+      () => import('./mock/server.ts').then(({ createMockBackend }) => createMockBackend({ getToken: options.getToken, storage, online: isOnline(), ...mockOptions })),
       (mock) => {
         window.bbMock = mock.control
       },
