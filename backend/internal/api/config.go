@@ -23,6 +23,17 @@ const (
 	defaultQuestionsDir = "data/questions"
 )
 
+// Mode is how players reach a fight.
+type Mode string
+
+const (
+	// ModeVenue is the game at an event: players scan the QR code of a spot.
+	ModeVenue Mode = "venue"
+	// ModeOnline is the demo on the internet: players tap a spot in the app,
+	// register with a name alone, and the game is always on.
+	ModeOnline Mode = "online"
+)
+
 // Config is how the server runs, read from its environment. The settings of the
 // game are model.Config.
 type Config struct {
@@ -44,10 +55,15 @@ type Config struct {
 	// QuestionsDir holds the question pools, one JSON file per boss. They seed a
 	// new database; once the game is saved, its pools are the saved ones.
 	QuestionsDir string
+	// Mode is the venue game, the default, or the online demo.
+	Mode Mode
 }
 
+// Online is true for the online demo.
+func (c Config) Online() bool { return c.Mode == ModeOnline }
+
 // LoadConfig reads ADDR, PUBLIC_URL, ADMIN_PASSWORD, QR_SECRET, STATIC_QR,
-// DB_PATH and QUESTIONS_DIR through getenv.
+// DB_PATH, QUESTIONS_DIR and GAME_MODE through getenv.
 func LoadConfig(getenv func(string) string) (Config, error) {
 	rawURL := getenv("PUBLIC_URL")
 	if rawURL == "" {
@@ -69,7 +85,12 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 	if err != nil {
 		return Config{}, errors.New("STATIC_QR: must be true or false")
 	}
+	mode := Mode(cmp.Or(getenv("GAME_MODE"), string(ModeVenue)))
+	if mode != ModeVenue && mode != ModeOnline {
+		return Config{}, fmt.Errorf("GAME_MODE: must be %s or %s", ModeVenue, ModeOnline)
+	}
 	return Config{
+		Mode:          mode,
 		StaticQR:      staticQR,
 		Addr:          cmp.Or(getenv("ADDR"), defaultAddr),
 		PublicURL:     publicURL,

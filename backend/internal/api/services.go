@@ -36,6 +36,9 @@ type Rounds interface {
 	Answer(ctx context.Context, player model.PlayerID, round model.RoundID, request model.AnswerRequest) (model.AnswerResult, error)
 	// Leave takes the player out of a round.
 	Leave(ctx context.Context, player model.PlayerID, round model.RoundID) (model.FightResult, error)
+	// Fight is a scan by tapping a spot in the online game: the player names the
+	// POI instead of showing its code.
+	Fight(ctx context.Context, player model.PlayerID, poi model.POIID) (model.ScanResult, error)
 }
 
 // Tablets pairs POI tablets and knows them by their tokens.
@@ -101,6 +104,10 @@ func (noRounds) Answer(context.Context, model.PlayerID, model.RoundID, model.Ans
 
 func (noRounds) Leave(context.Context, model.PlayerID, model.RoundID) (model.FightResult, error) {
 	return model.FightResult{}, errUnavailable
+}
+
+func (noRounds) Fight(context.Context, model.PlayerID, model.POIID) (model.ScanResult, error) {
+	return model.ScanResult{}, errUnavailable
 }
 
 type noTablets struct{}

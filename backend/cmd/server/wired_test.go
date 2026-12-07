@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json/v2"
 	"io"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -35,15 +36,21 @@ type instance struct {
 
 func openInstance(t *testing.T, dbPath string) *instance {
 	t.Helper()
-	config, err := api.LoadConfig(func(name string) string {
-		return map[string]string{
-			"PUBLIC_URL":     "https://boothbait.test",
-			"ADMIN_PASSWORD": "dev",
-			"QR_SECRET":      "a secret of at least sixteen characters",
-			"DB_PATH":        dbPath,
-			"QUESTIONS_DIR":  "../../data/questions",
-		}[name]
-	})
+	return openInstanceWith(t, dbPath, nil)
+}
+
+// openInstanceWith is openInstance with more environment, such as GAME_MODE.
+func openInstanceWith(t *testing.T, dbPath string, extra map[string]string) *instance {
+	t.Helper()
+	environment := map[string]string{
+		"PUBLIC_URL":     "https://boothbait.test",
+		"ADMIN_PASSWORD": "dev",
+		"QR_SECRET":      "a secret of at least sixteen characters",
+		"DB_PATH":        dbPath,
+		"QUESTIONS_DIR":  "../../data/questions",
+	}
+	maps.Copy(environment, extra)
+	config, err := api.LoadConfig(func(name string) string { return environment[name] })
 	if err != nil {
 		t.Fatal(err)
 	}

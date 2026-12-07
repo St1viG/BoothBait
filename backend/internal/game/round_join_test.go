@@ -300,3 +300,35 @@ func TestRoundKeepsItsSettings(t *testing.T) {
 		}
 	})
 }
+
+// A tap on a spot in the online game follows the rules of a scan of its code.
+func TestFightByTappingASpot(t *testing.T) {
+	inWorld(t, func(t *testing.T, w *world) {
+		result, err := w.rounds.Fight(context.Background(), "ana", "lib")
+		if err != nil {
+			t.Fatalf("Fight: %v", err)
+		}
+		if result.Outcome != model.ScanJoined || result.Round == nil || result.Round.POIID != "lib" {
+			t.Fatalf("Fight = %s in %+v, want joined at lib", result.Outcome, result.Round)
+		}
+		if result.POI.ID != "lib" {
+			t.Errorf("POI = %q, want lib", result.POI.ID)
+		}
+
+		// The same refusals as a scan: a fight elsewhere, a paused game.
+		if result, _ := w.rounds.Fight(context.Background(), "ana", "hall"); result.Outcome != model.ScanAlreadyFighting {
+			t.Errorf("tapping another spot during a fight: %s, want already_fighting", result.Outcome)
+		}
+		w.gate.outcome = model.ScanPaused
+		if result, _ := w.rounds.Fight(context.Background(), "bo", "hall"); result.Outcome != model.ScanPaused {
+			t.Errorf("tapping while paused: %s, want paused", result.Outcome)
+		}
+	})
+}
+
+func TestFightAtAnUnknownSpotIsNotFound(t *testing.T) {
+	inWorld(t, func(t *testing.T, w *world) {
+		_, err := w.rounds.Fight(context.Background(), "ana", "nowhere")
+		wantCode(t, "tapping an unknown spot", err, model.ErrNotFound)
+	})
+}

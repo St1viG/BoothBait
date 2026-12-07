@@ -13,7 +13,12 @@ func (s *Server) playerRoutes() {
 	s.mux.HandleFunc(model.RouteEmail, withToken(s.players.Authenticate, s.handleEmail))
 	s.mux.HandleFunc(model.RouteAnswer, withToken(s.players.Authenticate, s.handleAnswer))
 	s.mux.HandleFunc(model.RouteLeave, withToken(s.players.Authenticate, s.handleLeave))
+	s.mux.HandleFunc(model.RouteFight, withToken(s.players.Authenticate, s.handleFight))
 }
+
+// errOnlineOnly answers a tap on a spot at the venue, where only a scan of its
+// code starts a fight.
+var errOnlineOnly = model.APIError{Code: model.ErrOnlineOnly, Message: "here a fight starts by scanning the spot's code"}
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	var request model.RegisterRequest
@@ -77,6 +82,15 @@ func (s *Server) handleAnswer(w http.ResponseWriter, r *http.Request, player mod
 	}
 	round := model.RoundID(r.PathValue("roundId"))
 	result, err := s.rounds.Answer(r.Context(), player, round, request)
+	respond(w, r, http.StatusOK, result, err)
+}
+
+func (s *Server) handleFight(w http.ResponseWriter, r *http.Request, player model.PlayerID) {
+	if !s.config.Online() {
+		writeError(w, r, errOnlineOnly)
+		return
+	}
+	result, err := s.rounds.Fight(r.Context(), player, model.POIID(r.PathValue("poiId")))
 	respond(w, r, http.StatusOK, result, err)
 }
 

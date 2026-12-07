@@ -27,6 +27,17 @@ func (r *Rounds) Join(player model.PlayerID, poi model.POIID) (model.ScanResult,
 	return r.scan(&player, poi)
 }
 
+// Fight is a scan by tapping a spot, in the online game: the player names the POI
+// instead of showing its code, and the same rules apply. An unknown POI is not
+// found, where an unknown code is not of the game.
+func (r *Rounds) Fight(_ context.Context, player model.PlayerID, poi model.POIID) (model.ScanResult, error) {
+	result, err := r.scan(&player, poi)
+	if err == errUnknownPOI {
+		return model.ScanResult{}, errNoSuchPOI
+	}
+	return result, err
+}
+
 func (r *Rounds) scan(player *model.PlayerID, id model.POIID) (model.ScanResult, error) {
 	now, done := r.enter()
 	defer done()

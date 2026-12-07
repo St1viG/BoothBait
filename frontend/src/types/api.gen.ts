@@ -188,7 +188,7 @@ export interface Envelope<Type extends MessageType, Data> {
 }
 
 /** ErrorCode names why a request failed. */
-export type ErrorCode = 'bad_request' | 'unauthorized' | 'not_found' | 'too_many_requests' | 'internal' | 'invalid_username' | 'username_taken' | 'invalid_code' | 'code_expired' | 'not_booth_code' | 'invalid_email' | 'consent_required' | 'round_not_found' | 'not_in_round' | 'question_closed' | 'invalid_choice' | 'invalid_pairing_code' | 'wrong_password' | 'admin_disabled' | 'invalid_config' | 'invalid_state' | 'confirmation_required' | 'invalid_poi' | 'unknown_boss' | 'booth_exists' | 'poi_busy' | 'invalid_pool'
+export type ErrorCode = 'bad_request' | 'unauthorized' | 'not_found' | 'too_many_requests' | 'internal' | 'invalid_username' | 'username_taken' | 'invalid_code' | 'code_expired' | 'not_booth_code' | 'invalid_email' | 'consent_required' | 'round_not_found' | 'not_in_round' | 'question_closed' | 'invalid_choice' | 'online_only' | 'invalid_pairing_code' | 'wrong_password' | 'admin_disabled' | 'invalid_config' | 'invalid_state' | 'confirmation_required' | 'invalid_poi' | 'unknown_boss' | 'booth_exists' | 'poi_busy' | 'invalid_pool'
 
 export type EventID = string
 

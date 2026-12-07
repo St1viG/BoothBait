@@ -11,6 +11,7 @@ const (
 	RouteEmail          = "PUT /api/me/email"
 	RouteAnswer         = "POST /api/rounds/{roundId}/answer"
 	RouteLeave          = "POST /api/rounds/{roundId}/leave"
+	RouteFight          = "POST /api/pois/{poiId}/fight"
 	RouteDisplay        = "GET /api/display"
 	RouteTabletPair     = "POST /api/tablet/pair"
 	RouteTablet         = "GET /api/tablet"
@@ -36,7 +37,7 @@ const (
 
 // Routes lists every route.
 var Routes = []string{
-	RouteRegister, RouteScan, RouteMe, RouteEmail, RouteAnswer, RouteLeave,
+	RouteRegister, RouteScan, RouteMe, RouteEmail, RouteAnswer, RouteLeave, RouteFight,
 	RouteDisplay, RouteTabletPair, RouteTablet,
 	RouteAdminLogin, RouteAdminConfig, RouteAdminSetConfig,
 	RouteAdminStart, RouteAdminPause, RouteAdminResume, RouteAdminResetMap, RouteAdminWipe,
@@ -68,6 +69,7 @@ const (
 	ErrNotInRound     ErrorCode = "not_in_round"
 	ErrQuestionClosed ErrorCode = "question_closed"
 	ErrInvalidChoice  ErrorCode = "invalid_choice"
+	ErrOnlineOnly     ErrorCode = "online_only"
 
 	ErrInvalidPairingCode ErrorCode = "invalid_pairing_code"
 
@@ -100,6 +102,7 @@ var errorStatuses = map[ErrorCode]int{
 	ErrNotInRound:           http.StatusConflict,
 	ErrQuestionClosed:       http.StatusConflict,
 	ErrInvalidChoice:        http.StatusBadRequest,
+	ErrOnlineOnly:           http.StatusForbidden,
 	ErrInvalidPairingCode:   http.StatusBadRequest,
 	ErrWrongPassword:        http.StatusUnauthorized,
 	ErrAdminDisabled:        http.StatusServiceUnavailable,

@@ -213,3 +213,52 @@ func TestBadBodies(t *testing.T) {
 		})
 	}
 }
+
+func TestFightByTappingASpot(t *testing.T) {
+	online := func(t *testing.T) Config {
+		config := testConfig(t)
+		config.Mode = ModeOnline
+		return config
+	}
+
+	t.Run("online, with a token", func(t *testing.T) {
+		rounds := &fakeRounds{}
+		handler := New(online(t), Deps{Players: newFakePlayers(), Rounds: rounds}).Handler()
+
+		response := send(handler, http.MethodPost, "/api/pois/spot-3/fight", "ana", "")
+
+		if got := decode[model.ScanResult](t, response, http.StatusOK); got.Outcome != model.ScanJoined {
+			t.Errorf("outcome = %s, want joined", got.Outcome)
+		}
+		if !slices.Equal(rounds.fought, []model.POIID{"spot-3"}) || !slices.Equal(rounds.players, []model.PlayerID{"p1"}) {
+			t.Errorf("fought %v as %v, want spot-3 as p1", rounds.fought, rounds.players)
+		}
+	})
+
+	t.Run("online, without a token", func(t *testing.T) {
+		rounds := &fakeRounds{}
+		handler := New(online(t), Deps{Players: newFakePlayers(), Rounds: rounds}).Handler()
+
+		wantError(t, send(handler, http.MethodPost, "/api/pois/spot-3/fight", "", ""), model.ErrUnauthorized)
+		if len(rounds.fought) != 0 {
+			t.Errorf("fought %v, want nothing", rounds.fought)
+		}
+	})
+
+	t.Run("online, a refusal of the game", func(t *testing.T) {
+		rounds := &fakeRounds{err: model.APIError{Code: model.ErrNotFound, Message: "no such spot"}}
+		handler := New(online(t), Deps{Players: newFakePlayers(), Rounds: rounds}).Handler()
+
+		wantError(t, send(handler, http.MethodPost, "/api/pois/nowhere/fight", "ana", ""), model.ErrNotFound)
+	})
+
+	t.Run("at the venue", func(t *testing.T) {
+		rounds := &fakeRounds{}
+		handler := New(testConfig(t), Deps{Players: newFakePlayers(), Rounds: rounds}).Handler()
+
+		wantError(t, send(handler, http.MethodPost, "/api/pois/spot-3/fight", "ana", ""), model.ErrOnlineOnly)
+		if len(rounds.fought) != 0 {
+			t.Errorf("fought %v, want nothing: at the venue only a scan starts a fight", rounds.fought)
+		}
+	})
+}
