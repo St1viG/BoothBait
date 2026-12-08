@@ -25,8 +25,8 @@ test.describe('the map', () => {
     await expect(page.getByRole('button', { name: 'Pin 2: Main hall, you were here' })).toBeVisible()
 
     // A pin and its row in the list pick the same spot.
-    await page.getByRole('button', { name: 'Pin 3: Rust corner' }).click()
-    await expect(spots.getByRole('button', { name: /Rust corner/ })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByRole('button', { name: 'Pin 3: Back corner' }).click()
+    await expect(spots.getByRole('button', { name: /Back corner/ })).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('leads a registered player back to the dungeons', async ({ page }) => {

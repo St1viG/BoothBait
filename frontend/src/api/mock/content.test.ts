@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readRepoFile } from '../../../tests/contract-schema.ts'
-import { MOCK_COMBAT, MOCK_ROUNDS, MOCK_SCORING } from './content.ts'
+import { ROOMS } from '../../features/hub/hubMap.ts'
+import { MOCK_BOSSES, MOCK_COMBAT, MOCK_POIS, MOCK_ROUNDS, MOCK_SCORING } from './content.ts'
+import { MOCK_BOSS_QUESTIONS } from './questions.ts'
 
 /**
  * The mock's settings are the defaults of the Go server. They are checked against
@@ -95,6 +97,27 @@ describe('the mock settings', () => {
       const block = new RegExp(`export interface ${type} \\{\\n([\\s\\S]*?)\\n\\}`).exec(types)![1]
       const fields = [...block.matchAll(/^  (\w+): /gm)].map((row) => row[1])
       expect(Object.keys(mockDefaults[name]).sort(), type).toEqual(fields.sort())
+    }
+  })
+})
+
+describe('the mock venue', () => {
+  it('has a spot for the boss of every room drawn on the Hub', () => {
+    const hosted = new Set(MOCK_POIS.map((poi) => poi.bossId))
+    for (const room of ROOMS) expect(hosted, room.boss).toContain(room.boss)
+  })
+
+  it('asks each boss only questions of its own pool, with some of every difficulty', () => {
+    for (const { id } of MOCK_BOSSES) {
+      const pool = JSON.parse(readRepoFile(`backend/data/questions/${id}.json`)) as {
+        questions: { difficulty: number; prompt: string; code?: string | null; answer: string; wrong: string[] }[]
+      }
+      const known = pool.questions.map(({ difficulty, prompt, code, answer, wrong }) => ({ difficulty, prompt, code: code || null, answer, wrong }))
+      for (const question of MOCK_BOSS_QUESTIONS[id]) expect(known, `${id}: ${question.prompt}`).toContainEqual(question)
+      for (const difficulty of [1, 2, 3]) {
+        const count = MOCK_BOSS_QUESTIONS[id].filter((question) => question.difficulty === difficulty).length
+        expect(count, `${id} ${difficulty}`).toBeGreaterThanOrEqual(MOCK_COMBAT.questionsPerDifficulty)
+      }
     }
   })
 })

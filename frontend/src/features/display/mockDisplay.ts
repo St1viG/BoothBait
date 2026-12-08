@@ -28,7 +28,7 @@ const NAMES = ['ana', 'marko_dev', 'jelena', 'stevan', 'dejan', 'mina', 'luka', 
 
 const PROMPTS = [
   { prompt: 'What does this print?', code: 'print(len("booth"))', choices: ['5', '4', '6', 'Error'] },
-  { prompt: 'Which keyword declares a Rust function?', code: null, choices: ['fn', 'func', 'def', 'fun'] },
+  { prompt: 'Which keyword declares a Kotlin function?', code: null, choices: ['fun', 'func', 'def', 'fn'] },
   { prompt: 'What does this log?', code: 'console.log(typeof null)', choices: ['object', 'null', 'undefined', 'string'] },
   { prompt: 'Which refactoring renames a symbol everywhere?', code: null, choices: ['Rename', 'Inline', 'Move', 'Extract'] },
   { prompt: 'What does this print?', code: 'std::cout << 7 / 2;', choices: ['3', '3.5', '4', '2'] },
@@ -60,7 +60,7 @@ function makePOIs(): POI[] {
   return [
     { ...spot('booth', 'JetBrains booth', '', '', 0.5, 0.85), kind: 'booth', boss: null, capturable: false },
     spot('clion-stage', 'Main stage', 'clion', 'CLion', 0.15, 0.2),
-    spot('rust-corner', 'Rust corner', 'intellij-idea', 'IntelliJ IDEA', 0.82, 0.18),
+    spot('back-corner', 'Back corner', 'intellij-idea', 'IntelliJ IDEA', 0.82, 0.18),
     spot('pycharm-hall', 'Hall B', 'pycharm', 'PyCharm', 0.25, 0.6),
     spot('idea-lab', 'IDEA lab', 'intellij-idea', 'IntelliJ IDEA', 0.55, 0.4),
     spot('web-cafe', 'Web café', 'webstorm', 'WebStorm', 0.85, 0.65),

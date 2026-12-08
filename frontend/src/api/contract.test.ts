@@ -497,7 +497,7 @@ describe('the scan table', () => {
     // The first one has the round at the booth, so any other spot is already_fighting.
     token = viewTokens.get('p1')!
     expect((await ok.scan('booth')).outcome).toBe('joined')
-    expect((await ok.scan('rust-corner')).outcome).toBe('already_fighting')
+    expect((await ok.scan('back-corner')).outcome).toBe('already_fighting')
     const leave = await ok.leave((await ok.scan('booth')).round!.id)
     expect(leave.outcome).toBe('left')
     expect((await ok.scan('booth')).outcome).toBe('cooldown')

@@ -458,3 +458,65 @@ describe('registering without a code', () => {
     expect(await call(mock.api.register(request))).toMatchObject({ scan: null, profile: { emailStatus: 'unverified' } })
   })
 })
+
+describe('passive points', () => {
+  /** Beats the booth's boss, so that the player holds its flag. */
+  async function captureBooth() {
+    await registerAndListen()
+    await settle(5_000)
+    const roundId = ofType('round.updated').at(-1)!.data.id
+    for (let seq = 1; seq < 40 && ofType('fight.result').length === 0; seq++) {
+      await call(mock.api.answer(roundId, { seq, choice: mock.control.correctChoice()! }))
+    }
+  }
+  const score = async () => (await call(mock.api.me())).profile.score
+
+  it('pays the holder of a flag as time passes, and tells them', async () => {
+    await captureBooth()
+    await settle(60_000)
+    // 100 for the capture, and 10 a minute. The last tick can be up to 10 s old.
+    expect(await score()).toBeGreaterThanOrEqual(108)
+    expect(await score()).toBeLessThanOrEqual(110)
+    expect(ofType('player.snapshot').at(-1)!.data.profile.score).toBe(await score())
+  })
+
+  it('lowers the rate the longer a flag is held, down to the floor', async () => {
+    await captureBooth()
+    await settle(3_600_000)
+    // Five minutes each at 10, 9 ... 3 a minute, then 20 minutes at 2: 100 + 260 + 40.
+    expect(await score()).toBeGreaterThanOrEqual(399)
+    expect(await score()).toBeLessThanOrEqual(400)
+    expect((await call(mock.api.display())).pois.find((poi) => poi.id === 'booth')!.holder!.passivePointsPerMinute).toBe(2)
+  })
+
+  it('pays nothing for the time of a pause', async () => {
+    await captureBooth()
+    mock.control.setPaused(true)
+    const before = await score()
+    await settle(120_000)
+    mock.control.setPaused(false)
+    await settle(10_000)
+    expect((await score()) - before).toBeLessThanOrEqual(2)
+  })
+})
+
+describe('saved progress', () => {
+  it('forgets the flags and cooldowns of a spot that is gone', async () => {
+    mock.control.dispose()
+    const saved = [
+      {
+        id: 'player-1',
+        username: 'ana',
+        token: 'old',
+        score: 100,
+        holds: { 'gone-spot': { timeMs: 1, capturedAt: 0 } },
+        cooldowns: { 'gone-spot': Date.now() + 60_000 },
+      },
+    ]
+    token = 'old'
+    start({ storage: { getItem: () => JSON.stringify(saved), setItem: () => {} } as unknown as Storage })
+    const { profile, cooldowns } = await call(mock.api.me())
+    expect(profile).toMatchObject({ username: 'ana', score: 100, flags: [] })
+    expect(cooldowns).toEqual([])
+  })
+})

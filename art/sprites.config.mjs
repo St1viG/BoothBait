@@ -54,7 +54,7 @@ export const SPRITES = [
       hurt: { fps: 15 },
       hurtleft: { fps: 15, loop: false },
       hurtright: { fps: 15, loop: false },
-      death: { fps: 5 },
+      death: { fps: 12 },
     },
   },
   { name: 'rustrover', kind: 'boss', output: 'bosses/rustrover', color: '#f26522', label: 'RR', feature: 'claws' },
@@ -69,7 +69,7 @@ export const SPRITES = [
       hurt: { fps: 12 },
       bitefx: { fps: 12, loop: false },
       spitfx: { fps: 8, loop: false },
-      death: { fps: 5 },
+      death: { fps: 12 },
     },
   },
   {
@@ -82,13 +82,13 @@ export const SPRITES = [
       attack: { fps: 8 },
       special: { fps: 8, loop: false },
       hurt: { fps: 12 },
-      death: { fps: 6 },
+      death: { fps: 12 },
     },
   },
   {
     name: 'webstorm', kind: 'boss', output: 'bosses/webstorm', color: '#087cfa', label: 'WS', feature: 'cloud',
     // The Storm Wizard.
-    animations: { attack: { fps: 8 }, hurt: { fps: 12 }, death: { fps: 5 } },
+    animations: { attack: { fps: 8 }, hurt: { fps: 12 }, death: { fps: 12 } },
   },
   { name: 'red', kind: 'player', output: 'player/red', color: '#e5484d' },
   { name: 'blue', kind: 'player', output: 'player/blue', color: '#3e63dd' },

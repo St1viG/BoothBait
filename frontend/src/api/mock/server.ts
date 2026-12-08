@@ -26,6 +26,7 @@ import type {
   ScanOutcome,
   ScanRequest,
   ScanResult,
+  ScoringConfig,
   ServerMessage,
   ServerPayloads,
 } from '../../types/index.ts'
@@ -37,12 +38,12 @@ import {
   MOCK_BOT_NAMES,
   MOCK_COMBAT,
   MOCK_POIS,
-  MOCK_QUESTIONS,
   MOCK_RIVALS,
   MOCK_ROUNDS,
   MOCK_SCORING,
   type MockQuestion,
 } from './content.ts'
+import { MOCK_BOSS_QUESTIONS } from './questions.ts'
 
 /** The few `localStorage` calls the mock needs. */
 export interface MockStorage {
@@ -70,7 +71,7 @@ export interface MockOptions {
   unlimited?: boolean
   /** The online demo's server: a name alone registers, no email is asked for, and a tap on a spot starts a fight. */
   online?: boolean
-  /** The questions of each boss, by boss id. A boss without any gets `MOCK_QUESTIONS`. */
+  /** The questions of each boss, by boss id. A boss without any gets its own from `MOCK_BOSS_QUESTIONS`. */
   questions?: Record<string, MockQuestion[]>
   now?: () => number
   random?: () => number
@@ -143,6 +144,23 @@ const MAX_FIGHTERS = 5
 const FEED_LENGTH = 20
 /** How soon a connection that finds the server away tries again. */
 const RETRY_MS = 500
+/** How often flags pay their holders, as `payEvery` on the server. */
+const PAY_EVERY_MS = 10_000
+
+/** The points per minute of a flag held this long, as `PassiveRate` in `backend/internal/game/flags.go`. */
+function passiveRate(scoring: ScoringConfig, heldMs: number): number {
+  const steps = Math.floor(Math.max(0, heldMs) / scoring.passiveDecayEveryMs)
+  return Math.max(scoring.passivePointsPerMinute - steps * scoring.passiveDecayPoints, scoring.passiveFloorPointsPerMinute)
+}
+
+/** The whole points a flag has earned once held this long, as `passiveTotal` there. */
+function passiveTotal(scoring: ScoringConfig, heldMs: number): number {
+  let sum = 0
+  for (let from = 0; from < heldMs; from += scoring.passiveDecayEveryMs) {
+    sum += passiveRate(scoring, from) * Math.min(heldMs - from, scoring.passiveDecayEveryMs)
+  }
+  return Math.floor(sum / 60_000)
+}
 
 interface MockPlayer {
   id: string
@@ -152,7 +170,8 @@ interface MockPlayer {
   email: string | null
   emailStatus: EmailStatus
   fought: boolean
-  holds: Record<string, { timeMs: number; capturedAt: number }>
+  /** The flags taken, by spot. `paid` is the passive points one has already given. */
+  holds: Record<string, { timeMs: number; capturedAt: number; paid?: number }>
   cooldowns: Record<string, number>
   lastResult: FightResult | null
   /** What the server counts in `profile.stats`. */
@@ -263,6 +282,10 @@ export function createMockBackend(options: MockOptions): MockBackend {
       const saved = JSON.parse(raw) as MockPlayer[]
       players = saved.map((player) => ({ ...player, lastResult: player.lastResult ?? null, stats: player.stats ?? noStats() }))
       for (const player of players) {
+        // A spot may have been renamed or removed since this was saved.
+        for (const bySpot of [player.holds, player.cooldowns]) {
+          for (const poiId of Object.keys(bySpot)) if (!MOCK_POIS.some((poi) => poi.id === poiId)) delete bySpot[poiId]
+        }
         for (const [poiId, hold] of Object.entries(player.holds)) {
           holders.set(poiId, { playerId: player.id, username: player.username, ...hold })
         }
@@ -401,7 +424,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
             username: holder.username,
             timeMs: holder.timeMs,
             capturedAt: holder.capturedAt,
-            passivePointsPerMinute: scoring.passivePointsPerMinute,
+            passivePointsPerMinute: passiveRate(scoring, now() - holder.capturedAt),
           }
         : null,
       capturePoints: scoring.capturePoints,
@@ -610,7 +633,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
    */
   function makeQuestion(run: Run, seq: number): { question: Question; answerIndex: number } {
     const difficulty = difficultyOf(seq)
-    const bank = options.questions?.[run.round.bossId] ?? MOCK_QUESTIONS
+    const bank = options.questions?.[run.round.bossId] ?? MOCK_BOSS_QUESTIONS[run.round.bossId]
     const pool = shuffled(
       bank.filter((candidate) => candidate.difficulty === difficulty),
       seeded(run.seed + difficulty * 104_729),
@@ -796,8 +819,30 @@ export function createMockBackend(options: MockOptions): MockBackend {
     cancel?: CancelReason
   }
 
+  /** Adds what each held flag has earned since it last paid to its holder's score. Nothing while paused. */
+  function payPassive() {
+    if (game.status !== 'running') return
+    const paid = new Set<MockPlayer>()
+    for (const [poiId, holder] of holders) {
+      const player = players.find((candidate) => candidate.id === holder.playerId)
+      const hold = player?.holds[poiId]
+      if (!player || !hold) continue
+      const total = passiveTotal(scoring, now() - hold.capturedAt)
+      const points = total - (hold.paid ?? 0)
+      if (points <= 0) continue
+      player.score += points
+      hold.paid = total
+      paid.add(player)
+    }
+    if (paid.size === 0) return
+    save()
+    for (const player of paid) emitSnapshot(player.id)
+    refreshDisplays()
+  }
+
   /** Takes one player out of the round, with their points and cooldown. */
   function finish(run: Run, human: Human, fighter: Fighter, outcome: FightOutcome, extras: FinishExtras = {}) {
+    payPassive()
     const player = requirePlayerById(human.playerId)
     const poiId = run.round.poiId
     let pointsDelta = 0
@@ -819,7 +864,10 @@ export function createMockBackend(options: MockOptions): MockBackend {
       const previous = holders.get(poiId)
       if (previous && previous.playerId !== player.id) {
         const loser = players.find((candidate) => candidate.id === previous.playerId)
-        if (loser) loser.stats.flagsLost++
+        if (loser) {
+          loser.stats.flagsLost++
+          delete loser.holds[poiId]
+        }
       }
       const hold = { timeMs: extras.timeMs ?? 0, capturedAt: now() }
       holders.set(poiId, { playerId: player.id, username: player.username, ...hold })
@@ -886,7 +934,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
     if (own && !scenario) return reply('already_fighting', own.round)
     if (scenario === 'already_fighting') {
       return reply('already_fighting', {
-        ...startingRound('rust-corner'),
+        ...startingRound('back-corner'),
         fighters: [newFighter(player.id, player.username, 'intellij-idea')],
       })
     }
@@ -1200,6 +1248,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
   }
 
   load()
+  const payer = setInterval(payPassive, PAY_EVERY_MS)
   const ready = options.player
   if (ready && !players.some((player) => player.token === ready.token)) addPlayer(ready.username, ready.token)
 
@@ -1226,6 +1275,13 @@ export function createMockBackend(options: MockOptions): MockBackend {
       dropAll(ms)
     },
     setPaused(paused) {
+      if (paused) payPassive()
+      else {
+        // The time of the pause earns nothing.
+        for (const player of players) {
+          for (const hold of Object.values(player.holds)) hold.paid = passiveTotal(scoring, now() - hold.capturedAt)
+        }
+      }
       game = paused ? freshGame('paused') : freshGame('running')
       if (paused) for (const run of [...runs.values()]) endRun(run, 'cancelled', undefined, 'pause')
       pushFeed(paused ? 'game_paused' : 'game_resumed', paused ? 'The game is paused' : 'The game is on again')
@@ -1233,6 +1289,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       refreshDisplays()
     },
     resetMap() {
+      payPassive()
       for (const run of [...runs.values()]) endRun(run, 'cancelled', undefined, 'map_reset')
       holders.clear()
       for (const player of players) {
@@ -1262,6 +1319,7 @@ export function createMockBackend(options: MockOptions): MockBackend {
       return null
     },
     dispose() {
+      clearInterval(payer)
       for (const timer of timers) clearTimeout(timer)
       timers.clear()
       for (const run of runs.values()) {
