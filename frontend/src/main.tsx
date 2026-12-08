@@ -8,6 +8,7 @@ import { BoothPage } from './features/booth/index.ts'
 import { DisplayPage } from './features/display/index.ts'
 import { TabletPage } from './features/tablet/index.ts'
 import { asksForTestMode } from './features/test/testMode.ts'
+import { startAnalytics } from './lib/analytics.ts'
 import { startMusic } from './lib/sound.ts'
 import { browserStorage, createGameStore, GameProvider } from './store/index.ts'
 
@@ -44,6 +45,8 @@ function pageFor(path: string): ReactNode {
   }
   return playerApp()
 }
+
+startAnalytics()
 
 const page = pageFor(location.pathname)
 

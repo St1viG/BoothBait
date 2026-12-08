@@ -103,6 +103,7 @@ The game playable from anywhere, as a portfolio piece: the frontend on Vercel, t
   - "Played before?" on the register screen
   - a Google account that already saves another player is offered as a sign-in instead
   - a privacy page at `/privacy.html`
+- [x] Vercel Web Analytics: page views in the online demo's production build only, sent without the query string (a scan link carries the spot's code). Checked by `frontend/src/lib/analytics.test.ts`. Turned on in the Vercel project
 
 ## Building with JetBrains Air
 
