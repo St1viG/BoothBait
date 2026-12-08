@@ -155,6 +155,7 @@ The project name is `boothbait` in both compose files, so they share volumes. Ru
 3. **Production Branch** (Settings → Git): `online`.
 4. **Environment variables**: `VITE_API_URL=https://boothbait-api.example.com`, `VITE_GAME_MODE=online`, and `VITE_GOOGLE_CLIENT_ID` (see below). They are read at build time, so redeploy after changing them.
 5. Add `boothbait.example.com` under Domains.
+6. **Analytics** (optional): turn on Web Analytics in the project. The online production build loads Vercel's script itself (`frontend/src/lib/analytics.ts`); other builds never do.
 
 `frontend/vercel.json` adds what Caddy adds on main:
 - every path that is not a file goes to `index.html`, so `/hub`, `/admin` and a reload work

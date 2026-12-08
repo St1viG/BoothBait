@@ -870,3 +870,7 @@ The second export of the design (St1viG) changes the layout and shows both drawn
 - **Gotcha:** the mock's live socket looked players up by their first token only, so a mock sign-in was dropped as soon as the socket said hello. Both the REST calls and the socket now go through `playerWithToken`.
 - **Not checked:** a real Google client. Every test uses a stand-in, on the server (`fakeGoogle`) and in the app (`mock:` credentials). The first deploy is the check: the consent screen, a sign-in on a phone, and the server reaching Google's keys.
 
+## Vercel Web Analytics (2026-12-08, online demo)
+
+- **Decision:** `@vercel/analytics` is injected only when the build is both production and online (`frontend/src/lib/analytics.ts`). Vercel serves `/_vercel/insights/script.js` only for its own deployments; on Caddy that path falls back to `index.html`, which `nosniff` refuses as a script. The dev server and the e2e suites are not production, so tests never load the script.
+- **Decision:** every event is sent without its query string and hash. A scan link (`/scan?code=`) carries the spot's code, and the booth page takes a link in `?url=`.
