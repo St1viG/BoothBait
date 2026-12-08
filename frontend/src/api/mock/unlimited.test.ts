@@ -58,11 +58,11 @@ describe('a ready player', () => {
 describe('unlimited play', () => {
   it('starts no cooldown and asks for no email after a death', async () => {
     start()
-    const first = await fight('rust-corner', false)
+    const first = await fight('back-corner', false)
     expect(first.result).toMatchObject({ outcome: 'died', cooldownEndsAt: null })
     expect(first.snapshot.cooldowns).toEqual([])
     expect(first.snapshot.profile.needsEmail).toBe(false)
-    expect((await fight('rust-corner', false)).result.outcome).toBe('died')
+    expect((await fight('back-corner', false)).result.outcome).toBe('died')
   })
 
   it('lets the holder fight for their own flag again', async () => {
@@ -74,8 +74,8 @@ describe('unlimited play', () => {
 
   it('keeps the real limits when it is off', async () => {
     start({ unlimited: false })
-    await fight('rust-corner', false)
-    expect((await call(mock.api.scan({ code: 'rust-corner' }))).outcome).toBe('cooldown')
+    await fight('back-corner', false)
+    expect((await call(mock.api.scan({ code: 'back-corner' }))).outcome).toBe('cooldown')
   })
 })
 
@@ -85,8 +85,8 @@ describe('given questions', () => {
   )
 
   it('are asked of their boss, with rising difficulty and none twice', async () => {
-    start({ questions: { 'intellij-idea': pool } })
-    const { prompts } = await fight('rust-corner', false)
+    start({ questions: { clion: pool } })
+    const { prompts } = await fight('back-corner', false)
     expect(prompts.length).toBeGreaterThan(4)
     expect(prompts.slice(0, 4).every((prompt) => prompt.startsWith('d1 '))).toBe(true)
     expect(prompts[4].startsWith('d2 ')).toBe(true)

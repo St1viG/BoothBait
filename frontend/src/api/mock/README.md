@@ -26,7 +26,7 @@ A scan code is a POI id. Real rules apply to them:
 | Code | POI |
 |---|---|
 | `booth` | Our booth, where players register |
-| `pycharm-hall`, `rust-corner`, `web-cafe`, `idea-lab` | Other POIs |
+| `pycharm-hall`, `back-corner`, `web-cafe`, `idea-lab` | Other POIs |
 | `expired`, anything unknown | `code_expired`, `invalid_code` |
 
 These always give one refusal, whatever the state, to see each message of the scan screen:
@@ -38,7 +38,7 @@ For a link: `/scan?code=x-cooldown&mock=1`.
 ## Playing
 
 - The join window is 15 s. Bots join a forming round about half the time and race the player, so a group fight and a `beaten` result can happen.
-- Questions come from `content.ts` (or the `questions` option), in the same order for everyone in a round, rising from difficulty 1 to 3.
+- Questions come from the boss's own in `questions.ts` (or the `questions` option), in the same order for everyone in a round, rising from difficulty 1 to 3.
 - Health, damage, crits and escalation use the defaults of `docs/API.md`.
 
 ## Switches in the browser console
